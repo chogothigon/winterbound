@@ -2,6 +2,9 @@
 
 ## 0.2.0-alpha.3 — 2026-11-30 — engineering/storage client smoke checkpoint
 
+- Follow-up: user reports non-excepted engineering checks passed, including AE2 storage/save-reload and food/workshop regression. Slice & Dice setup was inconclusive and train operation is unverified; no unsupported failure or success claim.
+- Accepted broad redesign freedom: Chronicles is a starting scaffold, all current worlds are disposable and routine fresh full backups are waived. Confectionery leads festive food automation; optional slicing/train checks no longer block unrelated development. Keep exact provenance and prepare working examples before unfamiliar-machine retests. No JAR changes in this feedback batch.
+
 - Added AE2 15.4.12, GuideME 20.1.15, Slice & Dice 3.6.0 and Steam 'n' Rails 1.7.3 for Create 6, pinned to publisher hashes and exact CurseForge files. Create stays 6.0.8; 303 JARs active.
 - Verified mandatory embedded ranges against installed Forge/MC/Create/Kotlin. Added batch selection to the existing installer and exact-artifact test references.
 - Agent observed actual main menu, disposable-world load with shaders, AE2 recipe/guide UI and normal save/exit. Script loading stayed clean; existing compatibility errors remain. Powered storage persistence, slicing, trains and dedicated-server tests are explicitly pending at the functional checkpoint.

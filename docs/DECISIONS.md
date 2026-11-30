@@ -1,5 +1,13 @@
 # Decision log
 
+## ADR-014 — Redesign freedom and practical acceptance (accepted, 2026-11-30)
+
+The user confirmed Chronicles was only a base and there are no important worlds. Rework inherited systems freely when justified by WinterBound's goals. Legacy save/quest continuity is not a current constraint. Existing local recovery archives remain available; waive routine new full-instance snapshots while worlds are disposable. Source history, artifact provenance, workspace boundaries and private-data protections still apply. Revisit backup needs when persistent progress exists. This supersedes ADR-002's blanket backup requirement for the current development phase.
+
+Use already-installed Confectionery 1.1.0 as the primary festive chocolate/candy factory path. Slice & Dice 3.6.0 automates a different task: Farmer's Delight cutting/cooking. Retain it provisionally as an optional integration, with usability unverified rather than marking it broken or pretending Confectionery provides the same automation. Retain Steam 'n' Rails provisionally for optional community transport; operating/assembly acceptance is unconfirmed. No JAR removal is implied by the user's comparison question.
+
+The user reports the other engineering checkpoint tests passed, including AE2 storage/save-reload and food/workshop regressions. Slicing was not completed; interpret "same with the trains" conservatively as no verified train-operation pass. These are user reports, not new agent observations or dedicated-server evidence. Before another test request for unfamiliar machinery, prepare a working example with concise expected outcomes. Optional slicing/train acceptance does not block unrelated gameplay batches; this narrows ADR-013's overly broad gate. Full release certification still requires relevant compatibility and multiplayer tests.
+
 ## ADR-013 — Small engineering/storage foundation (accepted, 2026-11-30)
 
 Add AE2 15.4.12 with required GuideME 20.1.15, Slice & Dice 3.6.0 and the Create-6 Steam 'n' Rails 1.7.3 Forge release. Their embedded mandatory ranges include Forge 47.4.6, Minecraft 1.20.1, Create 6.0.8 and existing Kotlin for Forge 4.12.0. Pin exact publisher hashes and CurseForge IDs; no inherited upgrade or broad addon installation. Digital storage is optional endgame convenience; food automation and community transport have equal design value. Leave default progression untouched until the vertical slice.

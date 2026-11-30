@@ -17245,7 +17245,7 @@
       ],
       "decision": "REPLACE",
       "category": "mixed-equipment-and-magic",
-      "reason": "Plan to replace the disconnected lightsaber/wand/equipment bundle with curated firearms/melee and two purposeful magic systems; defer removal until inherited quest rewards and recipes are migrated.",
+      "reason": "Plan to replace the disconnected lightsaber/wand/equipment bundle with curated firearms/melee and two purposeful magic systems. Remove or rewrite inherited quest/recipe references with the replacement; disposable worlds do not require legacy progression migration.",
       "applied": false,
       "sha256": "c385e1c877c5992523464a1afc4699301760d443b1efe34ad79bebcf4af519d5",
       "source": {

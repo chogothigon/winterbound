@@ -2,7 +2,7 @@
 
 Community Christmas survival sandbox for 5–10 friends. Hardcore players should have more depth, not more importance.
 
-This repository lives inside a CurseForge development instance. **The framework passed user smoke tests; engineering/storage additions now have limited agent client smoke evidence, with powered gameplay tests pending and known issues.** See [current status](docs/PROJECT_STATUS.md) and the [engineering checkpoint](docs/M2-ENGINEERING-CHECKPOINT.md). The full gameplay foundation remains in progress.
+This repository lives inside a CurseForge development instance. **Framework and engineering storage/regression checks passed user testing. Optional Slice & Dice and train operation remain unverified; known log issues and server testing remain open.** See [current status](docs/PROJECT_STATUS.md) and the [engineering checkpoint](docs/M2-ENGINEERING-CHECKPOINT.md). The full gameplay foundation remains in progress.
 
 Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; bundled Temurin 17.0.21.1 was observed. Version **0.2.0-alpha.3** contains **303 JARs**: original 301 plus eight additions minus six quarantined extra optimizers. All original files have curation decisions, but server sides and final release compatibility remain unapproved.
 
@@ -16,6 +16,8 @@ Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; bundled Temurin 17.0.21
 - [Packaging and proposed lock](docs/PACKAGING.md), [separate progression prototype](docs/PROGRESSION-PROTOTYPE.md).
 - [Recovery](docs/RECOVERY.md), [testing checklist](docs/TESTING.md), [foundation test record](docs/VALIDATION.md).
 - [Current installed mod table](docs/inventory/current-mods.csv), [current candidate inventory](mods.current.json) and [eight additions](docs/inventory/additions.json). The [original inventory](mods.observed.json) is preserved separately.
+
+Chronicles is a starting scaffold: inherited mods, quests and world design may be reworked around WinterBound. All current worlds are disposable. Reuse existing recovery artifacts rather than creating routine full backups. Confectionery leads the festive food-factory direction; optional slicing/trains do not block unrelated development.
 
 ## Development commands
 

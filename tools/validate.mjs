@@ -130,7 +130,7 @@ try {
       preserved++;
     }
     console.log(`Instance checks: launcher contract, current JAR/asset hashes, selected shader and original archive verified; ${preserved} unchanged/quarantined originals, ${mutable} explicitly mutable runtime files, ${changes.files.length} pinned authored changes.`);
-    console.log('Framework: user smoke pass. Engineering: limited client startup/world/AE2 recipe-guide/save-exit pass with open issues. Powered storage, slicing, trains, food crafting and dedicated-server/multiplayer remain untested.');
+    console.log('Framework: user smoke pass. Engineering: agent limited client smoke plus subsequent user-reported storage/food/regression passes. Optional slicing/train operation, dedicated-server/multiplayer and performance remain unverified.');
   }
 } catch (e) { errors.push(e.message); }
 if (errors.length) { for (const e of errors) console.error(`FAIL: ${e}`); process.exitCode = 1; }

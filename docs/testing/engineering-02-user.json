@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "packVersion": "0.2.0-alpha.3",
+  "observer": "user report in development chat",
+  "result": "passed-reported-checks-with-unverified-features",
+  "jarCount": 303,
+  "environment": "Existing alpha.3 WinterBound candidate. Expected versions/hashes are recorded below; runtime, configuration and logs were not independently reverified for this user report.",
+  "artifactPins": [
+    {
+      "filename": "appliedenergistics2-forge-15.4.12.jar",
+      "version": "15.4.12",
+      "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d"
+    },
+    {
+      "filename": "guideme-20.1.15.jar",
+      "version": "20.1.15",
+      "sha256": "cf8052ab3da121012efc59a20e731c24bfe7488dfa556c9b88809f42dea3b24a"
+    },
+    {
+      "filename": "sliceanddice-forge-3.6.0.jar",
+      "version": "3.6.0",
+      "sha256": "bafdcbeda044603b59eb16059829a6698c1a58d1ce865b8658e598f2718d315a"
+    },
+    {
+      "filename": "Steam_Rails-1.7.3+forge-mc1.20.1.jar",
+      "version": "1.7.3+forge-mc1.20.1",
+      "sha256": "0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf"
+    }
+  ],
+  "tests": [
+    {
+      "id": "jei-and-ae2-guide",
+      "result": "passed-user-reported",
+      "scope": "Non-excepted checkpoint item 1; no new agent observation."
+    },
+    {
+      "id": "ae2-storage-save-reload",
+      "result": "passed-user-reported",
+      "scope": "Checkpoint item 2 included in user statement that all other tests passed; not an autocrafting/stress/multiplayer certification."
+    },
+    {
+      "id": "slice-and-dice",
+      "result": "inconclusive-setup-usability",
+      "scope": "User could not figure out operation; no successful powered processing and no confirmed mod defect."
+    },
+    {
+      "id": "steam-n-rails",
+      "result": "unverified",
+      "scope": "User added \"same with the trains\"; conservatively do not claim successful assembly/operation or a confirmed defect."
+    },
+    {
+      "id": "repaired-foods-workshop-save-reload",
+      "result": "passed-user-reported",
+      "scope": "Non-excepted checkpoint item 5; no independent logs or recipe-by-recipe capture supplied."
+    }
+  ],
+  "limitations": [
+    "No new agent runtime session was performed for this report",
+    "Slicing and train operation remain unverified; neither is a proven compatibility failure",
+    "Train shader/contraption behavior, dedicated server, multiplayer and performance remain unverified",
+    "User reports do not supersede recorded nonfatal log issues"
+  ],
+  "developmentDirection": [
+    "Confectionery is the primary festive food automation path; Slice & Dice remains optional",
+    "Prepare working demonstrations before asking the user to test unfamiliar machinery",
+    "Continue unrelated development without blocking on optional slicing/trains",
+    "All current worlds are disposable; inherited systems may be redesigned, without routine fresh full-instance backups"
+  ]
+}

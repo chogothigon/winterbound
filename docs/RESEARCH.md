@@ -1,5 +1,11 @@
 # Research and adopted conventions
 
+## Food automation roles and user feedback
+
+Reviewed 2026-11-30 using the authors' [Confectionery description](https://www.curseforge.com/minecraft/mc-mods/create-confectionery) and [Slice & Dice description](https://www.curseforge.com/minecraft/mc-mods/slice-and-dice). Confectionery adds cocoa processing, chocolate, caramel, candies and marshmallows: a strong primary fit for festive food factories. It is already installed at 1.1.0. Slice & Dice has a different purpose: its slicer runs Farmer's Delight cutting recipes with an appropriate inserted tool, and cooking-pot recipes gain heated-mixing equivalents. It is an optional integration rather than a replacement for confectionery production.
+
+The installed Slice & Dice 3.6.0 Ponder language entries explicitly describe right-clicking a valid tool into the slicer and operation over a basin. The user could not establish operation; their actual setup was not inspected. Do not diagnose a specific setup mistake or incompatibility from that report. A prepared powered example and a known matching recipe are needed before another meaningful usability test. Train operation likewise remains unverified. Prioritize a playable festive production path and explain unfamiliar mechanics through working examples; do not impose optional factory/train mastery as a gate on unrelated development. No author code, prose or assets were imported.
+
 ## Engineering/storage batch and expanded reference review
 
 Reviewed 2026-11-30. Exact Forge 1.20.1 publisher releases: [AE2 15.4.12](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/9357405), [GuideME 20.1.15](https://www.curseforge.com/minecraft/mc-mods/guideme/files/8204776), [Slice & Dice 3.6.0](https://www.curseforge.com/minecraft/mc-mods/slice-and-dice/files/7184951) and [Steam 'n' Rails 1.7.3 Create 6](https://www.curseforge.com/minecraft/mc-mods/create-steam-n-rails/files/8745475). Modrinth publisher SHA-512/SHA-1 and embedded mandatory dependency ranges were checked before installation. [Checkpoint](M2-ENGINEERING-CHECKPOINT.md) records exact installed targets. This selects a small storage/food/transport batch without new progression gates.

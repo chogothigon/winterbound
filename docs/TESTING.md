@@ -1,8 +1,8 @@
 # Testing checklist
 
-Current alpha.3: [engineering evidence](testing/engineering-01.json), [required functional tests](M2-ENGINEERING-CHECKPOINT.md). Agent observed startup, world load, AE2 recipe/guide and normal save/exit. Powered storage persistence, slicing, trains and all dedicated-server tests remain unrun.
+Current alpha.3: [agent engineering evidence](testing/engineering-01.json) and [subsequent user report](testing/engineering-02-user.json). User reports storage/save-reload and non-excepted food/workshop checks passed. Slicing setup was inconclusive and train operation is unverified. Prepare working demonstrations before later retests; these optional checks do not block unrelated development. Dedicated-server tests remain unrun.
 
-**Current evidence:** the framework passed every user smoke test. Initial curation and stability/recipe changes have limited agent main-menu/world-load/save and recipe-registration evidence, with open issues. See [M2-STABILITY-CHECKPOINT.md](M2-STABILITY-CHECKPOINT.md); repaired-food crafting, map diagnosis and dedicated-server/multiplayer checks remain outstanding.
+**Current evidence:** the framework passed every user smoke test; the latest user report also passes non-excepted storage/food/workshop checks. The agent's earlier stability/recipe pass remains limited to its actual observations. FTB map/JER diagnosis, optional slicing/train operation and dedicated-server/multiplayer checks remain outstanding. No current manual test request blocks unrelated development.
 
 Record exact artifact hashes, Java output, OS, Forge version, seed/world and test date for every runtime result. Never replace an unknown with a pass just because the game worked before this task.
 

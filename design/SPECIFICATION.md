@@ -4,6 +4,8 @@ Status: working design, milestone 1, 2026-11-30. The [complete project brief](PR
 
 ## Product and audience
 
+Development clarification, 2026-11-30: Christmas Chronicles is a disposable starting scaffold. Its mod list, recipes, quests, configurations and world generation can be reworked wholesale around WinterBound's goals. No important current worlds require compatibility. Keep the Christmas/community/casual-player goals; justify systems by their value rather than their presence in the inherited pack. Confectionery is the primary festive food-factory direction; Slice & Dice is an optional Farmer's Delight automation extension. Train expertise is optional and does not gate unrelated development.
+
 A community Christmas survival sandbox for approximately 5–10 friends with varied experience, playtime and appetite for complexity. Combine kitchen-sink freedom, strong integrations, a developed Christmas adventure and meaningful cooperative projects. Provide at least 100 hours of optional depth. Building a bakery must contribute as meaningfully as engineering weapons or defeating bosses. Hardcore players gain depth rather than exclusive importance.
 
 Christmas must drive recipes, community supplies, events, gifts and narrative rather than serving only as decoration. Keep casual farming, building, wildlife and collection satisfying independently. Let experienced players pursue optional raids, expert factories, magic and mastery. Use soft gates for advanced conveniences and equipment; nobody must finish all specializations to join the campaign.

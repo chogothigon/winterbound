@@ -918,9 +918,10 @@
             "dependency_type": "incompatible"
           }
         ],
-        "decision": "TEST",
-        "reason": "Endgame digital storage; no progression gates yet. GuideME is a required dependency. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
-        "clientTestEvidence": "docs/testing/engineering-01.json"
+        "decision": "KEEP",
+        "reason": "Selected optional endgame digital storage. Agent observed client/JEI startup and user reports powered storage plus save/reload passed. Dedicated server, stress and autocrafting untested.",
+        "clientTestEvidence": "docs/testing/engineering-01.json",
+        "functionalTestEvidence": "docs/testing/engineering-02-user.json"
       },
       "curseforge": {
         "projectId": 223794,
@@ -982,7 +983,7 @@
       },
       "review": {
         "status": "candidate",
-        "decision": "TEST",
+        "decision": "KEEP",
         "redistribution": "reference-only",
         "runtimeTested": true,
         "runtimeScope": "integrated-client",
@@ -7931,7 +7932,8 @@
         "dependencies": [],
         "decision": "DEPENDENCY",
         "reason": "Required by AE2 15.4.12; supplies the in-game guide. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
-        "clientTestEvidence": "docs/testing/engineering-01.json"
+        "clientTestEvidence": "docs/testing/engineering-01.json",
+        "functionalTestEvidence": "docs/testing/engineering-02-user.json"
       },
       "curseforge": {
         "projectId": 1173950,
@@ -15150,8 +15152,9 @@
           }
         ],
         "decision": "TEST",
-        "reason": "Connects Farmer's Delight cooking to Create automation; supports a casual food specialization. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
-        "clientTestEvidence": "docs/testing/engineering-01.json"
+        "reason": "Optional Farmer's Delight cutting/cooking automation alongside the primary Confectionery sweets path. Client loads; user could not establish operation. Setup/usability unverified, not a confirmed incompatibility or unrelated-development blocker.",
+        "clientTestEvidence": "docs/testing/engineering-01.json",
+        "functionalTestEvidence": "docs/testing/engineering-02-user.json"
       },
       "curseforge": {
         "projectId": 659674,
@@ -16417,8 +16420,9 @@
           }
         ],
         "decision": "TEST",
-        "reason": "Create 6 train expansion for community transport and optional engineering. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
-        "clientTestEvidence": "docs/testing/engineering-01.json"
+        "reason": "Optional community transport expansion for Create 6. Client loads; train assembly/operation remains unverified after user feedback. Prepare a working example; do not block unrelated gameplay work.",
+        "clientTestEvidence": "docs/testing/engineering-01.json",
+        "functionalTestEvidence": "docs/testing/engineering-02-user.json"
       },
       "curseforge": {
         "projectId": 688231,
