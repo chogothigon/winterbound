@@ -31,3 +31,9 @@ One approved artifact lock and an explicit authored override allowlist generate 
 ## ADR-008 — Narrow branding cleanup (accepted)
 
 Quarantine the inherited external sponsor menu layout and two explicitly obsolete generated shader folders. Expected temporary menu fallback is vanilla; verify in launcher. Retain questbook title/narrative, icons and selected shader until their replacements can be tested coherently. No large visual redesign in foundation work.
+
+## ADR-009 — Repository state and milestone handoff (accepted, 2026-11-30)
+
+Treat repository files as the authoritative project state across conversations. Maintain docs/PROJECT_STATUS.md as a self-contained current snapshot, updated at every meaningful development milestone with phase/version, completed work, mod selection/changes, decisions, known issues, client/server test evidence, outstanding work/blockers, next steps and implementation references. Maintain the changelog, roadmap and decision log alongside it; retain their distinct history, planning and rationale roles.
+
+Commit meaningful work in logical batches with appropriate validation and documentation. The configured private GitHub destination is chogothigon/winterbound, default branch main; privacy was confirmed through the authenticated GitHub CLI. Standing user authorization permits routine verified milestone pushes once the remote is configured, subject to branch protections and without force-pushing. A different destination requires authorization. Record publication blockers honestly. Remote reviewers must be able to distinguish observed artifacts, approved choices, proposals, static checks and actual runtime tests without relying on chat history.

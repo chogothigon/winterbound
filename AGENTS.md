@@ -1,12 +1,20 @@
 # WinterBound project instructions
 
 ## Purpose and authority
-This is a live Windows CurseForge instance and the WinterBound development repository. Read README.md, design/SPECIFICATION.md, docs/DECISIONS.md and docs/ROADMAP.md before major changes. The creative director's instructions take precedence. Implement authorized work; ask only when genuinely necessary. Do not use subagents unless requested by the user.
+This is a live Windows CurseForge instance and the WinterBound development repository. Treat the repository as the authoritative source of project state; do not rely exclusively on conversation history. Read docs/PROJECT_STATUS.md, README.md, design/SPECIFICATION.md, docs/DECISIONS.md and docs/ROADMAP.md before major changes. The creative director's instructions take precedence. Implement authorized work; ask only when genuinely necessary. Do not use subagents unless requested by the user.
 
 Hardcore players get more depth, not more importance. Christmas is a gameplay pillar. Preserve accessible building, food, farming, companionship and community roles alongside optional engineering, magic and combat mastery. Target 5–10 friends, 100+ optional hours, roughly 350 meaningful quests; no filler checklist generation.
 
+## Project status, documentation and commits
+- Maintain docs/PROJECT_STATUS.md throughout development. Update it at the end of every meaningful development milestone, including documentation or architecture milestones. Keep it self-contained so another ChatGPT conversation with repository access can review progress, give design feedback, research alternatives and prepare implementation instructions without the full Codex conversation history.
+- Every milestone status update must include the current development phase and version; completed work; current mod selection and significant changes; architectural and gameplay decisions; known compatibility issues and bugs; client and server testing results; outstanding tasks and blockers; recommended next steps; and references to relevant implementation files.
+- State the update date, distinguish accepted decisions from proposals and observed mods from approved selections, and distinguish passed, failed and unrun tests. Link evidence and stable file paths; never imply that static validation proves runtime compatibility. Record local-only evidence and access limitations so remote reviewers understand what the repository cannot reproduce yet.
+- Maintain CHANGELOG.md, docs/ROADMAP.md and docs/DECISIONS.md alongside PROJECT_STATUS.md. Record meaningful history in the changelog, planned work and exit criteria in the roadmap, and accepted/proposed architectural decisions in the decision log. Keep their summaries consistent with the implementation and test evidence.
+- Commit meaningful changes in logical batches, including the corresponding documentation updates. Run appropriate validation and review the staged diff for private/generated content before committing.
+- Once the remote is configured, push verified milestones to the project's private GitHub repository. Verify the configured destination and privacy before publishing; follow branch protections and never force-push or overwrite unrelated work. This standing instruction authorizes routine verified milestone pushes to that repository; a new or different destination requires user authorization. If publication is blocked, record the blocker and the local commit instead of reporting a successful push.
+
 ## Scope and recovery
-- Work only inside this instance. Never modify other profiles, the original Christmas Chronicles instance or launcher authentication. No remote push without confirmed destination and initial changes.
+- Work only inside this instance. Never modify other profiles, the original Christmas Chronicles instance or launcher authentication. Remote publication follows the standing milestone-push requirement above.
 - Before destructive changes, create and verify a local baseline with tools/New-Baseline.ps1; read docs/RECOVERY.md. Keep worlds and personal settings private. Record quarantines with original paths and hashes.
 - Keep mods/, config/, defaultconfigs/, kubejs/, resourcepacks/ and shaderpacks/ in place for CurseForge. Excluded launcher metadata is required locally; ignoring never authorizes deleting it.
 - Do not run cleanup while Minecraft is running. Verify every resolved move/delete target remains inside this workspace. Prefer quarantine to permanent deletion.

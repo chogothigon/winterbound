@@ -2,6 +2,7 @@
 
 ## 0.1.0-dev — 2026-11-30
 
+- Added authoritative docs/PROJECT_STATUS.md and standing instructions to update it with the changelog, roadmap and decision log after every meaningful milestone, commit logical batches and push verified milestones to the configured private repository.
 - Established WinterBound development foundation without changing Minecraft, Forge or mod versions.
 - Created and verified a private full-instance baseline before cleanup.
 - Inventoried 301 JARs with SHA-256, CurseForge IDs/SHA-1 and embedded mod/dependency metadata; catalogued asset archives and inherited configurations.

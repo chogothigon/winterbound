@@ -8,6 +8,7 @@ Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. No mod versions were ch
 
 ## Start here
 
+- [Current project status](docs/PROJECT_STATUS.md) is the authoritative development handoff; maintain it with the changelog, roadmap and decision log at every meaningful milestone.
 - [Design specification](design/SPECIFICATION.md) and [complete original project brief](design/PROJECT-BRIEF.md).
 - [Original workspace and retained content](docs/WORKSPACE-AUDIT.md).
 - [Roadmap](docs/ROADMAP.md), [decisions](docs/DECISIONS.md), [compatibility matrix](docs/COMPATIBILITY.md).
@@ -35,4 +36,4 @@ Launch the existing WinterBound profile through CurseForge for playtesting. Do n
 
 Authored project documentation, tools, sanitized metadata inventory, CI, inert KubeJS layout and future explicitly reviewed runtime overrides. Private baselines and quarantines live in ignored `.winterbound/`. Third-party JARs, packs, inherited config files, existing quest narratives, saves, maps, credentials, personal settings and launcher profile metadata remain local and are ignored.
 
-A fresh Git checkout is **not yet an independently installable client or server**. Milestone 2 must resolve the exact release lock, review inherited settings/assets and implement downloading and packaging. The original manifest.json remains locally unchanged as provenance; it still identifies Christmas Chronicles and is not a WinterBound release manifest. No remote publication is configured or authorized.
+A fresh Git checkout is **not yet an independently installable client or server**. Milestone 2 must resolve the exact release lock, review inherited settings/assets and implement downloading and packaging. The original manifest.json remains locally unchanged as provenance; it still identifies Christmas Chronicles and is not a WinterBound release manifest. The configured private repository is [chogothigon/winterbound](https://github.com/chogothigon/winterbound); standing instructions authorize pushing verified milestones there. See PROJECT_STATUS.md for the current phase, evidence and remaining limits.

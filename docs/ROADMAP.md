@@ -1,5 +1,9 @@
 # Development roadmap
 
+Current phase: milestone 1 foundation completed; development handoff and status tracking established at 0.1.0-dev. Milestone 2 compatibility and exact-lock work is next. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current evidence, decisions, outstanding tasks and testing limits.
+
+At the end of every meaningful milestone, update PROJECT_STATUS.md, CHANGELOG.md, this roadmap and DECISIONS.md together as applicable. Commit coherent batches and push verified milestones to the configured private repository under AGENTS.md's standing instructions. Repository files are the authoritative handoff between development and design-review conversations.
+
 | Milestone | Deliverables | Exit criteria |
 |---|---|---|
 | 1. Foundation | Verified baseline, inventory, source repository, instructions/design, research, decisions, validation and cleanup | Original bytes recoverable; launcher structure preserved; source checked; initial local commit |
