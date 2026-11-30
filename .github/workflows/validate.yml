@@ -21,3 +21,11 @@ jobs:
           node --check kubejs/startup_scripts/00_workshop_sample.js
           node --check kubejs/server_scripts/00_workshop_recipes.js
           node --check kubejs/server_scripts/01_workshop_loot.js
+          node --check kubejs/server_scripts/10_winter_world.js
+          node --check server/Build-Experimental.mjs
+      - name: Check experimental installer syntax
+        run: python3 -m py_compile server/install-experimental.py
+      - name: Verify reproducible experimental download plan
+        run: |
+          node server/Build-Experimental.mjs
+          git diff --exit-code -- server/experimental-manifest.json

@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "batch": "m2-winter-01",
+  "entries": [
+    {
+      "path": "config/ftbquests/quests/chapters/buildasnowman.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/buildasnowman.snbt",
+      "sha256": "06d268908af7d96ee58c71961cde220041c7379b53e0a241dcde5f8c8f170183",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/candycavity.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/candycavity.snbt",
+      "sha256": "fea2c4321aaa486b97adea039970a2e399893e7e5fab96717a1923bce8fefad5",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/craftabed.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/craftabed.snbt",
+      "sha256": "a66dec63bb6af9a81b746ee16da7993cc2341df2d2f15f0b4cc12b389e67d001",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/craftachest.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/craftachest.snbt",
+      "sha256": "8d2d4ff47ac0a3fb905d989555f3605be81071bd59d9c0c4d502f619334f1d0b",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/craftafurnace.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/craftafurnace.snbt",
+      "sha256": "3a53217241a4bcdf361388b282ffcba2273ffeeb6b7eb719d4e7602b42c37482",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/craftapickaxe.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/craftapickaxe.snbt",
+      "sha256": "70cca8757ccc36a4d941da916f69e8fab822345a83d4fa0e7a02cbd27b94c04f",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/craftasword.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/craftasword.snbt",
+      "sha256": "a2b522d4b9d1acf92831c5c277b9bc229e651b1038ab4874f8c4189d9ce5807e",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/crafttorches.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/crafttorches.snbt",
+      "sha256": "6f44d832895670ea79d73b14c87b420db226c63098622787098217920bfebfc1",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/day1.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/day1.snbt",
+      "sha256": "07ad622dfd01b887729ce5eb37f1c7dc0caf31b29b9bfb767b912dea01e62856",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/decorateavillage.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/decorateavillage.snbt",
+      "sha256": "d7d3acd83e14aa68c19452a6248f2466e47dac4611f496794b1fe8b2eb6cee8e",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/decorateyourhome.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/decorateyourhome.snbt",
+      "sha256": "b2d5c13acc098b14df741e7be5f1deef5d6c85b6db482c231d3fd956add5459a",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/drinkhotcoco.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/drinkhotcoco.snbt",
+      "sha256": "b6f8e46ee3c26457d38552e81d3b1cb3b794bef53707c8c63e92e5281be29b53",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/explorer.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/explorer.snbt",
+      "sha256": "29fc8bc16c8d282469626f9ef316db4cdcc47d60b1e8525953c1e38a8b6bbb18",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/gatherstone.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/gatherstone.snbt",
+      "sha256": "d4782b9bf79d70d87b6151469af3e8b512fa85810d388edda74819b60349d855",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/gatherwood.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/gatherwood.snbt",
+      "sha256": "c47b305e6dbf43f80f6c510643f87d2b3ff768eda0ffe94680002677f378a196",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/giveagift.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/giveagift.snbt",
+      "sha256": "de09debcb044e7ad30cb9290f9ba19d312dbc81024f661835d6b1b92658cca35",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/intothecaves.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/intothecaves.snbt",
+      "sha256": "8ffac6a09f62c5bd1be61bba94f548b74a4193b4c5d4bba148c3c2546fdb8b93",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/killcthulu.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/killcthulu.snbt",
+      "sha256": "f0ee51f686fac01cf8e7ca04383655bf70f1951896b569034dc8c0c7bdf8e90e",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/killthealphayeti.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/killthealphayeti.snbt",
+      "sha256": "946adc91416c01ea18c559693f210998f82a68e993d12fe11174acffabe43118",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/killthefrostmaw.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/killthefrostmaw.snbt",
+      "sha256": "68ec4629a9c00cdaf8775606b513b699d046dad0401ff6eca4ccab0090264832",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/killthegumworm.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/killthegumworm.snbt",
+      "sha256": "9b726b204b236344e3e21c7f123d9641a501d5d63c526d3ff70afc1714af0b2e",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/killthesnowqueen.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/killthesnowqueen.snbt",
+      "sha256": "6069aa403c7d06818863e154f37fbf77e4edc4bd4d77deca6b9dcb6423ea6c16",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/kobold_2.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/kobold_2.snbt",
+      "sha256": "9a904dabf8121076e323c63abb03f590f87b9aa14265ea2ea7e3693b7a63b6bc",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/locate.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/locate.snbt",
+      "sha256": "b0ccb7882b74f1f367409f128192d7addc56e3dee18ef28fa664b77cc0f767d2",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/locateapyramid.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/locateapyramid.snbt",
+      "sha256": "79f629e95bca7cf6135ef101e3954ac5509ea3ffd4073ee800dfbbc6f252d30b",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/makeacraftingtable.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/makeacraftingtable.snbt",
+      "sha256": "4478daa8ed0d0e6cb4e3192ed83d44a916682737768f596e645a9530d91b8cc8",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/mutantmonsters.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/mutantmonsters.snbt",
+      "sha256": "b92ff407c81299ff89dd226367b969ddeb3a9e67a5bd0f237a424b6ec2cb5b60",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/obtainexplorercompass.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/obtainexplorercompass.snbt",
+      "sha256": "82d2f4a41030dcca0b04c1013cc964f5149c6d3c3890a0393ad92cf85d2abeaf",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/santaslittlehelper.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/santaslittlehelper.snbt",
+      "sha256": "9a3474afe92992f952ecaa5ba26c4d9e4563adb937b8f068e6d885878f524cc7",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/seasonedgreetings.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/seasonedgreetings.snbt",
+      "sha256": "ca6ad5f8e920ed2c60ea1eb92f29756cb04d4b8e266c7eb0f2ea7b9d1f2ae2bd",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/slayAMutantSnowGolem.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/slayAMutantSnowGolem.snbt",
+      "sha256": "60ec5fc06735c185bf19605cefccb6704cae2c8c6a8d4a0b6a073af050915626",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/sledding.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/sledding.snbt",
+      "sha256": "77dd7305125411a88eed5a487ddbea03352e9f7776bff6bd0128381c0901b2e4",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/wearachristmassweater.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/wearachristmassweater.snbt",
+      "sha256": "5cb4171a9f09c280447e025ff2edb91b55995e9563ce93056692279a788192aa",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/youreawizard.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapters/youreawizard.snbt",
+      "sha256": "9f44d5e8c2c52d1b6665cf8d884fe63ca5e652d00a7015fef3e447e73e7d6a0e",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/chapter_groups.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/chapter_groups.snbt",
+      "sha256": "77ddff3e3a87f45a4310852370cef4d297b35d078955b90d374611dd30fd0e12",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/data.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/data.snbt",
+      "sha256": "df87d8de4ce4d7da70f6dcbf48bcf6a5d596d19b7f9cd3dedb01fc5111d557b3",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/reward_tables/artifacts.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/reward_tables/artifacts.snbt",
+      "sha256": "01edd9d59e3092635e74c098e891b01ceca50d7e0f50cba5e5838ced1ab7e4cc",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/reward_tables/lightsaber.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/reward_tables/lightsaber.snbt",
+      "sha256": "4117ab2f67d57a2b6a948c9e250ed98eb0597a1e48c6ef6d056e639a1b8de4b1",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/reward_tables/sleeping_bag.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/reward_tables/sleeping_bag.snbt",
+      "sha256": "229c22f7739a7d807c73d729a54a15714f405cba44c73833d03959abae9b20d6",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    },
+    {
+      "path": "config/ftbquests/quests/reward_tables/wand.snbt",
+      "quarantinePath": ".winterbound/quarantine/m2-winter-01/config/ftbquests/quests/reward_tables/wand.snbt",
+      "sha256": "60fdd03d223ce42141da79da25b7007f3fa8a63becd137fb5fbb893ce84eedf0",
+      "reason": "Retire inherited Chronicles quest definitions and removed-mod references; only original WinterBound technical chapter remains during redesign."
+    }
+  ]
+}

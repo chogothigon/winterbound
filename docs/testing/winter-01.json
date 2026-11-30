@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "packVersion": "0.2.0-alpha.4",
+  "observer": "agent using CurseForge/Minecraft UI, command queries, logs and selective stopped-world NBT reads",
+  "result": "passed-limited-client-regression-open-issues",
+  "jarCount": 301,
+  "environment": {
+    "os": "Windows",
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": "Temurin 17.0.21.1+2",
+    "world": "disposable WB-Winter-World-Demo, seed 2026",
+    "shaders": "existing Euphoria-patched Complementary; no new preset",
+    "mode": "Survival, normal difficulty, developer fixture with cheats and mob spawning disabled"
+  },
+  "artifactPins": [
+    {
+      "filename": "ColdSweat-2.4.5.jar",
+      "version": "2.4.5",
+      "sha256": "ffc9b21804ae8dd66bfdb57136c62dd77716a21d01a3841453920dc2119e6f1f"
+    },
+    {
+      "filename": "tectonic-3.0.17-forge-1.20.1.jar",
+      "version": "3.0.17",
+      "sha256": "c6de479b27cf090510de3f029918afc9fe17226981bd703e0002f7a25f4d8969"
+    },
+    {
+      "filename": "lithostitched-forge-1.20.1-1.4.11.jar",
+      "version": "1.4.11-forge-1.20",
+      "sha256": "c19a5a36c0e6cb3782cf7ca5b9648fb1bce5fc41fd737bed423a1f4971bccf75"
+    },
+    {
+      "filename": "blue_skies-1.20.1-1.3.31.jar",
+      "version": "1.3.31",
+      "sha256": "dda5351a7d75f8074e9878912140fd5ab2fe4e74d7678d4f9c52c0b86bce9748"
+    }
+  ],
+  "passed": [
+    "Actual CurseForge startup to main menu and world load",
+    "Snowy orchard/forests rendered with existing shaders; station shelter/campfire and crops visible",
+    "Original Field Guide delivered and opened; pages 1 and 2 readable, four pages stored",
+    "JEI leather-boots recipe shows wool and string alongside ordinary leather recipe",
+    "Grace removed before exposure test; unprotected body exposure declines gradually without observed health loss",
+    "Shelter plus lit campfire and leather clothing recover exposure to neutral",
+    "Covered wheat and carrots grow; both have mature plants, water remains liquid",
+    "Normal save/title return, same-world reopen and retained clothing/station/crops",
+    "Exactly one Field Guide after reconnect, full health retained",
+    "Second normal save and complete Minecraft exit"
+  ],
+  "temperatureMeasurements": [
+    {
+      "localTime": "16:31:10",
+      "trait": "world",
+      "value": 29.39,
+      "unit": "Fahrenheit"
+    },
+    {
+      "localTime": "16:31:39",
+      "trait": "body",
+      "value": -21.97,
+      "unit": "Cold Sweat relative body exposure; not degrees Celsius"
+    },
+    {
+      "localTime": "16:32:39",
+      "trait": "world",
+      "value": 45.74,
+      "unit": "Fahrenheit"
+    },
+    {
+      "localTime": "16:33:19",
+      "trait": "body",
+      "value": 0.0,
+      "unit": "Cold Sweat relative body exposure; not degrees Celsius"
+    }
+  ],
+  "temperatureInterpretation": "Outside at (14,101,0): 29.39 F (~-1.45 C), body -21.97 about 51 seconds after grace removal. Clothes equipped and teleported into campfire shelter at (-4,101,1): air 45.74 F (~7.63 C), body recovered to 0.0. No temperature-setting, invulnerability or healing commands were used. This is a short lowland comfort pass, not all-climate balance.",
+  "cropAndPersistenceEvidence": {
+    "guideCount": 1,
+    "guidePages": 4,
+    "playerHealth": 20,
+    "crops": {
+      "minecraft:wheat:age=6": 5,
+      "minecraft:wheat:age=4": 3,
+      "minecraft:wheat:age=5": 6,
+      "minecraft:wheat:age=0": 1,
+      "minecraft:wheat:age=2": 1,
+      "minecraft:wheat:age=7": 2,
+      "minecraft:wheat:age=3": 2,
+      "minecraft:carrots:age=4": 2,
+      "minecraft:carrots:age=3": 3,
+      "minecraft:carrots:age=2": 2,
+      "minecraft:carrots:age=5": 5,
+      "minecraft:carrots:age=6": 5,
+      "minecraft:carrots:age=7": 3
+    }
+  },
+  "cropLimits": "Fixture starts all crops at age 0. Nearby player was present; randomTickSpeed=100 for 60 seconds, then restored to normal 3. Persisted crop ages demonstrate fertility/growth and mature outputs, not a natural-speed timing benchmark. No bonemeal or direct crop-age edits during player test.",
+  "compatibilityDiagnostics": {
+    "ftbMapNullStateSummaries": 15,
+    "ftbMapCallsite": [
+      "HeightUtils.skipBlock:31 (state is null)",
+      "HeightUtils.getHeight:69",
+      "ChunkUpdateTask.runMapTask:106"
+    ],
+    "ftbMapInterpretation": "Full callsite identified. Provider/race producing null remains unproven; no fix claimed. JourneyMap and gameplay still worked.",
+    "jer": "Null-trader initialization path still occurs; no configuration fix applied.",
+    "rottenFleshWarningObserved": false
+  },
+  "unrun": [
+    "extended night/mountain temperature balance and death recovery",
+    "warm-food consumption/stacking and boiler airflow/fuel operation",
+    "physical crafting of new clothing/boiler recipe",
+    "harvest/replant, Croptopia and fruit-tree growth, livestock",
+    "decoration placement and sled operation in this stage",
+    "player portal/return and boss progression in expedition dimensions",
+    "dedicated-server client join, Linux/systemd and two-client behavior",
+    "performance benchmark, complex Create demos"
+  ],
+  "evidence": "Private .winterbound/m2/winter/client-01/latest.log and kubejs-server.log; local UI snapshots and stopped demo world. No raw player NBT/logs/screenshots published."
+}

@@ -1,5 +1,21 @@
 # Decision log
 
+## ADR-016 — Experimental server evidence and curated exploration (accepted for testing, 2026-11-30)
+
+Stage a reproducible native Forge server early, using exact hosted artifact URLs/hashes and only reviewed authored overrides. Separate integrated-client distribution, dedicated selection and nullable remote-client necessity. Publisher evidence, feature-purpose review and collective headless bootstrap justify an experimental 256-JAR selection; 60 unverified upstream-side labels remain explicit rather than being relabelled as certified. Unknown evidence still prevents release approval. Record recursive embedded bytes and let the actual Forge resolver supply scoped runtime evidence. Native Ubuntu/systemd and two-client tests are required before multiplayer claims.
+
+Retain YUNG's primary dungeon suite and bounded distinct structures; remove Dungeon Crawl's duplicate large spawner mazes and the redundant medieval Nether/End layers. Keep Moog's dimension structures and reduce 29 common Additional Structures spacings by 1.5×. Multiple generated seeds support biome/terrain diversity, not universal structure density or performance. Select Twilight Forest plus Blue Skies' two dimensions; boss/equipment balance remains open. Quarantine inherited quests rather than migrate disposable progress. Keep the original workshop chapter while a new visual/progression prototype is designed.
+
+The winter Field Guide and demo are practical onboarding candidates. No temperature-comfort pass follows from configuration values, grace immunity or an empty headless world. The subsequent limited player test verifies lowland recovery/crops/persistence; preserve extended acceptance checks and the security-dialog manual boundary. Combat/magic/economy recommendations remain proposals for separate post-winter batches.
+
+## ADR-015 — Winter World candidate (accepted for testing, 2026-11-30)
+
+Use one permanent-snow authority: existing Snowy, restricted to the Overworld, plus Snow! Real Magic! for coverage and Snow Under Trees for canopy coverage. Do not add Permafrosted: its newly published experimental 1.0.0 overlaps those responsibilities without demonstrated benefit here. Add Cold Sweat 2.4.5 for a separately tunable exposure system: slow temperature change, a substantial starting grace period, accessible wool/leather protection and ordinary fires, useful heated homes, and restrained cold penalties. Do not overwrite the natural climate of other dimensions with the Overworld winter rule.
+
+Keep Serene Seasons as a fixed winter aesthetic/compatibility clock, disable seasonal crop infertility and Dynamic Trees' seasonal growth/fruit penalties, and make Snowy Spirit holiday behavior available all year. Give Cold Sweat explicit winter temperatures rather than stacking its default seasonal offset on top. Distinguish ordinary lowland winter from optional high/cold expeditions. Configuration and runtime measurements must substantiate these targets; this ADR is not a playtest pass.
+
+Test Tectonic 3.0.17 with exact required Lithostitched 1.4.11 alongside BWG/Geophilic/Dynamic Trees. It supplies terrain shape while BWG supplies biome identity; inspect multiple generated seeds before finalizing density. Intended dimension roster: Twilight Forest plus Blue Skies' Everbright and Everdawn (three additional dimensions). Remove the two overlapping deep-dark dimensions, Deeper and Darker/Afterdark, and the disconnected TFM equipment bundle. Aether remains a good alternative, deferred to keep the roster bounded. Rewrite/remove inherited references rather than migrating disposable quest/world progress. No combat/magic/economy ecosystem is installed in this stage.
+
 ## ADR-014 — Redesign freedom and practical acceptance (accepted, 2026-11-30)
 
 The user confirmed Chronicles was only a base and there are no important worlds. Rework inherited systems freely when justified by WinterBound's goals. Legacy save/quest continuity is not a current constraint. Existing local recovery archives remain available; waive routine new full-instance snapshots while worlds are disposable. Source history, artifact provenance, workspace boundaries and private-data protections still apply. Revisit backup needs when persistent progress exists. This supersedes ADR-002's blanket backup requirement for the current development phase.

@@ -34,7 +34,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/winterbound_workshop.snbt",
-      "sha256": "4a8b198f0588a12b977bad34f18cac427add444786cf61322181945c4731c95f",
+      "sha256": "83357791fa4d5e098d3333e002278d22189a710ff1dad9c14f6edd25588f3eea",
       "targets": [
         "client",
         "server"
@@ -261,6 +261,416 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "config/snowy-common.toml",
+      "sha256": "fca66566e186f1f7b463b8ce8e40ae31e4904a28b2cbd341cea9c79d69f6ec7e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/sereneseasons/seasons.toml",
+      "sha256": "65d9812f79fc769011f4dd6d963df2b140cbdeca08c0cf6634172f9017b8437b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/sereneseasons/fertility.toml",
+      "sha256": "2128523811113140c889154503a11dbc8f6e46c5bead3061f534b328a44611d2",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/snowyspirit-common.toml",
+      "sha256": "950608236db7e6ea779a3efceac2b1c3ec3d3a26599a45e4a7ecbe7148e01346",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/snowrealmagic-common.yaml",
+      "sha256": "28c8d2f606d930b85f052685408e49cfd7389dff095c5602530835f202f656bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/dynamictrees-common.toml",
+      "sha256": "8e8b67d47dc65b26f6994e4a9d8f3d58402dbd627b2b45645a2d13141b024567",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/coldsweat/main.toml",
+      "sha256": "c1f2a95187c22eae156d6e86c8fbfb2842a3b006df0683a992e9a3cbb919b965",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/coldsweat/world.toml",
+      "sha256": "e355b32e70ed0f8f98a8e02ee14a288b430d393984407408a45fc4c3d509510a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "config/coldsweat/item.toml",
+      "sha256": "63ebe13e41bd57fa4182c3c40bfe3fb16c9a8d96f954379b4bf8e4ed17b3f066",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "kubejs/server_scripts/10_winter_world.js",
+      "sha256": "3d3444b4df861e4a4392690a23b04ff4238f1e110e7288f8fa23be284179931b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
+    },
+    {
+      "path": "kubejs/data/mobdropsrecipes_overworld/recipes/rotten_flesh.json",
+      "sha256": "6f1f271248515e95daa27f59d0370448a605120358baed49902cf767779d7fc1",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional repair of the inherited uppercase S recipe key; no copied prose/assets."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/bushes.json",
+      "sha256": "f05e8cc2997f93c4d764d7bdeaaf4e94ae926a2b4b04448d294c7a866aa0b2f8",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/dead_trees.json",
+      "sha256": "8445b369919f78fc137fa970dc761d1d753751f0dc23b64056f548e4dfd8fd55",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/dungeon-spawners.json",
+      "sha256": "60528288bbefe797c241ef0448f6027bd5fd7c5f2b627fedd533c678667e3387",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/end_buildings.json",
+      "sha256": "4eac72fe9f4ea7b5750409d735a837748ad338cb0d214a291c4c7cfb8f31d530",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/end_crystals.json",
+      "sha256": "52b1787994a7ab44548aa07d00f779a73ddf4b91b511bfdd484ab65bfc743f5f",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/flotsam.json",
+      "sha256": "01dc123ed737c923789cf64e1c8f70d4857dbb9e9717189328036db54ddde39a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/fossils.json",
+      "sha256": "4966757371729b744bdb9fd7477ebbf8fbea433da0864722017c279f8285944c",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/nether_buildings.json",
+      "sha256": "bc14c6caad9095df4fcb3c681eb625d85fe68c7dd59900126911b19bd8cbe1a7",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/obsidian_structures.json",
+      "sha256": "9264a15bcd0f8ba27f4d92b3f731a5c10e9e0cbf97008f200a8ed710e7a87227",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/pillars.json",
+      "sha256": "e207b27aded446fef513e7cb4a84925f5129c77e6f028248170c61cad2b2cfb4",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/portals.json",
+      "sha256": "35feb2942eec9b98ed292f901efa8b69de92de51a8967863b1b36d699b752503",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/pyramids.json",
+      "sha256": "61b72f2a3b1e44b235149b40cbebb925709e09b59344a00a193fd0a6e0c50639",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/rocks.json",
+      "sha256": "acf3ea24bbaebf1b2febf04f3896d0fbc4231cc7ab04628f5e345bcdb3c0f019",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/ruins.json",
+      "sha256": "e5cbde0d117612c32a04c9865fc34c4d43a38b017af8c9007954faaef402f829",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/silverfish_cluster.json",
+      "sha256": "f4541982ecc43e4dddf50cfb455799def154567e85ca5163c736fecfe52619a1",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/skulls.json",
+      "sha256": "97d6f80fefb5e9d91172cd78949f504b84868620e54febf4d60c3ffb6960b48a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/snow_piles.json",
+      "sha256": "1436f91c3742a2e5dea69885b5750ee27f00f1883a9b3378822f8cb8205ac16d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/spawn_altars.json",
+      "sha256": "37dc24f8f4dfed962b2da7ca2c92ee0f5617b153e60b4d7dd8d96ac040b87ba5",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/spider_nests.json",
+      "sha256": "a2636d0e107c91daa63abd9371d1e2cd6a77102b4e0001444b6198149b46f696",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/temples.json",
+      "sha256": "949a82b5a9bd285ca81490873c2ec81ba066a1788574cf3f6d5ebc92c3a53b3f",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/tombs.json",
+      "sha256": "f4688107f1ecd56ca7f39685b403dba42d0285458f8eae97a0701b4f1eb6eea2",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/totems.json",
+      "sha256": "8cf869389f9660a0a6dd298fed83606fef404cbf391c79a253bb48b76b6e2722",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/towers.json",
+      "sha256": "1055dc860bf9a9b9069f841d965f136728b14780eb448cec816e2dbd4d3d1cd3",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/trees.json",
+      "sha256": "5fc9e02f315165f31e24ec437061c99a6ab543f8848d19a5611626af1ea5c17a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/underground_bases.json",
+      "sha256": "64dce72edb666de79b634125d7ebc54550df110b43c9dd78181f12aba28d0d90",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/underground_structures.json",
+      "sha256": "9638d8ce52eec59c43446ea8e8b480629e3e88b19fa97c68ee01b29abb85f124",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/villager_structures.json",
+      "sha256": "6d5423b223629fc3a2bce59423b17081195025f9b2eefdc3ce0a0f3aca29f067",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/wall_ruins.json",
+      "sha256": "a8ff5cf833237df7da27b013776ed3f67a982f1eda54f4475793ce4a813808fa",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/wells.json",
+      "sha256": "44b9eca8e997997a2961b46dc39eab19e843dea6f9f81ebe512328e8618302f4",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored placement spacing/separation override of registry data; no structure NBT, artwork, scripts or narratives redistributed."
+    },
+    {
+      "path": "config/christmas_festivity_common.toml",
+      "sha256": "2411edb43c97355a61a2fef16f310b4d911f2e5917dc5d32ae5a8ab31469e33b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound configuration of automatic calendar rewards."
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

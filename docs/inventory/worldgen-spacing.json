@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "sourceArtifact": "AdditionalStructures-1.20.x-(v.4.2.2).jar",
+  "sourceSha256": "8be39b94ea6f77fbd6ce795f9180638cdc31e0d929bee1aec0f508fcf2cab35e",
+  "reason": "Reduce dense small surface scatter by increasing grid spacing/separation 1.5x; retain rare major landmarks unchanged. Generation probability/actual density are biome-dependent and require final seed inspection.",
+  "overrides": [
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/bushes.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/bushes.json",
+      "originalSpacing": 10,
+      "originalSeparation": 1,
+      "spacing": 15,
+      "separation": 2,
+      "sha256": "9a579bea47549b02e0b095b4b2db954c7799d9d1a1833024556a1b67425ef6c4"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/dead_trees.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/dead_trees.json",
+      "originalSpacing": 20,
+      "originalSeparation": 10,
+      "spacing": 30,
+      "separation": 15,
+      "sha256": "e82294b9dbf59016b439b20902e84b1b267974c6ccea3d1a7568381125d1e2f6"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/dungeon-spawners.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/dungeon-spawners.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "4892c2e98dd68d6f5d00a1662c2916d4e2da0e3fe3c82c0afa3a5297ce15bc27"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/end_buildings.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/end_buildings.json",
+      "originalSpacing": 30,
+      "originalSeparation": 15,
+      "spacing": 45,
+      "separation": 23,
+      "sha256": "296f69fb5c05e7e4bdb60335c3ab9e96b9bda15153f66032dafb1476563ab36a"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/end_crystals.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/end_crystals.json",
+      "originalSpacing": 20,
+      "originalSeparation": 10,
+      "spacing": 30,
+      "separation": 15,
+      "sha256": "2f2018af7ff77d1a2dcd6de49de5c6c2e12cb5d4fc986372cb2411af5568614a"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/flotsam.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/flotsam.json",
+      "originalSpacing": 30,
+      "originalSeparation": 15,
+      "spacing": 45,
+      "separation": 23,
+      "sha256": "9c3c729abc5e8d85a7439a5d523578376223817db14af604d58caf51055fabe5"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/fossils.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/fossils.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "417b5b924cc52a52999363283ca63c9994ff866e68e566f72ecc5852f8992a13"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/nether_buildings.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/nether_buildings.json",
+      "originalSpacing": 30,
+      "originalSeparation": 15,
+      "spacing": 45,
+      "separation": 23,
+      "sha256": "70d6a0caf849cc8de23335620725eaad892f6e15ad42dce80dcc36dae87f09a6"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/obsidian_structures.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/obsidian_structures.json",
+      "originalSpacing": 10,
+      "originalSeparation": 5,
+      "spacing": 15,
+      "separation": 8,
+      "sha256": "c5b7653606ffe8c14c0d4011425ecc1d401d270f1c5afd96e68cdced944f5d6c"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/pillars.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/pillars.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "e2132f3c90b0464f5edeb205e87bb6e458bb27dc5b6412a6cbacd48ced75555a"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/portals.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/portals.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "3d97c03fe2f10c3e1af067164276967e22b6874dd1fcfe87297a33af9d0d4874"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/pyramids.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/pyramids.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "dae877688274abf7c5dbb0f5aedb60d37fa033d763da947ac77eaaea38618af0"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/rocks.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/rocks.json",
+      "originalSpacing": 10,
+      "originalSeparation": 4,
+      "spacing": 15,
+      "separation": 6,
+      "sha256": "5e07fa4f635e76db6c02310a2ea6df4cf9989b16bbb4d0b5fcf147c13f2c601f"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/ruins.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/ruins.json",
+      "originalSpacing": 30,
+      "originalSeparation": 15,
+      "spacing": 45,
+      "separation": 23,
+      "sha256": "c1d1dcc4af1ae3050ecc5958fb3a88383f996118c4700ca099270c81e13f9b70"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/silverfish_cluster.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/silverfish_cluster.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "1d875cd48867709abfb3af92eab33e01b99c9cc67372b108d77412190363c663"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/skulls.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/skulls.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "0b989a8bb2eae7955110d017361f3d43cc9bac1b350c51883179147d9a67f2a7"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/snow_piles.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/snow_piles.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "ee987536a346ecc5abcfcb16fe67e7cfcf0b4f59e44aec44aea2cb728898365f"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/spawn_altars.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/spawn_altars.json",
+      "originalSpacing": 30,
+      "originalSeparation": 15,
+      "spacing": 45,
+      "separation": 23,
+      "sha256": "9b687119a0531e5f2f5187d30f3d35fd062518c91ed60aa5d8f9036c8bd95100"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/spider_nests.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/spider_nests.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "c4d5f970fcbb1af220de4d910ed333edae35cc7744b1db65424081f0d850f3f2"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/temples.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/temples.json",
+      "originalSpacing": 40,
+      "originalSeparation": 20,
+      "spacing": 60,
+      "separation": 30,
+      "sha256": "ed876b85c3e2c624d9b371bff023e327e30c6679330f992e3bf31da5c5437b5b"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/tombs.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/tombs.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "a6d216e466f24b9d7cc91bb4519e08766ce12bc1702f78e787476b289e868dcb"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/totems.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/totems.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "a5c90e4bd23df1da5a774102c212148bf21c9393d3dcd310845e0b2f83602d7e"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/towers.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/towers.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "a310f4b43384ecfddf60f349a1df6c2a60c202113a3e2a08c03aac9c3203e98e"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/trees.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/trees.json",
+      "originalSpacing": 10,
+      "originalSeparation": 5,
+      "spacing": 15,
+      "separation": 8,
+      "sha256": "2c036b04f5a31c66ef4fd1965e50f49b5aed703325030efa9b33f67d419a5289"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/underground_bases.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/underground_bases.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "f1f789ee18b63f1579ffcf3af31768954d18a0bfb57676e4921cd8f8b731af6b"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/underground_structures.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/underground_structures.json",
+      "originalSpacing": 20,
+      "originalSeparation": 10,
+      "spacing": 30,
+      "separation": 15,
+      "sha256": "98cb640f3674f187378a00d17434d6f8c234d739c25f080db9ccb784714ce86f"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/villager_structures.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/villager_structures.json",
+      "originalSpacing": 30,
+      "originalSeparation": 10,
+      "spacing": 45,
+      "separation": 15,
+      "sha256": "4b4ab62b5337651f8d01f6194c526b758850e50feacfe81d63a907395a62e155"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/wall_ruins.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/wall_ruins.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "a36c849efaa4542fd7eab2e210b5458d6bdd986a5ac8e72a89da7ab9b1ac5f82"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/wells.json",
+      "sourceEntry": "data/additionalstructures/worldgen/structure_set/wells.json",
+      "originalSpacing": 20,
+      "originalSeparation": 5,
+      "spacing": 30,
+      "separation": 8,
+      "sha256": "2dc5267e22d1cfa9ed5efdccf3003f961ada466ea5b631665ded149964666caf"
+    }
+  ]
+}

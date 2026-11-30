@@ -1,0 +1,7 @@
+{
+  "filename": "forge-1.20.1-47.4.6-installer.jar",
+  "downloadUrl": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.6/forge-1.20.1-47.4.6-installer.jar",
+  "sha1": "c256d27349c6ce4b3a527fa61a89498997251ebb",
+  "sha256": "6e8f645d75fe712e24e5c7eec0ede65735302b31e0954b309e81a639c8d84105",
+  "hashEvidence": "Official Forge Maven SHA-1 matched before installing in isolated staging."
+}

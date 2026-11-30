@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batch": "multiple-milestone-2-batches",
-  "status": "user-storage-regression-passed-optional-slicing-trains-unverified-server-pending",
+  "status": "winter-candidate-runtime-pending",
   "mods": [
     {
       "filename": "kubejs-forge-2001.6.5-build.26.jar",
@@ -358,6 +358,148 @@
       "reason": "Optional community transport expansion for Create 6. Client loads; train assembly/operation remains unverified after user feedback. Prepare a working example; do not block unrelated gameplay work.",
       "clientTestEvidence": "docs/testing/engineering-01.json",
       "functionalTestEvidence": "docs/testing/engineering-02-user.json"
+    },
+    {
+      "batch": "m2-winter-01",
+      "filename": "ColdSweat-2.4.5.jar",
+      "name": "Cold Sweat",
+      "version": "2.4.5",
+      "projectId": 506194,
+      "fileId": 9391559,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/cold-sweat/files/9391559",
+      "downloadUrl": "https://cdn.modrinth.com/data/uXhSmPjd/versions/z3qJDJxm/ColdSweat-2.4.5.jar",
+      "modrinthProjectId": "uXhSmPjd",
+      "modrinthVersionId": "z3qJDJxm",
+      "sha1": "05705b6f16e1b0b8e912ce535a027997e3d07217",
+      "sha512": "cc04a1f483decb84f11e27766c3a3b6ce73040b63997d1497fa70579e17da4dc8534e084804e5545e7c0ac9514e8913795cdaf11ab8e3b156ec7c49a1faf8ddd",
+      "sha256": "ffc9b21804ae8dd66bfdb57136c62dd77716a21d01a3841453920dc2119e6f1f",
+      "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+      "license": "GPL-3.0-or-later",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher: client required, server required; client distribution also supports integrated singleplayer. Embedded mandatory ranges inspected.",
+          "Collective dedicated bootstrap/generation passed: docs/testing/server-01.json. Limited winter client regression passed: docs/testing/winter-01.json."
+        ]
+      },
+      "dependencies": [],
+      "decision": "TEST",
+      "reason": "Moderate configurable exposure, accessible warmth and insulation.",
+      "clientTestEvidence": "docs/testing/winter-01.json",
+      "dedicatedServerTestEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "batch": "m2-winter-01",
+      "filename": "tectonic-3.0.17-forge-1.20.1.jar",
+      "name": "Tectonic",
+      "version": "3.0.17",
+      "projectId": 686836,
+      "fileId": 7197834,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/tectonic/files/7197834",
+      "downloadUrl": "https://cdn.modrinth.com/data/lWDHr9jE/versions/KLmvRxwh/tectonic-3.0.17-forge-1.20.1.jar",
+      "modrinthProjectId": "lWDHr9jE",
+      "modrinthVersionId": "KLmvRxwh",
+      "sha1": "07bfe13bc1bd75a6277f3d62bf92a549b33067a9",
+      "sha512": "96840393db8e50645d80ee1a04fdecf11b8e9ce5aa807fc1be626429d874fd5b7cb57a6ed8d7d7e2448a3e3f43ef3826f33abeafd430c6d852cb1b1af6c793b2",
+      "sha256": "c6de479b27cf090510de3f029918afc9fe17226981bd703e0002f7a25f4d8969",
+      "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+      "license": "MIT",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher: client optional, server required; client distribution also supports integrated singleplayer. Embedded mandatory ranges inspected.",
+          "Collective dedicated bootstrap/generation passed: docs/testing/server-01.json. Limited winter client regression passed: docs/testing/winter-01.json."
+        ]
+      },
+      "dependencies": [
+        {
+          "project_id": "XaDC71GB",
+          "dependency_type": "required",
+          "embeddedRange": "[1.4.11,)",
+          "evidence": "META-INF/mods.toml"
+        }
+      ],
+      "decision": "TEST",
+      "reason": "Terrain shape alongside BWG biomes; exact Lithostitched 1.4.11 required by embedded TOML even though publisher API omits it.",
+      "clientTestEvidence": "docs/testing/winter-01.json",
+      "dedicatedServerTestEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "batch": "m2-winter-01",
+      "filename": "lithostitched-forge-1.20.1-1.4.11.jar",
+      "name": "Lithostitched",
+      "version": "1.4.11-forge-1.20",
+      "projectId": 936015,
+      "fileId": 6742615,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/lithostitched/files/6742615",
+      "downloadUrl": "https://cdn.modrinth.com/data/XaDC71GB/versions/srPoHKt8/lithostitched-forge-1.20.1-1.4.11.jar",
+      "modrinthProjectId": "XaDC71GB",
+      "modrinthVersionId": "srPoHKt8",
+      "sha1": "d1a755de84ee5d8910ff1e65e815473056e93ece",
+      "sha512": "4e50a0fb4f054b429803cb20fc0820011b12098ebca1f17b1b0634cab832369e08446901d5e97fd35b01e99cf6066d20a16cc673c5b7bc8196568b3db67128c2",
+      "sha256": "c19a5a36c0e6cb3782cf7ca5b9648fb1bce5fc41fd737bed423a1f4971bccf75",
+      "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+      "license": "MIT",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher: client unsupported, server required; client distribution also supports integrated singleplayer. Embedded mandatory ranges inspected.",
+          "Collective dedicated bootstrap/generation passed: docs/testing/server-01.json. Limited winter client regression passed: docs/testing/winter-01.json."
+        ]
+      },
+      "dependencies": [],
+      "decision": "DEPENDENCY",
+      "reason": "Required by Tectonic 3.0.17; pinned to its [1.4.11,) lower bound.",
+      "clientTestEvidence": "docs/testing/winter-01.json",
+      "dedicatedServerTestEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "batch": "m2-winter-01",
+      "filename": "blue_skies-1.20.1-1.3.31.jar",
+      "name": "Blue Skies",
+      "version": "1.3.31",
+      "projectId": 312918,
+      "fileId": 5010316,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/blue-skies/files/5010316",
+      "downloadUrl": "https://cdn.modrinth.com/data/DOSy3C4M/versions/YGq4rvX4/blue_skies-1.20.1-1.3.31.jar",
+      "modrinthProjectId": "DOSy3C4M",
+      "modrinthVersionId": "YGq4rvX4",
+      "sha1": "9d86230565f9262e845da2065f138e470eaed44c",
+      "sha512": "9b3adb424cff067b5299cd4bfbb377d1cac6d7695d139e561eaf20901b67cc2e5f5fce242d68d8286f2d123b649b25a7f6d406a93d9bc65447772ddc6fe4016d",
+      "sha256": "dda5351a7d75f8074e9878912140fd5ab2fe4e74d7678d4f9c52c0b86bce9748",
+      "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher: client required, server required; client distribution also supports integrated singleplayer. Embedded mandatory ranges inspected.",
+          "Collective dedicated bootstrap/generation passed: docs/testing/server-01.json. Limited winter client regression passed: docs/testing/winter-01.json."
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "T8TGycIQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "TEST",
+      "reason": "Two complementary expedition dimensions, Everbright and Everdawn, with four dungeons; Structure Gel 2.16.2 satisfies [2.13.0,].",
+      "clientTestEvidence": "docs/testing/winter-01.json",
+      "dedicatedServerTestEvidence": "docs/testing/server-01.json"
     }
   ]
 }

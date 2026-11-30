@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "packVersion": "0.2.0-alpha.4",
+  "observer": "agent using actual Java process, private console capture and stopped-world Anvil inspection",
+  "result": "passed-dedicated-bootstrap-generation-save-stop-open-issues",
+  "environment": {
+    "os": "Windows",
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": "Temurin 17.0.21.1+2",
+    "heap": "Xms2G / Xmx6G",
+    "network": "isolated loopback only; online mode enabled",
+    "players": 0
+  },
+  "artifactPins": [
+    {
+      "filename": "ColdSweat-2.4.5.jar",
+      "version": "2.4.5",
+      "sha256": "ffc9b21804ae8dd66bfdb57136c62dd77716a21d01a3841453920dc2119e6f1f"
+    },
+    {
+      "filename": "tectonic-3.0.17-forge-1.20.1.jar",
+      "version": "3.0.17",
+      "sha256": "c6de479b27cf090510de3f029918afc9fe17226981bd703e0002f7a25f4d8969"
+    },
+    {
+      "filename": "lithostitched-forge-1.20.1-1.4.11.jar",
+      "version": "1.4.11-forge-1.20",
+      "sha256": "c19a5a36c0e6cb3782cf7ca5b9648fb1bce5fc41fd737bed423a1f4971bccf75"
+    },
+    {
+      "filename": "blue_skies-1.20.1-1.3.31.jar",
+      "version": "1.3.31",
+      "sha256": "dda5351a7d75f8074e9878912140fd5ab2fe4e74d7678d4f9c52c0b86bce9748"
+    }
+  ],
+  "finalServerArtifactSetSha256": "1868228424e405d257ab0decda850051a4a5f48cb455aa09e535e89ddbdd6dc1",
+  "artifactSetEncoding": "SHA-256 of JSON array [filename,sha256] sorted by filename with localeCompare; exact entries in server/experimental-manifest.json",
+  "selection": {
+    "clientDistribution": 301,
+    "dedicated": 256,
+    "omitted": 45,
+    "includedPublisherSidesUnverified": 60,
+    "nestedCopies": 127,
+    "overrides": 67
+  },
+  "runs": [
+    {
+      "run": 3,
+      "seed": "1001",
+      "topLevelJars": 268,
+      "doneSeconds": 51.657,
+      "scriptResult": "three server scripts loaded, zero errors",
+      "saveStop": "all dimensions saved; normal stop",
+      "scope": "earlier structure/side selection; not final server manifest"
+    },
+    {
+      "run": 4,
+      "seed": "2026",
+      "topLevelJars": 268,
+      "doneSeconds": 69.859,
+      "scriptResult": "three server scripts loaded, zero errors",
+      "saveStop": "all dimensions saved; normal stop",
+      "scope": "earlier structure/side selection; not final server manifest"
+    },
+    {
+      "run": 5,
+      "seed": "731997",
+      "topLevelJars": 256,
+      "doneSeconds": 49.066,
+      "scriptResult": "three server scripts loaded, zero errors",
+      "saveStop": "all dimensions saved; normal stop",
+      "scope": "final artifact selection and authored winter/spacing overrides"
+    },
+    {
+      "run": 6,
+      "seed": "2026",
+      "topLevelJars": 256,
+      "doneSeconds": 64.348,
+      "scriptResult": "three server scripts loaded, zero errors",
+      "saveStop": "all dimensions saved; normal stop",
+      "scope": "final artifact selection and authored winter/spacing overrides"
+    }
+  ],
+  "dimensions": {
+    "seed": "731997",
+    "forcedChunksRequestedPerDimension": 4,
+    "fullyGeneratedChunksObservedPerDimension": 36,
+    "ids": [
+      "twilightforest:twilight_forest",
+      "blue_skies:everbright",
+      "blue_skies:everdawn"
+    ],
+    "result": "generated and saved; portal, player climate and boss play unrun"
+  },
+  "station": {
+    "seed": "2026",
+    "function": "tools/demos/winter_station.mcfunction",
+    "commandsExecuted": 23,
+    "result": "fixture built; covered water still liquid and wheat still planted after 46 seconds",
+    "limits": "Random tick speed was temporarily 100 then restored to 3; no nearby player was present, so this does not prove natural crop growth. No temperature comfort claim."
+  },
+  "initialFailures": [
+    {
+      "run": 1,
+      "result": "failed: sandbox prevented loopback networking; also exposed unsupported Rhino object shorthand, corrected in source"
+    },
+    {
+      "run": 2,
+      "result": "failed: session lock from previous failed bootstrap; stopped only verified isolated test processes before retry"
+    }
+  ],
+  "knownIssues": [
+    "Nonfatal inherited loot/recipe/model warnings remain; no clean-log certification",
+    "First partially initialized seed-1001 world had a Create schematicannon mapping warning; fresh seed 2026 resolves the item; not established as a general Create failure"
+  ],
+  "unrun": [
+    "extended climate/player balance beyond the limited integrated-client follow-up",
+    "native Ubuntu LXC/systemd",
+    "two-client joins and matching handshake",
+    "claims/graves/voice multiplayer behavior",
+    "dimension portal/boss gameplay",
+    "sustained generation/TPS/FPS benchmark"
+  ],
+  "evidence": {
+    "rawLogs": "private .winterbound/server-test/run03..run06-console.log",
+    "worlds": "private .winterbound/server-test/runtime/",
+    "publicWorldSamples": "docs/testing/worldgen-01.json"
+  },
+  "publicationBoundary": "No raw logs, network addresses, player identities, worlds or third-party JARs are included.",
+  "clientFollowup": "docs/testing/winter-01.json",
+  "installerChecks": {
+    "python": "Python 3.14 Windows syntax/help passed",
+    "javaPreflight": "Real bundled Java 17 checked",
+    "overwriteRefusal": "Nonempty target rejected before downloads/writes; sentinel preserved",
+    "linuxFreshInstall": "unrun; user-operated LXC acceptance required"
+  },
+  "localDelivery": {
+    "path": ".winterbound/build/0.2.0-alpha.4/winterbound-0.2.0-alpha.4-experimental-server.zip",
+    "files": 71,
+    "bytes": 76343,
+    "sha256": "584de3d879bd5671be921b5e047186f19980645fceb4521c1b6b57a58a9c6c65",
+    "contents": "Authored overrides, manifest, installer, service example and README only; no mod JARs or worlds."
+  }
+}

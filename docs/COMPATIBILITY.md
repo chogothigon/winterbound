@@ -1,12 +1,27 @@
 # Compatibility and direction matrix
 
-## Current — 0.2.0-alpha.3
+## Current — 0.2.0-alpha.4
 
-**303 active JARs**: 301 originals plus eight additions minus six quarantined optimizers. Framework user smoke tests passed; stability/recipe and engineering batches have limited agent client evidence. [Engineering report](testing/engineering-01.json) records startup, disposable-world load, AE2 recipe/GuideME UI and save/exit. The subsequent [user report](testing/engineering-02-user.json) passes storage/save-reload and the non-excepted regressions. Slicing setup was inconclusive; train operation and dedicated-server behavior remain unverified. Optional slicing/trains do not block unrelated development.
+**301 active JARs; experimental 256-JAR dedicated selection.** [Server evidence](testing/server-01.json) records real Java 17 startup, clean KubeJS load, generated worlds/dimension chunks and normal save/stop. Linux and two-client behavior are untested. The [new client test](testing/winter-01.json) passed limited lowland warmth recovery, crop growth, guide/JEI and save/reopen checks. Earlier framework/AE2 user passes remain scoped historical evidence.
 
-AE2 15.4.12 / GuideME 20.1.15 / Slice & Dice 3.6.0 / Steam 'n' Rails 1.7.3 (Create 6) are exact pinned candidates. Mandatory ranges fit Forge 47.4.6, MC 1.20.1, Create 6.0.8 and Kotlin for Forge 4.12.0; raw declarations remain in the current inventory. No inherited upgrades or full progression gates. Confectionery 1.1.0 remains installed as the primary festive food-factory path; Slice & Dice provides a different optional Farmer's Delight automation role. Other addons are not automatically approved.
+| Area | Evidence / decision | Remaining check |
+|---|---|---|
+| Winter | Snowy controls Overworld snow; fixed Serene winter; fertility and tree season penalties off; 104 explicit Cold Sweat biome climates | Lowland campfire/clothes recovery and covered crop growth passed. Extended climate, food/boiler, fruit trees and holiday activities remain open |
+| New dependencies | Cold Sweat 2.4.5 Forge 47; Tectonic 3.0.17 requires Lithostitched >=1.4.11; Blue Skies 1.3.31 requires Structure Gel >=2.13.0, existing 2.16.2 fits | Full client and multiplayer gameplay; Tectonic 1.20.1 is an upstream legacy line |
+| Worldgen | BWG/Geophilic/Dynamic Trees/Tectonic generated distinct seeds; 29 sparse-scatter overrides; TFM and three overlapping structure layers removed | Wider exploration, measured generation load, settlement attractiveness/resource reachability |
+| Dimensions | Twilight Forest/Everbright/Everdawn generated headless chunks; no global winter dimension offset | Portals, return, natural climates, bosses and external weapon scaling |
+| FTB map | New full stack: null state in `HeightUtils.skipBlock:31` via `getHeight:69` / `ChunkUpdateTask:106`. Provider/race remains unknown; source confirms `none` is a valid MapMode default, not bad config. Visible minimap off does not stop all workers | Investigate null-state producer / narrowly reviewed guard or upstream fix; no fix claimed. Retain claims provisionally alongside JourneyMap; personal/community state remains separate |
+| JER | Installed trace/mixin identity and upstream 1.20.1 call path identify Supplementaries treasure-map/quill code dereferencing null trader before its setting guard | Narrow reviewed patch/upstream version test. Hiding JER tabs happens too late; quill toggle does not safely guard null. No workaround applied or fix claimed |
+| Recipes | Four authored repairs + 19 disabled invalid compatibility entries. Rotten flesh preserves seeds + beef with matching key; targeted warning absent in server runs | Actual crafting of new typo repair; empty-template smithing fallbacks remain nonfatal rather than rewritten without understanding their semantics |
+| Create/AE2 | User storage/regression pass retained; Confectionery primary, optional slicer/trains provisional. Fresh seed resolves schematicannon; failed initial world retained as local artifact | Prepared machinery demos later; moving contraption and multiplayer tests |
+| Rendering | Existing Euphoria 1.7.4 selection vs 1.7.8 patcher, EMF/Mowzie/Amendments/Cataclysm errors and Immersive Interfaces metadata warning remain | Current snowy demo rendered with existing shaders; warnings remain. No clean-log/preset/FPS claim |
+| Server sides | Explicit current installation targets; 45 client/optional client-feature omissions, 60 included upstream side labels unresolved; 127 nested copies recorded | Native Linux and two clients; individual features/remote requirements not certified by collective bootstrap |
 
-All 301 original decisions remain: 183 KEEP, 49 DEPENDENCY, 62 TEST, six REMOVE and one unapplied REPLACE. Publisher sides cover 226 originals; 75 remain unresolved. FTB map/JER trade errors, the rotten-flesh typo, smithing fallbacks and visual errors remain. Alpha.3 also records EMF model limits and an ImmediatelyFast metadata mismatch traced to inherited Immersive Interfaces. No clean-log, benchmark or multiplayer approval. Original matrix below is historical starting evidence, superseded by current inventory/curation and test reports.
+JER primary paths: [Supplementaries treasure-map mixin](https://github.com/MehVahdJukaar/Supplementaries/blob/master/forge/src/main/java/net/mehvahdjukaar/supplementaries/mixins/forge/TreasureMapForEmeraldsMixin.java), [JER 1.20.1 registration](https://github.com/way2muchnoise/JustEnoughResources/blob/1.20.1/Common/src/main/java/jeresources/jei/JEIConfig.java). FTB sources: [MapMode](https://github.com/FTBTeam/FTB-Chunks/blob/1.20.1/main/common/src/main/java/dev/ftb/mods/ftbchunks/client/map/MapMode.java), [MapTask](https://github.com/FTBTeam/FTB-Chunks/blob/1.20.1/main/common/src/main/java/dev/ftb/mods/ftbchunks/client/map/MapTask.java). These explain the investigated path; branch sources can move and are not a tested binary patch.
+
+## Historical starting evidence
+
+The sections below describe earlier checkpoints and are superseded by the current table, inventories and test reports. Their then-unrun/absent states are not current claims.
 
 ## Milestone 2 batch 1 — 0.2.0-alpha.1
 

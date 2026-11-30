@@ -1,5 +1,9 @@
 # Foundation validation record
 
+## Winter World candidate — 0.2.0-alpha.4
+
+Current automated entry points: `node tools/validate.mjs`, `node tools/validate.mjs --instance`, `node server/Build-Experimental.mjs`; syntax-check the winter script, builder and Python installer. The instance pass verifies current 301 artifact bytes, original archive/quarantines and 67 authored overrides. [Server report](testing/server-01.json) and [worldgen report](testing/worldgen-01.json) are runtime evidence separate from static checks. Limited client warmth/crop/persistence passed in [winter-01](testing/winter-01.json); extended balance, native Ubuntu and two-client verification remain open. Older counts/statuses below describe historical tests only.
+
 Current alpha.3: [agent engineering evidence](testing/engineering-01.json) and [subsequent user report](testing/engineering-02-user.json). User reports storage/save-reload and non-excepted food/workshop checks passed. Slicing setup was inconclusive and train operation is unverified. Prepare working demonstrations before later retests; these optional checks do not block unrelated development. Dedicated-server tests remain unrun.
 
 Current alpha.2 evidence: [user framework pass](testing/framework-01.json), [limited agent stability regression](testing/stability-01.json) and [checkpoint](M2-STABILITY-CHECKPOINT.md). The framework gate is released. Historical milestone 1/alpha.1 statements below remain records of what was known at those checkpoints, not current untested claims.

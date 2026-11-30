@@ -7,6 +7,7 @@ $manifest = Get-Content -LiteralPath (Join-Path $root 'manifest.json') -Raw | Co
 $additions = (Get-Content -LiteralPath (Join-Path $root 'docs/inventory/additions.json') -Raw | ConvertFrom-Json).mods
 $removed = (Get-Content -LiteralPath (Join-Path $root 'docs/inventory/removals.json') -Raw | ConvertFrom-Json).mods
 $curation = (Get-Content -LiteralPath (Join-Path $root 'docs/inventory/curation.json') -Raw | ConvertFrom-Json).mods
+$sideReviews = (Get-Content -LiteralPath (Join-Path $root 'docs/inventory/server-sides.json') -Raw | ConvertFrom-Json).mods
 $out = Join-Path $root 'docs/inventory'
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 function Read-ZipText($zip, $path) {
@@ -30,6 +31,7 @@ $mods = @(
         if ($addition.Count -gt 1) { throw "Ambiguous additional source: $($file.Name)" }
         $addition = if ($addition.Count) { $addition[0] } else { $null }
         $reviewed = $curation | Where-Object filename -eq $file.Name | Select-Object -First 1
+        $targetReview = $sideReviews | Where-Object filename -eq $file.Name | Select-Object -First 1
         if (!$addon -and $addition) {
             $addon = [PSCustomObject]@{
                 addonID=$addition.projectId; name=$addition.name; webSiteURL=$addition.sourceUrl; allowModDistribution=$null
@@ -60,6 +62,7 @@ $mods = @(
             }
             $sha1 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA1).Hash.ToLowerInvariant()
             $sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($targetReview -and $targetReview.sha256 -ne $sha256) { throw "Side review targets different bytes: $($file.Name)" }
             if ($addition -and $sha256 -ne $addition.sha256) { throw "New artifact differs from reviewed download pin: $($file.Name)" }
             $expected = @($addon.installedFile.hashes | Where-Object type -eq 1 | ForEach-Object value)
             $modsEntry = [ordered]@{
@@ -77,7 +80,7 @@ $mods = @(
                     distributionFlag=$addon.allowModDistribution
                 } } else { $null }
                 embedded=[ordered]@{ license=(Match-Value $toml 'license'); modLoader=(Match-Value $toml 'modLoader'); loaderVersion=(Match-Value $toml 'loaderVersion'); modsToml=$toml; jarjarMetadata=$nested; languageProvider=($null -ne $zip.GetEntry('META-INF/services/net.minecraftforge.forgespi.language.IModLanguageProvider')) }
-                installSide=if ($addition) { $addition.installSide } elseif ($reviewed) { [ordered]@{client=$true;server=$reviewed.installationSide.serverDistribution;status=$reviewed.installationSide.status;evidence=$reviewed.installationSide.evidence} } else { [ordered]@{ client=$null; server=$null; status='unreviewed'; evidence=@() } }
+                installSide=if ($targetReview) { [ordered]@{client=$targetReview.clientDistribution;server=$targetReview.dedicatedServer;remoteClientRequired=$targetReview.remoteClientRequired;status=$targetReview.status;upstreamSideVerified=$targetReview.upstreamSideVerified;evidence=$targetReview.evidence;serverBootEvidence=$targetReview.serverBootEvidence} } elseif ($addition) { $addition.installSide } elseif ($reviewed) { [ordered]@{client=$true;server=$reviewed.installationSide.serverDistribution;status=$reviewed.installationSide.status;evidence=$reviewed.installationSide.evidence} } else { [ordered]@{ client=$null; server=$null; status='unreviewed'; evidence=@() } }
                 review=[ordered]@{ status=if($addition){'candidate'}else{'inherited'}; decision=if($addition){$addition.decision}elseif($reviewed){$reviewed.decision}else{'TEST'}; redistribution=if($addition){'reference-only'}else{'unreviewed'}; runtimeTested=([bool]$addition.clientTestEvidence); runtimeScope=if($addition.clientTestEvidence){'integrated-client'}else{'none'}; testEvidence=$addition.clientTestEvidence }
             }
             $modsEntry
@@ -105,4 +108,4 @@ $assets = @(foreach ($folder in @('resourcepacks','shaderpacks')) {
 $assets | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $out 'assets.json') -Encoding utf8NoBOM
 $unmatched = @($meta.installedAddons | Where-Object { $_.installedFile.fileName -like '*.jar' -and $_.installedFile.fileName -notin $mods.filename -and $_.installedFile.fileName -notin $removed.filename } | ForEach-Object { [ordered]@{name=$_.name;filename=$_.installedFile.fileName;projectId=$_.addonID;fileId=$_.installedFile.id} })
 [ordered]@{jarCount=$mods.Count;addonRecords=$meta.installedAddons.Count;registeredAdditions=$additions.Count;unmatchedJars=@($mods | Where-Object { !$_.curseforge } | ForEach-Object filename);hashMismatches=@($mods | Where-Object { $_.metadataHashMatches -eq $false } | ForEach-Object filename);missingAddonJars=$unmatched} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $out 'current-reconciliation.json') -Encoding utf8NoBOM
-Write-Output "Inventoried $($mods.Count) JARs and $($assets.Count) asset archives; side and compatibility decisions remain unreviewed."
+Write-Output "Inventoried $($mods.Count) JARs and $($assets.Count) asset archives with reviewed experimental installation targets; release compatibility remains unapproved."

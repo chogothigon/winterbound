@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "scope": "Authored Cold Sweat winter climates for vanilla/BWG Overworld surface biomes. Caves and additional dimensions retain separate natural behavior.",
+  "biomes": [
+    {
+      "id": "minecraft:badlands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:bamboo_jungle",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:beach",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:birch_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:cherry_grove",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:cold_ocean",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:dark_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:deep_cold_ocean",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:deep_frozen_ocean",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:deep_lukewarm_ocean",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:deep_ocean",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:desert",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:flower_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:frozen_ocean",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:frozen_peaks",
+      "lowC": -16,
+      "highC": -7,
+      "classification": "expedition"
+    },
+    {
+      "id": "minecraft:frozen_river",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:grove",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:ice_spikes",
+      "lowC": -16,
+      "highC": -7,
+      "classification": "expedition"
+    },
+    {
+      "id": "minecraft:jagged_peaks",
+      "lowC": -16,
+      "highC": -7,
+      "classification": "expedition"
+    },
+    {
+      "id": "minecraft:jungle",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:lukewarm_ocean",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:mangrove_swamp",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:meadow",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:mushroom_fields",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:ocean",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:old_growth_birch_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:old_growth_pine_taiga",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:old_growth_spruce_taiga",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:plains",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:river",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:savanna",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:savanna_plateau",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:snowy_beach",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:snowy_plains",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:snowy_slopes",
+      "lowC": -16,
+      "highC": -7,
+      "classification": "expedition"
+    },
+    {
+      "id": "minecraft:snowy_taiga",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:sparse_jungle",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:stony_peaks",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:stony_shore",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:sunflower_plains",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:swamp",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:taiga",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "minecraft:warm_ocean",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:windswept_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:windswept_gravelly_hills",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:windswept_hills",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:windswept_savanna",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:wooded_badlands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "minecraft:eroded_badlands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:allium_shrubland",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:amaranth_grassland",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:araucaria_savanna",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:aspen_boreal",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:atacama_outback",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:baobab_savanna",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:basalt_barrera",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:bayou",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:black_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:canadian_shield",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:cika_woods",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:coconino_meadow",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:coniferous_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:crag_gardens",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:crimson_tundra",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:cypress_swamplands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:cypress_wetlands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:dacite_ridges",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:dacite_shore",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:dead_sea",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:ebony_woods",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:enchanted_tangle",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:eroded_borealis",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:firecracker_chaparral",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:forgotten_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:fragment_jungle",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:frosted_coniferous_forest",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:frosted_taiga",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:howling_peaks",
+      "lowC": -16,
+      "highC": -7,
+      "classification": "expedition"
+    },
+    {
+      "id": "biomeswevegone:ironwood_gour",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:jacaranda_jungle",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:lush_stacks",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:maple_taiga",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:mojave_desert",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:orchard",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:overgrowth_woodlands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:prairie",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:pumpkin_valley",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:rainbow_beach",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:red_rock_peaks",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:red_rock_valley",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:redwood_thicket",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:rose_fields",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:rugged_badlands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:sakura_grove",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:shattered_glacier",
+      "lowC": -16,
+      "highC": -7,
+      "classification": "expedition"
+    },
+    {
+      "id": "biomeswevegone:sierra_badlands",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:skyris_vale",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:temperate_grove",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:tropical_rainforest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:weeping_witch_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:white_mangrove_marshes",
+      "lowC": -9,
+      "highC": 1,
+      "classification": "cold-forest"
+    },
+    {
+      "id": "biomeswevegone:windswept_desert",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    },
+    {
+      "id": "biomeswevegone:zelkova_forest",
+      "lowC": -2,
+      "highC": 7,
+      "classification": "lowland"
+    }
+  ]
+}

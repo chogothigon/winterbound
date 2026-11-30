@@ -1,41 +1,19 @@
 # WinterBound
 
-Community Christmas survival sandbox for 5–10 friends. Hardcore players should have more depth, not more importance.
+Community Christmas survival sandbox for 5–10 friends. Hardcore players gain depth, not greater importance.
 
-This repository lives inside a CurseForge development instance. **Framework and engineering storage/regression checks passed user testing. Optional Slice & Dice and train operation remain unverified; known log issues and server testing remain open.** See [current status](docs/PROJECT_STATUS.md) and the [engineering checkpoint](docs/M2-ENGINEERING-CHECKPOINT.md). The full gameplay foundation remains in progress.
+**0.2.0-alpha.4: Winter World experimental candidate.** Permanent Overworld winter, moderate Cold Sweat candidates, diverse terrain and a curated Twilight Forest/Blue Skies roster are implemented. Isolated Java 17 dedicated bootstrap/generation/save tests passed. **Limited client warmth, crop growth and save/reload checks passed; Linux/two-client certification remains open.** [Current status](docs/PROJECT_STATUS.md) is the authoritative handoff.
 
-Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; bundled Temurin 17.0.21.1 was observed. Version **0.2.0-alpha.3** contains **303 JARs**: original 301 plus eight additions minus six quarantined extra optimizers. All original files have curation decisions, but server sides and final release compatibility remain unapproved.
+Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. **301 active JARs**, including twelve pinned additions and twelve recorded original removals. [Current inventory](mods.current.json) is a candidate, not an approved release lock; [original inventory](mods.observed.json) preserves the original 301.
 
-## Start here
+- [Winter checkpoint and prepared demo](docs/M2-WINTER-CHECKPOINT.md), [server evidence](docs/testing/server-01.json), [generated-world samples](docs/testing/worldgen-01.json).
+- [Experimental Ubuntu LXC/server setup](server/README.md); exact download plan and authored overrides, no third-party JAR redistribution.
+- [Design](design/SPECIFICATION.md), [current brief](design/WINTER-WORLD-BRIEF.md), [roadmap](docs/ROADMAP.md), [decisions](docs/DECISIONS.md), [compatibility](docs/COMPATIBILITY.md), [research](docs/RESEARCH.md).
+- [Original questbook style proposal](docs/QUESTBOOK-STYLE.md), [next gameplay batch](docs/NEXT-GAMEPLAY-BATCH.md), [independent progression prototype](docs/PROGRESSION-PROTOTYPE.md).
+- [Testing](docs/TESTING.md), [validation](docs/VALIDATION.md), [packaging](docs/PACKAGING.md), [recovery](docs/RECOVERY.md), [instructions](AGENTS.md).
 
-- [Current project status](docs/PROJECT_STATUS.md) is the authoritative development handoff; maintain it with the changelog, roadmap and decision log at every meaningful milestone.
-- [Design specification](design/SPECIFICATION.md) and [complete original project brief](design/PROJECT-BRIEF.md).
-- [Original workspace and retained content](docs/WORKSPACE-AUDIT.md).
-- [Roadmap](docs/ROADMAP.md), [decisions](docs/DECISIONS.md), [compatibility matrix](docs/COMPATIBILITY.md).
-- [Research and adopted patterns](docs/RESEARCH.md).
-- [Packaging and proposed lock](docs/PACKAGING.md), [separate progression prototype](docs/PROGRESSION-PROTOTYPE.md).
-- [Recovery](docs/RECOVERY.md), [testing checklist](docs/TESTING.md), [foundation test record](docs/VALIDATION.md).
-- [Current installed mod table](docs/inventory/current-mods.csv), [current candidate inventory](mods.current.json) and [eight additions](docs/inventory/additions.json). The [original inventory](mods.observed.json) is preserved separately.
+Run source checks with Node.js 22+: `node tools/validate.mjs`. Local instance checks: `node tools/validate.mjs --instance`. Build experimental server staging: `node server/Build-Experimental.mjs`. PowerShell `tools/Update-Inventory.ps1` intentionally refreshes byte inventories; review its diff. Static checks are not a game launch.
 
-Chronicles is a starting scaffold: inherited mods, quests and world design may be reworked around WinterBound. All current worlds are disposable. Reuse existing recovery artifacts rather than creating routine full backups. Confectionery leads the festive food-factory direction; optional slicing/trains do not block unrelated development.
+Launch the existing WinterBound profile through CurseForge. Chronicles is a scaffold, current worlds are disposable, and routine fresh full backups are waived. Confectionery remains the main festive food automation path; optional slicing/train demos are deferred. The winter pass is limited to the recorded lowland fixture; extended climate, food, travel and multiplayer balance remain open.
 
-## Development commands
-
-Run from this directory using PowerShell 7 and Node.js 22+:
-
-```powershell
-node tools/validate.mjs
-node tools/validate.mjs --instance
-& ./tools/Update-Inventory.ps1
-& ./tools/New-Baseline.ps1
-```
-
-The first command works on a source-only checkout and in CI. Instance validation also reads private launcher metadata, hashes installed artifacts, and checks every original file against its baseline or quarantine copy. Inventory refresh is an intentional source update; review its diff. Baseline creation captures private runtime files and verifies every ZIP entry; keep the game closed.
-
-Launch the existing WinterBound profile through CurseForge for playtesting. Do not move the runtime directories. Java is absent from shell PATH, but the actual bundled runtime was verified as Java 17.0.21.1. Source validation does not prove the new scripts execute; follow the checkpoint's runtime tests.
-
-## What Git contains
-
-Authored project documentation, tools, sanitized metadata inventories, CI, original KubeJS smoke scripts and a single original quest chapter. Private baselines and quarantines live in ignored `.winterbound/`. Third-party JARs, packs, inherited config files/quest narratives, saves, maps, credentials, personal settings and launcher profile metadata remain local and are ignored.
-
-A fresh Git checkout is **not yet an independently installable client or server**. Milestone 2 must finish the curated release lock, reviewed overrides and full packaging. tools/Install-Framework.ps1 can reproduce the eight pinned additions (use -Batch for one batch) on an existing baseline. Original manifest.json remains local provenance and is not a WinterBound release manifest. The authorized repository [chogothigon/winterbound](https://github.com/chogothigon/winterbound) is **public**; only reviewed source is published. Local recovery archives, personal/runtime files and third-party content stay private. See [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the current phase and limits.
+Git contains authored source/configuration and sanitized inventories/reports. Worlds, raw logs, launcher/authentication data, personal settings, recovery archives, third-party JARs/assets and inherited quest prose remain local. A fresh clone is not yet an independently installable client export. The authorized [public source repository](https://github.com/chogothigon/winterbound) is the project record; maintain PROJECT_STATUS.md, CHANGELOG.md, roadmap and decisions at every meaningful milestone.

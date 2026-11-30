@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-alpha.4 — 2026-11-30 — experimental Winter World / headless checkpoint
+
+- Added pinned Cold Sweat 2.4.5, Tectonic 3.0.17, Lithostitched 1.4.11 and Blue Skies 1.3.31. Removed TFM, Deeper and Darker, Afterdark, Dungeon Crawl and two redundant Nether/End medieval structure packs; 301 active JARs. Quarantined inherited quests; retained the authored technical chapter.
+- Authored permanent Overworld snow, fixed winter without crop/tree infertility, year-round Snowy Spirit, moderate cold candidates, wool clothing/boiler recipes, warm food and an original first-login Field Guide. Deferred automatic calendar gifts/advent rewards. Increased 29 common Additional Structures spacings.
+- Ran isolated Java 17 headless Forge generation/save/stop tests across three seeds, with final 256-JAR selection tested on two seeds and chunks generated in all three expedition dimensions. Prepared a local winter station. Agent client checks passed startup, guide/JEI, lowland cold-to-neutral recovery, covered crop growth and save/reopen without guide duplication. Extended gameplay and Linux/two-client tests remain open.
+- Added exact experimental server download plan, Python installer, Ubuntu/systemd handoff, explicit side selections and 127 embedded-library records. No JAR redistribution; Linux/two-client certification remains open.
+- Repaired rotten-flesh pattern matching; traced JER's null-trader path without claiming a config fix. FTB map and nonfatal smithing/visual warnings remain open.
+- Added original questbook visual proposal based on actual source fields/onboarding evidence, and researched the next firearms/melee/magic/economy batch without installing it.
+
 ## 0.2.0-alpha.3 — 2026-11-30 — engineering/storage client smoke checkpoint
 
 - Follow-up: user reports non-excepted engineering checks passed, including AE2 storage/save-reload and food/workshop regression. Slice & Dice setup was inconclusive and train operation is unverified; no unsupported failure or success claim.

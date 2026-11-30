@@ -46,3 +46,19 @@
 **/.DS_Store
 **/Thumbs.db
 **/*.local.*
+
+# Authored Winter World shared settings.
+!/config/snowy-common.toml
+!/config/snowyspirit-common.toml
+!/config/snowrealmagic-common.yaml
+!/config/dynamictrees-common.toml
+!/config/sereneseasons/
+/config/sereneseasons/*
+!/config/sereneseasons/seasons.toml
+!/config/sereneseasons/fertility.toml
+!/config/coldsweat/
+/config/coldsweat/*
+!/config/coldsweat/main.toml
+!/config/coldsweat/world.toml
+!/config/coldsweat/item.toml
+!/config/christmas_festivity_common.toml

@@ -5,11 +5,10 @@
   "scope": "All 301 original JARs; four framework additions are tracked separately in additions.json.",
   "sideEvidence": "Publisher Modrinth versions found by hashes read from the public GitHub inventory; project environment labels are candidates, not runtime certification. Client distribution includes logical-server mods for singleplayer.",
   "decisionCounts": {
-    "TEST": 62,
+    "TEST": 57,
     "DEPENDENCY": 49,
     "KEEP": 183,
-    "REMOVE": 6,
-    "REPLACE": 1
+    "REMOVE": 12
   },
   "mods": [
     {
@@ -22,7 +21,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "8be39b94ea6f77fbd6ce795f9180638cdc31e0d929bee1aec0f508fcf2cab35e",
       "source": {
@@ -4685,9 +4684,9 @@
       "versions": [
         "1.3.3"
       ],
-      "decision": "TEST",
+      "decision": "REMOVE",
       "category": "dimensions",
-      "reason": "Both register additional dimensions beyond Twilight Forest; compare content depth, cost and story fit before choosing the final two/three-dimension scope.",
+      "reason": "Replace Otherside with Blue Skies as a deliberate bounded dimension roster; preserve vanilla Deep Dark, choose Twilight + Everbright + Everdawn for varied expeditions.",
       "applied": true,
       "sha256": "d07dc6155e0b751c7d1ec26dabb7284a41798c85e48b0d809fd1254e489ed455",
       "source": {
@@ -5287,9 +5286,9 @@
       "versions": [
         "2.3.15"
       ],
-      "decision": "TEST",
-      "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "decision": "REMOVE",
+      "category": "structure-curation",
+      "reason": "Remove the extra multi-level spawner maze family: generated alongside YUNG dungeons in seed 1001 and repeats vanilla salt 10387313. Keep YUNG upgrades, curated D&T/MVS landmarks and expedition dimensions for encounter variety; no performance improvement claim.",
       "applied": true,
       "sha256": "71e1b8ceaf20c3102ae42ef2761ca47f30fe4cbd20ecbb687df2ce75d1785514",
       "source": {
@@ -5347,7 +5346,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "251b531ff2882c61a4c2eba3bd7b1683aa22b6c2d459e27bfde04a2948c99e1e",
       "source": {
@@ -5441,7 +5440,7 @@
       ],
       "decision": "TEST",
       "category": "vegetation",
-      "reason": "Check BWG/tree/terrain overlap, greenhouse practicality and generation cost on representative disposable seeds before final selection.",
+      "reason": "Generated alongside BWG/Tectonic on representative disposable seeds; seasonal tree penalties disabled. Retain provisionally pending fruit/growth playtests and measured generation cost.",
       "applied": true,
       "sha256": "6f61bc838fd0f1a95ddbfe4408885d0e186bb2433a12ce89e7978b6d570ef631",
       "source": {
@@ -6400,7 +6399,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "dcc5340dc771c61358f53b9818594e9e588d9af81c0a1e906c373fb14d9be7a3",
       "source": {
@@ -7321,9 +7320,9 @@
       "versions": [
         "1.0.1"
       ],
-      "decision": "TEST",
-      "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "decision": "REMOVE",
+      "category": "structure-curation",
+      "reason": "Remove the second End settlement/ruin family; retain Moog End Structures and YUNG End Island as the coherent End exploration palette.",
       "applied": true,
       "sha256": "f65d1a3defd3d9d56d498ee79b6eeda8ec91193e6c2f989581e23f8069f4499f",
       "source": {
@@ -8113,7 +8112,7 @@
       ],
       "decision": "TEST",
       "category": "vegetation",
-      "reason": "Check BWG/tree/terrain overlap, greenhouse practicality and generation cost on representative disposable seeds before final selection.",
+      "reason": "Generated alongside BWG/Tectonic on representative disposable seeds; seasonal tree penalties disabled. Retain provisionally pending fruit/growth playtests and measured generation cost.",
       "applied": true,
       "sha256": "3524137a24838b5e7c9c170bb1f69a0d8f68a73b801731428416a86250ef5f82",
       "source": {
@@ -11691,9 +11690,9 @@
       "versions": [
         "1.0.1"
       ],
-      "decision": "TEST",
-      "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "decision": "REMOVE",
+      "category": "structure-curation",
+      "reason": "Remove the extra Nether building family; retain Moog Nether Structures, vanilla bastions and YUNG fortresses instead of three overlapping building suites.",
       "applied": true,
       "sha256": "4b4c6248b638e5ffaad7bc09a3f5a1b9300a2a11d2a7dbe6be224e8980c79dd0",
       "source": {
@@ -11769,7 +11768,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "1e45593b718dbdb04a4ab228cf165afc27840e605bc44a65e0b0730b1ec1c178",
       "source": {
@@ -11970,7 +11969,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "222bdb29ff0ac45712b40888b83a32bbda52b1e040e429b169c591c9a7d19a61",
       "source": {
@@ -12664,7 +12663,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "47654996f272b25c8f46f02f01d7dcfdf71dddaaf8752e0b180a7ead55283fc0",
       "source": {
@@ -12729,7 +12728,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "c227a7ff54fc5a1371f011f13b6743c110b8c00437d47b6f764acc929bdfec6e",
       "source": {
@@ -13919,7 +13918,7 @@
       ],
       "decision": "KEEP",
       "category": "winter-and-biomes",
-      "reason": "Retain diverse winter-capable biomes and snow mechanics as the world anchor; temperature, agriculture and holiday-date configuration still need integration.",
+      "reason": "Retain diverse biomes and one Overworld snow authority. Alpha.4 generated varied snowy seeds; authored climate/coverage rules are separate from pending player comfort and canopy gameplay checks.",
       "applied": true,
       "sha256": "ada84adc2331606cb99c06e6717e3a9c210413a132a46ab164441483c2e33cf8",
       "source": {
@@ -14688,7 +14687,7 @@
       ],
       "decision": "TEST",
       "category": "structure-density",
-      "reason": "Overlapping structure sets need seed/density/resource/loot sampling; defer terrain-affecting removals until the curated worldgen batch.",
+      "reason": "Retain distinct landmark/ruin candidates after the alpha.4 structure reductions and multiple seed samples. Common Additional Structures scatter is sparser; loot, wider density and gameplay remain provisional.",
       "applied": true,
       "sha256": "5206c8117f3869f6ea894c034f4a18d4def40ef8b0da106eb662ebd4e8ebbf36",
       "source": {
@@ -15071,7 +15070,7 @@
       ],
       "decision": "TEST",
       "category": "winter-and-agriculture",
-      "reason": "Spring start and seasonal/offline fertility conflict with the permanent-winter objective; compare controlled winter configuration versus removing seasons before deciding.",
+      "reason": "Alpha.4 fixes mid-winter, disables crop infertility and overlapping weather/snow/temperature changes. Dedicated load passed; retain provisionally pending actual player farming and seasonal integration checks.",
       "applied": true,
       "sha256": "c4f1b6bcbd2c4fd8c54866cc217f455d2e8262e35ac218f8fb628c79bc76ff8e",
       "source": {
@@ -15637,7 +15636,7 @@
       ],
       "decision": "KEEP",
       "category": "winter-and-biomes",
-      "reason": "Retain diverse winter-capable biomes and snow mechanics as the world anchor; temperature, agriculture and holiday-date configuration still need integration.",
+      "reason": "Retain diverse biomes and one Overworld snow authority. Alpha.4 generated varied snowy seeds; authored climate/coverage rules are separate from pending player comfort and canopy gameplay checks.",
       "applied": true,
       "sha256": "02dbdb449bc38e3dcf33771a8cc75d50be1ebc0818080cd0e2e33a0be0231eec",
       "source": {
@@ -15699,7 +15698,7 @@
       ],
       "decision": "KEEP",
       "category": "winter-and-biomes",
-      "reason": "Retain diverse winter-capable biomes and snow mechanics as the world anchor; temperature, agriculture and holiday-date configuration still need integration.",
+      "reason": "Retain diverse biomes and one Overworld snow authority. Alpha.4 generated varied snowy seeds; authored climate/coverage rules are separate from pending player comfort and canopy gameplay checks.",
       "applied": true,
       "sha256": "5c310b07efe17072d4bd87b85a4d11b086af6d4c30217936033954e6087c4f09",
       "source": {
@@ -15810,7 +15809,7 @@
       ],
       "decision": "KEEP",
       "category": "winter-and-biomes",
-      "reason": "Retain diverse winter-capable biomes and snow mechanics as the world anchor; temperature, agriculture and holiday-date configuration still need integration.",
+      "reason": "Retain diverse biomes and one Overworld snow authority. Alpha.4 generated varied snowy seeds; authored climate/coverage rules are separate from pending player comfort and canopy gameplay checks.",
       "applied": true,
       "sha256": "5ce826dd842421d88397a2a502d717204701c6edb818ad04879e800f6f893dd0",
       "source": {
@@ -17243,10 +17242,10 @@
       "versions": [
         "1.2.2"
       ],
-      "decision": "REPLACE",
+      "decision": "REMOVE",
       "category": "mixed-equipment-and-magic",
-      "reason": "Plan to replace the disconnected lightsaber/wand/equipment bundle with curated firearms/melee and two purposeful magic systems. Remove or rewrite inherited quest/recipe references with the replacement; disposable worlds do not require legacy progression migration.",
-      "applied": false,
+      "reason": "Remove disconnected lightsaber/wand/equipment bundle and Vader/oil structures; replace with the planned coherent combat/magic systems later. Disposable inherited progression is not a constraint.",
+      "applied": true,
       "sha256": "c385e1c877c5992523464a1afc4699301760d443b1efe34ad79bebcf4af519d5",
       "source": {
         "projectId": 981727,
@@ -17293,9 +17292,9 @@
       "versions": [
         "1.0.3.1"
       ],
-      "decision": "TEST",
+      "decision": "REMOVE",
       "category": "dimensions",
-      "reason": "Both register additional dimensions beyond Twilight Forest; compare content depth, cost and story fit before choosing the final two/three-dimension scope.",
+      "reason": "Remove the second resource-heavy dark expedition dimension, overlapping Otherside/vanilla Deep Dark; selected roster is Twilight + Everbright + Everdawn.",
       "applied": true,
       "sha256": "ca55188f9735edf12310126a2c985e419346bbe55a6cf23809da25a4f31e2227",
       "source": {

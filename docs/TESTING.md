@@ -1,5 +1,9 @@
 # Testing checklist
 
+## Current winter checkpoint
+
+See [short player plan](M2-WINTER-CHECKPOINT.md), [actual server evidence](testing/server-01.json) and [worldgen samples](testing/worldgen-01.json). Alpha.4 has isolated Windows headless passes and a [limited client warmth/crop/persistence pass](testing/winter-01.json) in the prepared local station. The user handled the initial Windows Security prompt; it is resolved. Do not extrapolate earlier framework/storage passes to new temperature/fertility code. Native Ubuntu/systemd, two-client joins, claims/graves/voice and final performance are unrun. [Deployment procedure](../server/README.md). Historical tests below retain their original version/scope.
+
 Current alpha.3: [agent engineering evidence](testing/engineering-01.json) and [subsequent user report](testing/engineering-02-user.json). User reports storage/save-reload and non-excepted food/workshop checks passed. Slicing setup was inconclusive and train operation is unverified. Prepare working demonstrations before later retests; these optional checks do not block unrelated development. Dedicated-server tests remain unrun.
 
 **Current evidence:** the framework passed every user smoke test; the latest user report also passes non-excepted storage/food/workshop checks. The agent's earlier stability/recipe pass remains limited to its actual observations. FTB map/JER diagnosis, optional slicing/train operation and dedicated-server/multiplayer checks remain outstanding. No current manual test request blocks unrelated development.
