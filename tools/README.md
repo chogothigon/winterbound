@@ -7,6 +7,9 @@ PowerShell scripts require PowerShell 7. Node validator requires Node 22+ and Gi
 | New-Baseline.ps1 | Private runtime snapshot and full ZIP-entry SHA-256 verification |
 | Update-Inventory.ps1 | Refresh mods.current.json/current-mods.csv from bytes, embedded metadata, CurseForge and additions.json; preserve original mods.observed.json |
 | Install-Framework.ps1 | Download and verify the four pinned framework additions into ignored staging; -Install adds only missing files with Minecraft closed |
+| Update-Curation.mjs | Regenerate all-301 decisions/table from tracked publisher evidence and reviewed design rules |
+| Quarantine-CuratedMods.ps1 | Apply dependency-safe REMOVE decisions with verified baseline hashes and checked recovery paths; refuses existing destinations |
+| Write-RecipeRepairs.mjs | Regenerate original scoped recipe data from the reviewed repair ledger |
 | Invoke-FoundationCleanup.ps1 | One-time exact-path quarantine, verifying baseline hashes before moving anything |
 | validate.mjs | Source/Git hygiene checks; add --instance for launcher, hashes and original-file preservation |
 

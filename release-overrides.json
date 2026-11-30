@@ -41,7 +41,227 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
+    },
+    {
+      "path": "kubejs/data/alexsdelight/recipes/barbecue_on_a_stick.json",
+      "sha256": "e5b628964049279006a82dd8e9c10df93f2f13b7054be159656bc1677f984651",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/blue_nether_gold_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/blue_nether_quartz_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/brimstone_nether_gold_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/brimstone_nether_quartz_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/cryptic_redstone_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/compat/biomeswevegone/white_sage.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/compat/biomeswevegone/winter_cyclamen.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/lolipop_flower.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/orchid.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/purple_rose.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/torch_ginger.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create/recipes/pressing/compat/biomeswevegone/lush_grass_path.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/black_chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/ruby_chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/white_chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/farmers_delight_christmas_neo/recipes/hot_cocoa_with_marshmallow_recipe.json",
+      "sha256": "4b8de83989c5d4414134758937e50694936b0a2a636b5605eca989a42ad8492e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/festive_delight/recipes/spring_rolls_craft.json",
+      "sha256": "207b6079572118ed4dfcd458ce7b7ae97095312467b92300959a39dcd0340f58",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/miners_delight/recipes/insect_wrap.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/miners_delight/recipes/vegan_steak_and_potatoes.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
+    },
+    {
+      "path": "kubejs/data/miners_delight/recipes/vegan_wrap.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound functional recipe repair/disable wrapper; no copied narrative, scripts or artwork"
     }
   ],
-  "note": "Only authored framework smoke content. Not a complete playable pack export; inherited settings/quests/assets remain unapproved."
+  "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."
 }

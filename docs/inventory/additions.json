@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batch": "m2-framework-01",
-  "status": "experimental-runtime-pending",
+  "status": "client-smoke-passed-server-pending",
   "mods": [
     {
       "filename": "kubejs-forge-2001.6.5-build.26.jar",
@@ -22,7 +22,7 @@
       "installSide": {
         "client": true,
         "server": true,
-        "status": "metadata-reviewed-runtime-pending",
+        "status": "metadata-reviewed-client-smoke-passed",
         "evidence": [
           "Exact CurseForge Forge 1.20.1 file; project lists Client & Server",
           "KubeJS custom item registration requires both distributions; LootJS executes on the logical server, including integrated singleplayer. Dedicated-server runtime test pending."
@@ -42,8 +42,9 @@
           "dependency_type": "required"
         }
       ],
-      "decision": "TEST",
-      "reason": "Essential scripting framework technical smoke-test candidate"
+      "decision": "KEEP",
+      "reason": "Required scripting framework; client smoke tests passed with zero script load errors. Dedicated server untested.",
+      "clientTestEvidence": "docs/testing/framework-01.json"
     },
     {
       "filename": "rhino-forge-2001.2.3-build.10.jar",
@@ -64,15 +65,16 @@
       "installSide": {
         "client": true,
         "server": true,
-        "status": "metadata-reviewed-runtime-pending",
+        "status": "metadata-reviewed-client-smoke-passed",
         "evidence": [
           "Exact CurseForge Forge 1.20.1 file; project lists Client & Server",
           "KubeJS custom item registration requires both distributions; LootJS executes on the logical server, including integrated singleplayer. Dedicated-server runtime test pending."
         ]
       },
       "dependencies": [],
-      "decision": "TEST",
-      "reason": "Essential scripting framework technical smoke-test candidate"
+      "decision": "KEEP",
+      "reason": "Required scripting framework; client smoke tests passed with zero script load errors. Dedicated server untested.",
+      "clientTestEvidence": "docs/testing/framework-01.json"
     },
     {
       "filename": "lootjs-forge-1.20.1-2.13.1.jar",
@@ -93,7 +95,7 @@
       "installSide": {
         "client": true,
         "server": true,
-        "status": "metadata-reviewed-runtime-pending",
+        "status": "metadata-reviewed-client-smoke-passed",
         "evidence": [
           "Exact CurseForge Forge 1.20.1 file; project lists Client & Server",
           "KubeJS custom item registration requires both distributions; LootJS executes on the logical server, including integrated singleplayer. Dedicated-server runtime test pending."
@@ -113,8 +115,9 @@
           "dependency_type": "optional"
         }
       ],
-      "decision": "TEST",
-      "reason": "Essential scripting framework technical smoke-test candidate"
+      "decision": "KEEP",
+      "reason": "Required scripting framework; client smoke tests passed with zero script load errors. Dedicated server untested.",
+      "clientTestEvidence": "docs/testing/framework-01.json"
     },
     {
       "filename": "ftb-chunks-forge-2001.3.6.jar",
@@ -135,14 +138,15 @@
       "installSide": {
         "client": true,
         "server": true,
-        "status": "metadata-reviewed-runtime-pending",
+        "status": "metadata-reviewed-client-smoke-passed",
         "evidence": [
           "Exact CurseForge Forge 1.20.1 file and project Client & Server environment; embedded FTB dependencies inspected"
         ]
       },
       "dependencies": [],
       "decision": "TEST",
-      "reason": "Optional claims candidate; party/claim/progression policy still pending"
+      "reason": "UI/claim smoke tests passed; repeated map-task exceptions in logs still require investigation.",
+      "clientTestEvidence": "docs/testing/framework-01.json"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Milestone 2 — framework batch 1 checkpoint
 
-Version **0.2.0-alpha.1**, 2026-11-30. **Experimental candidate, static validation only; new-batch runtime test pending.** This is a deliberately small checkpoint within milestone 2, not completion of the curated gameplay foundation.
+Version **0.2.0-alpha.1**, 2026-11-30. **Historical checkpoint: the user has now reported every numbered client test passed.** Local startup/server logs corroborate clean script loading and all three registration markers; see [framework-01.json](testing/framework-01.json). Dedicated server/two-client tests remain unrun and inherited recipe/map errors remain open. The current batch is described in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Runtime baseline
 
@@ -32,7 +32,7 @@ Authored examples:
 
 ## Required manual client test — next action
 
-Computer Use was stopped by the physical Escape key before the new batch launch. Desktop automation has stopped. **Do not add another gameplay batch until this test passes or its failure is resolved.**
+Computer Use was originally stopped by physical Escape before this batch's launch. The user subsequently performed and passed all steps below, releasing the framework gate. Keep these steps as the repeatable framework regression test.
 
 1. Launch **WinterBound** from CurseForge. Confirm Forge 47.4.6 and 305 installed JARs (Forge's displayed mod count may be higher because of nested libraries). Expected: main menu without a loader dependency error or KubeJS error screen.
 2. Create a new disposable world named **WB-M2-Framework**, Creative mode with cheats enabled. Avoid opening permanent worlds. In the inventory/JEI, search **Workshop Sample** or `@kubejs`; the item uses the WinterBound namespace, so a plain name search is the reliable option. Expected: the sample appears with a snowball texture and no missing-texture checkerboard.

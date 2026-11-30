@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0-alpha.2 — 2026-11-30 — stability and recipe candidate
+
+- Recorded user passes for every framework smoke test; local logs confirm startup/server script loading without errors and all three registration markers. Dedicated server remains untested; the pass does not certify clean inherited logs.
+- Completed initial decisions for all 301 inherited JARs: 183 KEEP, 49 DEPENDENCY, 62 TEST, six REMOVE and one planned REPLACE. Matched 227 exact public artifact hashes to publisher releases; 226 provide known side candidates and 75 original JARs still need side resolution.
+- Quarantined AllTheLeaks, BadOptimizations, Fast Async World Save, Limited Chunkloading, Recipe Essentials and Smooth Chunk; preserved exact bytes and paths. Current count: 299 JARs. No festive/building/food/wildlife/dimension content mods removed.
+- Added original data overrides repairing three food recipes and disabling 19 already-invalid compatibility recipes that reference absent items. Runtime validation of this new batch is separate from the framework pass.
+- Recorded repeated FTB Chunks map-task exceptions and JER villager recipe-viewer errors for follow-up; no unsupported claim that the optimizer reductions fix those issues.
+
 ## 0.2.0-alpha.1 — 2026-11-30 — experimental framework candidate
 
 - Started milestone 2 with an observed inherited-world load and user-reported inventory/JEI, questbook, save/reload baseline passes; verified actual bundled Temurin 17.0.21.1 and the original recovery archive, then captured a fresh verified checkpoint.

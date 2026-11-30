@@ -11,6 +11,11 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/validate.mjs
+      - name: Verify reproducible curation and recipe data
+        run: |
+          node tools/Update-Curation.mjs
+          node tools/Write-RecipeRepairs.mjs
+          git diff --exit-code -- docs/inventory/curation.json docs/inventory/curation.csv kubejs/data
       - name: Check authored KubeJS syntax
         run: |
           node --check kubejs/startup_scripts/00_workshop_sample.js

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "batch": "m2-stability-01",
+  "status": "runtime-registration-verified-crafting-pending",
+  "evidence": "Unknown-item warnings in the user-tested 0.2.0-alpha.1 KubeJS server log; source JAR recipe/model names inspected locally",
+  "recipes": [
+    {
+      "recipeId": "alexsdelight:barbecue_on_a_stick",
+      "missing": "amfd:singular_cooked_moose_rib",
+      "action": "repair",
+      "reason": "Restore an existing food recipe using items present in the installed content."
+    },
+    {
+      "recipeId": "create_confectionery:black_chocolate_recipe_6",
+      "missing": "create_confectionery:black_chocolate_bricks_wall",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create_confectionery:chocolate_recipe_6",
+      "missing": "create_confectionery:chocolate_bricks_wall",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create_confectionery:ruby_chocolate_recipe_6",
+      "missing": "create_confectionery:ruby_chocolate_brick_wall",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create_confectionery:white_chocolate_recipe_6",
+      "missing": "create_confectionery:white_chocolate_bricks_wall",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:crushing/compat/biomeswevegone/blue_nether_gold_ore",
+      "missing": "biomeswevegone:blue_nether_gold_ore",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:crushing/compat/biomeswevegone/blue_nether_quartz_ore",
+      "missing": "biomeswevegone:blue_nether_quartz_ore",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:crushing/compat/biomeswevegone/brimstone_nether_gold_ore",
+      "missing": "biomeswevegone:brimstone_nether_gold_ore",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:crushing/compat/biomeswevegone/brimstone_nether_quartz_ore",
+      "missing": "biomeswevegone:brimstone_nether_quartz_ore",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:crushing/compat/biomeswevegone/cryptic_redstone_ore",
+      "missing": "biomeswevegone:cryptic_redstone_ore",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:milling/compat/biomeswevegone/compat/biomeswevegone/white_sage",
+      "missing": "biomeswevegone:compat/biomeswevegone/white_sage",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:milling/compat/biomeswevegone/compat/biomeswevegone/winter_cyclamen",
+      "missing": "biomeswevegone:compat/biomeswevegone/winter_cyclamen",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:milling/compat/biomeswevegone/lolipop_flower",
+      "missing": "biomeswevegone:lolipop_flower",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:milling/compat/biomeswevegone/orchid",
+      "missing": "biomeswevegone:orchid",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:milling/compat/biomeswevegone/purple_rose",
+      "missing": "biomeswevegone:purple_rose",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:milling/compat/biomeswevegone/torch_ginger",
+      "missing": "biomeswevegone:torch_ginger",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "create:pressing/compat/biomeswevegone/lush_grass_path",
+      "missing": "biomeswevegone:lush_grass",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "farmers_delight_christmas_neo:hot_cocoa_with_marshmallow_recipe",
+      "missing": "farmers_delight_christmas_edition:marshmallow",
+      "action": "repair",
+      "reason": "Restore an existing food recipe using items present in the installed content."
+    },
+    {
+      "recipeId": "festive_delight:spring_rolls_craft",
+      "missing": "farmersdelight:wheat_dought",
+      "action": "repair",
+      "reason": "Restore an existing food recipe using items present in the installed content."
+    },
+    {
+      "recipeId": "miners_delight:insect_wrap",
+      "missing": "miners_delight:insect_wrap",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "miners_delight:vegan_steak_and_potatoes",
+      "missing": "miners_delight:vegan_steak_and_potatoes",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    },
+    {
+      "recipeId": "miners_delight:vegan_wrap",
+      "missing": "miners_delight:vegan_wrap",
+      "action": "disable-invalid-compatibility",
+      "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
+    }
+  ]
+}

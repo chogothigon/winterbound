@@ -1,5 +1,11 @@
 # Research and adopted conventions
 
+## Curation and scoped recipe repair
+
+Official Modrinth release metadata was matched to 227 hashes read directly from the public GitHub original inventory; 226 projects expose known environment labels. The [normalized evidence](inventory/publisher-evidence.json) records the exact release IDs and labels. These labels inform target candidates, not runtime approval; 75 original JARs retain unresolved server sides. Initial TOML and CurseForge `addonId`/`type` dependency records are interpreted alongside publisher dependencies and explicit quest-data ownership.
+
+Original recipe overrides use Forge's [conditional data serializer](https://docs.minecraftforge.net/en/1.20.1/resources/server/conditional/) to disable individual invalid compatibility entries. Three food recipes were re-expressed with installed item/tag IDs, rather than removing their casual content mods. All 22 targeted recipe errors disappeared in the observed client load; physical crafting remains a separate test. [FTB's MapTask source](https://github.com/FTBTeam/FTB-Chunks/blob/1.20.1/main/common/src/main/java/dev/ftb/mods/ftbchunks/client/map/MapTask.java) catches and prints arbitrary map-task exceptions, so the summary alone cannot identify the cause; no optimizer-removal fix is claimed.
+
 ## Milestone 2 framework sources
 
 The first batch uses the exact Forge 1.20.1 files for [KubeJS build.26](https://www.curseforge.com/minecraft/mc-mods/kubejs/files/8020595), [Rhino build.10](https://www.curseforge.com/minecraft/mc-mods/rhino/files/6186971), [LootJS 2.13.1](https://www.curseforge.com/minecraft/mc-mods/lootjs/files/7551186) and [FTB Chunks 2001.3.6](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge/files/6431735). Publisher Modrinth metadata supplied SHA-1/SHA-512 for the three scripting files; exact version/project IDs are retained in inventory/additions.json. FTB Chunks was downloaded from the exact official CDN file and locally pinned without an independent publisher checksum.

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "packVersion": "0.2.0-alpha.2",
+  "observer": "agent using CurseForge UI and local logs",
+  "result": "passed-limited-client-regression-open-issues",
+  "jarCount": 299,
+  "scope": [
+    "CurseForge launch to main menu",
+    "Load existing disposable WB-M2-Framework world with shaders",
+    "Clean startup/server script loading and registration markers",
+    "All 22 targeted unknown-item recipe errors absent",
+    "Normal save/quit to title and normal client exit"
+  ],
+  "recipeChecks": {
+    "repairedFoodRecipes": 3,
+    "disabledInvalidCompatibilityRecipes": 19,
+    "targetedRecipeErrorsRemaining": 0,
+    "otherInvalidRecipeIds": [
+      "mobdropsrecipes_overworld:rotten_flesh"
+    ]
+  },
+  "knownIssues": [
+    "FTB Chunks map-task NullPointerException summaries recur (47 this run)",
+    "JER villager trade generation/recipe display errors recur; first detailed trace involves a null trader in a treasure-map mixin",
+    "Inherited smithing recipes fall back to vanilla when KubeJS cannot parse empty templates",
+    "Mowzie model and Amendments/Cataclysm texture-mask errors remain"
+  ],
+  "notTested": [
+    "Actual crafting/cooking of the three repaired foods",
+    "Full post-save reopen cycle of this batch",
+    "Performance comparison or soak",
+    "Dedicated server, two clients, force-loading and PvP/grave claims"
+  ],
+  "privateEvidence": ".winterbound/m2/stability-01/"
+}

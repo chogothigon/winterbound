@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "farmersdelight:hot_cocoa"
+    },
+    {
+      "item": "farmers_delight_christmas_editon:marshmallow"
+    },
+    {
+      "item": "farmers_delight_christmas_editon:marshmallow"
+    }
+  ],
+  "result": {
+    "item": "farmers_delight_christmas_editon:hot_cocoa_with_marshmallows"
+  }
+}

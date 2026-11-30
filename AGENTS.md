@@ -29,7 +29,8 @@ Hardcore players get more depth, not more importance. Christmas is a gameplay pi
 
 ## Configurations and quests
 - Only authored/reviewed runtime content enters Git and release-overrides.json. Explicitly add .gitignore exceptions for authored configs outside config/winterbound/. Existing inherited configs remain local and in the private baseline pending review.
-- Separate KubeJS startup registration, server gameplay/recipes, client presentation, and assets/data. The milestone 2 framework batch includes pinned KubeJS/Rhino/LootJS and one original smoke-test quest. Its runtime test is pending; the sample item is not a currency or campaign entitlement.
+- Separate KubeJS startup registration, server gameplay/recipes, client presentation, and assets/data. The pinned KubeJS/Rhino/LootJS framework and original smoke quest passed user client tests, corroborated by clean script-load logs in docs/testing/framework-01.json. Dedicated-server behavior remains untested. The sample is not a currency or campaign entitlement.
+- All 301 inherited JARs have initial decisions in docs/inventory/curation.json; KEEP/DEPENDENCY describe design intent, not release approval. Publisher side labels are metadata candidates. docs/inventory/removals.json records exact quarantined bytes and recovery paths; validate dependencies, paths and baseline before applying removals.
 - Namespace authored content winterbound. Retain stable quest/task/reward IDs; document migrations and never regenerate IDs during routine edits.
 - Research established packs before major systems; record source, license boundary, observed pattern and adopted original implementation in docs/RESEARCH.md.
 - Prototype independent personal and world campaign state before expanding the questbook. One shared FTB team does not provide both. Require persistence, idempotent rewards, late join support, alternate contribution paths, repeatable-contract caps, and rollback tests.

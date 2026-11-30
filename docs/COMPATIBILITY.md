@@ -1,5 +1,11 @@
 # Compatibility and direction matrix
 
+## Current — 0.2.0-alpha.2
+
+Framework client smoke tests passed by the user, with clean script-load logs. Current count is **299** after six reversible optimizer removals. The agent observed main-menu/world-load/save/exit and absence of the 22 targeted recipe errors. See [stability report](testing/stability-01.json), [all-301 curation](inventory/curation.csv) and [removal ledger](inventory/removals.json). Initial decisions: 183 KEEP, 49 DEPENDENCY, 62 TEST, six REMOVE, one unapplied REPLACE. Publisher side candidates cover 226 originals; 75 remain unresolved for server packaging. No approved release lock yet.
+
+The remaining run includes FTB map exceptions, JER villager/trade errors, an invalid rotten-flesh recipe and vanilla smithing fallbacks. No server, performance improvement or end-to-end repaired-food crafting claim is made. Sections below preserve the earlier audit chronology.
+
 ## Milestone 2 batch 1 — 0.2.0-alpha.1
 
 Current count is **305**: all 301 inherited JARs unchanged plus KubeJS 2001.6.5-build.26, Rhino 2001.2.3-build.10, LootJS 1.20.1-2.13.1 and FTB Chunks 2001.3.6. Each addition is a TEST candidate, with exact source IDs/hashes, raw dependency declarations and proposed installation sides in [additions.json](inventory/additions.json) and [mods.current.json](../mods.current.json). The new lower bounds are satisfied by inspected existing Forge 47.4.6, Architectury 9.2.14, FTB Library 2001.2.12 and Teams 2001.3.1; no runtime resolution is claimed.

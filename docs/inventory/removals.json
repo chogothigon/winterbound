@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "batch": "m2-stability-01",
+  "baseline": "20261130T205008930Z.zip",
+  "status": "applied-client-load-save-passed-open-issues",
+  "mods": [
+    {
+      "filename": "alltheleaks-1.1.1+1.20.1-forge.jar",
+      "modIds": [
+        "alltheleaks"
+      ],
+      "versions": [
+        "1.1.1+1.20.1-forge"
+      ],
+      "sha256": "7b8e945da294b745e6aed9f88f28e232a767e032d7c2b8137a8ef36421d9fb33",
+      "originalPath": "mods/alltheleaks-1.1.1+1.20.1-forge.jar",
+      "quarantinePath": ".winterbound/quarantine/m2-stability-01/mods/alltheleaks-1.1.1+1.20.1-forge.jar",
+      "reason": "Observed constructor initialization error; quarantine this extra leak-fix layer while retaining ModernFix/FerriteCore. No benchmark or sole-cause claim.",
+      "baseline": "20261130T205008930Z.zip",
+      "decision": "REMOVE",
+      "runtimeResult": "client-load-save-passed; no performance or server claim"
+    },
+    {
+      "filename": "BadOptimizations-2.4.1-1.20.1.jar",
+      "modIds": [
+        "badoptimizations"
+      ],
+      "versions": [
+        "2.4.1"
+      ],
+      "sha256": "3da53cdf856757d9ec7df0be86bc23b2c7d67a019b490f8f64317d4d9b77cac8",
+      "originalPath": "mods/BadOptimizations-2.4.1-1.20.1.jar",
+      "quarantinePath": ".winterbound/quarantine/m2-stability-01/mods/BadOptimizations-2.4.1-1.20.1.jar",
+      "reason": "Observed redirect conflict with Citadel time-of-day handling; remove this extra client optimization layer for a simpler tested baseline.",
+      "baseline": "20261130T205008930Z.zip",
+      "decision": "REMOVE",
+      "runtimeResult": "client-load-save-passed; no performance or server claim"
+    },
+    {
+      "filename": "fastasyncworldsave-1.20.1-2.6.jar",
+      "modIds": [
+        "fastasyncworldsave"
+      ],
+      "versions": [
+        "1.20.1-2.6"
+      ],
+      "sha256": "31283f2d8ad9462cb9619cc1bd2e61afa24939b91dcf46c87d5495e3c61207f7",
+      "originalPath": "mods/fastasyncworldsave-1.20.1-2.6.jar",
+      "quarantinePath": ".winterbound/quarantine/m2-stability-01/mods/fastasyncworldsave-1.20.1-2.6.jar",
+      "reason": "Remove overlapping additional save-path optimizers before server reliability/rollback testing; retain normal Forge save semantics and ModernFix. No assertion that these caused corruption.",
+      "baseline": "20261130T205008930Z.zip",
+      "decision": "REMOVE",
+      "runtimeResult": "client-load-save-passed; no performance or server claim"
+    },
+    {
+      "filename": "limitedchunks-1.20.1-4.1.jar",
+      "modIds": [
+        "limitedchunks"
+      ],
+      "versions": [
+        "1.8"
+      ],
+      "sha256": "5ff4d22551dcd74680f5da79c9055faae44dfc0c5348c273447200e464eeac59",
+      "originalPath": "mods/limitedchunks-1.20.1-4.1.jar",
+      "quarantinePath": ".winterbound/quarantine/m2-stability-01/mods/limitedchunks-1.20.1-4.1.jar",
+      "reason": "Forced chunk cleanup is undesirable during new FTB claims/force-load validation; remove this optional policy layer before testing intentional chunk persistence.",
+      "baseline": "20261130T205008930Z.zip",
+      "decision": "REMOVE",
+      "runtimeResult": "client-load-save-passed; no performance or server claim"
+    },
+    {
+      "filename": "recipeessentials-1.20.1-4.0.jar",
+      "modIds": [
+        "recipeessentials"
+      ],
+      "versions": [
+        "1.20.1-4.0"
+      ],
+      "sha256": "eb0ff236212f83cfb04b39c72678282a1b964a5cfcb0cecb314e953f03347f14",
+      "originalPath": "mods/recipeessentials-1.20.1-4.0.jar",
+      "quarantinePath": ".winterbound/quarantine/m2-stability-01/mods/recipeessentials-1.20.1-4.0.jar",
+      "reason": "Observed recipe-manager redirect conflict with ModernFix; retain one established recipe-loading optimization path.",
+      "baseline": "20261130T205008930Z.zip",
+      "decision": "REMOVE",
+      "runtimeResult": "client-load-save-passed; no performance or server claim"
+    },
+    {
+      "filename": "smoothchunk-1.20.1-4.1.jar",
+      "modIds": [
+        "smoothchunk"
+      ],
+      "versions": [
+        "1.20.1-4.1"
+      ],
+      "sha256": "0ee48f7bf78070a7cb5858492faa6fe7d58443acbd97a92547bd664ee710e5c1",
+      "originalPath": "mods/smoothchunk-1.20.1-4.1.jar",
+      "quarantinePath": ".winterbound/quarantine/m2-stability-01/mods/smoothchunk-1.20.1-4.1.jar",
+      "reason": "Remove overlapping additional save-path optimizers before server reliability/rollback testing; retain normal Forge save semantics and ModernFix. No assertion that these caused corruption.",
+      "baseline": "20261130T205008930Z.zip",
+      "decision": "REMOVE",
+      "runtimeResult": "client-load-save-passed; no performance or server claim"
+    }
+  ]
+}

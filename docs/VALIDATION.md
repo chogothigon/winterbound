@@ -1,5 +1,7 @@
 # Foundation validation record
 
+Current alpha.2 evidence: [user framework pass](testing/framework-01.json), [limited agent stability regression](testing/stability-01.json) and [checkpoint](M2-STABILITY-CHECKPOINT.md). The framework gate is released. Historical milestone 1/alpha.1 statements below remain records of what was known at those checkpoints, not current untested claims.
+
 Historical milestone 1 results below remain as recorded. Current milestone 2 framework results and exact manual test steps are in [M2-FRAMEWORK-CHECKPOINT.md](M2-FRAMEWORK-CHECKPOINT.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md). The inherited client now has an observed world load plus user-reported smoke-test passes; the newly installed framework candidate remains runtime untested.
 
 Date: 2026-11-30. Environment: Windows live CurseForge instance, PowerShell 7 and Node.js. Minecraft was not launched by this task. Exact game artifact evidence is in mods.observed.json; the private baseline records original runtime hashes.

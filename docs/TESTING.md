@@ -1,6 +1,6 @@
 # Testing checklist
 
-**Current next gate:** follow [M2-FRAMEWORK-CHECKPOINT.md](M2-FRAMEWORK-CHECKPOINT.md) for the installed 0.2.0-alpha.1 scripting/claims candidate before introducing dependent gameplay systems. Baseline client results are recorded separately there. Computer Use was stopped with physical Escape; the candidate needs a manual launch/test.
+**Current evidence:** the framework passed every user smoke test. Initial curation and stability/recipe changes have limited agent main-menu/world-load/save and recipe-registration evidence, with open issues. See [M2-STABILITY-CHECKPOINT.md](M2-STABILITY-CHECKPOINT.md); repaired-food crafting, map diagnosis and dedicated-server/multiplayer checks remain outstanding.
 
 Record exact artifact hashes, Java output, OS, Forge version, seed/world and test date for every runtime result. Never replace an unknown with a pass just because the game worked before this task.
 

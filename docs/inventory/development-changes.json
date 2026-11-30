@@ -1,8 +1,37 @@
 {
   "schemaVersion": 1,
-  "batch": "m2-framework-01",
+  "batch": "m2-stability-01",
   "reason": "A live instance writes logs, disposable worlds, caches, profile timestamps and personal settings during real runtime tests. These are not immutable authored pack files; the original recovery ZIP is still hash-verified. New mods are pinned separately in additions.json and mods.current.json. All other original files remain byte-checked unless explicitly listed below.",
-  "mutableRoots": ["logs/", "saves/", "journeymap/", "modernfix/", "emojiful/", "fancymenu_data/", "immersive_library/", "local/"],
-  "mutableFiles": ["minecraftinstance.json", "options.txt", "servers.dat", "servers.dat_old", "usercache.json", "usernamecache.json", "patchouli_data.json", "config/oculus.properties", "config/fabric/indigo-renderer.properties"],
-  "files": []
+  "mutableRoots": [
+    "logs/",
+    "saves/",
+    "journeymap/",
+    "modernfix/",
+    "emojiful/",
+    "fancymenu_data/",
+    "immersive_library/",
+    "local/"
+  ],
+  "mutableFiles": [
+    "minecraftinstance.json",
+    "options.txt",
+    "servers.dat",
+    "servers.dat_old",
+    "usercache.json",
+    "usernamecache.json",
+    "patchouli_data.json",
+    "config/oculus.properties",
+    "config/fabric/indigo-renderer.properties",
+    "config/InventoryHUD/curios.json",
+    "config/jei/ingredient-list-mod-sort-order.ini",
+    "config/sidebar_buttons.json",
+    "config/sodiumextras-client.toml"
+  ],
+  "files": [],
+  "mutableFileReasons": {
+    "config/InventoryHUD/curios.json": "Personal HUD/Curios slot layout changed during the user inventory test.",
+    "config/jei/ingredient-list-mod-sort-order.ini": "JEI generates the client mod ordering as installed content changes.",
+    "config/sidebar_buttons.json": "Inventory sidebar button registration changed when FTB Chunks was installed; generated UI state.",
+    "config/sodiumextras-client.toml": "Personal window/fullscreen preference; reviewed baseline diff changed only fullscreen=FULLSCREEN to WINDOWED during the automated client launch."
+  }
 }

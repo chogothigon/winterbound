@@ -1,0 +1,6881 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "source": "Official Modrinth v2 version_files/projects responses; queried using hashes read from the public GitHub original inventory",
+  "publicHashOrigin": "https://github.com/chogothigon/winterbound/blob/af759bd/mods.observed.json",
+  "publicInventoryBlob": "ab55610f7fc4f782501da78e42e984c38ebc37f1",
+  "versions": {
+    "27a2ddc3207ed9d1ff00337f8b5aa36a5063f758": {
+      "id": "ZPkbHxUq",
+      "project_id": "ufaxN0Ay",
+      "version_number": "2.12.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "9268d1a0b1e7b5494a66dc295ecb96373c860dcd": {
+      "id": "yY9FrJxt",
+      "project_id": "8IUwkNot",
+      "version_number": "1.0.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "e17ebc9be0b3f0646f2de10563b72827442cc866": {
+      "id": "MJrfb4gi",
+      "project_id": "q0rRg4lH",
+      "version_number": "2.3.15",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "3f324242f3daf4785a8b9338f228679418f4870a": {
+      "id": "ojHpWOrz",
+      "project_id": "tpehi7ww",
+      "version_number": "3.0.3.f+mod",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "b7751ee5cc55e6a56bc4b7c1b79bb6e63727e8aa": {
+      "id": "xtqWb6du",
+      "project_id": "1oUDhxuy",
+      "version_number": "1.1.0-1.20-1.20.4",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "363be67725a770e0dfce806fb5dc0af21e6535fb": {
+      "id": "ZqmJ0yAc",
+      "project_id": "OQAgZMH1",
+      "version_number": "5.0.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "1oUDhxuy",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "0a8373d58ee3e5a580d8710a688cd58b28f9f81b": {
+      "id": "FdVH8Irc",
+      "project_id": "hl5OLM95",
+      "version_number": "3.4.5",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge",
+        "quilt"
+      ],
+      "dependencies": []
+    },
+    "f0adda10a3d6549e6dfdffd41e72270c61c8a302": {
+      "id": "xnDlNpNS",
+      "project_id": "Kp2uclYl",
+      "version_number": "3.4.26",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "8f3a8271e43b53171c3a4d4827415bebd06775d9": {
+      "id": "wL67k7Aj",
+      "project_id": "iP3wH1ha",
+      "version_number": "1.0.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "e4afd6f512cc06311320357ed974cee586e031c3": {
+      "id": "UZBKtFyR",
+      "project_id": "tagwiZkJ",
+      "version_number": "0.49.10+1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "f0bc583479532b7a83cded5ac86f0b3622c69558": {
+      "id": "Uf9jCC3m",
+      "project_id": "OVb8ZE5p",
+      "version_number": "1.0.2",
+      "game_versions": [
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21-pre1",
+        "1.21-pre2",
+        "1.21-pre3",
+        "1.21-pre4",
+        "1.21-rc1",
+        "1.21.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge",
+        "quilt"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "P1Kv5EAO",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "c05189646bbde5c0d4486b93de0d707115f8445c": {
+      "id": "mvGf4LNK",
+      "project_id": "dtWC90iB",
+      "version_number": "3.4.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "5d478b913e992ba44a3849d4501d774e99e74537": {
+      "id": "nRPlXeBs",
+      "project_id": "ZZwVawuB",
+      "version_number": "2.1.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "51f9057309fcb16f9c814b7cfd752a7678a9b3ae": {
+      "id": "f1eQv9uJ",
+      "project_id": "aQBO03zj",
+      "version_number": "1.1.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "889cd16a93764d1d6af2e2dda5bbc286a2683e7a": {
+      "id": "2nUEz0zq",
+      "project_id": "Z2mXHnxP",
+      "version_number": "1.20-Forge-2.0.6",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "6f5be5f5491f63d84f15461fb5d877ba4d3870cd": {
+      "id": "IpxUHCn0",
+      "project_id": "oOi0CKes",
+      "version_number": "v8.1.5-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "5WeWGLoJ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "3a715b0c8e9244a0d6aace3e3d2f863a62ddc3bc": {
+      "id": "NFYwjzXZ",
+      "project_id": "72GXx2MO",
+      "version_number": "4.2.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "bb2fa8f3e493af16af9160d049f96c614a1faf2f": {
+      "id": "UTbfe5d1",
+      "project_id": "sk9rgfiA",
+      "version_number": "0.3.31+mc1.20.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "S1tndFDa",
+          "file_name": null,
+          "dependency_type": "incompatible"
+        },
+        {
+          "version_id": null,
+          "project_id": "4ZqxOvjD",
+          "file_name": null,
+          "dependency_type": "incompatible"
+        }
+      ]
+    },
+    "1ec77a7df8adbf3290a296bf25b8f99f37a60020": {
+      "id": "mWTXC1ZX",
+      "project_id": "EltpO5cN",
+      "version_number": "0.7.35.94",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "6efdaf5d213f779e51aa84631a5f06a306351e75": {
+      "id": "lR7Va12z",
+      "project_id": "HaaH232J",
+      "version_number": "2.3.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "b3e2385a5df9a24b12089b76f97a9e9337956255": {
+      "id": "7nBJQPCM",
+      "project_id": "tu54PMAb",
+      "version_number": "1.1.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "8f6c4b89a858dda36d40c6d4bf5b01599ef3b1c6": {
+      "id": "1RNwTBIl",
+      "project_id": "AdAOCmSK",
+      "version_number": "2.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "af584b690f5646c6032002b58abc4591beed3833": {
+      "id": "PJOYAmAs",
+      "project_id": "Ua7DFN59",
+      "version_number": "1.20-Forge-4.0.6",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "41b0751ec3f1410f1bee668f4e68e4c5c43f8fac": {
+      "id": "NEtfVCxm",
+      "project_id": "P0Mu4wcQ",
+      "version_number": "9.5.16",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "vvuO3ImH",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "092443c945de7a43db7e0f6ccaf64418c7fd205e": {
+      "id": "D6K9NNUr",
+      "project_id": "Bg6Ed4OL",
+      "version_number": "1.1.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "G1hIVOrD",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "a457e92f1b70d86708542ca5fc07fcef544325ab": {
+      "id": "X3q7rwte",
+      "project_id": "BL7ADJ7w",
+      "version_number": "2.1.2",
+      "game_versions": [
+        "1.20.1",
+        "1.20.2",
+        "1.20.3"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "e0ddee72643c92f2b4754fa4d24c16d79eba343a": {
+      "id": "LbtmTtvK",
+      "project_id": "F8BQNPWX",
+      "version_number": "5.0pre2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "215d11414c4f9c425efd46b01c4dd1ff8698c217": {
+      "id": "b8sPhh9m",
+      "project_id": "g8NOG5OR",
+      "version_number": "1.20.1-1.4.2-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "e0942d396a70c09038e6c2e5e1da6505178249b8": {
+      "id": "lJlW5r8R",
+      "project_id": "CVT4pFB2",
+      "version_number": "1.0.3-1.20.1-1.20.4-forge",
+      "game_versions": [
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "11e2b53ec5c85ee01fe689ea9ebd695ee0ceb299": {
+      "id": "GtiP8x44",
+      "project_id": "bq6nqeOx",
+      "version_number": "1.0.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "3e0a9b80e457905f16c68e2df4e1e344575d6570": {
+      "id": "t0rBAVec",
+      "project_id": "9zKI9xOD",
+      "version_number": "1.0.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "81919356f84eab14258db98924b66c3c38e372b1": {
+      "id": "XdXDExVF",
+      "project_id": "EsAfCjCV",
+      "version_number": "2.5.1+mc1.20.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "5e89a2a824f3aa5876ef21c3f9dce857acbc534e": {
+      "id": "999LC4rV",
+      "project_id": "lFr5Bbfo",
+      "version_number": "1.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "6eb69343eb21d38f95d1b1d00e6bc777bdb336fa": {
+      "id": "Y42wjyly",
+      "project_id": "lOOpEntO",
+      "version_number": "21.0.4",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "2f1e69f8c2df17459aff94762dbf197301e67d95": {
+      "id": "eQpvjcxk",
+      "project_id": "Yd4wb5wZ",
+      "version_number": "1.20.1-2.3.5",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "7b467d8d5c093d0ee5214a12ac2a198681f0f0e6": {
+      "id": "7hivte1d",
+      "project_id": "Cnejf5xM",
+      "version_number": "4.6.0+1.20.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "IYY9Siz8",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "4c5340e497243d40727e6ca0d150e5bee36e65a0": {
+      "id": "wWQ13qWs",
+      "project_id": "8tSjJyMS",
+      "version_number": "13.0.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "015971d9ebfda64bc11ebc9e251704469fb467c0": {
+      "id": "3V51q1QN",
+      "project_id": "OoOVj3J3",
+      "version_number": "v8.0.1-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "fce110da725de7754d524d0fb61aed1bd7dac448": {
+      "id": "azr5Pcp6",
+      "project_id": "dCCkNFwE",
+      "version_number": "1.20-1.1.28",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "twkfQtEc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "fFEIiSDQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "9ab9dd5ffed81cbb547facf2849920af99bf96c3": {
+      "id": "LAQ22yJj",
+      "project_id": "fFEIiSDQ",
+      "version_number": "1.20-3.1.41",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "twkfQtEc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "d8447a6f13406c0be84ac3037210a97b44158539": {
+      "id": "Ia6GOvCO",
+      "project_id": "YOs4tZea",
+      "version_number": "1.20.1-1.0.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "d751153e722a4e014691c83f39f5b07c6ec5333c": {
+      "id": "7JVXOe3K",
+      "project_id": "aC3cM3Vq",
+      "version_number": "1.20.1-2.25.1-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "e91d2e2f251375d647d592b670ea6f310c2554eb": {
+      "id": "8Qyw08ld",
+      "project_id": "nU0bVIaL",
+      "version_number": "1.20.1-84.1-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "bdc96a4c3dc9a7ec7c2dee235ecdc32e56016433": {
+      "id": "PE6U39hM",
+      "project_id": "nGUXvjTa",
+      "version_number": "2.0.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "1oUDhxuy",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "2ad4ffa0fb087e4467c6f7496d456fc1ac949ebf": {
+      "id": "AomMq7HP",
+      "project_id": "P1Kv5EAO",
+      "version_number": "1.6.0+1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "122ce6162aa86d15234a20543537fb3e140096b4": {
+      "id": "oWVWW4Xg",
+      "project_id": "6xwxDTgf",
+      "version_number": "1.2.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "i6fiqm5y",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "2b19c5c38f88285aed2aad6a61eb622003540ee5": {
+      "id": "GpUlMGON",
+      "project_id": "NNAgCjsB",
+      "version_number": "1.9.4",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "1fef1d8ab0dc2dec116bc6d6cb6f789fd33b23b0": {
+      "id": "MywA2BxT",
+      "project_id": "Wq5SjeWM",
+      "version_number": "3.8.1-1.20.1-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "J81TRJWm",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "CVT4pFB2",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "4069534174e618393f0c14d9dc61ac27a04bb992": {
+      "id": "scXW7F8Q",
+      "project_id": "nmDcB62a",
+      "version_number": "5.25.2+mc1.20.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "e9ef48672f01b076ea3b8c7c5e6a139c2491a67c": {
+      "id": "q8jNIVj8",
+      "project_id": "CnOG2wlS",
+      "version_number": "8.0.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "tCkE8p2N",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "8bbcdfb61e9f0f738af0efff12c93b8f9daf2fb0": {
+      "id": "HrSzoCLd",
+      "project_id": "iAiqcykM",
+      "version_number": "2.1.1-1.20.1-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "J81TRJWm",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "b0ae79739380da17e8854c889b0674579c6f97df": {
+      "id": "UUo9fi9t",
+      "project_id": "nyIn6Lmk",
+      "version_number": "1.20.1-3.2.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "T7XZLHGD",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "YttyNOFA",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "znHQQtuU",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "Vv0RM7WN",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "O53VhQoZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "70AHjgqV",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "emQ94xri",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "gBGdVBJy",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "JtSnhtNJ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "2uEhdGKt",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "R2OftAxM",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "O1qboAbB",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "foa4fGIH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "DGiq4ZSW",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "zYuGPZIx",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "hIu9KJTT",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "g6sbyCTu",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "qMxbM4BQ",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    "6c7684a0e9356f6d60d7b12a14caf6c644ee11ef": {
+      "id": "ruHSy16N",
+      "project_id": "u6dRKJwZ",
+      "version_number": "15.20.0.127",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "b932ad9e10a0e513b4093a8ccd982619a7cd195a": {
+      "id": "GPuvJJqk",
+      "project_id": "V5AokBLJ",
+      "version_number": "2.2.1+1.20.1-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "228fa17d1bbacbc3e49c20e6d9b91050011f6ee2": {
+      "id": "VWROLSl8",
+      "project_id": "VKXzIykF",
+      "version_number": "v1.3.5",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "b35d1bc56693633a6f619347a9e1fe66277058d6": {
+      "id": "53MxOoFH",
+      "project_id": "pcqEicMM",
+      "version_number": "6.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "9ab505edb33e3fe60274659921a2969c066e60b4": {
+      "id": "4Nd6KAR1",
+      "project_id": "aT8BzaOj",
+      "version_number": "1.8.9",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "OsZiaDHq",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "058d29fcadbd5fa1fb6d92e50788329398f9467d": {
+      "id": "unxodajn",
+      "project_id": "pe7FN3d6",
+      "version_number": "1.0.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "f1ad21bce5a4b96a1152d6cf83cfb27684fc4b6a": {
+      "id": "DhH5mm9z",
+      "project_id": "twkfQtEc",
+      "version_number": "1.20-2.16.16-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "4c327f26a44ab8d80d73961ff12700d120c4610c": {
+      "id": "JS0ehUbr",
+      "project_id": "RV1qfVQ8",
+      "version_number": "1.20.1-1.3.3-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "88467fe87b95e6cf7a432822033cf74dd8586254": {
+      "id": "KgO1gfM2",
+      "project_id": "Ht4BfYp6",
+      "version_number": "1.20-Forge-4.0.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "4b2dd0f581e40f8bd6f6e63b2d84c06dfde2c4eb": {
+      "id": "YjbOtYwN",
+      "project_id": "P3iIrPH3",
+      "version_number": "1.20.1-14.4.4",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "89f91317512334c8312d1282dc13de02eb0f5745": {
+      "id": "q8VCctnr",
+      "project_id": "LYhFZWpP",
+      "version_number": "2.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "25ee2a0846059d8f21d28b94b7e0229b60cb5499": {
+      "id": "pi3f4er3",
+      "project_id": "BAscRYKm",
+      "version_number": "3.0.7",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "G1hIVOrD",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "b1ZV3DIJ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "b685744524d2f7b9c5590be27f81dc6b8b1c5506": {
+      "id": "uI7RqhIm",
+      "project_id": "iJNje1E8",
+      "version_number": "10.6.5",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "ufdDoWPd",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "31bf95aa119e284e211b3242e92e01dfc72875e0": {
+      "id": "CUgYzMnF",
+      "project_id": "derP0ten",
+      "version_number": "v8.0.8-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "0850768274cea00ec8b67233eb2ada0e309492b9": {
+      "id": "MGB59w5R",
+      "project_id": "1W98a849",
+      "version_number": "7.6.13+1.20.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "quilt"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "qvIfYCYJ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "P7dR8mSH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "32af985453bde77bfa56d59cdfb11cab5662c8e1": {
+      "id": "9jLLNENb",
+      "project_id": "DGiq4ZSW",
+      "version_number": "1.0.2-1.20",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "132bb3770464d4af3696e09d23d9a6d3a9ee78ee": {
+      "id": "w7jynjlA",
+      "project_id": "BBY8EPJt",
+      "version_number": "1.20.1-1.4.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "d03307640b41f85a3414533f673023f6d77642da": {
+      "id": "99KZbQ6b",
+      "project_id": "EjqfdsbN",
+      "version_number": "1.0.3.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "5a9b99242bdb9437396f5a3c78decc567adab6a5": {
+      "id": "9vHj342y",
+      "project_id": "HSfsxuTo",
+      "version_number": "1.6.4",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge",
+        "quilt"
+      ],
+      "dependencies": []
+    },
+    "0410ab9636c69324e3671012af64c7743f6d6079": {
+      "id": "kHywXsX0",
+      "project_id": "Wb5oqrBJ",
+      "version_number": "0.14.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    "6e7b01db61f9646977bd06e9d85492a667d4a8bd": {
+      "id": "xqigG9AR",
+      "project_id": "9NM0dXub",
+      "version_number": "1.6.9",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "1OE8wbN0",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "5faXoLqX",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "709fba5e3fc727944b66e2d1a556cff6fc5d591e": {
+      "id": "cUQnkGgj",
+      "project_id": "NCKpPR0Z",
+      "version_number": "2.2.2-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "11182092e5c96770f09f8c2b4fd70fdf9c00bee1": {
+      "id": "8LEyQ0Wm",
+      "project_id": "Yt6gmdxW",
+      "version_number": "1.20.1-11.8.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "95nSN4Rd",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "06866f4005d3f6ba63ac01f715b352842d809bbd": {
+      "id": "oD1qDb1C",
+      "project_id": "jJfV67b1",
+      "version_number": "2.6.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "c29bc770ce94cc2dcfd49be7df6338b44df0abe6": {
+      "id": "ZyfDn5n8",
+      "project_id": "AsUUCoXX",
+      "version_number": "1.3.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "R2OftAxM",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "285b7c7616971338ccbe0022c9ea0f8ad3036aaf": {
+      "id": "mIyVGf3d",
+      "project_id": "QAGBst4M",
+      "version_number": "v8.1.33-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "4c3367cc6923e778ea1119a1240d1d160055f3e6": {
+      "id": "yvcQe2gF",
+      "project_id": "4I1XuqiY",
+      "version_number": "3.0.7-forge-1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "BVzZfTc1",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "10f7f4c1114debc6e3ed90ac47e5f9e2acc3c5e9": {
+      "id": "asEe8sj3",
+      "project_id": "H3a6cFKr",
+      "version_number": "1.0.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "2b02beb2bd177aa695dc6fc030fc3bb230ca96b1": {
+      "id": "31e80GhE",
+      "project_id": "B8jaH3P1",
+      "version_number": "2.3.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "644dc33b1745ad100f513b4d169ace86fff3b2bf": {
+      "id": "rcQOLnyI",
+      "project_id": "cVNW5lr6",
+      "version_number": "1.1.9",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "5faXoLqX",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "231fb325368c0660954f47bfb03493f5246fa4d1": {
+      "id": "4FXHDE9F",
+      "project_id": "l6YH9Als",
+      "version_number": "1.10.53-forge",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "9aa8917d7c0a5311dc495da3c720434de49e0e24": {
+      "id": "cfiRPrQF",
+      "project_id": "MPCX6s5C",
+      "version_number": "1.11.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "0b0a3ff3b244fa191b3f9580547071dee46f7276": {
+      "id": "XkYduFuv",
+      "project_id": "G1s2WpNo",
+      "version_number": "1.9.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "f0c0154fdd8e92fa31ee3df3116b21f9ba351e0a": {
+      "id": "g2lLEyGg",
+      "project_id": "SMeShcIT",
+      "version_number": "1.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lFr5Bbfo",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "1997e5fe2db3a0575ca79bfe4720019f01fd2b8c": {
+      "id": "LecuGude",
+      "project_id": "nvQzSEkH",
+      "version_number": "11.13.2+forge",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    "657f94b596c83ce4cfb13be40cba0a646916351a": {
+      "id": "wlp0OwLa",
+      "project_id": "FaAx7QQX",
+      "version_number": "1.1.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "f023be6be02d874865491bd97dfcceb2344a0fb4": {
+      "id": "GxC77XgR",
+      "project_id": "C341qvJ5",
+      "version_number": "3.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "7a94bff9e9c2408c6c36e64d5c911e5759cddc10": {
+      "id": "XSLsYKYH",
+      "project_id": "GURcjz8O",
+      "version_number": "3.1.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "95a72a87d1d8a2681ff6d1806bbd967386d81f0e": {
+      "id": "MWPBVzC6",
+      "project_id": "yWZYDU0J",
+      "version_number": "2.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "533c3b8ebf9e5e79182819ea0a3a4717820af2c9": {
+      "id": "7RXvBR6t",
+      "project_id": "dH40biZd",
+      "version_number": "2.0.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "1f0547f3ba508156cd4630bf793df464230e04f3": {
+      "id": "MyhpSYT4",
+      "project_id": "z13R7Et1",
+      "version_number": "2.0.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "0498bb654d9d670896d7b65f28157696586a4aef": {
+      "id": "KPksPlal",
+      "project_id": "CJ0YrpAC",
+      "version_number": "6.0.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "85668fe9a01aab770ca502e72b5d5bbcf9e6e25b": {
+      "id": "4op6LZEK",
+      "project_id": "EOig9U0j",
+      "version_number": "v8.0.0-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": "V4g0yKzo",
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "74b917dd99cd97b2f0480628a1b56958f5e0f5ad": {
+      "id": "9fUQXa48",
+      "project_id": "e0M1UDsY",
+      "version_number": "1.20.1-8.13-fabric+forge+neo",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge",
+        "quilt"
+      ],
+      "dependencies": []
+    },
+    "8d0abb3e6c95ac0cfc84c769eb3142b5c98145f8": {
+      "id": "5ouBXjgf",
+      "project_id": "WJLLirmC",
+      "version_number": "4.0.01",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f": {
+      "id": "6SkuAGoz",
+      "project_id": "tCkE8p2N",
+      "version_number": "8.6.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "3371c5ab69a1169f74bee7ab6349bc0f5d6e69bb": {
+      "id": "3Gpm5qDT",
+      "project_id": "r4Knci2k",
+      "version_number": "1.20.1-forge-0.6.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "f5f5f792473bb7b85ec221f75c5afb3740afb13a": {
+      "id": "n947JjJH",
+      "project_id": "2gvRmQXx",
+      "version_number": "0.12.4",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "qa2H4BS9",
+          "file_name": null,
+          "dependency_type": "incompatible"
+        }
+      ]
+    },
+    "50acbd7b55c4c38f6e150ab593c229faef98343a": {
+      "id": "asLHt3zy",
+      "project_id": "9P4EZygx",
+      "version_number": "1.20.1-1.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "BBY8EPJt",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "4b08e5f8f2580842eacd5388458a0b52411a9fb2": {
+      "id": "QQhzscay",
+      "project_id": "ziOp6EO8",
+      "version_number": "1.20.1-4.0.3.4-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "31ae930cdbb34e8e05e1954cfb2fee3a3813e850": {
+      "id": "Og40jCNX",
+      "project_id": "fPetb5Kh",
+      "version_number": "1.20.1-1.11.2-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "2f65edcf4faed33979d5dec81597b472abf17325": {
+      "id": "5rewtxLD",
+      "project_id": "DghO0R02",
+      "version_number": "1.1.14-forge-mc1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "B0g2vT6l",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "rOUBggPv",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "p19vrgc2",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "b2b36a49f1b8daf8d8fc0521f532fb706649c09c": {
+      "id": "YbO8SNFq",
+      "project_id": "9wv7LuMc",
+      "version_number": "0.3.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "RH2KUdKJ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "3c3266729f531939a9aba47e28fe910875a78755": {
+      "id": "6eK8RyWM",
+      "project_id": "IKARgflD",
+      "version_number": "v8.1.5-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "5WeWGLoJ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "b0a03635fe02ecafdbf60782a5c6459149bf7f2a": {
+      "id": "UOnYtYlg",
+      "project_id": "TWsbC6jW",
+      "version_number": "v.4.2.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "b6c676fbe4e586de6c266190943c069a0a49104d": {
+      "id": "5b052xpX",
+      "project_id": "fM515JnW",
+      "version_number": "6.3.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "OsZiaDHq",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "877808377db94106517625b7831f537f07e53b5d": {
+      "id": "28ghzOb2",
+      "project_id": "i6fiqm5y",
+      "version_number": "1.4.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "d62b6b77efc3c6a25eb72b2f7bcf53b6d09d47ba": {
+      "id": "EutpppUn",
+      "project_id": "95nSN4Rd",
+      "version_number": "1.20.1-5.6.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "d3eb588c64691c9da83460e3b2e783401d337a34": {
+      "id": "Uwaq5LPL",
+      "project_id": "3azQ6p0W",
+      "version_number": "6.1.7+1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "47455c48ff84c0ba42936a95a1bb3709689e24cf": {
+      "id": "yaSdsps0",
+      "project_id": "okE6QVAY",
+      "version_number": "1.0.5",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "231822b118fff9627ddf8c5b9f58c8d28160cd86": {
+      "id": "lQoB59mg",
+      "project_id": "NYGhKUS6",
+      "version_number": "1.0.7",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "c7d464c451fdc2979bc29a67d7eec2a30858af12": {
+      "id": "9LgyB6Yb",
+      "project_id": "kU1G12Nn",
+      "version_number": "forge-1.20.1-1.3.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "gu7yAYhd",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "e5c31395e10d9e858ca1fde42d35113945bfb658": {
+      "id": "McPzWsg1",
+      "project_id": "RtE3n4Jo",
+      "version_number": "9.1.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "tCkE8p2N",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480": {
+      "id": "IPQlZkz1",
+      "project_id": "vvuO3ImH",
+      "version_number": "5.14.1+1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "378cc9730d1f11cd4c50add96263baccacdb4942": {
+      "id": "LojgSWbd",
+      "project_id": "ZX66K16c",
+      "version_number": "v8.0.0-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": "V4g0yKzo",
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "12f95fa85c62123140d1962702a97a3bb746bbf5": {
+      "id": "e2oirgc2",
+      "project_id": "fnAffV0n",
+      "version_number": "1.3.3-forge+1.20.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "ba64531b1397aeeee4db6a601e0672e334516016": {
+      "id": "M2jCbl80",
+      "project_id": "b9aFBeGb",
+      "version_number": "1.0.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "6204db3e7e519debb8858a0df9f9601e1f2abd96": {
+      "id": "OuUpw0GN",
+      "project_id": "ns0BvMIG",
+      "version_number": "3.0.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "7f5f0b62a638b6053c95919cbe8c2bea2e0c93d0": {
+      "id": "6rPDKAT8",
+      "project_id": "rLLJ1OZM",
+      "version_number": "1.20.1-1.3.7",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "395a9f21a36dc8466d67c2af67a904e7013460d1": {
+      "id": "aVW7Z5da",
+      "project_id": "8BmcQJ2H",
+      "version_number": "4.8.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "dd125b79755ebd99aac3354b4670a5dd3c8086bd": {
+      "id": "InkaO81N",
+      "project_id": "rH20L2Lp",
+      "version_number": "1.1.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "756a6ed1a8ef46ae664d8a1fdaf50c9a7b4030fa": {
+      "id": "StRGhMIZ",
+      "project_id": "BVzZfTc1",
+      "version_number": "7.0.6-forge-1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "417fb6ce8f52abf40bd9d0390371790f9576f8ba": {
+      "id": "DG5Fn9Sz",
+      "project_id": "uXXizFIs",
+      "version_number": "6.0.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "4b2e632353a95c16a080c2e64c426480a139fbd6": {
+      "id": "h4m8J7w8",
+      "project_id": "ZYgyPyfq",
+      "version_number": "1.20-Forge-4.0.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "7942d3bf21a5060fb070f0809bf43a165b163fb5": {
+      "id": "JzHHediO",
+      "project_id": "UVtY3ZAC",
+      "version_number": "17.1.20",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "uy4Cnpcm",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "ec8c59d2a69eca3249a8da673f572b40b6d59895": {
+      "id": "xavY0MZc",
+      "project_id": "T8TGycIQ",
+      "version_number": "2.16.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "3730238c56edca4bb5b2238e1314aec572ced385": {
+      "id": "rwiShgsc",
+      "project_id": "kidLKymU",
+      "version_number": "1.20-Forge-4.0.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "e9beed6998e6805acbbdd0fd10f4e873dde6a269": {
+      "id": "lZ65XLzB",
+      "project_id": "sc9lpPiU",
+      "version_number": "1.1.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "b65cba59e87dc6c6d1aa9c47f09b9996b4e5075d": {
+      "id": "xo6HmgWj",
+      "project_id": "8shC1gFX",
+      "version_number": "7.0.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "37ef64d3ae7fda292c882ee949a0280bf6c7f033": {
+      "id": "t5i53ltA",
+      "project_id": "WEg59z5b",
+      "version_number": "18.0.4+forge-1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "MBAkmtvl",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "3c66e6ff87dd6f40290be86fe6f63a74362fa8b8": {
+      "id": "S4I8lMMJ",
+      "project_id": "FCFcFw09",
+      "version_number": "0.8.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "a1e5c7b7c7eadda4c8e954acbcbaf75a7b500d53": {
+      "id": "lC8HHXOF",
+      "project_id": "U6GY0xp0",
+      "version_number": "2.0.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "jJfV67b1",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "036137a54b8f503794cf38296ff4c7fbf2e9d5cc": {
+      "id": "Bvjyyy1T",
+      "project_id": "z3TzcquW",
+      "version_number": "1.20-1.2.7",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "twkfQtEc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "b890536f44a5c0a49f2b1f4af91c17d948b4ef4d": {
+      "id": "j5eND1ZA",
+      "project_id": "2JAUNCL4",
+      "version_number": "1.20.1-2.1.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "690f2134241544b3f6c38ff895d8e5a2aa77aa4d": {
+      "id": "WMCZ4t5U",
+      "project_id": "BFbX9xcm",
+      "version_number": "1.7.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": "RBA7lJaW",
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "46b6854fb3587180a7482a8ef064b6174255b851": {
+      "id": "8HSo5tq0",
+      "project_id": "cl5ec0Qm",
+      "version_number": "1.20.1-1.6",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "b5cfd0afd134d118124fb12f5e605574938ddffd": {
+      "id": "LvveFy3w",
+      "project_id": "8pcjMDgj",
+      "version_number": "v8.0.2-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "7603f44bc4750774fbbdc07a3153c391650fcf3d": {
+      "id": "VNFB2Vgv",
+      "project_id": "vqqx0QiE",
+      "version_number": "forge-1.20.1-1.0.7",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "sk9rgfiA",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "Es5v4eyq",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "c53d9eb5ce9e8ef0f2ea9b11e478d84ce958c3e5": {
+      "id": "tNwsir0K",
+      "project_id": "uy4Cnpcm",
+      "version_number": "20.2.13",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "0fc0abf8969c10ebf127cb18a81a7420f489f138": {
+      "id": "VPpaFQ0C",
+      "project_id": "Q3vyMuj2",
+      "version_number": "v1.4.12",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "304007dcb0fb15ed1a1bc3771736470dafc5be0f": {
+      "id": "DIugITgU",
+      "project_id": "g96Z4WVZ",
+      "version_number": "2.4.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "731069f0a9c1377da0681415b6523e71439ae014": {
+      "id": "yP3Gpe6J",
+      "project_id": "kNxa8z3e",
+      "version_number": "1.1.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "ceeeae222c51ae100e5126c4a5a7a05f4f3f4712": {
+      "id": "1Psj7GtQ",
+      "project_id": "9mtu0sUO",
+      "version_number": "v1.0.8-mc1.20.4-forge",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "6fc590a7c56a720fec57e290cbb0a106efbb3ffa": {
+      "id": "OhsHaCcW",
+      "project_id": "G1hIVOrD",
+      "version_number": "2.1.29",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "214da89b2153d496343bde8626283975e358edbd": {
+      "id": "SSIlzrPf",
+      "project_id": "C7I0BCni",
+      "version_number": "2.4.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "308a0e92401e29bdb9cae24532a3b07a1bf6e757": {
+      "id": "wNiFoROs",
+      "project_id": "Vl1uNAuy",
+      "version_number": "2.5.7",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "71fee574f920c6b05004f100ba07e9b8d5844169": {
+      "id": "mwlYB7rq",
+      "project_id": "t5FRdP87",
+      "version_number": "1.20-Forge-3.0.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "6a1d74312602f687c88e197acae4c4bfc8e00c75": {
+      "id": "uVzH5tHp",
+      "project_id": "ETKe9DNz",
+      "version_number": "1.20.1-3.8-fabric+forge+neo",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge",
+        "quilt"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "e0M1UDsY",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "67a9e1c2ff126ab54cea8e0709d178915243039e": {
+      "id": "kPiQ6v4q",
+      "project_id": "o1C1Dkj5",
+      "version_number": "1.20-Forge-4.0.4",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "9999714ca3dd2f2401f0396ca44f3b27c3784c4f": {
+      "id": "edGQD16r",
+      "project_id": "joEfVgkn",
+      "version_number": "2.1.2.7",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "a53abcabc6c3531667049be249b3fb165aad5468": {
+      "id": "7jEatFH8",
+      "project_id": "13qq15Cg",
+      "version_number": "1.20-1.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "2acee24454af859988a691f0506271a465f68f7b": {
+      "id": "DULOQFj7",
+      "project_id": "b1ZV3DIJ",
+      "version_number": "3.1.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "183602f2777e288d05d0d4233043df553bf63bd0": {
+      "id": "TSkm7kPO",
+      "project_id": "sf0cGh0X",
+      "version_number": "v1.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "dbdae9ab2781c4431fcd2e197ffe55fdd2e13c55": {
+      "id": "A2ei4B2D",
+      "project_id": "v1NZJevY",
+      "version_number": "1.0.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "GkIc6rRo",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "25d84c486a817ba54362ea1f4b82b6d3802cc074": {
+      "id": "NvvXful4",
+      "project_id": "46KJle7n",
+      "version_number": "3.16",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "FoVacERa",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "vvuO3ImH",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "58d95422a4941bf493ee8ce584a3665f7242f00e": {
+      "id": "k6aQISr6",
+      "project_id": "nKAkZnor",
+      "version_number": "2.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "782d16edca6fa22fb72fa825cec39117bbb7e78a": {
+      "id": "zAahRq2q",
+      "project_id": "Adega8YN",
+      "version_number": "1.20-2.0.9",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "twkfQtEc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "688f2b905c99a2d2c86f016eb09712d978f99102": {
+      "id": "kOWwG85P",
+      "project_id": "TaSmHw8V",
+      "version_number": "0.6.0+1.20.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "8e056749be2b26f520c9ca0a7130a7280bffc288": {
+      "id": "u7HrABzs",
+      "project_id": "ufdDoWPd",
+      "version_number": "11.9.2+forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    "563804910a7ebb1082c1eedca363b16e2c572459": {
+      "id": "qaWEHDC3",
+      "project_id": "kfqD1JRw",
+      "version_number": "v8.0.1-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "f674ab4f9bbd876c78e79f602bdca50853cce684": {
+      "id": "Fp06weHH",
+      "project_id": "zqFS0wQJ",
+      "version_number": "2.0.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "7529fbf938787ed13a251cbf40936f8c29ec4b6c": {
+      "id": "d0EFLitO",
+      "project_id": "Es5v4eyq",
+      "version_number": "forge-1.20.1-1.0.10",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "sk9rgfiA",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "821e5f406afa53a5c1d3346a20efb0ec7be97997": {
+      "id": "yHkcTSFb",
+      "project_id": "VRLhWB91",
+      "version_number": "1.1.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "57892d336534d4c43d2e338c9b64eeafeb2a35f2": {
+      "id": "ofC4BKPB",
+      "project_id": "uNBP8Xul",
+      "version_number": "9.0.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "bb1aaf585ac975f94d27162a1346c60a8d8f2765": {
+      "id": "Op6VN0JV",
+      "project_id": "AMCbgyVw",
+      "version_number": "12.1.8",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "uy4Cnpcm",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "5a1f06d9270aad0697486379a8b5abebb92800b6": {
+      "id": "70CvW9f1",
+      "project_id": "7zlUOZvb",
+      "version_number": "3.1.2",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "1b3b4b40041346b19bc9ab280b288a9f6b77b513": {
+      "id": "5B4awHaA",
+      "project_id": "n2fvCDlM",
+      "version_number": "1.1.5",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "70f46de146e959d6abb4346a0ac7dfb04475d239": {
+      "id": "1J6dresa",
+      "project_id": "6iTJugQR",
+      "version_number": "1.20-2.2.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "twkfQtEc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "9fe819dc110461f55909dabbed73e4fe3bdde158": {
+      "id": "D7JWWIQX",
+      "project_id": "qi1sj2da",
+      "version_number": "1.20.1+forge+4.2.3",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "c65d07748acc57ceb45d53b3964368b84f34d54f": {
+      "id": "t8TXrZvZ",
+      "project_id": "9s6osm5g",
+      "version_number": "11.1.136+forge",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "962fdb760409d6d71cbf079235f1ca94e3863a22": {
+      "id": "Zsh14XeQ",
+      "project_id": "ordsPcFz",
+      "version_number": "4.12.0",
+      "game_versions": [
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "103953f4bf3d5a4a344ec5317d510ac90a25badc": {
+      "id": "h3xEIiW8",
+      "project_id": "jSV9w0J5",
+      "version_number": "v8.0.7-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "9a7f4ffdfe0dfe0a8071ac6501e52b1b4e208758": {
+      "id": "OTbqpyC8",
+      "project_id": "Tl8ESrhX",
+      "version_number": "20.1.9",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "7d64569bb36b944e16fc8fe3102c1fb8249b372e": {
+      "id": "ddJBlJu5",
+      "project_id": "8jUIs1kd",
+      "version_number": "1.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "dbf93d2f1da19e16739e91e8ea0fc6f4bc2f228f": {
+      "id": "XoIASRVU",
+      "project_id": "2cMuAZAp",
+      "version_number": "1.22.9",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "jJfV67b1",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "02def44a2c416459ee5daecbe1caa6d78571e205": {
+      "id": "kC6SY4Zp",
+      "project_id": "r0v8vy1s",
+      "version_number": "forge-mc1.20-1.7.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "0b3c8556983895fea980247bb4d437ca535e7259": {
+      "id": "CXQc6EnZ",
+      "project_id": "z9Ve58Ih",
+      "version_number": "1.20-Forge-2.0.5",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "078831ad10ea6fa5750e3c6049915beca8401a88": {
+      "id": "SYfBGaA3",
+      "project_id": "AnpW69o3",
+      "version_number": "v2.2.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "1e7de73072e0adc9f09494cd79a79b1db030c293": {
+      "id": "mEhoYk0d",
+      "project_id": "Kbz7UydC",
+      "version_number": "1.20.1-1.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "rLLJ1OZM",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "b600741540e7a417ff851d5fe3add8014dc43f0f": {
+      "id": "ogfsiWTJ",
+      "project_id": "9leXt4A5",
+      "version_number": "forge-1.20.1-2.1.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "ef4b24935e3fe8c9b811c4942c6f03e32405f4ca": {
+      "id": "x1lxEKIp",
+      "project_id": "CYSUVOdj",
+      "version_number": "1.3.7",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": "hri3ka9m",
+          "project_id": "5faXoLqX",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": "JhxD2e6J",
+          "project_id": "atHH8NyV",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    "d551ff55814cfb01403b812459ee5a02b020d87b": {
+      "id": "BQ8rJPXV",
+      "project_id": "5faXoLqX",
+      "version_number": "1.1.25",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "3970c8937887295c3d6811770fa214adf8cf500a": {
+      "id": "JZ9WGqCs",
+      "project_id": "UiFDlI7w",
+      "version_number": "1.20-3.0.10",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "twkfQtEc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "9eab28baff36942e1c924489e34753df10f40208": {
+      "id": "HZ7KmyXp",
+      "project_id": "RH2KUdKJ",
+      "version_number": "0.5.0.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "7f381bcacd9c28d85a2a8835bdd1982aeef8ce72": {
+      "id": "pF0EuGz8",
+      "project_id": "Lgn5Vvuw",
+      "version_number": "1.0.7",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "ca9417c369e75d38dacdac59937223e5f6adcc18": {
+      "id": "8rPF1pFi",
+      "project_id": "R2OftAxM",
+      "version_number": "1.20.1-1.2.9",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "54c8ad5686b846310bca9e69982a455e668dede3": {
+      "id": "e9gaSRMd",
+      "project_id": "sMvUb4Rb",
+      "version_number": "2.0.3-1.20.1-forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "0e83d7d904589c856a03c6da1c7a90aa77035f38": {
+      "id": "f9ixYXaj",
+      "project_id": "dxqKAraL",
+      "version_number": "1.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "ed0b41f5e3f88cc60b2786df78875ac3d769bc71": {
+      "id": "uvTyCOuq",
+      "project_id": "TLfqKtxl",
+      "version_number": "1.0.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "d24bc6e1ba7f04e058db019ae5ca3d10edd9510a": {
+      "id": "HnyfcyJ9",
+      "project_id": "GmwLse2I",
+      "version_number": "1.2.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "8357bf673767888357f33d0d2e4ffbcf8fc61ef7": {
+      "id": "9LJn8C4M",
+      "project_id": "rT4FBoKu",
+      "version_number": "1.0.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "3e7c7fcdc037a6ae3d9146e718d87fc83f88f6d5": {
+      "id": "pdAXmKcS",
+      "project_id": "onSQdWhM",
+      "version_number": "forge-1.20-4.0.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "ordsPcFz",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "3c5c99f481e48fcf41223b48063af6851378e746": {
+      "id": "E1pOIPhV",
+      "project_id": "Q2OqKxDG",
+      "version_number": "0.4.2.10",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "72092ae77a8406c3c193de40a49d192bf7d388b3": {
+      "id": "N1BsLkDk",
+      "project_id": "NTi7d3Xc",
+      "version_number": "1.7.2-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "kkmrDlKT",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "6AQIaxuO",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "g8NOG5OR",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "ziOp6EO8",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "7cd0784bdbc282c6fbc5e19db829031e9b635273": {
+      "id": "RHX4KX61",
+      "project_id": "66VIiT1y",
+      "version_number": "v8.0.1-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "b13d912b9247a38d66d11598c121442585a1c1e9": {
+      "id": "8amzvn9x",
+      "project_id": "LNytGWDc",
+      "version_number": "mc1.20.1-6.0.8",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "11ad483d1fd1f7ebd84b4940b1dc0926b3e9daa8": {
+      "id": "eJihmpNQ",
+      "project_id": "DSVgwcji",
+      "version_number": "0.5.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "2019d821bed9071daabed43979433a5473ceee49": {
+      "id": "skYziQQL",
+      "project_id": "J81TRJWm",
+      "version_number": "1.8.0-1.20-1.20.1-forge",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "4e7bf109981593061b8100bc8bf23e1c9bbcbb76": {
+      "id": "Izqhg3Va",
+      "project_id": "2BwBOmBQ",
+      "version_number": "1.20-Forge-2.0.6",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "d37e1148b512c67cee704635b4f07d1f9ea8c31c": {
+      "id": "VWJoqHin",
+      "project_id": "rOUBggPv",
+      "version_number": "1.1.18-forge-mc1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "b18f76ba9bcf4a19b7a14506d72ed6806feabf9e": {
+      "id": "d4cHjOUl",
+      "project_id": "n1EbSfq3",
+      "version_number": "0.13.2",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "e97abe73c78be318584623a5e5b6e311e545da31": {
+      "id": "JxWWE54a",
+      "project_id": "JrvR9OHr",
+      "version_number": "1.20.1-7.2-fabric+forge+neo",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge",
+        "neoforge",
+        "quilt"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "e0M1UDsY",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "d4695d013e9da7089e2906db3f56bc5398e478e2": {
+      "id": "a4stvpj6",
+      "project_id": "5ZwdcRci",
+      "version_number": "1.5.3+1.20.4-forge",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "78d4bd0bc5f700aacc128d2e243096c7ebd03a06": {
+      "id": "3atlvd9r",
+      "project_id": "E8mxlh6j",
+      "version_number": "5.0.1",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "fabric",
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9leXt4A5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "d8e74ed19903752a97ed0e1d2b1a8bf378bc252f": {
+      "id": "SN4iZ7wf",
+      "project_id": "3dT9sgt4",
+      "version_number": "1.20-Forge-3.0.4",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "02546cd1984998740b8e44fab17be1889feac5f1": {
+      "id": "G7ma4wV5",
+      "project_id": "vdjF5PL5",
+      "version_number": "1.20.1-1.4.9",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "d49e8c29748677d0a530432f1c1bda4e9865da00": {
+      "id": "IbFWHI5h",
+      "project_id": "OsZiaDHq",
+      "version_number": "2.12.32",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "e2cbc574807a994bb9610184eb4bbfe29a6c0774": {
+      "id": "kVO57zxB",
+      "project_id": "HjmxVlSr",
+      "version_number": "1.20-Forge-4.0.4",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "849577ebba438bafa8eb8f5769292cf943563d93": {
+      "id": "K1Z0ytq5",
+      "project_id": "r4PuRGfV",
+      "version_number": "1.4.6-1.20",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "cada35009f4f268d1685be9ce888b610b1ae607d": {
+      "id": "ISQPtPH5",
+      "project_id": "FQgc8dib",
+      "version_number": "v8.0.4-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "5WeWGLoJ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "e7b9fe89566bb1ee013e33745f22f309f679536e": {
+      "id": "gBDsc134",
+      "project_id": "SaCpeal4",
+      "version_number": "6.4.0+1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "564a1320a4d26de1ad476687ce1920ccd12c142c": {
+      "id": "Y9zJqtr4",
+      "project_id": "4w7YR25f",
+      "version_number": "1.1",
+      "game_versions": [
+        "1.18.2",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.21",
+        "1.21.1"
+      ],
+      "loaders": [
+        "datapack"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "FCFcFw09",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "hqQqvaa4",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "de2c6dab29057e83f61585f091d342dfe918d2e0": {
+      "id": "9AGa9067",
+      "project_id": "NGEcCZ3C",
+      "version_number": "forge-1.20.1-2.2.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "295637cddcc338a7741cd7891929b1ff99706da2": {
+      "id": "ay8iQUyh",
+      "project_id": "QQXAdCzh",
+      "version_number": "1.12.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "d356430ff9fe588998f4b85eb3a6b5b0e57e2b85": {
+      "id": "QQQGRmiY",
+      "project_id": "p19vrgc2",
+      "version_number": "1.2.11a-forge-mc1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "31b386b2dbaa4933e0a10ccdfb25f56da16931a6": {
+      "id": "lRK2ZA9U",
+      "project_id": "XNlO7sBv",
+      "version_number": "1.20-Forge-3.0.3",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "c2cb928bef1c1aa89e90e72b8544b885aceb5d01": {
+      "id": "vsqxpUo3",
+      "project_id": "zCh7omyG",
+      "version_number": "1.2.1-1.20.1",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "cl223EMc",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "mSQF1NpT",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "UVtY3ZAC",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "vvuO3ImH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "LN9BxssP",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "f80f9eed728966adcfbcc848633e789645057281": {
+      "id": "ZKor79dR",
+      "project_id": "LN9BxssP",
+      "version_number": "1.1.8-forge-mc1.20",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": []
+    },
+    "641fe3d45531371214d3e8601cb22188aa9bc203": {
+      "id": "28xfmkAk",
+      "project_id": "4H6sumDB",
+      "version_number": "1.7.8-r5.6.1-forge",
+      "game_versions": [
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "f1b9a009529134c736c59d6d192d53a4a25e5e5f": {
+      "id": "N7wZwOFy",
+      "project_id": "pJmCFF0p",
+      "version_number": "3.0.6",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "G1hIVOrD",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "aa27ac3af67afd192f789adc4d78e752a68d6272": {
+      "id": "bvxrcKcl",
+      "project_id": "A2xcMSUn",
+      "version_number": "v8.0.1-1.20.1-Forge",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "QAGBst4M",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "76dde38745ad436f2784f71939dc0941d7d51c6e": {
+      "id": "H1a9Tx4h",
+      "project_id": "w4an97C2",
+      "version_number": "1.1.5",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "984f774e71790deaec674c7587bd24e0711871b2": {
+      "id": "iQ1SwGc3",
+      "project_id": "GchcoXML",
+      "version_number": "1.20.1-1.8.0",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "sk9rgfiA",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    "a52918a500ff421180a1cbd1a0cabee712134ec4": {
+      "id": "1MKTLiiG",
+      "project_id": "lhGA9TYQ",
+      "version_number": "9.2.14+forge",
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": []
+    },
+    "fc894228fbe28c44f4fab15b3aa1e2278a6f05bf": {
+      "id": "uQ9xAhJx",
+      "project_id": "s4B19O5h",
+      "version_number": "1.20.1-1.4",
+      "game_versions": [
+        "1.20.1"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "C7I0BCni",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "GmwLse2I",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "VRLhWB91",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "cl5ec0Qm",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "kkmrDlKT",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "kNxa8z3e",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "GURcjz8O",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "iP3wH1ha",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "NTi7d3Xc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "B8jaH3P1",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "n2fvCDlM",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "dtWC90iB",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    }
+  },
+  "projects": [
+    {
+      "id": "G1s2WpNo",
+      "title": "Better Third Person",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/G1s2WpNo"
+    },
+    {
+      "id": "uy4Cnpcm",
+      "title": "Bookshelf",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/uy4Cnpcm"
+    },
+    {
+      "id": "VRLhWB91",
+      "title": "Macaw's Paths and Pavings",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/VRLhWB91"
+    },
+    {
+      "id": "Yd4wb5wZ",
+      "title": "Critters and Companions",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Yd4wb5wZ"
+    },
+    {
+      "id": "LYhFZWpP",
+      "title": "Mob Drops Recipes [Overworld]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/LYhFZWpP"
+    },
+    {
+      "id": "pJmCFF0p",
+      "title": "Handcrafted",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Terrarium-Licence",
+        "name": "",
+        "url": "https://github.com/terrarium-earth/Handcrafted/blob/1.19.2/LICENSE"
+      },
+      "url": "https://modrinth.com/project/pJmCFF0p"
+    },
+    {
+      "id": "DSVgwcji",
+      "title": "AI Improvements: Performance Tuning",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/DSVgwcji"
+    },
+    {
+      "id": "FCFcFw09",
+      "title": "Pufferfish's Attributes",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/FCFcFw09"
+    },
+    {
+      "id": "cVNW5lr6",
+      "title": "Item Highlighter",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "CC-BY-NC-ND-4.0",
+        "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/cVNW5lr6"
+    },
+    {
+      "id": "g8NOG5OR",
+      "title": "Oh The Trees You'll Grow",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/g8NOG5OR"
+    },
+    {
+      "id": "vdjF5PL5",
+      "title": "Dynamic Trees",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/vdjF5PL5"
+    },
+    {
+      "id": "ordsPcFz",
+      "title": "Kotlin for Forge",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ordsPcFz"
+    },
+    {
+      "id": "OoOVj3J3",
+      "title": "Better Animations Collection",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/OoOVj3J3"
+    },
+    {
+      "id": "RH2KUdKJ",
+      "title": "ShatterLib | OctoLib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/RH2KUdKJ"
+    },
+    {
+      "id": "9NM0dXub",
+      "title": "Advancement Plaques",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "CC-BY-NC-ND-4.0",
+        "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/9NM0dXub"
+    },
+    {
+      "id": "ufdDoWPd",
+      "title": "Kiwi 🥝",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ufdDoWPd"
+    },
+    {
+      "id": "rLLJ1OZM",
+      "title": "CoroUtil",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/rLLJ1OZM"
+    },
+    {
+      "id": "Z2mXHnxP",
+      "title": "YUNG's Better Nether Fortresses",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Z2mXHnxP"
+    },
+    {
+      "id": "WEg59z5b",
+      "title": "Default Options",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": "https://mods.twelveiterations.com/permissions"
+      },
+      "url": "https://modrinth.com/project/WEg59z5b"
+    },
+    {
+      "id": "9wv7LuMc",
+      "title": "Immersive UI",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/9wv7LuMc"
+    },
+    {
+      "id": "n1EbSfq3",
+      "title": "Just Enough Guns",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-2.0-or-later",
+        "name": "GNU General Public License v2.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/n1EbSfq3"
+    },
+    {
+      "id": "nGUXvjTa",
+      "title": "MNS - Moog's Nether Structures",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/nGUXvjTa"
+    },
+    {
+      "id": "FQgc8dib",
+      "title": "Diagonal Walls",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/FQgc8dib"
+    },
+    {
+      "id": "aT8BzaOj",
+      "title": "ItemPhysic",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/aT8BzaOj"
+    },
+    {
+      "id": "9mtu0sUO",
+      "title": "Fast IP Ping",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/9mtu0sUO"
+    },
+    {
+      "id": "MPCX6s5C",
+      "title": "Not Enough Animations",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-tr7zw-Protective-License",
+        "name": "",
+        "url": "https://github.com/tr7zw/NotEnoughAnimations/blob/main/LICENSE"
+      },
+      "url": "https://modrinth.com/project/MPCX6s5C"
+    },
+    {
+      "id": "tCkE8p2N",
+      "title": "Placebo",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/tCkE8p2N"
+    },
+    {
+      "id": "iJNje1E8",
+      "title": "Snow! Real Magic! ⛄",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/iJNje1E8"
+    },
+    {
+      "id": "1oUDhxuy",
+      "title": "Moog's Structure Lib (moogs_structures)",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/1oUDhxuy"
+    },
+    {
+      "id": "FaAx7QQX",
+      "title": "Epic Power Bracelets",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/FaAx7QQX"
+    },
+    {
+      "id": "v1NZJevY",
+      "title": "Adorable Eggs",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/v1NZJevY"
+    },
+    {
+      "id": "5ZwdcRci",
+      "title": "ImmediatelyFast",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/5ZwdcRci"
+    },
+    {
+      "id": "t5FRdP87",
+      "title": "YUNG's Better Witch Huts",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/t5FRdP87"
+    },
+    {
+      "id": "IKARgflD",
+      "title": "Diagonal Fences",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/IKARgflD"
+    },
+    {
+      "id": "fPetb5Kh",
+      "title": "Nature's Compass",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "CC-BY-NC-SA-4.0",
+        "name": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/fPetb5Kh"
+    },
+    {
+      "id": "C341qvJ5",
+      "title": "More Beautiful Torches",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/C341qvJ5"
+    },
+    {
+      "id": "NYGhKUS6",
+      "title": "Snuffles",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/NYGhKUS6"
+    },
+    {
+      "id": "zCh7omyG",
+      "title": "Better Archeology",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/zCh7omyG"
+    },
+    {
+      "id": "EltpO5cN",
+      "title": "Lootr",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/EltpO5cN"
+    },
+    {
+      "id": "r4Knci2k",
+      "title": "Create: Interiors",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-or-later",
+        "name": "GNU General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/r4Knci2k"
+    },
+    {
+      "id": "6iTJugQR",
+      "title": "Amendments",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Supplementaries-Team-License-1.1",
+        "name": "",
+        "url": "https://github.com/MehVahdJukaar/Supplementaries-Team-License/blob/main/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/6iTJugQR"
+    },
+    {
+      "id": "kNxa8z3e",
+      "title": "Macaw's Doors",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/kNxa8z3e"
+    },
+    {
+      "id": "NCKpPR0Z",
+      "title": "Ecologics",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Multiple",
+        "name": "",
+        "url": "https://github.com/samedifferent/Ecologics/blob/1.19-crossplatform/LICENSE"
+      },
+      "url": "https://modrinth.com/project/NCKpPR0Z"
+    },
+    {
+      "id": "GURcjz8O",
+      "title": "Macaw's Bridges",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/GURcjz8O"
+    },
+    {
+      "id": "fM515JnW",
+      "title": "AmbientSounds",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/fM515JnW"
+    },
+    {
+      "id": "i6fiqm5y",
+      "title": "Platform",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": "https://github.com/ItsBlackGear/Platform/blob/main/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/i6fiqm5y"
+    },
+    {
+      "id": "uNBP8Xul",
+      "title": "Better Burning",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/uNBP8Xul"
+    },
+    {
+      "id": "ZZwVawuB",
+      "title": "Mob Drops Recipes [Nether]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ZZwVawuB"
+    },
+    {
+      "id": "7zlUOZvb",
+      "title": "AzureLib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/7zlUOZvb"
+    },
+    {
+      "id": "T8TGycIQ",
+      "title": "Structure Gel API",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/T8TGycIQ"
+    },
+    {
+      "id": "vqqx0QiE",
+      "title": "Sodium Extras",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/vqqx0QiE"
+    },
+    {
+      "id": "8shC1gFX",
+      "title": "BetterF3",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/8shC1gFX"
+    },
+    {
+      "id": "8jUIs1kd",
+      "title": "StartInv",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/8jUIs1kd"
+    },
+    {
+      "id": "Tl8ESrhX",
+      "title": "TorchMaster",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Tl8ESrhX"
+    },
+    {
+      "id": "BVzZfTc1",
+      "title": "[ETF] Entity Texture Features",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/BVzZfTc1"
+    },
+    {
+      "id": "lOOpEntO",
+      "title": "AttributeFix",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/lOOpEntO"
+    },
+    {
+      "id": "r4PuRGfV",
+      "title": "MES - Moog's End Structures",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/r4PuRGfV"
+    },
+    {
+      "id": "RtE3n4Jo",
+      "title": "Wither Skeleton Tweaks",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/RtE3n4Jo"
+    },
+    {
+      "id": "3dT9sgt4",
+      "title": "YUNG's Better Ocean Monuments",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/3dT9sgt4"
+    },
+    {
+      "id": "HSfsxuTo",
+      "title": "Explorify",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/HSfsxuTo"
+    },
+    {
+      "id": "JrvR9OHr",
+      "title": "Double Doors",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/JrvR9OHr"
+    },
+    {
+      "id": "iP3wH1ha",
+      "title": "Macaw's Stairs",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/iP3wH1ha"
+    },
+    {
+      "id": "r0v8vy1s",
+      "title": "Alternate Current",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/r0v8vy1s"
+    },
+    {
+      "id": "CVT4pFB2",
+      "title": "Melody",
+      "client_side": "unknown",
+      "server_side": "unknown",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/CVT4pFB2"
+    },
+    {
+      "id": "P1Kv5EAO",
+      "title": "Necronomicon API",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/P1Kv5EAO"
+    },
+    {
+      "id": "4I1XuqiY",
+      "title": "[EMF] Entity Model Features",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/4I1XuqiY"
+    },
+    {
+      "id": "Adega8YN",
+      "title": "MmmMmmMmmMmm",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons Zero v1.0 Universal",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Adega8YN"
+    },
+    {
+      "id": "V5AokBLJ",
+      "title": "Snowy",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/V5AokBLJ"
+    },
+    {
+      "id": "dxqKAraL",
+      "title": "Snowy Tents",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/dxqKAraL"
+    },
+    {
+      "id": "8IUwkNot",
+      "title": "Better Pickaxe Trims",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/8IUwkNot"
+    },
+    {
+      "id": "8tSjJyMS",
+      "title": "Stronger Snowballs",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/8tSjJyMS"
+    },
+    {
+      "id": "rT4FBoKu",
+      "title": "Mob Drops Recipes [End]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/rT4FBoKu"
+    },
+    {
+      "id": "g96Z4WVZ",
+      "title": "BadOptimizations",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "ISC",
+        "name": "ISC License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/g96Z4WVZ"
+    },
+    {
+      "id": "aC3cM3Vq",
+      "title": "Mouse Tweaks",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "BSD-3-Clause",
+        "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/aC3cM3Vq"
+    },
+    {
+      "id": "BL7ADJ7w",
+      "title": "TrimsEffects",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/BL7ADJ7w"
+    },
+    {
+      "id": "GchcoXML",
+      "title": "Oculus",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/GchcoXML"
+    },
+    {
+      "id": "GmwLse2I",
+      "title": "Macaw's Fences and Walls",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/GmwLse2I"
+    },
+    {
+      "id": "72GXx2MO",
+      "title": "Emojiful",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/72GXx2MO"
+    },
+    {
+      "id": "EsAfCjCV",
+      "title": "AppleSkin",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "Unlicense",
+        "name": "The Unlicense",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/EsAfCjCV"
+    },
+    {
+      "id": "NTi7d3Xc",
+      "title": "Oh The Biomes We've Gone",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/NTi7d3Xc"
+    },
+    {
+      "id": "dCCkNFwE",
+      "title": "Supplementaries Squared",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/dCCkNFwE"
+    },
+    {
+      "id": "LN9BxssP",
+      "title": "SuperMartijn642's Config Lib",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/LN9BxssP"
+    },
+    {
+      "id": "2gvRmQXx",
+      "title": "Radium",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/2gvRmQXx"
+    },
+    {
+      "id": "twkfQtEc",
+      "title": "Moonlight Lib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-LGPL-with-additional-dependency-clause",
+        "name": "",
+        "url": "https://github.com/MehVahdJukaar/Moonlight/blob/1.20/license.md"
+      },
+      "url": "https://modrinth.com/project/twkfQtEc"
+    },
+    {
+      "id": "3azQ6p0W",
+      "title": "Cherished Worlds",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/3azQ6p0W"
+    },
+    {
+      "id": "9zKI9xOD",
+      "title": "Medieval Buildings [Nether Edition]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/9zKI9xOD"
+    },
+    {
+      "id": "AnpW69o3",
+      "title": "XP Tome",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/AnpW69o3"
+    },
+    {
+      "id": "b1ZV3DIJ",
+      "title": "Athena",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/b1ZV3DIJ"
+    },
+    {
+      "id": "UVtY3ZAC",
+      "title": "Enchantment Descriptions",
+      "client_side": "required",
+      "server_side": "optional",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/UVtY3ZAC"
+    },
+    {
+      "id": "Es5v4eyq",
+      "title": "Sodium Options API",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Es5v4eyq"
+    },
+    {
+      "id": "bq6nqeOx",
+      "title": "Medieval Buildings [End Edition]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/bq6nqeOx"
+    },
+    {
+      "id": "Vl1uNAuy",
+      "title": "Aquaculture 2",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Vl1uNAuy"
+    },
+    {
+      "id": "OsZiaDHq",
+      "title": "CreativeCore",
+      "client_side": "required",
+      "server_side": "optional",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/OsZiaDHq"
+    },
+    {
+      "id": "EjqfdsbN",
+      "title": "The Afterdark",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/EjqfdsbN"
+    },
+    {
+      "id": "VKXzIykF",
+      "title": "Sit",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/VKXzIykF"
+    },
+    {
+      "id": "OQAgZMH1",
+      "title": "MVS - Moog's Voyager Structures",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/OQAgZMH1"
+    },
+    {
+      "id": "WJLLirmC",
+      "title": "Traveler's Compass",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/WJLLirmC"
+    },
+    {
+      "id": "yWZYDU0J",
+      "title": "Time On Display",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/yWZYDU0J"
+    },
+    {
+      "id": "BAscRYKm",
+      "title": "Chipped",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/BAscRYKm"
+    },
+    {
+      "id": "sMvUb4Rb",
+      "title": "Create Deco",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/sMvUb4Rb"
+    },
+    {
+      "id": "Q3vyMuj2",
+      "title": "Snow Under Trees",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Q3vyMuj2"
+    },
+    {
+      "id": "J81TRJWm",
+      "title": "Konkrete",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/J81TRJWm"
+    },
+    {
+      "id": "Lgn5Vvuw",
+      "title": "Frosted Friends",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Lgn5Vvuw"
+    },
+    {
+      "id": "RV1qfVQ8",
+      "title": "Explorer's Compass",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "CC-BY-NC-SA-4.0",
+        "name": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/RV1qfVQ8"
+    },
+    {
+      "id": "YOs4tZea",
+      "title": "Joy of Painting",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-or-later",
+        "name": "GNU General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/YOs4tZea"
+    },
+    {
+      "id": "B8jaH3P1",
+      "title": "Macaw's Roofs",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/B8jaH3P1"
+    },
+    {
+      "id": "dtWC90iB",
+      "title": "Macaw's Furniture",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/dtWC90iB"
+    },
+    {
+      "id": "nKAkZnor",
+      "title": "More Useful Copper",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/nKAkZnor"
+    },
+    {
+      "id": "kU1G12Nn",
+      "title": "Create Crafts & Additions",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": "https://tldrlegal.com/license/mit-license"
+      },
+      "url": "https://modrinth.com/project/kU1G12Nn"
+    },
+    {
+      "id": "nvQzSEkH",
+      "title": "Jade 🔍",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "CC-BY-NC-SA-4.0",
+        "name": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/nvQzSEkH"
+    },
+    {
+      "id": "sc9lpPiU",
+      "title": "Medieval Buildings",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/sc9lpPiU"
+    },
+    {
+      "id": "4H6sumDB",
+      "title": "Euphoria Patches",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/4H6sumDB"
+    },
+    {
+      "id": "rH20L2Lp",
+      "title": "Macaw's Holidays",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/rH20L2Lp"
+    },
+    {
+      "id": "95nSN4Rd",
+      "title": "Bagus Lib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/95nSN4Rd"
+    },
+    {
+      "id": "fFEIiSDQ",
+      "title": "Supplementaries",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Supplementaries-Team-License",
+        "name": "",
+        "url": "https://github.com/MehVahdJukaar/Supplementaries-Team-License/blob/main/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/fFEIiSDQ"
+    },
+    {
+      "id": "kidLKymU",
+      "title": "YUNG's Better Strongholds",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/kidLKymU"
+    },
+    {
+      "id": "SaCpeal4",
+      "title": "Comforts",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/SaCpeal4"
+    },
+    {
+      "id": "p19vrgc2",
+      "title": "Fusion (Connected Textures)",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/p19vrgc2"
+    },
+    {
+      "id": "P0Mu4wcQ",
+      "title": "Artifacts",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/P0Mu4wcQ"
+    },
+    {
+      "id": "NNAgCjsB",
+      "title": "Entity Culling",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-tr7zw-Protective-License",
+        "name": "",
+        "url": "https://github.com/tr7zw/EntityCulling/blob/1.18/LICENSE-EntityCulling"
+      },
+      "url": "https://modrinth.com/project/NNAgCjsB"
+    },
+    {
+      "id": "b9aFBeGb",
+      "title": "Zombie Variants Overhaul",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/b9aFBeGb"
+    },
+    {
+      "id": "LNytGWDc",
+      "title": "Create",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Create-Mod-License",
+        "name": "",
+        "url": "https://github.com/Creators-of-Create/Create/blob/HEAD/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/LNytGWDc"
+    },
+    {
+      "id": "okE6QVAY",
+      "title": "Macaw's Paintings",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/okE6QVAY"
+    },
+    {
+      "id": "CJ0YrpAC",
+      "title": "Snow Pig [Forge]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/CJ0YrpAC"
+    },
+    {
+      "id": "46KJle7n",
+      "title": "L_Ender's Cataclysm",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "CC-BY-NC-ND-4.0",
+        "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/46KJle7n"
+    },
+    {
+      "id": "HjmxVlSr",
+      "title": "YUNG's Better Mineshafts",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/HjmxVlSr"
+    },
+    {
+      "id": "hl5OLM95",
+      "title": "Geophilic",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/hl5OLM95"
+    },
+    {
+      "id": "U6GY0xp0",
+      "title": "Alex's Caves",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/U6GY0xp0"
+    },
+    {
+      "id": "2cMuAZAp",
+      "title": "Alex's Mobs",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/2cMuAZAp"
+    },
+    {
+      "id": "8BmcQJ2H",
+      "title": "Geckolib",
+      "client_side": "required",
+      "server_side": "optional",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/8BmcQJ2H"
+    },
+    {
+      "id": "q0rRg4lH",
+      "title": "Dungeon Crawl",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/q0rRg4lH"
+    },
+    {
+      "id": "ETKe9DNz",
+      "title": "Snowballs Freeze Mobs",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ETKe9DNz"
+    },
+    {
+      "id": "Ht4BfYp6",
+      "title": "YUNG's Bridges",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Ht4BfYp6"
+    },
+    {
+      "id": "QAGBst4M",
+      "title": "Puzzles Lib",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/QAGBst4M"
+    },
+    {
+      "id": "9s6osm5g",
+      "title": "Cloth Config API",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/9s6osm5g"
+    },
+    {
+      "id": "9P4EZygx",
+      "title": "ManyIdeas Christmas",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/9P4EZygx"
+    },
+    {
+      "id": "jJfV67b1",
+      "title": "Citadel",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/jJfV67b1"
+    },
+    {
+      "id": "TWsbC6jW",
+      "title": "Additional Structures",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-ARR-Expanded",
+        "name": "",
+        "url": "https://github.com/XxRexRaptorxX/General/blob/main/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/TWsbC6jW"
+    },
+    {
+      "id": "R2OftAxM",
+      "title": "Farmer's Delight",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/R2OftAxM"
+    },
+    {
+      "id": "ufaxN0Ay",
+      "title": "Kobolds",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ufaxN0Ay"
+    },
+    {
+      "id": "vvuO3ImH",
+      "title": "Curios API",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/vvuO3ImH"
+    },
+    {
+      "id": "cl5ec0Qm",
+      "title": "AddonsLib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/cl5ec0Qm"
+    },
+    {
+      "id": "F8BQNPWX",
+      "title": "Naturalist",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Custom",
+        "name": "",
+        "url": "https://github.com/starfish-studios/Naturalist/blob/1.19/LICENSE"
+      },
+      "url": "https://modrinth.com/project/F8BQNPWX"
+    },
+    {
+      "id": "9leXt4A5",
+      "title": "MonoLib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "Unlicense",
+        "name": "The Unlicense",
+        "url": "https://unlicense.org/"
+      },
+      "url": "https://modrinth.com/project/9leXt4A5"
+    },
+    {
+      "id": "AdAOCmSK",
+      "title": "Christmas Culinary & Decorations",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/AdAOCmSK"
+    },
+    {
+      "id": "kfqD1JRw",
+      "title": "Visual Workbench",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/kfqD1JRw"
+    },
+    {
+      "id": "oOi0CKes",
+      "title": "Diagonal Windows",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/oOi0CKes"
+    },
+    {
+      "id": "BBY8EPJt",
+      "title": "ManyIdeas Core",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/BBY8EPJt"
+    },
+    {
+      "id": "z9Ve58Ih",
+      "title": "YUNG's Better Jungle Temples",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/z9Ve58Ih"
+    },
+    {
+      "id": "onSQdWhM",
+      "title": "libIPN",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "AGPL-3.0-or-later",
+        "name": "GNU Affero General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/onSQdWhM"
+    },
+    {
+      "id": "UiFDlI7w",
+      "title": "Snowy Spirit",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/UiFDlI7w"
+    },
+    {
+      "id": "2BwBOmBQ",
+      "title": "YUNG's Better End Island",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/2BwBOmBQ"
+    },
+    {
+      "id": "4w7YR25f",
+      "title": "Default Skill Trees",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons Zero v1.0 Universal",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/4w7YR25f"
+    },
+    {
+      "id": "Kp2uclYl",
+      "title": "InventoryHUD+",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": "https://dmitrylovin.com/LICENSE-INVHUD"
+      },
+      "url": "https://modrinth.com/project/Kp2uclYl"
+    },
+    {
+      "id": "jSV9w0J5",
+      "title": "Illager Invasion",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/jSV9w0J5"
+    },
+    {
+      "id": "nU0bVIaL",
+      "title": "Patchouli",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "CC-BY-NC-SA-3.0",
+        "name": "Creative Commons Attribution Non Commercial Share Alike 3.0 Unported",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/nU0bVIaL"
+    },
+    {
+      "id": "5faXoLqX",
+      "title": "Iceberg",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "CC-BY-NC-ND-4.0",
+        "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/5faXoLqX"
+    },
+    {
+      "id": "nmDcB62a",
+      "title": "ModernFix",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/nmDcB62a"
+    },
+    {
+      "id": "Bg6Ed4OL",
+      "title": "Cozy",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Bg6Ed4OL"
+    },
+    {
+      "id": "e0M1UDsY",
+      "title": "Collective",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/e0M1UDsY"
+    },
+    {
+      "id": "pe7FN3d6",
+      "title": "It Takes a Pillage",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/izofar/takes-a-pillage/blob/1.18.2/LICENSE.txt"
+      },
+      "url": "https://modrinth.com/project/pe7FN3d6"
+    },
+    {
+      "id": "Yt6gmdxW",
+      "title": "Hunter's Return",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Yt6gmdxW"
+    },
+    {
+      "id": "CYSUVOdj",
+      "title": "Equipment Compare",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "CC-BY-NC-ND-4.0",
+        "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/CYSUVOdj"
+    },
+    {
+      "id": "dH40biZd",
+      "title": "Loading Backgrounds",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/dH40biZd"
+    },
+    {
+      "id": "tu54PMAb",
+      "title": "Realm RPG: Fallen Adventurers",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/tu54PMAb"
+    },
+    {
+      "id": "OVb8ZE5p",
+      "title": "Boat Break Fix",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Custom",
+        "name": "",
+        "url": "https://github.com/nvb-uy/AGNYA-License/"
+      },
+      "url": "https://modrinth.com/project/OVb8ZE5p"
+    },
+    {
+      "id": "derP0ten",
+      "title": "Mutant Monsters",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "AGPL-3.0-only",
+        "name": "GNU Affero General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/derP0ten"
+    },
+    {
+      "id": "TLfqKtxl",
+      "title": "Simple Villager Follow",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/TLfqKtxl"
+    },
+    {
+      "id": "66VIiT1y",
+      "title": "Universal Bone Meal",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/66VIiT1y"
+    },
+    {
+      "id": "P3iIrPH3",
+      "title": "Iron Chests",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0 only",
+        "url": "https://github.com/progwml6/ironchest/blob/1.18/LICENSE"
+      },
+      "url": "https://modrinth.com/project/P3iIrPH3"
+    },
+    {
+      "id": "z3TzcquW",
+      "title": "Fast Paintings",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/z3TzcquW"
+    },
+    {
+      "id": "TaSmHw8V",
+      "title": "Immersive Melodies",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/TaSmHw8V"
+    },
+    {
+      "id": "zqFS0wQJ",
+      "title": "Stackable Stew and Soup",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/zqFS0wQJ"
+    },
+    {
+      "id": "sf0cGh0X",
+      "title": "Snowmancy",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/sf0cGh0X"
+    },
+    {
+      "id": "XNlO7sBv",
+      "title": "YUNG's Better Desert Temples",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/XNlO7sBv"
+    },
+    {
+      "id": "iAiqcykM",
+      "title": "Just Zoom",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-DSMSLv3.1",
+        "name": "",
+        "url": "https://github.com/Keksuccino/JustZoom/blob/main/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/iAiqcykM"
+    },
+    {
+      "id": "Ua7DFN59",
+      "title": "YUNG's API",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Ua7DFN59"
+    },
+    {
+      "id": "Q2OqKxDG",
+      "title": "Better Advancements",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-Dont-Be-a-Jerk",
+        "name": "",
+        "url": "https://github.com/way2muchnoise/BetterAdvancements/blob/master/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/Q2OqKxDG"
+    },
+    {
+      "id": "8pcjMDgj",
+      "title": "Trading Post",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/8pcjMDgj"
+    },
+    {
+      "id": "l6YH9Als",
+      "title": "spark",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0 only",
+        "url": "https://github.com/lucko/spark/blob/master/LICENSE.txt"
+      },
+      "url": "https://modrinth.com/project/l6YH9Als"
+    },
+    {
+      "id": "pcqEicMM",
+      "title": "Beautiful Enchanted Books [MOD EDITION]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/pcqEicMM"
+    },
+    {
+      "id": "C7I0BCni",
+      "title": "Macaw's Windows",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/C7I0BCni"
+    },
+    {
+      "id": "tagwiZkJ",
+      "title": "Polymorph",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/tagwiZkJ"
+    },
+    {
+      "id": "EOig9U0j",
+      "title": "Bartering Station",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/EOig9U0j"
+    },
+    {
+      "id": "tpehi7ww",
+      "title": "Dungeons and Taverns",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/tpehi7ww"
+    },
+    {
+      "id": "Cnejf5xM",
+      "title": "RightClickHarvest",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Cnejf5xM"
+    },
+    {
+      "id": "13qq15Cg",
+      "title": "My Server Is Compatible",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/13qq15Cg"
+    },
+    {
+      "id": "rOUBggPv",
+      "title": "SuperMartijn642's Core Lib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/rOUBggPv"
+    },
+    {
+      "id": "6xwxDTgf",
+      "title": "Vanilla Backport",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-VBL",
+        "name": "",
+        "url": "https://github.com/ItsBlackGear/VanillaBackport/blob/1.20.1/LICENSE.txt"
+      },
+      "url": "https://modrinth.com/project/6xwxDTgf"
+    },
+    {
+      "id": "s4B19O5h",
+      "title": "Macaw's Oh The Biomes You'll Go / We've Gone",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/s4B19O5h"
+    },
+    {
+      "id": "G1hIVOrD",
+      "title": "Resourceful Lib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/G1hIVOrD"
+    },
+    {
+      "id": "ZYgyPyfq",
+      "title": "YUNG's Extras",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ZYgyPyfq"
+    },
+    {
+      "id": "sk9rgfiA",
+      "title": "Embeddium",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/sk9rgfiA"
+    },
+    {
+      "id": "DghO0R02",
+      "title": "Connected Glass",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/DghO0R02"
+    },
+    {
+      "id": "u6dRKJwZ",
+      "title": "Just Enough Items (JEI)",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/u6dRKJwZ"
+    },
+    {
+      "id": "lhGA9TYQ",
+      "title": "Architectury API",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/lhGA9TYQ"
+    },
+    {
+      "id": "ns0BvMIG",
+      "title": "New Slab Variants",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ns0BvMIG"
+    },
+    {
+      "id": "DGiq4ZSW",
+      "title": "Ocean's Delight",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/DGiq4ZSW"
+    },
+    {
+      "id": "AsUUCoXX",
+      "title": "Festive Delight - Christmas eve",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "CC-BY-ND-4.0",
+        "name": "Creative Commons Attribution No Derivatives 4.0 International",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/AsUUCoXX"
+    },
+    {
+      "id": "2JAUNCL4",
+      "title": "Falling Leaves (NeoForge/Forge)",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/2JAUNCL4"
+    },
+    {
+      "id": "BFbX9xcm",
+      "title": "Mowzie's Mobs",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Mowzies-Mobs-License",
+        "name": "",
+        "url": "https://legacy.curseforge.com/project/250498/license"
+      },
+      "url": "https://modrinth.com/project/BFbX9xcm"
+    },
+    {
+      "id": "E8mxlh6j",
+      "title": "More Bows and Arrows",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/E8mxlh6j"
+    },
+    {
+      "id": "lFr5Bbfo",
+      "title": "SuperOreBlock",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/lFr5Bbfo"
+    },
+    {
+      "id": "H3a6cFKr",
+      "title": "Beautiful Potions [MOD EDITION]",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/H3a6cFKr"
+    },
+    {
+      "id": "Wq5SjeWM",
+      "title": "FancyMenu",
+      "client_side": "required",
+      "server_side": "optional",
+      "license": {
+        "id": "LicenseRef-DSMSLv3.1",
+        "name": "",
+        "url": "https://github.com/Keksuccino/FancyMenu/blob/master/LICENSE.md"
+      },
+      "url": "https://modrinth.com/project/Wq5SjeWM"
+    },
+    {
+      "id": "z13R7Et1",
+      "title": "Visuality: Reforged",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/z13R7Et1"
+    },
+    {
+      "id": "A2xcMSUn",
+      "title": "Tiny Skeletons",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/A2xcMSUn"
+    },
+    {
+      "id": "SMeShcIT",
+      "title": "Exclusive Weapons, Armor and Tools",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/SMeShcIT"
+    },
+    {
+      "id": "fnAffV0n",
+      "title": "Deeper and Darker",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "AGPL-3.0-only",
+        "name": "GNU Affero General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/fnAffV0n"
+    },
+    {
+      "id": "QQXAdCzh",
+      "title": "Ping Wheel",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/QQXAdCzh"
+    },
+    {
+      "id": "o1C1Dkj5",
+      "title": "YUNG's Better Dungeons",
+      "client_side": "unsupported",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/o1C1Dkj5"
+    },
+    {
+      "id": "n2fvCDlM",
+      "title": "Macaw's Trapdoors",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/n2fvCDlM"
+    },
+    {
+      "id": "HaaH232J",
+      "title": "Yeetus Experimentus",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/HaaH232J"
+    },
+    {
+      "id": "AMCbgyVw",
+      "title": "Tips",
+      "client_side": "required",
+      "server_side": "optional",
+      "license": {
+        "id": "LGPL-2.1-only",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/AMCbgyVw"
+    },
+    {
+      "id": "ziOp6EO8",
+      "title": "CorgiLib",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ziOp6EO8"
+    },
+    {
+      "id": "nyIn6Lmk",
+      "title": "Farmer's (Delight) Croptopia",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/nyIn6Lmk"
+    },
+    {
+      "id": "joEfVgkn",
+      "title": "Carry On",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/joEfVgkn"
+    },
+    {
+      "id": "w4an97C2",
+      "title": "Macaw's Lights and Lamps",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/w4an97C2"
+    },
+    {
+      "id": "CnOG2wlS",
+      "title": "Toast Control",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/CnOG2wlS"
+    },
+    {
+      "id": "NGEcCZ3C",
+      "title": "Peaceful Hunger | UPDATED",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-Unlicense",
+        "name": "",
+        "url": "https://github.com/Cursee-Development/Peaceful-Hunger/blob/1.20.1/LICENSE"
+      },
+      "url": "https://modrinth.com/project/NGEcCZ3C"
+    },
+    {
+      "id": "ZX66K16c",
+      "title": "Pick Up Notifier",
+      "client_side": "required",
+      "server_side": "optional",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/ZX66K16c"
+    },
+    {
+      "id": "Kbz7UydC",
+      "title": "Mobtimizations - Entity Performance Fixes",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Kbz7UydC"
+    },
+    {
+      "id": "1W98a849",
+      "title": "MCA Reborn",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0 only",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/1W98a849"
+    },
+    {
+      "id": "Wb5oqrBJ",
+      "title": "Chat Heads",
+      "client_side": "required",
+      "server_side": "unsupported",
+      "license": {
+        "id": "MPL-2.0",
+        "name": "Mozilla Public License 2.0",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/Wb5oqrBJ"
+    },
+    {
+      "id": "qi1sj2da",
+      "title": "YDM's Weapon Master",
+      "client_side": "required",
+      "server_side": "optional",
+      "license": {
+        "id": "CC0-1.0",
+        "name": "Creative Commons Zero v1.0 Universal",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/qi1sj2da"
+    },
+    {
+      "id": "uXXizFIs",
+      "title": "FerriteCore",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/uXXizFIs"
+    },
+    {
+      "id": "aQBO03zj",
+      "title": "Longer Following Time",
+      "client_side": "required",
+      "server_side": "required",
+      "license": {
+        "id": "LicenseRef-All-Rights-Reserved",
+        "name": "",
+        "url": null
+      },
+      "url": "https://modrinth.com/project/aQBO03zj"
+    }
+  ]
+}

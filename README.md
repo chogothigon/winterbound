@@ -2,9 +2,9 @@
 
 Community Christmas survival sandbox for 5–10 friends. Hardcore players should have more depth, not more importance.
 
-This repository lives inside a CurseForge development instance. **Milestone 2, batch 1 is installed as an experimental framework candidate and awaits its client runtime test.** The inherited baseline loaded a disposable world; the user reported inventory/JEI, questbook, save and reload checks passed. Further gameplay changes are held at the manual test gate in [M2-FRAMEWORK-CHECKPOINT.md](docs/M2-FRAMEWORK-CHECKPOINT.md).
+This repository lives inside a CurseForge development instance. **The framework passed user smoke tests; initial curation and a small stability/recipe batch now have limited agent client regression evidence with open issues.** See [current status](docs/PROJECT_STATUS.md) and the [stability checkpoint](docs/M2-STABILITY-CHECKPOINT.md). The full gameplay foundation remains in progress.
 
-Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; CurseForge's bundled Temurin 17.0.21.1 was observed. Version **0.2.0-alpha.1** contains the original 301 JARs plus four pinned framework additions, for **305 JARs**. The overall mod selection, installation sides and release compatibility remain unapproved.
+Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; bundled Temurin 17.0.21.1 was observed. Version **0.2.0-alpha.2** contains **299 JARs**: original 301 plus four framework additions minus six quarantined extra optimizers. All original files have curation decisions, but server sides and final release compatibility remain unapproved.
 
 ## Start here
 
