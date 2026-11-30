@@ -1,5 +1,15 @@
 # Compatibility and direction matrix
 
+## Milestone 2 batch 1 — 0.2.0-alpha.1
+
+Current count is **305**: all 301 inherited JARs unchanged plus KubeJS 2001.6.5-build.26, Rhino 2001.2.3-build.10, LootJS 1.20.1-2.13.1 and FTB Chunks 2001.3.6. Each addition is a TEST candidate, with exact source IDs/hashes, raw dependency declarations and proposed installation sides in [additions.json](inventory/additions.json) and [mods.current.json](../mods.current.json). The new lower bounds are satisfied by inspected existing Forge 47.4.6, Architectury 9.2.14, FTB Library 2001.2.12 and Teams 2001.3.1; no runtime resolution is claimed.
+
+The baseline client loaded a disposable snowy world; the user reported inventory/JEI, questbook and save/reload passed. Baseline logs include an AllTheLeaks constructor initialization error and optimizer/worldgen/render mixin conflicts, plus Mowzie model and Amendments/Cataclysm texture-mask errors. They did not prevent the observed load. Actual baseline registrations include Twilight Forest, Otherside and Afterdark; dimension selection remains undecided.
+
+The four additions and authored scripts/quest **have not been runtime tested**. Computer Use was stopped by physical Escape before launch; the [manual checkpoint](M2-FRAMEWORK-CHECKPOINT.md) is required before dependent changes. No inherited mod was curated out, updated or replaced yet. The full per-mod curation/side audit remains outstanding; the original matrix below is retained as the starting evidence.
+
+## Initial inherited audit
+
 2026-11-30. **Observed is not approved.** All 301 installed JARs have filename, SHA-256, CurseForge project/file IDs, metadata SHA-1 checks, source links, embedded mods.toml (where present), JarJar declarations and raw CurseForge dependency records in ../mods.observed.json. Client/server installation flags deliberately remain unknown. The lightweight extractor is not a dependency resolver; nested libraries and Forge version-range semantics still need an exact audit.
 
 | Area | Installed evidence | Direction / concern | Milestone 2 action |

@@ -16,14 +16,23 @@ const safePath = p => typeof p === 'string' && !p.includes('\\') && !p.includes(
 
 try {
   const pack = json('pack.json');
-  const inventory = json('mods.observed.json');
+  const originalInventory = json('mods.observed.json');
+  const inventory = json(pack.currentInventory || pack.observedInventory);
+  const changes = json('docs/inventory/development-changes.json');
+  const additions = json('docs/inventory/additions.json');
   const overrides = json('release-overrides.json');
   json('docs/mods-lock.schema.json');
   json('docs/inventory/assets.json');
-  const reconciliation = json('docs/inventory/reconciliation.json');
+  const reconciliation = json('docs/inventory/current-reconciliation.json');
   check(pack.minecraft === '1.20.1' && pack.forge === '47.4.6' && pack.java === 17, 'Platform changed: update decisions and validator together.');
-  check(pack.releaseLock === null && pack.status === 'foundation-only', 'Foundation validator does not certify a release lock.');
-  check(inventory.status === 'observed-not-approved', 'Inherited inventory must not be presented as an approved lock.');
+  check(pack.releaseLock === null && pack.status === 'framework-candidate-runtime-pending', 'This checkpoint validator does not certify a release lock.');
+  check(originalInventory.status === 'observed-not-approved' && inventory.status === 'candidate-not-approved', 'Original and candidate inventories must not be presented as approved release locks.');
+  check(additions.mods.length === 4 && inventory.mods.length === originalInventory.mods.length + additions.mods.length, 'Framework batch must contain only the four recorded additions.');
+  for (const old of originalInventory.mods) check(inventory.mods.some(m => m.filename === old.filename && m.sha256 === old.sha256), `Inherited mod changed outside this batch: ${old.filename}`);
+  for (const m of additions.mods) {
+    check(inventory.mods.some(x => x.filename === m.filename && x.sha256 === m.sha256), `Addition inventory differs: ${m.filename}`);
+    check(/^[a-f0-9]{64}$/.test(m.sha256) && m.installSide.status === 'metadata-reviewed-runtime-pending', `Addition pin/side review missing: ${m.filename}`);
+  }
   check(inventory.platform.minecraft === pack.minecraft && inventory.platform.forge === pack.forge && inventory.platform.java === pack.java, 'Platform differs between pack and inventory.');
   check(inventory.mods.length > 0, 'Inventory is empty.');
   check(new Set(inventory.mods.map(m => m.filename.toLowerCase())).size === inventory.mods.length, 'Duplicate JAR filenames.');
@@ -33,7 +42,7 @@ try {
     check(m.bytes > 0, `Empty JAR: ${m.filename}`);
     check(Number.isInteger(m.curseforge?.projectId) && Number.isInteger(m.curseforge?.fileId), `Missing source IDs: ${m.filename}`);
     check(m.metadataHashMatches === true, `Missing/mismatched CurseForge SHA-1: ${m.filename}`);
-    check(m.installSide.status === 'unreviewed' && m.review.runtimeTested === false, `Review state needs a release audit: ${m.filename}`);
+    check(['unreviewed','metadata-reviewed-runtime-pending'].includes(m.installSide.status) && m.review.runtimeTested === false, `Review state needs a release audit: ${m.filename}`);
   }
   check(reconciliation.jarCount === inventory.mods.length && reconciliation.hashMismatches.length === 0 && reconciliation.unmatchedJars.length === 0 && reconciliation.missingAddonJars.length === 0, 'Inventory reconciliation has unresolved file/hash discrepancies.');
   for (const f of overrides.files) {
@@ -45,7 +54,7 @@ try {
     ...execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0'),
     ...execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0')
   ].filter(Boolean))];
-  const allowed = /^(?:AGENTS\.md|README\.md|CHANGELOG\.md|\.gitignore|\.gitattributes|pack\.json|mods\.observed\.json|release-overrides\.json|(?:docs|design|tools|server|\.github|kubejs|config\/winterbound)\/)/;
+  const allowed = /^(?:AGENTS\.md|README\.md|CHANGELOG\.md|\.gitignore|\.gitattributes|pack\.json|mods\.(?:observed|current)\.json|release-overrides\.json|config\/ftbquests\/quests\/chapters\/winterbound_workshop\.snbt|(?:docs|design|tools|server|\.github|kubejs|config\/winterbound)\/)/;
   const privatePath = /(?:^|\/)(?:minecraftinstance\.json|servers\.dat(?:_old)?|usercache\.json|usernamecache\.json|\.env(?:\..*)?|.*\.(?:jar|zip|pem|key|log))$/i;
   const secret = /(?:-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|(?:accessToken|refreshToken|clientToken)\s*["']?\s*[:=]\s*["'][^"']{12,})/;
   for (const p of gitFiles) {
@@ -78,13 +87,25 @@ try {
     const baseline = json(baselinePath);
     check(baseline.verified === true && hash(`.winterbound/baselines/${baseline.archive}`) === baseline.sha256, 'Private baseline archive hash differs.');
     const moved = new Map(record.entries.map(x => [x.path, x]));
-    // Every original file must be byte-identical, either in place or in quarantine.
+    // Original archive remains immutable. Live state can evolve only under explicit policy.
+    const generatedRoots = ['logs/','saves/','journeymap/','modernfix/','emojiful/','fancymenu_data/','immersive_library/','local/'];
+    const personalFiles = ['minecraftinstance.json','options.txt','servers.dat','servers.dat_old','usercache.json','usernamecache.json','patchouli_data.json','config/oculus.properties','config/fabric/indigo-renderer.properties'];
+    check(JSON.stringify(changes.mutableRoots) === JSON.stringify(generatedRoots) && JSON.stringify(changes.mutableFiles) === JSON.stringify(personalFiles), 'Runtime-state policy changed: review validator and change record together.');
+    const intentional = new Map(changes.files.map(x => [x.path, x]));
+    for (const change of changes.files) {
+      check(safePath(change.path) && /^[a-f0-9]{64}$/.test(change.sha256) && typeof change.reason === 'string' && change.reason.length > 0, `Invalid intentional change: ${change.path}`);
+      if (safePath(change.path)) check(hash(change.path) === change.sha256, `Intentional override bytes differ: ${change.path}`);
+    }
+    let preserved = 0, mutable = 0;
     for (const original of baseline.files) {
+      if (!moved.has(original.path) && (generatedRoots.some(p => original.path.startsWith(p)) || personalFiles.includes(original.path))) { mutable++; continue; }
+      if (intentional.has(original.path)) continue;
       const current = moved.has(original.path) ? `.winterbound/quarantine/foundation/${original.path}` : original.path;
       check(fs.existsSync(path.join(root, current)) && hash(current) === original.sha256, `Original file changed or missing: ${original.path}`);
+      preserved++;
     }
-    console.log(`Instance checks: launcher metadata, JAR and asset hashes, selected shader, ${baseline.files.length} original files and quarantine verified.`);
-    console.log('Game launch, Forge dependency resolution, Java runtime selection, Linux server and multiplayer remain untested.');
+    console.log(`Instance checks: launcher contract, current JAR/asset hashes, selected shader and original archive verified; ${preserved} unchanged/quarantined originals, ${mutable} explicitly mutable runtime files, ${changes.files.length} pinned authored changes.`);
+    console.log('Baseline client: observed world load plus user-reported smoke-test pass. New framework candidate, Linux server and multiplayer remain untested.');
   }
 } catch (e) { errors.push(e.message); }
 if (errors.length) { for (const e of errors) console.error(`FAIL: ${e}`); process.exitCode = 1; }

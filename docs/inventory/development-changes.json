@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "batch": "m2-framework-01",
+  "reason": "A live instance writes logs, disposable worlds, caches, profile timestamps and personal settings during real runtime tests. These are not immutable authored pack files; the original recovery ZIP is still hash-verified. New mods are pinned separately in additions.json and mods.current.json. All other original files remain byte-checked unless explicitly listed below.",
+  "mutableRoots": ["logs/", "saves/", "journeymap/", "modernfix/", "emojiful/", "fancymenu_data/", "immersive_library/", "local/"],
+  "mutableFiles": ["minecraftinstance.json", "options.txt", "servers.dat", "servers.dat_old", "usercache.json", "usernamecache.json", "patchouli_data.json", "config/oculus.properties", "config/fabric/indigo-renderer.properties"],
+  "files": []
+}

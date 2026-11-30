@@ -1,6 +1,47 @@
 {
   "schemaVersion": 1,
-  "status": "draft",
-  "files": [],
-  "note": "Explicit authored/reviewed file allowlist. Inherited runtime configs and assets are not yet approved for redistribution."
+  "status": "candidate",
+  "files": [
+    {
+      "path": "kubejs/startup_scripts/00_workshop_sample.js",
+      "sha256": "b920dc8793ee76a632ccb979cac5e8876ab215554264241fc9742ba873acb6a2",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
+    },
+    {
+      "path": "kubejs/server_scripts/00_workshop_recipes.js",
+      "sha256": "d595f0ea1a1d5df085984c865244655bee4b32c4b918f4e288938b5062addf4e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
+    },
+    {
+      "path": "kubejs/server_scripts/01_workshop_loot.js",
+      "sha256": "1a9fffa58b7a41ffab9c7e2ed2fe59a1f34da0343e979634c68c657b80906beb",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/winterbound_workshop.snbt",
+      "sha256": "4a8b198f0588a12b977bad34f18cac427add444786cf61322181945c4731c95f",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
+    }
+  ],
+  "note": "Only authored framework smoke content. Not a complete playable pack export; inherited settings/quests/assets remain unapproved."
 }

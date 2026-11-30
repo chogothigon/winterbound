@@ -11,11 +11,19 @@
 !/server/
 !/.github/
 !/mods.observed.json
+!/mods.current.json
 !/pack.json
 !/release-overrides.json
 !/config/
 /config/*
 !/config/winterbound/
+!/config/ftbquests/
+/config/ftbquests/*
+!/config/ftbquests/quests/
+/config/ftbquests/quests/*
+!/config/ftbquests/quests/chapters/
+/config/ftbquests/quests/chapters/*
+!/config/ftbquests/quests/chapters/winterbound_workshop.snbt
 # Inherited configuration, quests and assets stay private until reviewed/replaced.
 # Add exact exceptions here when authoring other runtime configurations.
 !/kubejs/

@@ -1,87 +1,73 @@
 # WinterBound project status
 
-Last updated: **2026-11-30**. Project version: **0.1.0-dev** ([pack metadata](../pack.json)). Current phase: **milestone 1 foundation completed; development status and handoff requirements established; milestone 2 compatibility audit and exact lock next**.
+Last updated: **2026-11-30**. Version **0.2.0-alpha.1** ([pack.json](../pack.json)). Phase: **milestone 2 in progress; framework batch 1 installed as an experimental candidate; manual runtime test required before dependent changes**. The full curated gameplay foundation is not complete.
 
-This file is the current development handoff. Treat the repository and its implementation/test evidence as authoritative rather than relying exclusively on conversation history. Read this with the [changelog](../CHANGELOG.md), [roadmap](ROADMAP.md), [decision log](DECISIONS.md), [design specification](../design/SPECIFICATION.md) and [complete project brief](../design/PROJECT-BRIEF.md). Update it at the end of every meaningful milestone under [AGENTS.md](../AGENTS.md).
+The repository is the authoritative development handoff. Read [AGENTS.md](../AGENTS.md), [roadmap](ROADMAP.md), [changelog](../CHANGELOG.md), [decisions](DECISIONS.md), [design](../design/SPECIFICATION.md), the [complete project brief](../design/PROJECT-BRIEF.md) and the [milestone 2 brief](../design/MILESTONE-2-BRIEF.md). The authorized repository [chogothigon/winterbound](https://github.com/chogothigon/winterbound) is now **public**, explicitly authorized by the user and confirmed through the GitHub connector. Private runtime/recovery material stays excluded.
 
 ## Completed work
 
-- Established a live-instance Git layout, source allowlist, text conventions, persistent project instructions, design documentation, CI and development tools. Foundation implementation commit: `0d0e10b`.
-- Inspected the original instance and catalogued installed mods, pack archives, configuration paths and metadata. Created a private baseline of 5,650 original files, verifying every ZIP entry with SHA-256 before cleanup.
-- Quarantined the inherited sponsor title layout and two explicitly outdated generated shader folders (1,027 files); nothing permanently deleted. Worlds, all mod JARs, existing quests, launcher metadata and personal options were preserved. See [workspace audit](WORKSPACE-AUDIT.md), [cleanup record](inventory/cleanup.json) and [recovery instructions](RECOVERY.md).
-- Documented compatibility concerns, established-pack research, proposed lock/packaging strategy and acceptance requirements for independent personal/community progression. Created inert KubeJS layout and native-systemd server example; neither installs a gameplay system.
-- Added this status handoff, synchronized documentation conventions and standing authorization to commit logical batches and push verified milestones to the configured private repository.
+- Milestone 1 foundation and authoritative status tracking: commits `0d0e10b` and `62162d3`. Original inventory, verified recovery, instructions, design/research, validation/CI and narrow reversible branding/shader cleanup are retained.
+- Began milestone 2 by confirming Minecraft closed, rechecking the original recovery archive hash and verifying the actual CurseForge-bundled Temurin **17.0.21.1+2** runtime. Launched the inherited client and observed the disposable **Test** world with snow and shaders. The user reported inventory/JEI, questbook, save/quit and reload checks passed.
+- Captured a fresh verified pre-batch checkpoint, then installed only the four scripting/claims additions below. No original mods were removed or upgraded.
+- Added original item registration, recipe integration, loot modification and one rewardless smoke quest; added pinned batch-download reproduction and adapted validation for intentional live runtime changes.
+- Stopped desktop automation when the physical Escape key stopped Computer Use. The new batch has not been launched/tested. Dependent gameplay work is held at the [framework checkpoint](M2-FRAMEWORK-CHECKPOINT.md).
 
 ## Current mod selection and significant changes
 
-Platform retained: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17 target**. Java runtime selection still needs an actual launch check. **301 inherited JARs** are observed, with exact filenames, source project/file IDs, hashes and available embedded dependency metadata in [mods.observed.json](../mods.observed.json) and [mods.csv](inventory/mods.csv). All 301 match their recorded CurseForge SHA-1 and original manifest entries; [reconciliation](inventory/reconciliation.json) reports no missing/unmatched JARs or hash mismatches.
+Minecraft **1.20.1**, Forge **47.4.6**, Java **17**. **305 installed JARs**: original 301 unchanged plus KubeJS Forge **2001.6.5-build.26**, Rhino Forge **2001.2.3-build.10**, LootJS Forge **1.20.1-2.13.1** and FTB Chunks Forge **2001.3.6**. These four are **TEST** candidates, not approved release selections. Existing FTB/Architectury lower bounds were inspected; actual integrated/dedicated runtime behavior remains pending.
 
-The observed inventory is **not an approved final mod selection or release lock**. No mods were added, removed or upgraded during foundation or this documentation milestone. Eight resource-pack archives and four base shader archives are catalogued in [assets.json](inventory/assets.json). Their inclusion in a release remains subject to source/rights review.
+Exact filenames, versions, source IDs, hashes, raw dependency declarations and side evidence: [mods.current.json](../mods.current.json), [current-mods.csv](inventory/current-mods.csv), [additions.json](inventory/additions.json). The [original inventory](../mods.observed.json) remains intact. Three downloads matched publisher SHA-1/SHA-512; FTB Chunks has an exact official file reference and a locally calculated initial pin, without an independent publisher checksum. Metadata installation sides for the additions are recorded; inherited sides remain unreviewed.
 
-Significant existing content includes Create 6.0.8 with Crafts & Additions 1.3.3, Confectionery 1.1.0, Deco 2.0.3 and Interiors 0.6.0; extensive holiday content; Farmer's Delight/Croptopia; Sophisticated storage/backpacks; FTB Quests/Teams; boss and wildlife content; Twilight Forest; Just Enough Guns; Corail Tombstone; voice/pings; and an extensive visual/optimization stack. KubeJS/Rhino/LootJS, AE2, Cold Sweat, TaCZ, Ars Nouveau, Iron's Spells, Blue Skies, FTB Chunks and Lightman's Currency are among the proposed systems absent from this baseline. Use the [compatibility matrix](COMPATIBILITY.md) and complete inventory for exact evidence rather than treating this summary as a full lock.
+All-301 curation decisions have **not yet been completed**. Existing Create 6.0.8/addons, guns, magic gaps, food/building/wildlife, worldgen/dimensions, shaders and optimizers remain at the inherited baseline. No AE2, new firearms, melee/skills, magic, currency or cold-survival mods were installed. No worldgen, permanent-winter, farming or visual-preset changes were made. Existing Christmas Chronicles quest content remains local; one original WinterBound Workshop chapter was added alongside it. No complete questbook was authored.
 
 ## Architectural and gameplay decisions
 
-Accepted decisions are recorded in [ADR-001–009](DECISIONS.md): preserve the live CurseForge layout and observed platform; keep private runtime state and inherited content outside Git; require verified recovery before destructive cleanup; distinguish observation from release approval; and maintain repository-based milestone handoffs with verified private-repository publication.
+[ADR-010](DECISIONS.md) authorizes reviewed source publication to the existing public repository while keeping local/private and third-party content excluded. [ADR-011](DECISIONS.md) establishes this small framework batch and its manual test gate. Original observation and current candidate inventory are separate; neither is an approved release lock.
 
-The design principle remains: **hardcore players gain more depth, not more importance**. Target a Christmas-centered cooperative sandbox for 5–10 friends, meaningful casual and advanced roles, roughly 350 branching quests and 100+ optional hours. Foundation work does not implement those gameplay targets.
+The Workshop Sample is a valueless test item, not currency, campaign credit or an unlock. Its paper/snowball recipe and snow-block drop test scripting; the compass edit preserves the material cost while accepting the Forge iron-ingot tag. The single quest detects a sample without consuming it or granting a reward. It uses ordinary FTB team progression; independent personal/world state remains a proposal requiring the [progression prototype](PROGRESSION-PROTOTYPE.md).
 
-Personal FTB progression plus a separate world-authoritative campaign ledger is a **proposal**, requiring a tested prototype for persistence, duplicate claims, party changes, late joins and crash consistency. A global FTB party is insufficient for independent personal progression. Currency representation, firearms ecosystem, final dimension roster and many exact mod choices are **undecided**. See [progression prototype](PROGRESSION-PROTOTYPE.md), [packaging proposal](PACKAGING.md) and [lock schema proposal](mods-lock.schema.json).
+The core design remains Christmas-centered cooperative survival where hardcore players gain depth rather than greater importance. Final firearms ecosystem, magic expansions, dimension roster, economy representation, winter/fertility rules and optional claim/progression party policy remain undecided. [COMPATIBILITY.md](COMPATIBILITY.md) retains the initial audit concerns.
 
 ## Known compatibility issues and bugs
 
-- **No post-foundation runtime verification:** dedicated-server sides, nested dependencies, actual Forge resolution and binary compatibility remain unreviewed; do not interpret valid hashes as compatibility approval.
-- **Create addons:** check exact compatibility against 6.0.8. Confectionery lacks a declared Create dependency in the inspected metadata; Deco's version declaration and placeholder license need upstream review.
-- **Winter integration:** Snowy constant snow and Serene Seasons' early-spring start/offline progression need coherent fertility, winter and holiday-date behavior.
-- **Shaders:** EuphoriaPatcher 1.7.8 is installed while the selected generated Reimagined shader uses patch 1.7.4. Its existing selection was retained pending visual testing.
-- **Questbook and branding:** inherited Christmas Chronicles title/narratives/rewards remain local. Its advent calendar measures player playtime, not shared real calendar dates. Vanilla title-menu fallback after sponsor-layout quarantine is expected but untested.
-- **Content/performance:** overlapping structures/worldgen, numerous extra optimizers, Naturalist prerelease content and NPC/pathfinding load require curation and measurement. Default Skill Trees exists without the proposed Pufferfish's Skills mod.
-
-These are audit concerns, design gaps or untested behaviors, not confirmed new runtime regressions. No new game crash was observed because the game was not launched during these milestones. Details: [COMPATIBILITY.md](COMPATIBILITY.md).
+- New four-mod batch and smoke scripts: **runtime untested**, including custom item registration, actual crafting/loot, quest detection and claims.
+- Inherited logs: AllTheLeaks constructor initialization error; competing optimizer/worldgen/render mixins; missing Mowzie grottol models; Amendments/Cataclysm music-disc mask mismatch. These did not block the observed baseline world load; impact is unresolved.
+- Create addon binary compatibility, standalone/nested dependencies and server installation sides need the comprehensive audit.
+- Snowy's constant snow and Serene Seasons' spring/offline progression need a coherent temperature/fertility/holiday policy. The EuphoriaPatcher 1.7.8 versus selected generated shader patch 1.7.4 discrepancy remains unresolved.
+- The inherited advent calendar uses personal playtime, and inherited titles/narratives/rewards still need replacement. Existing structure/worldgen and optimization overlap remains uncurated.
+- Three extra dimensions were registered during the baseline: Twilight Forest, Otherside and Afterdark. This is runtime evidence of registrations, not a reviewed dimension selection or expedition test.
 
 ## Client testing results
 
-- **Passed, foundation:** local structural validation of CurseForge metadata/platform, runtime directories, installed JAR/pack hashes, selected shader existence and all 5,650 original files unchanged in place or recoverable in quarantine. All archived entries were separately verified when creating the baseline.
-- **Passed, foundation:** inventory regeneration produced byte-identical outputs. Source validation checked inventory consistency, Git hygiene and credential patterns; documentation links and staged whitespace were reviewed. Evidence: [VALIDATION.md](VALIDATION.md) and [validator](../tools/validate.mjs).
-- **Passed, status-documentation update:** source validation, relative Markdown link checks and diff/whitespace review. Runtime files and mod selection were not changed.
-- **Not run:** actual CurseForge startup, Java 17 runtime confirmation, main-menu fallback, disposable world creation/reload, shader/recipe/grave smoke tests and performance profiling. Use [TESTING.md](TESTING.md).
+**Passed, baseline:** original recovery container hash; actual bundled Java 17.0.21.1 identification; observed disposable-world load with snow/shaders; user-reported inventory/JEI, questbook, save/quit/reload. The agent did not independently observe every baseline menu/test action. No broad gameplay or performance claim follows.
+
+**Passed, framework checkpoint static checks:** pinned artifact hashes, source validation, current 305-JAR inventory, original recovery integrity and unchanged immutable inherited files, authored override hashes, JavaScript syntax checks, quest ID collision check, source/link/whitespace review and cached-download reproduction. See [checkpoint evidence](M2-FRAMEWORK-CHECKPOINT.md), [validation record](VALIDATION.md) and [test checklist](TESTING.md).
+
+**Not run for new batch:** main-menu startup, script event execution, custom item/recipe/loot behavior, quest detection/persistence and FTB Chunks UI/protection. Physical Escape stopped Computer Use before the new launch. Follow the numbered manual test in [M2-FRAMEWORK-CHECKPOINT.md](M2-FRAMEWORK-CHECKPOINT.md); do not treat static passes as runtime compatibility.
 
 ## Server testing results
 
-**Not run:** native Ubuntu LXC headless Forge boot, actual server artifact-side resolution, systemd stop/save, two-client join/restart, voice networking, shared progression, reward durability and multiplayer performance. The [server example](../server/winterbound.service.example) is inert and not a tested deployment. No reproducible server package exists yet. See [server notes](../server/README.md) and [test checklist](TESTING.md).
+**Not run:** dedicated Forge boot, Ubuntu LXC/systemd, two-client joins, grave/PvP/claims behavior, voice audio/networking, independent community progression, persistence crash cases and performance. The [systemd example](../server/winterbound.service.example) is still inert scaffolding. No complete server package or approved server artifact selection exists.
 
 ## Outstanding tasks and blockers
 
-1. Complete exact compatibility/dependency/side/license review and produce an approved release lock. [mods.observed.json](../mods.observed.json) is evidence, not that lock; [release-overrides.json](../release-overrides.json) is deliberately empty.
-2. Review or replace inherited configurations/assets, then implement authorized downloading and reproducible client/server packaging. A fresh source checkout is not yet independently playable.
-3. Run the client smoke test and establish a disposable Linux server with two matching clients before claiming runtime compatibility. Actual runtime selection and environments still need verification.
-4. Prototype independent personal/community progression before writing the full questbook, currencies, contracts or calendar.
-5. Curate worldgen/dimensions, winter/fertility, Create addons, gun ecosystem, magic, optimization stack and visual presets in logical testing batches; replace inherited branding/quests with original content afterward.
-6. Ensure any separate reviewing ChatGPT conversation has access to the private repository. This session's GitHub connector returned 404 for it; authenticated local GitHub CLI access verified the repository successfully. A connector-access failure must not be mistaken for missing source.
+1. **Immediate gate:** manual client test of the installed framework candidate. Report numbered results and relevant private log excerpts, then close Minecraft before further mod changes. Stop and diagnose failures before installing larger systems.
+2. Assign all 301 inherited mods KEEP/REMOVE/REPLACE/UPDATE/TEST/DEPENDENCY with concise reasons, exact versions, side/dependency evidence; quarantine removals reversibly. This audit remains outstanding, not silently approved by baseline boot.
+3. Introduce engineering/storage, selected combat/magic/economy, winter/cold/farming, worldgen/dimension and visual batches, each with runtime checks. Preserve useful casual content. Review the specific Create addons against 6.0.8.
+4. Resolve the exact approved release lock and full packaging workflow. [release-overrides.json](../release-overrides.json) includes only four authored smoke files; it cannot reproduce all inherited settings. A fresh Git checkout is not independently playable. [Install-Framework.ps1](../tools/Install-Framework.ps1) reproduces only this batch on an existing baseline.
+5. Expand successful-pack research before major gameplay architecture, then run native server/two-client tests. Follow with the personal/community progression vertical slice before broad quest writing.
 
-Private baseline/quarantine and the playable inherited instance are local-only and intentionally excluded from Git. Remote reviewers can inspect sanitized inventory and test reports but cannot reproduce the runtime solely from this repository until milestone 2's lock and reviewed overrides are implemented.
+Original recovery remains at `.winterbound/baselines/20261130T191530612Z.zip` (5,650 files). Fresh pre-batch recovery is `.winterbound/baselines/20261130T195247814Z.zip` (4,743 files), both private and verified. Baseline logs and personal/live data are local-only; remote reviewers must use sanitized evidence and cannot reconstruct the inherited runtime from this source alone.
 
 ## Recommended next steps
 
-Begin [roadmap milestone 2](ROADMAP.md): audit the 301 observed artifacts and relevant candidates, resolve exact Create/support-library versions and installation sides, curate initial worldgen and optimization choices, and build an isolated candidate client/server pair. Run real startup/join/restart tests and record failures. Then prove the personal/community progression vertical slice before scaling gameplay and quest authoring.
+Complete the framework manual test first. After it passes, resume milestone 2 curation and logical feature batches; resolve each new failure at its batch boundary. Keep permanent multiplayer worlds unfinalized until worldgen/dimension decisions have actual tests. The full playable curated foundation remains the current milestone objective, followed by the separate progression vertical slice.
 
-For immediate playtesting, launch the existing WinterBound CurseForge profile and follow the client smoke tests in [TESTING.md](TESTING.md). Keep permanent worlds protected by the private baseline.
+## Relevant implementation files
 
-## Repository and implementation references
+- [Item registration](../kubejs/startup_scripts/00_workshop_sample.js), [recipes](../kubejs/server_scripts/00_workshop_recipes.js), [loot](../kubejs/server_scripts/01_workshop_loot.js), [original quest](../config/ftbquests/quests/chapters/winterbound_workshop.snbt).
+- [Current inventory](../mods.current.json), [original inventory](../mods.observed.json), [addition source pins](inventory/additions.json), [mutable-state policy](inventory/development-changes.json), [authored override allowlist](../release-overrides.json).
+- [Batch downloader/installer](../tools/Install-Framework.ps1), [inventory tool](../tools/Update-Inventory.ps1), [validator](../tools/validate.mjs), [source CI](../.github/workflows/validate.yml).
+- [Manual checkpoint](M2-FRAMEWORK-CHECKPOINT.md), [testing](TESTING.md), [compatibility](COMPATIBILITY.md), [packaging proposal](PACKAGING.md), [research](RESEARCH.md), [recovery](RECOVERY.md).
 
-Private GitHub repository: [chogothigon/winterbound](https://github.com/chogothigon/winterbound). `origin` is configured there; `main` tracks `origin/main`. Repository privacy and default branch were confirmed through the authenticated GitHub CLI on 2026-11-30. Standing instructions authorize pushing verified milestones; consult Git history/branch status for publication state and GitHub Actions for hosted CI results. Local checks do not imply a hosted workflow passed.
-
-| Implementation / evidence | Reference |
-|---|---|
-| Project version and platform | [pack.json](../pack.json) |
-| Standing development and documentation rules | [AGENTS.md](../AGENTS.md) |
-| Full requirements and design | [PROJECT-BRIEF.md](../design/PROJECT-BRIEF.md), [SPECIFICATION.md](../design/SPECIFICATION.md) |
-| Current artifact inventory and differences from direction | [mods.observed.json](../mods.observed.json), [mods.csv](inventory/mods.csv), [COMPATIBILITY.md](COMPATIBILITY.md) |
-| Inventory regeneration | [Update-Inventory.ps1](../tools/Update-Inventory.ps1) |
-| Baseline creation and narrow quarantine | [New-Baseline.ps1](../tools/New-Baseline.ps1), [Invoke-FoundationCleanup.ps1](../tools/Invoke-FoundationCleanup.ps1) |
-| Validation and CI | [validate.mjs](../tools/validate.mjs), [workflow](../.github/workflows/validate.yml), [VALIDATION.md](VALIDATION.md) |
-| Release inputs and proposed schema | [release-overrides.json](../release-overrides.json), [mods-lock.schema.json](mods-lock.schema.json), [PACKAGING.md](PACKAGING.md) |
-| Gameplay scripting scaffold | [kubejs/README.md](../kubejs/README.md) — no KubeJS mod or active scripts installed |
-| Progression acceptance gate | [PROGRESSION-PROTOTYPE.md](PROGRESSION-PROTOTYPE.md) |
-| Server scaffolding | [server/README.md](../server/README.md), [service example](../server/winterbound.service.example) |
-| Research, history, decisions and planned work | [RESEARCH.md](RESEARCH.md), [CHANGELOG.md](../CHANGELOG.md), [DECISIONS.md](DECISIONS.md), [ROADMAP.md](ROADMAP.md) |
+Publish only reviewed source to https://github.com/chogothigon/winterbound. This checkpoint's source commit must be labeled **experimental / static-validated / runtime pending**. Consult Git history/remote tracking and GitHub Actions for actual publication/hosted check status; no hosted CI result is implied by this file.

@@ -1,0 +1,31 @@
+{
+	filename: "winterbound_workshop"
+	id: "5A27C4B18E930001"
+	title: "WinterBound Workshop"
+	icon: "winterbound:workshop_sample"
+	group: ""
+	order_index: -100
+	default_hide_dependency_lines: false
+	default_quest_shape: "square"
+	quests: [{
+		id: "5A27C4B18E930002"
+		title: "A First Spark"
+		icon: "winterbound:workshop_sample"
+		description: [
+			"A little paper, a little snow, and a new beginning for WinterBound."
+			"Craft a Workshop Sample from paper and a snowball, or recover one by breaking a snow block in Survival."
+			"This is a technical smoke test. The sample has no monetary value and grants no campaign progress."
+			"This test uses ordinary FTB team progress; independent personal and community progression still needs its own prototype."
+		]
+		x: 0.0d
+		y: 0.0d
+		tasks: [{
+			id: "5A27C4B18E930003"
+			type: "item"
+			item: "winterbound:workshop_sample"
+			count: 1L
+			consume_items: false
+		}]
+		rewards: [ ]
+	}]
+}

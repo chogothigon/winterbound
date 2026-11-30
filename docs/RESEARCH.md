@@ -1,5 +1,15 @@
 # Research and adopted conventions
 
+## Milestone 2 framework sources
+
+The first batch uses the exact Forge 1.20.1 files for [KubeJS build.26](https://www.curseforge.com/minecraft/mc-mods/kubejs/files/8020595), [Rhino build.10](https://www.curseforge.com/minecraft/mc-mods/rhino/files/6186971), [LootJS 2.13.1](https://www.curseforge.com/minecraft/mc-mods/lootjs/files/7551186) and [FTB Chunks 2001.3.6](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge/files/6431735). Publisher Modrinth metadata supplied SHA-1/SHA-512 for the three scripting files; exact version/project IDs are retained in inventory/additions.json. FTB Chunks was downloaded from the exact official CDN file and locally pinned without an independent publisher checksum.
+
+Original examples follow [KubeJS item registration](https://kubejs.com/wiki/tutorials/item-registry), [recipe editing](https://kubejs.com/wiki/tutorials/recipes) and the [official LootJS 1.20.1 wiki](https://github.com/AlmostReliable/lootjs/wiki/1.20.1). Startup registration, server recipe edits and logical-server loot modifiers remain separate. A rewardless sample quest tests integration without introducing economy or campaign state. These APIs have been inspected and syntax-checked; their execution remains pending the runtime gate.
+
+Broader Create: Above and Beyond/Astral/Arcane Engineering and FTB Skies/StoneBlock research is still required before the later gameplay batches. This checkpoint does not claim those investigations are complete.
+
+## Foundation research
+
 Reviewed 2026-11-30. These are structural references, not permission to copy content. Branch URLs can move; pin the exact reviewed source revision before adapting any actual code in later work. No third-party quest prose, scripts, textures or branding was copied into WinterBound.
 
 | Primary source | Observation | WinterBound decision |

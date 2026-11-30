@@ -1,5 +1,7 @@
 # Testing checklist
 
+**Current next gate:** follow [M2-FRAMEWORK-CHECKPOINT.md](M2-FRAMEWORK-CHECKPOINT.md) for the installed 0.2.0-alpha.1 scripting/claims candidate before introducing dependent gameplay systems. Baseline client results are recorded separately there. Computer Use was stopped with physical Escape; the candidate needs a manual launch/test.
+
 Record exact artifact hashes, Java output, OS, Forge version, seed/world and test date for every runtime result. Never replace an unknown with a pass just because the game worked before this task.
 
 ## Source validation
@@ -13,7 +15,7 @@ Record exact artifact hashes, Java output, OS, Forge version, seed/world and tes
 
 - [ ] Run `node tools/validate.mjs --instance` with the game closed.
 - [ ] Verify installed JAR and asset hashes, profile/manifest platform and selected shader existence.
-- [ ] Verify all original files are unchanged in place or match their quarantine/baseline records.
+- [ ] Verify original archive integrity, unchanged immutable inherited files/quarantine, current artifact pins and authored override hashes. Generated worlds/logs/caches and enumerated personal settings may change under docs/inventory/development-changes.json; do not silently exempt arbitrary configurations.
 
 ## CurseForge client smoke test — user playtest
 

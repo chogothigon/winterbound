@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "batch": "m2-framework-01",
+  "status": "experimental-runtime-pending",
+  "mods": [
+    {
+      "filename": "kubejs-forge-2001.6.5-build.26.jar",
+      "name": "KubeJS",
+      "version": "2001.6.5-build.26+forge",
+      "projectId": 238086,
+      "fileId": 8020595,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/kubejs/files/8020595",
+      "downloadUrl": "https://cdn.modrinth.com/data/umyGl7zF/versions/hVR2xUSr/kubejs-forge-2001.6.5-build.26.jar",
+      "modrinthProjectId": "umyGl7zF",
+      "modrinthVersionId": "hVR2xUSr",
+      "sha1": "8b0cc9797d4ed00fd2d1002d58960af8b32012ae",
+      "sha512": "71ef9e5eb5f3bead86b635b42ad305d075c6487e631217b281d938193dcdc5fe0ff6bae8c86dd4e069726223a66e8690c0610f736c5a62910f60fd80edd575c1",
+      "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb",
+      "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+      "license": "LGPL-3.0-only",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-runtime-pending",
+        "evidence": [
+          "Exact CurseForge Forge 1.20.1 file; project lists Client & Server",
+          "KubeJS custom item registration requires both distributions; LootJS executes on the logical server, including integrated singleplayer. Dedicated-server runtime test pending."
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "sk9knFPE",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "TEST",
+      "reason": "Essential scripting framework technical smoke-test candidate"
+    },
+    {
+      "filename": "rhino-forge-2001.2.3-build.10.jar",
+      "name": "Rhino",
+      "version": "2001.2.3-build.10+forge",
+      "projectId": 416294,
+      "fileId": 6186971,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/rhino/files/6186971",
+      "downloadUrl": "https://cdn.modrinth.com/data/sk9knFPE/versions/uNALdylI/rhino-forge-2001.2.3-build.10.jar",
+      "modrinthProjectId": "sk9knFPE",
+      "modrinthVersionId": "uNALdylI",
+      "sha1": "c83c9b719a6bab33fbd2b3f2f680eb3adbfc1aa1",
+      "sha512": "4eb6a635f3eff3baa158539bd55344421cf69b15e28f7da8bf55f370a11c071f3525063a6f81b67fbfca550ad8aaab7e6208df87f65ca6ed2851edd46f032b58",
+      "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6",
+      "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+      "license": "MPL-2.0",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-runtime-pending",
+        "evidence": [
+          "Exact CurseForge Forge 1.20.1 file; project lists Client & Server",
+          "KubeJS custom item registration requires both distributions; LootJS executes on the logical server, including integrated singleplayer. Dedicated-server runtime test pending."
+        ]
+      },
+      "dependencies": [],
+      "decision": "TEST",
+      "reason": "Essential scripting framework technical smoke-test candidate"
+    },
+    {
+      "filename": "lootjs-forge-1.20.1-2.13.1.jar",
+      "name": "LootJS: KubeJS Addon",
+      "version": "1.20.1-2.13.1+forge",
+      "projectId": 570630,
+      "fileId": 7551186,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/lootjs/files/7551186",
+      "downloadUrl": "https://cdn.modrinth.com/data/fJFETWDN/versions/wltVDhRB/lootjs-forge-1.20.1-2.13.1.jar",
+      "modrinthProjectId": "fJFETWDN",
+      "modrinthVersionId": "wltVDhRB",
+      "sha1": "804deb0bd34d69cad873170642b9d7e47fa0d6ad",
+      "sha512": "c03a07caf451a272f8027a47bb951db73f19bb24d603b61f0328a1769568a98f3912ec6b7bf39218062add102cb8fa7b29ae4ca73731cfa2db09eaac8fcf1033",
+      "sha256": "c1672330605a691b8a91b3a4d252f2d3a280f252874f1fc5fdd7cad07d13b719",
+      "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+      "license": "LGPL-3.0-only",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-runtime-pending",
+        "evidence": [
+          "Exact CurseForge Forge 1.20.1 file; project lists Client & Server",
+          "KubeJS custom item registration requires both distributions; LootJS executes on the logical server, including integrated singleplayer. Dedicated-server runtime test pending."
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "nfn13YXA",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "decision": "TEST",
+      "reason": "Essential scripting framework technical smoke-test candidate"
+    },
+    {
+      "filename": "ftb-chunks-forge-2001.3.6.jar",
+      "name": "FTB Chunks",
+      "version": "2001.3.6",
+      "projectId": 314906,
+      "fileId": 6431735,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge/files/6431735",
+      "downloadUrl": "https://edge.forgecdn.net/files/6431/735/ftb-chunks-forge-2001.3.6.jar",
+      "modrinthProjectId": null,
+      "modrinthVersionId": null,
+      "sha1": "7fde7917655a3356cab92f17ad2bca34962c4928",
+      "sha512": null,
+      "sha256": "caaa40aea64bba6f113fbddcabf77962b4b4e03bf57cbabace07ab05d28b38f9",
+      "hashEvidence": "Initial locally calculated pin after TLS download from exact official CurseForge file; no independent publisher checksum obtained",
+      "license": "All Rights Reserved",
+      "delivery": "manifest-reference",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-runtime-pending",
+        "evidence": [
+          "Exact CurseForge Forge 1.20.1 file and project Client & Server environment; embedded FTB dependencies inspected"
+        ]
+      },
+      "dependencies": [],
+      "decision": "TEST",
+      "reason": "Optional claims candidate; party/claim/progression policy still pending"
+    }
+  ]
+}

@@ -11,3 +11,8 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/validate.mjs
+      - name: Check authored KubeJS syntax
+        run: |
+          node --check kubejs/startup_scripts/00_workshop_sample.js
+          node --check kubejs/server_scripts/00_workshop_recipes.js
+          node --check kubejs/server_scripts/01_workshop_loot.js

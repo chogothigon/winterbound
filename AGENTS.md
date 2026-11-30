@@ -11,7 +11,7 @@ Hardcore players get more depth, not more importance. Christmas is a gameplay pi
 - State the update date, distinguish accepted decisions from proposals and observed mods from approved selections, and distinguish passed, failed and unrun tests. Link evidence and stable file paths; never imply that static validation proves runtime compatibility. Record local-only evidence and access limitations so remote reviewers understand what the repository cannot reproduce yet.
 - Maintain CHANGELOG.md, docs/ROADMAP.md and docs/DECISIONS.md alongside PROJECT_STATUS.md. Record meaningful history in the changelog, planned work and exit criteria in the roadmap, and accepted/proposed architectural decisions in the decision log. Keep their summaries consistent with the implementation and test evidence.
 - Commit meaningful changes in logical batches, including the corresponding documentation updates. Run appropriate validation and review the staged diff for private/generated content before committing.
-- Once the remote is configured, push verified milestones to the project's private GitHub repository. Verify the configured destination and privacy before publishing; follow branch protections and never force-push or overwrite unrelated work. This standing instruction authorizes routine verified milestone pushes to that repository; a new or different destination requires user authorization. If publication is blocked, record the blocker and the local commit instead of reporting a successful push.
+- Push reviewed source milestones to the authorized public repository https://github.com/chogothigon/winterbound. Public visibility was explicitly authorized for milestone 2. Verify the destination and review staged files for credentials, personal/runtime data and unlicensed content before every public push; follow branch protections and never force-push or overwrite unrelated work. Label commits as static-validated, runtime-tested or experimental candidates. A new or different destination requires user authorization. If publication is blocked, record the blocker and local commit instead of reporting success.
 
 ## Scope and recovery
 - Work only inside this instance. Never modify other profiles, the original Christmas Chronicles instance or launcher authentication. Remote publication follows the standing milestone-push requirement above.
@@ -21,7 +21,7 @@ Hardcore players get more depth, not more importance. Christmas is a gameplay pi
 
 ## Platform, provenance and releases
 - Baseline: Minecraft 1.20.1, Forge 47.4.6, Java 17. Explain compatibility reasoning in an ADR before changing these. Do not install every candidate automatically.
-- mods.observed.json describes inherited bytes, not an approved lockfile. Preserve exact filenames, hashes, CurseForge project/file IDs, embedded dependencies, unresolved versions, side evidence and licenses. Dependencies' side fields are not proof of a mod's installation side. Do not infer incompatibility from filenames alone.
+- mods.observed.json preserves the original 301-JAR inventory. mods.current.json describes current candidate bytes, augmented by docs/inventory/additions.json. Neither is an approved lockfile. Preserve exact filenames, hashes, source project/file IDs, embedded dependencies, unresolved versions, side evidence and licenses. Dependencies' side fields are not proof of a mod's installation side. Do not infer incompatibility from filenames alone.
 - Research exact Create addon compatibility against the chosen Create release. Add mods in logical batches; test an actual Java 17 dedicated server and two clients before claiming multiplayer compatibility.
 - Do not redistribute third-party JARs, music, textures, quests or scripts without permission. Public repositories do not imply reusable licensing. Prefer source references and manifest-based downloads.
 - Review generated diffs. Keep inventories deterministic. Pin versions; never build from floating latest downloads. Linux paths are case-sensitive.
@@ -29,11 +29,11 @@ Hardcore players get more depth, not more importance. Christmas is a gameplay pi
 
 ## Configurations and quests
 - Only authored/reviewed runtime content enters Git and release-overrides.json. Explicitly add .gitignore exceptions for authored configs outside config/winterbound/. Existing inherited configs remain local and in the private baseline pending review.
-- Separate KubeJS startup registration, server gameplay/recipes, client presentation, and assets/data. KubeJS is not currently installed; scaffolding is inert.
+- Separate KubeJS startup registration, server gameplay/recipes, client presentation, and assets/data. The milestone 2 framework batch includes pinned KubeJS/Rhino/LootJS and one original smoke-test quest. Its runtime test is pending; the sample item is not a currency or campaign entitlement.
 - Namespace authored content winterbound. Retain stable quest/task/reward IDs; document migrations and never regenerate IDs during routine edits.
 - Research established packs before major systems; record source, license boundary, observed pattern and adopted original implementation in docs/RESEARCH.md.
 - Prototype independent personal and world campaign state before expanding the questbook. One shared FTB team does not provide both. Require persistence, idempotent rewards, late join support, alternate contribution paths, repeatable-contract caps, and rollback tests.
-- No bulk quest authoring during milestone 1. No claims of runtime compatibility without actual recorded tests. Every test record states exact versions, environment, result and limits.
+- No bulk quest authoring before the progression vertical slice. Work in small testing batches; stop before dependent gameplay changes when a required manual test is outstanding. No claims of runtime compatibility without actual recorded tests. Every test record states exact versions, environment, result, observer (agent/user) and limits.
 
 ## Operational target
 Native Ubuntu LXC on Proxmox, systemd, Java 17, initially 6–8 cores and 16 GB RAM; no Docker requirement. Client/server derive from the same reviewed lock and authored overrides, with explicit installation sides. World saves, credentials, logs and generated caches never enter releases or Git.

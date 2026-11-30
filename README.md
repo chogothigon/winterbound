@@ -2,9 +2,9 @@
 
 Community Christmas survival sandbox for 5–10 friends. Hardcore players should have more depth, not more importance.
 
-This repository lives inside a playable CurseForge development instance. Milestone 1 establishes recovery, provenance and development conventions. It is not a finished WinterBound release. The inherited gameplay and questbook are still active; the inherited sponsor title layout has been quarantined, with the vanilla title screen as the expected fallback pending launch verification.
+This repository lives inside a CurseForge development instance. **Milestone 2, batch 1 is installed as an experimental framework candidate and awaits its client runtime test.** The inherited baseline loaded a disposable world; the user reported inventory/JEI, questbook, save and reload checks passed. Further gameplay changes are held at the manual test gate in [M2-FRAMEWORK-CHECKPOINT.md](docs/M2-FRAMEWORK-CHECKPOINT.md).
 
-Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. No mod versions were changed. The observed instance contains **301 mod JARs**, eight resource-pack archives and four base shader archives. Installation sides and runtime compatibility are not yet approved.
+Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; CurseForge's bundled Temurin 17.0.21.1 was observed. Version **0.2.0-alpha.1** contains the original 301 JARs plus four pinned framework additions, for **305 JARs**. The overall mod selection, installation sides and release compatibility remain unapproved.
 
 ## Start here
 
@@ -15,7 +15,7 @@ Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. No mod versions were ch
 - [Research and adopted patterns](docs/RESEARCH.md).
 - [Packaging and proposed lock](docs/PACKAGING.md), [separate progression prototype](docs/PROGRESSION-PROTOTYPE.md).
 - [Recovery](docs/RECOVERY.md), [testing checklist](docs/TESTING.md), [foundation test record](docs/VALIDATION.md).
-- [Installed mod table](docs/inventory/mods.csv) and [machine inventory](mods.observed.json).
+- [Current installed mod table](docs/inventory/current-mods.csv), [current candidate inventory](mods.current.json) and [four additions](docs/inventory/additions.json). The [original inventory](mods.observed.json) is preserved separately.
 
 ## Development commands
 
@@ -30,10 +30,10 @@ node tools/validate.mjs --instance
 
 The first command works on a source-only checkout and in CI. Instance validation also reads private launcher metadata, hashes installed artifacts, and checks every original file against its baseline or quarantine copy. Inventory refresh is an intentional source update; review its diff. Baseline creation captures private runtime files and verifies every ZIP entry; keep the game closed.
 
-Launch the existing WinterBound profile through CurseForge for playtesting. Do not move the runtime directories. Java was not available on the shell PATH during setup; the launcher's selected Java runtime still needs verification.
+Launch the existing WinterBound profile through CurseForge for playtesting. Do not move the runtime directories. Java is absent from shell PATH, but the actual bundled runtime was verified as Java 17.0.21.1. Source validation does not prove the new scripts execute; follow the checkpoint's runtime tests.
 
 ## What Git contains
 
-Authored project documentation, tools, sanitized metadata inventory, CI, inert KubeJS layout and future explicitly reviewed runtime overrides. Private baselines and quarantines live in ignored `.winterbound/`. Third-party JARs, packs, inherited config files, existing quest narratives, saves, maps, credentials, personal settings and launcher profile metadata remain local and are ignored.
+Authored project documentation, tools, sanitized metadata inventories, CI, original KubeJS smoke scripts and a single original quest chapter. Private baselines and quarantines live in ignored `.winterbound/`. Third-party JARs, packs, inherited config files/quest narratives, saves, maps, credentials, personal settings and launcher profile metadata remain local and are ignored.
 
-A fresh Git checkout is **not yet an independently installable client or server**. Milestone 2 must resolve the exact release lock, review inherited settings/assets and implement downloading and packaging. The original manifest.json remains locally unchanged as provenance; it still identifies Christmas Chronicles and is not a WinterBound release manifest. The configured private repository is [chogothigon/winterbound](https://github.com/chogothigon/winterbound); standing instructions authorize pushing verified milestones there. See PROJECT_STATUS.md for the current phase, evidence and remaining limits.
+A fresh Git checkout is **not yet an independently installable client or server**. Milestone 2 must finish the curated release lock, reviewed overrides and full packaging. tools/Install-Framework.ps1 can reproduce just the four new downloads on an existing baseline. Original manifest.json remains local provenance and is not a WinterBound release manifest. The authorized repository [chogothigon/winterbound](https://github.com/chogothigon/winterbound) is **public**; only reviewed source is published. Local recovery archives, personal/runtime files and third-party content stay private. See [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the current phase and limits.

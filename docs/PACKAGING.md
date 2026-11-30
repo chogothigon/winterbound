@@ -1,5 +1,7 @@
 # Lockfile and packaging strategy
 
+Milestone 2 checkpoint: `mods.current.json` now pins 305 installed candidate JARs, using the original profile plus `docs/inventory/additions.json`. `tools/Install-Framework.ps1` reproduces downloads for just the four new framework artifacts and can add them to an existing baseline with `-Install`; it verifies hashes and refuses conflicting bytes. `release-overrides.json` includes three original smoke scripts and one original quest chapter. This is a practical batch reproduction step, not a complete CurseForge export/server build. The approved release lock and full packaging remain pending the runtime/curation gates. Never bundle the private recovery ZIP or third-party downloads.
+
 Status: proposed; not a release implementation. `pack.json` names the authored project without modifying CurseForge's machine-specific profile. `mods.observed.json` inventories inherited files. `docs/mods-lock.schema.json` defines the proposed approved `mods.lock.json`; the observation inventory deliberately does not satisfy it. `release-overrides.json` starts with an empty reviewed-file allowlist.
 
 ## Required lock information
