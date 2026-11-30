@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current phase: milestone 2 in progress, **0.2.0-alpha.2 initial curation and limited client regression passed with open issues**. The user passed the framework gate. All 301 original JARs have decisions, six extra optimizers are quarantined, and targeted recipe data is repaired/disabled. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for scope and limits.
+Current phase: milestone 2 in progress, **0.2.0-alpha.3 engineering/storage client smoke passed; powered functional tests pending**. The user passed the framework gate. All 301 original JARs have decisions, six extra optimizers are quarantined, and targeted recipe data is repaired/disabled. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for scope and limits.
 
 At every meaningful milestone/checkpoint, update PROJECT_STATUS.md, CHANGELOG.md, this roadmap and DECISIONS.md together as applicable. Commit coherent batches and push reviewed source to the authorized public repository under AGENTS.md's standing instructions, clearly distinguishing static validation, runtime passes and experimental candidates.
 
@@ -15,7 +15,7 @@ At every meaningful milestone/checkpoint, update PROJECT_STATUS.md, CHANGELOG.md
 
 ## Next working batch
 
-The framework gate is passed. Diagnose FTB map/JER trade errors, finish food-repair playtests and resolve side/dependency cases. Stage a small engineering/storage batch against Create 6.0.8 and test it before expanding combat/magic/winter systems. Initial curation is complete, but 62 TEST decisions and 75 unresolved server sides are not release-approved.
+The framework gate is passed. Diagnose FTB map/JER trade errors, finish food-repair playtests and resolve side/dependency cases. AE2/GuideME, Slice & Dice and Steam 'n' Rails are installed against Create 6.0.8. Complete [powered storage/slicing/train acceptance](M2-ENGINEERING-CHECKPOINT.md) before expanding combat/magic/winter systems. Initial curation is complete, but 62 TEST decisions and 75 unresolved server sides are not release-approved.
 
 Start with the 301 observed files and candidate brief rather than downloading the whole wishlist. Resolve sides and nested dependencies, identify missing APIs and redundant optimizers, establish the exact Create addon line, and make a testable minimum dedicated server. Compare Just Enough Guns with TaCZ and choose one; decide dimension/worldgen scope before producing permanent worlds. Review seasonal fertility and holiday availability alongside Snowy's constant snow.
 

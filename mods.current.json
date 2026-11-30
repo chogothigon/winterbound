@@ -833,6 +833,163 @@
       }
     },
     {
+      "filename": "appliedenergistics2-forge-15.4.12.jar",
+      "bytes": 8501298,
+      "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d",
+      "sha1": "4e81984691e35c729880a11f72deb52dcc74d41f",
+      "metadataSha1": "4e81984691e35c729880a11f72deb52dcc74d41f",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "ae2",
+          "displayName": "Applied Energistics 2",
+          "declaredVersion": "15.4.12",
+          "resolvedVersion": "15.4.12"
+        }
+      ],
+      "additionalSource": {
+        "batch": "m2-engineering-01",
+        "filename": "appliedenergistics2-forge-15.4.12.jar",
+        "name": "Applied Energistics 2",
+        "version": "15.4.12",
+        "projectId": 223794,
+        "fileId": 9357405,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/9357405",
+        "downloadUrl": "https://cdn.modrinth.com/data/XxWD5pD3/versions/QRpVsqDI/appliedenergistics2-forge-15.4.12.jar",
+        "modrinthProjectId": "XxWD5pD3",
+        "modrinthVersionId": "QRpVsqDI",
+        "sha1": "4e81984691e35c729880a11f72deb52dcc74d41f",
+        "sha512": "16c00668c82fc77d166f2917e38e940ef85bb80b05307c0da5d8ecd9f1de9dfb01c7d8fab32da84df1707c4eb3b5993634e794143243694ab66ae59289530457",
+        "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d",
+        "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+        "license": "LicenseRef-Multiple",
+        "licenseUrl": "https://github.com/AppliedEnergistics/Applied-Energistics-2#license",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+            "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "6AQIaxuO",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "nvQzSEkH",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "Ck4E7v7R",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "Eyw0UxEx",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "nfn13YXA",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "tq47Uqpn",
+            "file_name": null,
+            "dependency_type": "incompatible"
+          }
+        ],
+        "decision": "TEST",
+        "reason": "Endgame digital storage; no progression gates yet. GuideME is a required dependency. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
+        "clientTestEvidence": "docs/testing/engineering-01.json"
+      },
+      "curseforge": {
+        "projectId": 223794,
+        "fileId": 9357405,
+        "name": "Applied Energistics 2",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2",
+        "downloadUrl": "https://edge.forgecdn.net/files/9357/405/appliedenergistics2-forge-15.4.12.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 245211,
+            "type": 2
+          },
+          {
+            "addonId": 440979,
+            "type": 2
+          },
+          {
+            "addonId": 324717,
+            "type": 2
+          },
+          {
+            "addonId": 1173950,
+            "type": 3
+          },
+          {
+            "addonId": 238222,
+            "type": 2
+          },
+          {
+            "addonId": 310111,
+            "type": 2
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "See GitHub repository for details",
+        "modLoader": "javafml",
+        "loaderVersion": "[44,)",
+        "modsToml": "modLoader=\"javafml\"\nloaderVersion=\"[44,)\"\n#updateJSONURL=\"\"\nissueTrackerURL=\"https://github.com/AppliedEnergistics/Applied-Energistics-2/issues\"\ndisplayURL=\"https://github.com/AppliedEnergistics/Applied-Energistics-2\"\nlogoFile=\"logo.png\"\n#credits=\"Thanks for this example mod goes to Java\"\nauthors=\"TeamAppliedEnergistics\"\nlicense=\"See GitHub repository for details\"\n\n[[mods]]\nmodId=\"ae2\"\nversion=\"15.4.12\"\ndisplayName=\"Applied Energistics 2\"\ndescription=\"A Mod about Matter, Energy and using them to conquer the world..\"\n\n[[dependencies.ae2]]\n    modId=\"forge\"\n    mandatory=true\n    versionRange=\"[47.1.3,)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n\n[[dependencies.ae2]]\n    modId=\"minecraft\"\n    mandatory=true\n    versionRange=\"[1.20.1,1.20.2)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n\n[[dependencies.ae2]]\n    modId=\"guideme\"\n    mandatory=true\n    versionRange=\"[20.1.7,20.2.0)\"\n    ordering=\"AFTER\"\n    side=\"BOTH\"\n\n[[dependencies.ae2]]\n    modId=\"jei\"\n    mandatory=false\n    versionRange=\"[15.0.0,16.0.0)\"\n    ordering=\"AFTER\"\n    side=\"CLIENT\"\n\n[[dependencies.ae2]]\n    modId=\"theoneprobe\"\n    mandatory=false\n    versionRange=\"[1.20.0,)\"\n    ordering=\"AFTER\"\n    side=\"BOTH\"\n\n[[dependencies.ae2]]\n    modId=\"jade\"\n    mandatory=false\n    versionRange=\"[11.0.0,)\"\n    ordering=\"AFTER\"\n    side=\"BOTH\"\n",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+          "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "TEST",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/engineering-01.json"
+      }
+    },
+    {
       "filename": "Aquaculture-1.20.1-2.5.7.jar",
       "bytes": 601839,
       "sha256": "4c96cf0dd3363a8e15f9ef6b6bfc00ac7d4791e8e9eeebe19b8092c59e800f8f",
@@ -6997,7 +7154,8 @@
         "dependencies": [],
         "decision": "TEST",
         "reason": "UI/claim smoke tests passed; repeated map-task exceptions in logs still require investigation.",
-        "clientTestEvidence": "docs/testing/framework-01.json"
+        "clientTestEvidence": "docs/testing/framework-01.json",
+        "batch": "m2-framework-01"
       },
       "curseforge": {
         "projectId": 314906,
@@ -7726,6 +7884,93 @@
         "runtimeTested": false,
         "runtimeScope": "none",
         "testEvidence": null
+      }
+    },
+    {
+      "filename": "guideme-20.1.15.jar",
+      "bytes": 9414827,
+      "sha256": "cf8052ab3da121012efc59a20e731c24bfe7488dfa556c9b88809f42dea3b24a",
+      "sha1": "3d432fc99cefcfd17a12635d2d220f09a069f1c7",
+      "metadataSha1": "3d432fc99cefcfd17a12635d2d220f09a069f1c7",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "guideme",
+          "displayName": "GuideME",
+          "declaredVersion": "20.1.15",
+          "resolvedVersion": "20.1.15"
+        }
+      ],
+      "additionalSource": {
+        "batch": "m2-engineering-01",
+        "filename": "guideme-20.1.15.jar",
+        "name": "GuideME",
+        "version": "20.1.15",
+        "projectId": 1173950,
+        "fileId": 8204776,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/guideme/files/8204776",
+        "downloadUrl": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/i7Tp1AHw/guideme-20.1.15.jar",
+        "modrinthProjectId": "Ck4E7v7R",
+        "modrinthVersionId": "i7Tp1AHw",
+        "sha1": "3d432fc99cefcfd17a12635d2d220f09a069f1c7",
+        "sha512": "c08f2ab76b4442a5fcdd19c7ddc6e2a4c74469fd96844d2f868f2fb18517aced97bf40032c3036f7ca4b094de1ded9e3dab57924a49f3a3d499b61a0ecc2a9cc",
+        "sha256": "cf8052ab3da121012efc59a20e731c24bfe7488dfa556c9b88809f42dea3b24a",
+        "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+        "license": "LicenseRef-Multiple-OSS-Licenses",
+        "licenseUrl": "https://github.com/AppliedEnergistics/GuideME/blob/main/LICENSE.MD",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+            "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+          ]
+        },
+        "dependencies": [],
+        "decision": "DEPENDENCY",
+        "reason": "Required by AE2 15.4.12; supplies the in-game guide. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
+        "clientTestEvidence": "docs/testing/engineering-01.json"
+      },
+      "curseforge": {
+        "projectId": 1173950,
+        "fileId": 8204776,
+        "name": "GuideME",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/guideme",
+        "downloadUrl": "https://edge.forgecdn.net/files/8204/776/guideme-20.1.15.jar",
+        "versionLabels": [
+          "1.20.1",
+          "Forge"
+        ],
+        "dependencies": [],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "See GitHub repository for details",
+        "modLoader": "javafml",
+        "loaderVersion": "*",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"*\"\nlogoFile = \"logo.png\"\nauthors = \"shartte\"\nlicense = \"See GitHub repository for details\"\n\n[[mixins]]\nconfig=\"guideme.optional.mixins.json\"\n\n[[mods]]\nmodId = \"guideme\"\nversion = \"20.1.15\"\ndisplayName = \"GuideME\"\ndescription = \"GuideME offers the foundation for your mods or modpacks guidebook.\"\nissueTrackerURL = \"https://github.com/AppliedEnergistics/GuideME/issues\"\ndisplayURL = \"https://github.com/AppliedEnergistics/GuideME/\"\n\n[[dependencies.guideme]]\nmodId = \"forge\"\nmandatory = true\nversionRange = \"[47.1.0,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.guideme]]\nmodId = \"minecraft\"\nmandatory = true\nversionRange = \"[1.20.1]\"\nordering = \"NONE\"\nside = \"BOTH\"\n",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+          "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "DEPENDENCY",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/engineering-01.json"
       }
     },
     {
@@ -9555,7 +9800,8 @@
         ],
         "decision": "KEEP",
         "reason": "Required scripting framework; client smoke tests passed with zero script load errors. Dedicated server untested.",
-        "clientTestEvidence": "docs/testing/framework-01.json"
+        "clientTestEvidence": "docs/testing/framework-01.json",
+        "batch": "m2-framework-01"
       },
       "curseforge": {
         "projectId": 238086,
@@ -10165,7 +10411,8 @@
         ],
         "decision": "KEEP",
         "reason": "Required scripting framework; client smoke tests passed with zero script load errors. Dedicated server untested.",
-        "clientTestEvidence": "docs/testing/framework-01.json"
+        "clientTestEvidence": "docs/testing/framework-01.json",
+        "batch": "m2-framework-01"
       },
       "curseforge": {
         "projectId": 570630,
@@ -14361,7 +14608,8 @@
         "dependencies": [],
         "decision": "KEEP",
         "reason": "Required scripting framework; client smoke tests passed with zero script load errors. Dedicated server untested.",
-        "clientTestEvidence": "docs/testing/framework-01.json"
+        "clientTestEvidence": "docs/testing/framework-01.json",
+        "batch": "m2-framework-01"
       },
       "curseforge": {
         "projectId": 416294,
@@ -14831,6 +15079,139 @@
         "runtimeTested": false,
         "runtimeScope": "none",
         "testEvidence": null
+      }
+    },
+    {
+      "filename": "sliceanddice-forge-3.6.0.jar",
+      "bytes": 588268,
+      "sha256": "bafdcbeda044603b59eb16059829a6698c1a58d1ce865b8658e598f2718d315a",
+      "sha1": "a4e47dbf4382ebe092b6c2cb71919e412b456d84",
+      "metadataSha1": "a4e47dbf4382ebe092b6c2cb71919e412b456d84",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "sliceanddice",
+          "displayName": "Create Slice & Dice",
+          "declaredVersion": "3.6.0",
+          "resolvedVersion": "3.6.0"
+        }
+      ],
+      "additionalSource": {
+        "batch": "m2-engineering-01",
+        "filename": "sliceanddice-forge-3.6.0.jar",
+        "name": "Create Slice & Dice",
+        "version": "3.6.0",
+        "projectId": 659674,
+        "fileId": 7184951,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/slice-and-dice/files/7184951",
+        "downloadUrl": "https://cdn.modrinth.com/data/GmjmRQ0A/versions/KWLI8Ng7/sliceanddice-forge-3.6.0.jar",
+        "modrinthProjectId": "GmjmRQ0A",
+        "modrinthVersionId": "KWLI8Ng7",
+        "sha1": "a4e47dbf4382ebe092b6c2cb71919e412b456d84",
+        "sha512": "b6108218d933ba6b612f2018efe1329957c0cde473f07bc405f7defa76602bb2f6749763db5734ec8547e8c5c1908ef57a9c539c90c23068ed9ab5be267e73a0",
+        "sha256": "bafdcbeda044603b59eb16059829a6698c1a58d1ce865b8658e598f2718d315a",
+        "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+        "license": "LicenseRef-Custom",
+        "licenseUrl": "https://github.com/PssbleTrngle/SliceAndDice/blob/1.19.x/LICENSE.txt",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+            "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "JWGBpFUP",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "bCxmmxKN",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "R2OftAxM",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ],
+        "decision": "TEST",
+        "reason": "Connects Farmer's Delight cooking to Create automation; supports a casual food specialization. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
+        "clientTestEvidence": "docs/testing/engineering-01.json"
+      },
+      "curseforge": {
+        "projectId": 659674,
+        "fileId": 7184951,
+        "name": "Create Slice & Dice",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/slice-and-dice",
+        "downloadUrl": "https://edge.forgecdn.net/files/7184/951/sliceanddice-forge-3.6.0.jar",
+        "versionLabels": [
+          "1.20.1",
+          "Forge"
+        ],
+        "dependencies": [
+          {
+            "addonId": 688768,
+            "type": 2
+          },
+          {
+            "addonId": 591666,
+            "type": 2
+          },
+          {
+            "addonId": 398521,
+            "type": 2
+          },
+          {
+            "addonId": 351264,
+            "type": 3
+          },
+          {
+            "addonId": 328085,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "https://github.com/pssbletrngle/sliceanddice/blob/1.20.x/LICENSE.txt",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"[47,)\"\nlicense = \"https://github.com/pssbletrngle/sliceanddice/blob/1.20.x/LICENSE.txt\"\nissueTrackerURL = \"https://github.com/pssbletrngle/sliceanddice/issues\"\n\n[[mods]]\nmodId = \"sliceanddice\"\nversion = \"3.6.0\"\ndisplayName = \"Create Slice & Dice\"\nauthors = \"possible_triangle\"\ndescription = '''Making automation for Farmers Delight more sensible'''\nupdateJSONURL = \"https://api.modrinth.com/updates/slice-and-dice/forge_updates.json\"\n\n[[dependencies.sliceanddice]]\n    modId = \"forge\"\n    mandatory = true\n    versionRange = \"[47,)\"\n    ordering = \"NONE\"\n    side = \"BOTH\"\n\n[[dependencies.sliceanddice]]\n    modId = \"minecraft\"\n    mandatory = true\n    versionRange = \"[1.20.1,)\"\n    ordering = \"NONE\"\n    side = \"BOTH\"\n\n[[dependencies.sliceanddice]]\n    modId = \"create\"\n    mandatory = true\n    versionRange = \"[6.0.7,)\"\n    ordering = \"AFTER\"\n    side = \"BOTH\"\n\n[[dependencies.sliceanddice]]\n    modId = \"create_enchantment_industry\"\n    mandatory = false\n    versionRange = \"[1.3.0,)\"\n    ordering = \"NONE\"\n    side = \"BOTH\"\n\n[[dependencies.sliceanddice]]\n    modId=\"kotlinforforge\"\n    mandatory=true\n    versionRange=\"[4.3.0,)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n",
+        "jarjarMetadata": "{\n  \"jars\": [\n    {\n      \"identifier\": {\n        \"group\": \"io.github.llamalad7\",\n        \"artifact\": \"mixinextras-forge\"\n      },\n      \"version\": {\n        \"range\": \"[0.4.1,)\",\n        \"artifactVersion\": \"0.4.1\"\n      },\n      \"path\": \"META-INF/jarjar/mixinextras-forge-0.4.1.jar\",\n      \"isObfuscated\": false\n    }\n  ]\n}\n",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+          "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "TEST",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/engineering-01.json"
       }
     },
     {
@@ -15983,6 +16364,108 @@
         "runtimeTested": false,
         "runtimeScope": "none",
         "testEvidence": null
+      }
+    },
+    {
+      "filename": "Steam_Rails-1.7.3+forge-mc1.20.1.jar",
+      "bytes": 17042037,
+      "sha256": "0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf",
+      "sha1": "5f904126d942cdbd272a5254ec6145851e5e1e7a",
+      "metadataSha1": "5f904126d942cdbd272a5254ec6145851e5e1e7a",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "railways",
+          "displayName": "Create: Steam 'n' Rails",
+          "declaredVersion": "1.7.3+forge-mc1.20.1",
+          "resolvedVersion": "1.7.3+forge-mc1.20.1"
+        }
+      ],
+      "additionalSource": {
+        "batch": "m2-engineering-01",
+        "filename": "Steam_Rails-1.7.3+forge-mc1.20.1.jar",
+        "name": "Create: Steam 'n' Rails",
+        "version": "1.7.3+forge-mc1.20.1",
+        "projectId": 688231,
+        "fileId": 8745475,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/create-steam-n-rails/files/8745475",
+        "downloadUrl": "https://cdn.modrinth.com/data/ZzjhlDgM/versions/7Uk6lWkU/Steam_Rails-1.7.3%2Bforge-mc1.20.1.jar",
+        "modrinthProjectId": "ZzjhlDgM",
+        "modrinthVersionId": "7Uk6lWkU",
+        "sha1": "5f904126d942cdbd272a5254ec6145851e5e1e7a",
+        "sha512": "c46bd5e48e64914433157e8cb92f5679d3407fc6e3e3b40a1a41b043efa6f32a2eb9c486313358e92f9e4cf169710ab161bbfa86a2763afcadff3b6e92021175",
+        "sha256": "0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf",
+        "hashEvidence": "Publisher Modrinth SHA-1/SHA-512 verified before installation",
+        "license": "LGPL-3.0-only",
+        "licenseUrl": null,
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+            "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ],
+        "decision": "TEST",
+        "reason": "Create 6 train expansion for community transport and optional engineering. Limited integrated-client startup passed; powered gameplay and dedicated-server tests pending.",
+        "clientTestEvidence": "docs/testing/engineering-01.json"
+      },
+      "curseforge": {
+        "projectId": 688231,
+        "fileId": 8745475,
+        "name": "Create: Steam 'n' Rails",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/create-steam-n-rails",
+        "downloadUrl": "https://edge.forgecdn.net/files/8745/475/Steam_Rails-1.7.3%2bforge-mc1.20.1.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "NeoForge",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 328085,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "LGPL v3",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"[47,)\"\nissueTrackerURL = \"https://github.com/Layers-of-Railways/Railway/issues\"\nlicense = \"LGPL v3\"\n\n[[mods]]\nmodId = \"railways\"\nversion = \"1.7.3+forge-mc1.20.1\"\ndisplayName = \"Create: Steam 'n' Rails\"\nauthors = \"The Railways Team\"\ndescription = '''Customization and extension of Create rail systems and steam system\n    Features include:\n        Custom track types for all vanilla woods\n        Conductors that can operate redstone and carry toolboxes\n        and more to come...'''\nlogoFile = \"icon.png\"\n\n[[dependencies.railways]]\nmodId = \"forge\"\nmandatory = true\nversionRange = \"[47,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.railways]]\nmodId = \"minecraft\"\nmandatory = true\nversionRange = \"[1.20.1]\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.railways]]\nmodId=\"create\"\nmandatory=true\nversionRange=\"[6.0.7,)\"\nordering=\"NONE\"\nside=\"BOTH\"\n\n[[dependencies.railways]]\nmodId=\"hexcasting\"\nmandatory=false\nversionRange=\",\" # Any version\nordering=\"AFTER\" # Steam 'n' Rails should load after hexcasting\nside=\"BOTH\"\n\n[[dependencies.railways]]\nmodId=\"voicechat\"\nmandatory=false\nversionRange=\"[1.20.1-2.4.11,)\"\nordering=\"AFTER\"\nside=\"BOTH\"",
+        "jarjarMetadata": "{\"jars\":[{\"identifier\":{\"group\":\"io.github.llamalad7\",\"artifact\":\"mixinextras-forge\"},\"version\":{\"range\":\"[0.5.3,)\",\"artifactVersion\":\"0.5.3\"},\"path\":\"META-INF/jars/mixinextras-forge-0.5.3.jar\"}]}",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Official Modrinth project environments: client required; server required. Exact Forge 1.20.1 release.",
+          "Embedded mandatory dependency ranges inspected before installation; dedicated-server runtime untested."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "TEST",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/engineering-01.json"
       }
     },
     {

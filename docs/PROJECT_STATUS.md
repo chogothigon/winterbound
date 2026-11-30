@@ -1,10 +1,12 @@
 # WinterBound project status
 
-Updated **2026-11-30**. Version **0.2.0-alpha.2** ([pack.json](../pack.json)). Phase: **milestone 2 initial curation completed; stability batch passed limited client regression with open issues**. The complete curated gameplay foundation is still in progress.
+Updated **2026-11-30**. Version **0.2.0-alpha.3** ([pack.json](../pack.json)). Phase: **milestone 2 engineering/storage batch passed limited client smoke checks; powered gameplay acceptance pending**. The complete curated gameplay foundation is still in progress.
 
 The repository is authoritative. Start with [AGENTS.md](../AGENTS.md), [milestone brief](../design/MILESTONE-2-BRIEF.md), [design](../design/SPECIFICATION.md), [roadmap](ROADMAP.md), [changelog](../CHANGELOG.md) and [decisions](DECISIONS.md). The authorized [GitHub repository](https://github.com/chogothigon/winterbound) is public; local runtime/recovery data and third-party downloads remain private.
 
 ## Completed work
+
+- Added exact pinned AE2 **15.4.12**, required GuideME **20.1.15**, Slice & Dice **3.6.0** and Steam 'n' Rails **1.7.3 Create 6**. Inspected mandatory ranges before installation; Create stays **6.0.8**. Agent observed main menu, disposable-world load, AE2 recipe/guide and normal save/exit. [Engineering evidence](testing/engineering-01.json) and [functional checkpoint](M2-ENGINEERING-CHECKPOINT.md) distinguish the limited pass from unrun powered-network, slicing and train tests.
 
 - Retained milestone 1 recovery/source foundation and milestone 2 framework implementation (`af759bd`). The user reported **all numbered framework tests passed**. Logs confirm startup/server scripts loaded with zero errors and all three registration markers. See [framework evidence](testing/framework-01.json).
 - Reviewed **every original JAR**: 183 KEEP, 49 DEPENDENCY, 62 TEST, six REMOVE and one planned REPLACE. [Curation table](inventory/curation.csv) and [full decisions](inventory/curation.json) record versions, reasons, dependencies, required owners and side evidence. KEEP is design intent, not release certification.
@@ -14,17 +16,17 @@ The repository is authoritative. Start with [AGENTS.md](../AGENTS.md), [mileston
 
 ## Current mod selection and significant changes
 
-Platform remains **Minecraft 1.20.1 / Forge 47.4.6 / Temurin Java 17.0.21.1**. **299 installed JARs**: 301 originals plus four framework additions minus six quarantined optimizers. [mods.current.json](../mods.current.json) and [current-mods.csv](inventory/current-mods.csv) pin current bytes; [mods.observed.json](../mods.observed.json) preserves the original 301.
+Platform remains **Minecraft 1.20.1 / Forge 47.4.6 / Temurin Java 17.0.21.1**. **303 installed JARs**: 301 originals plus eight additions minus six quarantined optimizers. [mods.current.json](../mods.current.json) and [current-mods.csv](inventory/current-mods.csv) pin current bytes; [mods.observed.json](../mods.observed.json) preserves the original 301.
 
 Retained framework additions: KubeJS **2001.6.5-build.26**, Rhino **2001.2.3-build.10**, LootJS **1.20.1-2.13.1**, FTB Chunks **2001.3.6**. The first three are kept after user client passes; Chunks remains TEST because map-task exceptions recur despite successful UI/claim smoke tests. [Addition pins](inventory/additions.json) include exact source IDs/hashes and scoped client-test evidence; dedicated-server verification remains open.
 
 Quarantined: AllTheLeaks **1.1.1**, BadOptimizations **2.4.1**, Fast Async World Save **2.6**, Limited Chunkloading **4.1**, Recipe Essentials **4.0** and Smooth Chunk **4.1**. [removals.json](inventory/removals.json) records full filenames, exact hashes, reasons and recovery paths. No festive, building, food, wildlife or dimension content mods were removed. TFM's bundle is a planned REPLACE, **not removed**; quest/content migration must precede it.
 
-[Recipe repairs](inventory/recipe-repairs.json) restore spring rolls, marshmallow cocoa and a moose-rib barbecue recipe using installed items/tags. Nineteen nonexistent-item compatibility entries are disabled individually; owning mods and valid recipes remain. All custom smoke content stays valueless/rewardless. No AE2, new Create addons, firearms, magic, skills, currency or cold-survival system is installed yet. Engineering release candidates have only been researched in ignored staging.
+[Recipe repairs](inventory/recipe-repairs.json) restore spring rolls, marshmallow cocoa and a moose-rib barbecue recipe using installed items/tags. Nineteen nonexistent-item compatibility entries are disabled individually; owning mods and valid recipes remain. All custom smoke content stays valueless/rewardless. AE2/GuideME, Slice & Dice and Steam 'n' Rails are installed as TEST/dependency candidates; no complete progression gates or balance changes were added. Connected and Copycats were researched only. New firearms, magic, skills, currency and cold-survival systems remain unimplemented.
 
 ## Architectural and gameplay decisions
 
-[ADR-010–012](DECISIONS.md) cover public source publication, small tested batches, independent observation/current inventory, initial curation and conservative optimizer reduction. Prefer normal Forge save semantics and the established performance core; no benchmark or corruption claim justifies the reductions. Preserve casual breadth and repair integrations instead of dropping those roles.
+[ADR-010–013](DECISIONS.md) cover public source publication, small tested batches, independent observation/current inventory, initial curation and conservative optimizer reduction. Prefer normal Forge save semantics and the established performance core; no benchmark or corruption claim justifies the reductions. Preserve casual breadth and repair integrations instead of dropping those roles.
 
 Publisher environment labels are side candidates, not proof of safe dedicated-server installation. Unknown cases must be resolved before final server packaging. Runtime claims identify the actor and scope: user functional framework pass versus agent limited client-load/save/recipe-registration regression.
 
@@ -35,11 +37,14 @@ Personal FTB progression and a separate world-authoritative campaign ledger rema
 - **FTB Chunks:** 47 map-task NullPointerException summaries recurred in the stability run. UI/claims passed user testing, but map rendering is not certified. No full root-cause stack was available in those summaries; do not claim optimizer removal fixed it.
 - **JER villagers:** recurring trade-generation and recipe-viewer errors. A detailed trace shows a null trader in a treasure-map mixin; do not assume MCA alone is the cause. Retain TEST pending a targeted fix/replacement.
 - **Recipes:** targeted 22 missing-item errors are gone. Another inherited recipe, `mobdropsrecipes_overworld:rotten_flesh`, has an uppercase/lowercase pattern-key mismatch. Several smithing recipes fall back to vanilla because KubeJS cannot parse empty templates. Food crafting/cooking has not yet been exercised end to end after repairs.
+- **Additional alpha.3 observations:** EMF model-recreation limits and an ImmediatelyFast metadata error remain. Inspection traced the missing `compatible_features` field to the inherited Immersive Interfaces `pack.mcmeta`; the archive was not changed. No attribution of EMF messages or clean-log claim is made.
 - **Visuals:** Mowzie grottol model and Amendments/Cataclysm disc-mask errors remain. Selected Euphoria patch **1.7.4** still differs from installed patcher **1.7.8**. No new visual preset was applied.
 - **World:** Snowy constant snow, Serene Seasons' spring/offline fertility, actual temperature and holiday availability still need integration. Structure density and final dimensions remain unvalidated. Baseline registered Twilight Forest, Otherside and Afterdark; registration is not an exploration test.
 - **Release:** 75 unresolved inherited server sides, nested dependency/version checks, rights review and runtime testing prevent an approved lock/release package. The original questbook/branding remains local alongside one original test chapter.
 
 ## Client testing results
+
+**Agent limited pass, engineering alpha.3:** 303-JAR startup and disposable-world load with shaders; inventory/JEI, AE2 wireless-terminal recipe and GuideME introduction opened; clean script loading; normal save/title/exit. All four additions loaded, but powered storage, slicing and trains were not exercised. [Exact artifact pins and limits](testing/engineering-01.json). **Functional acceptance is required before further gameplay additions.**
 
 **User pass, framework alpha.1:** client startup, sample registration/crafting/loot, quest detection, compass recipe, FTB Chunks UI and claim/unclaim, disposable-world save/reload. Corroborated by zero script-load errors and registration markers in local logs. This is not a clean-log certification.
 
@@ -53,7 +58,7 @@ Personal FTB progression and a separate world-authoritative campaign ledger rema
 
 ## Outstanding tasks and blockers
 
-1. Diagnose FTB map and JER trade errors; verify repaired food crafting and the remaining recipe typo. Record limited passes honestly rather than waiting for every nonfatal legacy warning to disappear before unrelated research.
+1. Complete the engineering functional checkpoint: powered AE2 storage with save/reload, Slice & Dice processing, Steam 'n' Rails train operation and shader regression. Diagnose FTB map/JER errors; verify repaired foods and the recipe typo. Record limited passes honestly rather than waiting for every nonfatal legacy warning to disappear before unrelated research.
 2. Resolve remaining server sides and nested dependencies, confirm exact Create addon compatibility, and introduce curated engineering/AE2, combat/magic, economy, winter/worldgen and visual batches with actual tests.
 3. Complete reviewed overrides, approved exact lock and full client/server packaging. [release-overrides.json](../release-overrides.json) contains only authored smoke/repair data; it cannot reproduce all inherited settings. A fresh checkout remains independently unplayable.
 4. Expand established-pack integration/progression research before major gameplay systems, then test native server/two clients. Preserve permanent worlds until generation/dimension choices are validated.
@@ -61,7 +66,7 @@ Personal FTB progression and a separate world-authoritative campaign ledger rema
 
 ## Recommended next steps
 
-Continue targeted error diagnosis and stage a small engineering/storage batch against **Create 6.0.8**. AE2, Slice & Dice and Steam 'n' Rails release metadata has been inspected; **none is installed** yet and exact JAR dependency ranges still need inspection. Do not change Minecraft/Forge or the Create anchor casually. Keep the remaining 62 TEST and planned replacement decisions explicit.
+Run [the engineering functional acceptance steps](M2-ENGINEERING-CHECKPOINT.md) in a disposable world and report numbered outcomes. Client startup/AE2 guide passes do not prove storage persistence, food processing or trains. Keep dependent gameplay changes paused at this small checkpoint, then continue the remaining Create evaluation and combat/magic/economy/winter batches. Do not change Minecraft/Forge or the Create anchor casually. The 62 inherited TEST decisions and planned replacement remain explicit.
 
 ## Implementation and recovery references
 

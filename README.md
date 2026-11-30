@@ -2,9 +2,9 @@
 
 Community Christmas survival sandbox for 5–10 friends. Hardcore players should have more depth, not more importance.
 
-This repository lives inside a CurseForge development instance. **The framework passed user smoke tests; initial curation and a small stability/recipe batch now have limited agent client regression evidence with open issues.** See [current status](docs/PROJECT_STATUS.md) and the [stability checkpoint](docs/M2-STABILITY-CHECKPOINT.md). The full gameplay foundation remains in progress.
+This repository lives inside a CurseForge development instance. **The framework passed user smoke tests; engineering/storage additions now have limited agent client smoke evidence, with powered gameplay tests pending and known issues.** See [current status](docs/PROJECT_STATUS.md) and the [engineering checkpoint](docs/M2-ENGINEERING-CHECKPOINT.md). The full gameplay foundation remains in progress.
 
-Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; bundled Temurin 17.0.21.1 was observed. Version **0.2.0-alpha.2** contains **299 JARs**: original 301 plus four framework additions minus six quarantined extra optimizers. All original files have curation decisions, but server sides and final release compatibility remain unapproved.
+Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; bundled Temurin 17.0.21.1 was observed. Version **0.2.0-alpha.3** contains **303 JARs**: original 301 plus eight additions minus six quarantined extra optimizers. All original files have curation decisions, but server sides and final release compatibility remain unapproved.
 
 ## Start here
 
@@ -15,7 +15,7 @@ Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**; bundled Temurin 17.0.21
 - [Research and adopted patterns](docs/RESEARCH.md).
 - [Packaging and proposed lock](docs/PACKAGING.md), [separate progression prototype](docs/PROGRESSION-PROTOTYPE.md).
 - [Recovery](docs/RECOVERY.md), [testing checklist](docs/TESTING.md), [foundation test record](docs/VALIDATION.md).
-- [Current installed mod table](docs/inventory/current-mods.csv), [current candidate inventory](mods.current.json) and [four additions](docs/inventory/additions.json). The [original inventory](mods.observed.json) is preserved separately.
+- [Current installed mod table](docs/inventory/current-mods.csv), [current candidate inventory](mods.current.json) and [eight additions](docs/inventory/additions.json). The [original inventory](mods.observed.json) is preserved separately.
 
 ## Development commands
 
@@ -36,4 +36,4 @@ Launch the existing WinterBound profile through CurseForge for playtesting. Do n
 
 Authored project documentation, tools, sanitized metadata inventories, CI, original KubeJS smoke scripts and a single original quest chapter. Private baselines and quarantines live in ignored `.winterbound/`. Third-party JARs, packs, inherited config files/quest narratives, saves, maps, credentials, personal settings and launcher profile metadata remain local and are ignored.
 
-A fresh Git checkout is **not yet an independently installable client or server**. Milestone 2 must finish the curated release lock, reviewed overrides and full packaging. tools/Install-Framework.ps1 can reproduce just the four new downloads on an existing baseline. Original manifest.json remains local provenance and is not a WinterBound release manifest. The authorized repository [chogothigon/winterbound](https://github.com/chogothigon/winterbound) is **public**; only reviewed source is published. Local recovery archives, personal/runtime files and third-party content stay private. See [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the current phase and limits.
+A fresh Git checkout is **not yet an independently installable client or server**. Milestone 2 must finish the curated release lock, reviewed overrides and full packaging. tools/Install-Framework.ps1 can reproduce the eight pinned additions (use -Batch for one batch) on an existing baseline. Original manifest.json remains local provenance and is not a WinterBound release manifest. The authorized repository [chogothigon/winterbound](https://github.com/chogothigon/winterbound) is **public**; only reviewed source is published. Local recovery archives, personal/runtime files and third-party content stay private. See [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the current phase and limits.

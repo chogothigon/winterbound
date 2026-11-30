@@ -1,5 +1,11 @@
 # Decision log
 
+## ADR-013 — Small engineering/storage foundation (accepted, 2026-11-30)
+
+Add AE2 15.4.12 with required GuideME 20.1.15, Slice & Dice 3.6.0 and the Create-6 Steam 'n' Rails 1.7.3 Forge release. Their embedded mandatory ranges include Forge 47.4.6, Minecraft 1.20.1, Create 6.0.8 and existing Kotlin for Forge 4.12.0. Pin exact publisher hashes and CurseForge IDs; no inherited upgrade or broad addon installation. Digital storage is optional endgame convenience; food automation and community transport have equal design value. Leave default progression untouched until the vertical slice.
+
+The remaining Create candidates require separate evaluation. Connected and Copycats metadata was researched but neither is installed. Central Kitchen/Enchantment Industry/New Age and decorative/trading addons are not implicitly approved. Require functional AE2 persistence, slicing and train tests before dependent gameplay additions. Client publisher labels and dependency ranges do not certify a headless server.
+
 ## ADR-001 — Live-instance repository (accepted, 2026-11-30)
 
 Keep CurseForge's runtime layout and local metadata intact. Git tracks authored source and sanitized observations. A root allowlist plus explicit config exceptions prevents personal/runtime/generated files entering an initial commit. Inherited configs and quest narratives remain private until reviewed or replaced. Consequence: a clone is not yet playable by itself; the approved lock and reviewed overrides must close that gap in milestone 2.

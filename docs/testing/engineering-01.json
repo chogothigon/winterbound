@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "packVersion": "0.2.0-alpha.3",
+  "observer": "agent using CurseForge UI, Minecraft UI and local logs",
+  "result": "passed-limited-client-regression-open-issues",
+  "jarCount": 303,
+  "environment": {
+    "os": "Windows",
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": "Temurin 17.0.21.1+2 (CurseForge bundled runtime)",
+    "world": "disposable WB-M2-Framework",
+    "shaders": "existing selected Euphoria-patched Complementary; no preset change"
+  },
+  "artifactPins": [
+    {
+      "filename": "appliedenergistics2-forge-15.4.12.jar",
+      "version": "15.4.12",
+      "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d"
+    },
+    {
+      "filename": "guideme-20.1.15.jar",
+      "version": "20.1.15",
+      "sha256": "cf8052ab3da121012efc59a20e731c24bfe7488dfa556c9b88809f42dea3b24a"
+    },
+    {
+      "filename": "sliceanddice-forge-3.6.0.jar",
+      "version": "3.6.0",
+      "sha256": "bafdcbeda044603b59eb16059829a6698c1a58d1ce865b8658e598f2718d315a"
+    },
+    {
+      "filename": "Steam_Rails-1.7.3+forge-mc1.20.1.jar",
+      "version": "1.7.3+forge-mc1.20.1",
+      "sha256": "0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf"
+    }
+  ],
+  "scope": [
+    "CurseForge launch reached main menu (321 mods including nested modules)",
+    "Loaded existing disposable creative world with shaders",
+    "Opened inventory/JEI and an AE2 wireless terminal crafting recipe",
+    "Obtained ae2:guide and opened GuideME introduction with rendered text, links and scene",
+    "Startup 1/1 and server 2/2 KubeJS scripts loaded with zero script-load errors/warnings and all three markers",
+    "Normal world save/quit to title and normal client exit; Java process closed"
+  ],
+  "limitations": [
+    "The shared client loaded all four additions; only AE2 recipe visibility and GuideME introduction received direct functional UI checks",
+    "No powered AE2 network, storage persistence or autocrafting test",
+    "No powered slicing or assembled train/contraption test",
+    "No post-save world reopen for this batch",
+    "No repaired-food crafting, benchmark, Linux dedicated server or two-client test"
+  ],
+  "knownIssues": [
+    "FTB Chunks map-task NPE summaries recur (110 during this run; duration differs from earlier runs, not a performance comparison)",
+    "JER villager trade errors, inherited rotten-flesh pattern-key mismatch and empty-template smithing fallbacks remain",
+    "EMF model-recreation limit messages observed; attribution unresolved",
+    "ImmediatelyFast metadata parser rejects missing compatible_features in inherited Immersive Interfaces pack.mcmeta; archive inspected but not modified",
+    "Mowzie model and Amendments/Cataclysm texture-mask errors remain"
+  ],
+  "requiredNextTests": "docs/M2-ENGINEERING-CHECKPOINT.md",
+  "privateEvidence": ".winterbound/m2/engineering-01/"
+}

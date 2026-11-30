@@ -1,5 +1,7 @@
 # Foundation validation record
 
+Current alpha.3: [engineering evidence](testing/engineering-01.json), [required functional tests](M2-ENGINEERING-CHECKPOINT.md). Agent observed startup, world load, AE2 recipe/guide and normal save/exit. Powered storage persistence, slicing, trains and all dedicated-server tests remain unrun.
+
 Current alpha.2 evidence: [user framework pass](testing/framework-01.json), [limited agent stability regression](testing/stability-01.json) and [checkpoint](M2-STABILITY-CHECKPOINT.md). The framework gate is released. Historical milestone 1/alpha.1 statements below remain records of what was known at those checkpoints, not current untested claims.
 
 Historical milestone 1 results below remain as recorded. Current milestone 2 framework results and exact manual test steps are in [M2-FRAMEWORK-CHECKPOINT.md](M2-FRAMEWORK-CHECKPOINT.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md). The inherited client now has an observed world load plus user-reported smoke-test passes; the newly installed framework candidate remains runtime untested.

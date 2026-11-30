@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "WinterBound",
-  "version": "0.2.0-alpha.2",
+  "version": "0.2.0-alpha.3",
   "minecraft": "1.20.1",
   "forge": "47.4.6",
   "java": 17,
-  "status": "stability-client-smoke-passed-open-issues",
+  "status": "engineering-client-smoke-passed-open-issues",
   "observedInventory": "mods.observed.json",
   "currentInventory": "mods.current.json",
   "releaseLock": null

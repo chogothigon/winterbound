@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-alpha.3 — 2026-11-30 — engineering/storage client smoke checkpoint
+
+- Added AE2 15.4.12, GuideME 20.1.15, Slice & Dice 3.6.0 and Steam 'n' Rails 1.7.3 for Create 6, pinned to publisher hashes and exact CurseForge files. Create stays 6.0.8; 303 JARs active.
+- Verified mandatory embedded ranges against installed Forge/MC/Create/Kotlin. Added batch selection to the existing installer and exact-artifact test references.
+- Agent observed actual main menu, disposable-world load with shaders, AE2 recipe/guide UI and normal save/exit. Script loading stayed clean; existing compatibility errors remain. Powered storage persistence, slicing, trains and dedicated-server tests are explicitly pending at the functional checkpoint.
+- Expanded primary-source pack organization research without importing external scripts, quest text or assets. No complete progression gates or further addon installs.
+
 ## 0.2.0-alpha.2 — 2026-11-30 — stability and recipe candidate
 
 - Recorded user passes for every framework smoke test; local logs confirm startup/server script loading without errors and all three registration markers. Dedicated server remains untested; the pass does not certify clean inherited logs.
