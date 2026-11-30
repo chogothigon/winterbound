@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "baseline": "20261130T191530612Z.zip",
+  "permanentlyDeleted": [],
+  "quarantined": [
+    {
+      "reason": "Inherited sponsor menu; vanilla title screen is the temporary fallback.",
+      "path": "config/fancymenu/customization/title_screen_layout.txt"
+    },
+    {
+      "reason": "Explicitly marked outdated generated shader copy; not selected by Oculus.",
+      "path": "shaderpacks/Outdated ComplementaryReimagined_r5.6.1 + EP_1.7.4"
+    },
+    {
+      "reason": "Explicitly marked outdated generated shader copy; not selected by Oculus.",
+      "path": "shaderpacks/Outdated ComplementaryUnbound_r5.6.1 + EP_1.7.4"
+    }
+  ],
+  "fileCount": 1027,
+  "record": ".winterbound/quarantine/foundation/record.json"
+}

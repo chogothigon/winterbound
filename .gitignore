@@ -1,0 +1,40 @@
+# Live instance: explicitly opt authored content into version control.
+/*
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/README.md
+!/CHANGELOG.md
+!/docs/
+!/design/
+!/tools/
+!/server/
+!/.github/
+!/mods.observed.json
+!/pack.json
+!/release-overrides.json
+!/config/
+/config/*
+!/config/winterbound/
+# Inherited configuration, quests and assets stay private until reviewed/replaced.
+# Add exact exceptions here when authoring other runtime configurations.
+!/kubejs/
+/kubejs/*
+!/kubejs/README.md
+!/kubejs/startup_scripts/
+!/kubejs/server_scripts/
+!/kubejs/client_scripts/
+!/kubejs/assets/
+!/kubejs/data/
+*.jar
+*.zip
+*.7z
+*.log
+*.pem
+*.key
+.env*
+**/node_modules/
+**/__pycache__/
+**/.DS_Store
+**/Thumbs.db
+**/*.local.*

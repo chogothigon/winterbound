@@ -1,0 +1,132 @@
+[
+  {
+    "path": ".curseclient",
+    "files": 1,
+    "bytes": 36.0
+  },
+  {
+    "path": "638988357530671726.png",
+    "files": 1,
+    "bytes": 106074.0
+  },
+  {
+    "path": "cf-modpack.ico",
+    "files": 1,
+    "bytes": 99854.0
+  },
+  {
+    "path": "config",
+    "files": 465,
+    "bytes": 1179331.0
+  },
+  {
+    "path": "defaultconfigs",
+    "files": 3,
+    "bytes": 474.0
+  },
+  {
+    "path": "emojiful",
+    "files": 8,
+    "bytes": 16104.0
+  },
+  {
+    "path": "fancymenu_data",
+    "files": 3,
+    "bytes": 2034.0
+  },
+  {
+    "path": "immersive_library",
+    "files": 135,
+    "bytes": 121962.0
+  },
+  {
+    "path": "journeymap",
+    "files": 760,
+    "bytes": 270415097.0
+  },
+  {
+    "path": "local",
+    "files": 2,
+    "bytes": 1081.0
+  },
+  {
+    "path": "logs",
+    "files": 5,
+    "bytes": 2258524.0
+  },
+  {
+    "path": "manifest.json",
+    "files": 1,
+    "bytes": 35763.0
+  },
+  {
+    "path": "minecraftinstance.json",
+    "files": 1,
+    "bytes": 1900815.0
+  },
+  {
+    "path": "modernfix",
+    "files": 605,
+    "bytes": 1705711.0
+  },
+  {
+    "path": "modlist.html",
+    "files": 1,
+    "bytes": 38164.0
+  },
+  {
+    "path": "mods",
+    "files": 301,
+    "bytes": 845289547.0
+  },
+  {
+    "path": "options.txt",
+    "files": 1,
+    "bytes": 10602.0
+  },
+  {
+    "path": "patchouli_data.json",
+    "files": 1,
+    "bytes": 70.0
+  },
+  {
+    "path": "resourcepacks",
+    "files": 8,
+    "bytes": 511528054.0
+  },
+  {
+    "path": "saves",
+    "files": 260,
+    "bytes": 160589833.0
+  },
+  {
+    "path": "screenshots",
+    "files": 1,
+    "bytes": 3723200.0
+  },
+  {
+    "path": "servers.dat",
+    "files": 1,
+    "bytes": 183.0
+  },
+  {
+    "path": "servers.dat_old",
+    "files": 1,
+    "bytes": 183.0
+  },
+  {
+    "path": "shaderpacks",
+    "files": 3082,
+    "bytes": 34878091.0
+  },
+  {
+    "path": "usercache.json",
+    "files": 1,
+    "bytes": 110.0
+  },
+  {
+    "path": "usernamecache.json",
+    "files": 1,
+    "bytes": 59.0
+  }
+]

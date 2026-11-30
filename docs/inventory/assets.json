@@ -1,0 +1,110 @@
+[
+  {
+    "path": "resourcepacks/§6Immersive§8_§6Interfaces§8_§6Curios.zip",
+    "bytes": 13262,
+    "sha256": "4578a6936d281dfbbbe4f9b33492f51b9a71c2cca904bc27d99f91184c5af453",
+    "projectId": 1303283,
+    "fileId": 6747416,
+    "sourceUrl": "https://www.curseforge.com/minecraft/texture-packs/immersive-interfaces-curios-api-mod-support",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "resourcepacks/§6Immersive§8_§6Interfaces§8_§6Farmersdelight.zip",
+    "bytes": 15840,
+    "sha256": "fca02e707aff77db9c3c3aa266919ccaaf3ac0523516c68c2842a7b10d71b1f1",
+    "projectId": 1313818,
+    "fileId": 6809631,
+    "sourceUrl": "https://www.curseforge.com/minecraft/texture-packs/immersive-interfaces-farmers-delight",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "resourcepacks/§6Immersive§8_§6Interfaces§8_§6Sophisticated_B_S.zip",
+    "bytes": 20789,
+    "sha256": "99d34bde644188bc748ee053be5cb07f1c9baa643e898767e4d1f61594b2ab06",
+    "projectId": 1319142,
+    "fileId": 7128459,
+    "sourceUrl": "https://www.curseforge.com/minecraft/texture-packs/immersive-interfaces-sophisticated-backpacks",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "resourcepacks/§6Immersive§8_§6Interfaces§8.zip",
+    "bytes": 1195419,
+    "sha256": "56c76d73030fb50223560627caefa75e57ee9652c641da78cb7f2fcd2e194eae",
+    "projectId": 1087342,
+    "fileId": 7180038,
+    "sourceUrl": "https://www.curseforge.com/minecraft/texture-packs/shrimps-immersive-interfaces",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "resourcepacks/Christmas Background Music 1.20-1.20.6.zip",
+    "bytes": 109313007,
+    "sha256": "bff63f82c5c6bf2ae17a0a461d2d65ef82b9bcb335d3dc27dda54a674243b790",
+    "projectId": 1164309,
+    "fileId": 6115340,
+    "sourceUrl": "https://www.curseforge.com/minecraft/texture-packs/christmas-background-music",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "resourcepacks/Christmas Yeti Totem.zip",
+    "bytes": 5359,
+    "sha256": "0427ca2c5c65cec47a142e64469edf53db43a3921077c7e420b6eb945f10c712",
+    "projectId": 1186539,
+    "fileId": 6122304,
+    "sourceUrl": "https://www.curseforge.com/minecraft/texture-packs/christmas-yeti-totem-of-undying",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "resourcepacks/ChristmasPack_1.20.1_v2.0.zip",
+    "bytes": 9719944,
+    "sha256": "f6d93acd7bfa772a48b097f66a5d9aa9feb1814bd7a1e3307a8578e92428a810",
+    "projectId": 353232,
+    "fileId": 4941539,
+    "sourceUrl": "https://www.curseforge.com/minecraft/texture-packs/default-style-christmas-pack",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "resourcepacks/New Year and Christmas music pack by Картошка+ 1.20.1.zip",
+    "bytes": 391244434,
+    "sha256": "9636b961b913850ef4bf959e6c57c1e00bfccba6892261eeb3f766c8d3b30e68",
+    "projectId": null,
+    "fileId": null,
+    "sourceUrl": null,
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "shaderpacks/BSL_v8.4.zip",
+    "bytes": 1105442,
+    "sha256": "f57821c6f0d744ca72b41d3ad9762452e53d5b0eb3a888c0636ad29b7d0d1548",
+    "projectId": 322506,
+    "fileId": 5905130,
+    "sourceUrl": "https://www.curseforge.com/minecraft/shaders/bsl-shaders",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "shaderpacks/ComplementaryReimagined_r5.6.1.zip",
+    "bytes": 500696,
+    "sha256": "33153747d25fbee470acb42ccf4f26b03cc551bb900d4c6d3389b5500dd84839",
+    "projectId": 627557,
+    "fileId": 7090226,
+    "sourceUrl": "https://www.curseforge.com/minecraft/shaders/complementary-reimagined",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "shaderpacks/ComplementaryUnbound_r5.6.1.zip",
+    "bytes": 500699,
+    "sha256": "1c25b2b917ff6d0a511cf2edd8992e0bc66c950c401020f1b0362646bb3e2952",
+    "projectId": 385587,
+    "fileId": 7090228,
+    "sourceUrl": "https://www.curseforge.com/minecraft/shaders/complementary-unbound",
+    "redistribution": "unreviewed"
+  },
+  {
+    "path": "shaderpacks/Pastel-Shaders-Universal-v1.200.zip",
+    "bytes": 1023746,
+    "sha256": "72d100aa877177247a6afce644f05c87fd76b341ae78ca549ab0cfec8e86aad1",
+    "projectId": 813185,
+    "fileId": 5424733,
+    "sourceUrl": "https://www.curseforge.com/minecraft/shaders/pastel-shaders",
+    "redistribution": "unreviewed"
+  }
+]

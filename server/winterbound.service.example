@@ -1,0 +1,24 @@
+# Inert example; review paths, account and Forge-generated run.sh before installing.
+[Unit]
+Description=WinterBound Minecraft Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=winterbound
+Group=winterbound
+WorkingDirectory=/srv/winterbound/current
+ExecStart=/bin/bash /srv/winterbound/current/run.sh nogui
+Restart=on-failure
+RestartSec=15
+KillSignal=SIGTERM
+TimeoutStopSec=180
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

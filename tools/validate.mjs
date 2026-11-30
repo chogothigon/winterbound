@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// Node 22+, no third-party dependencies. Static validation is not a launch test.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const errors = [];
+const check = (ok, message) => { if (!ok) errors.push(message); };
+const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/^\uFEFF/, '');
+const json = p => JSON.parse(read(p));
+const hash = (p, algorithm = 'sha256') => crypto.createHash(algorithm).update(fs.readFileSync(path.join(root, p))).digest('hex');
+const safePath = p => typeof p === 'string' && !p.includes('\\') && !p.includes(':') && !p.startsWith('/') && !p.split('/').some(x => x === '..' || x === '.' || x === '');
+
+try {
+  const pack = json('pack.json');
+  const inventory = json('mods.observed.json');
+  const overrides = json('release-overrides.json');
+  json('docs/mods-lock.schema.json');
+  json('docs/inventory/assets.json');
+  const reconciliation = json('docs/inventory/reconciliation.json');
+  check(pack.minecraft === '1.20.1' && pack.forge === '47.4.6' && pack.java === 17, 'Platform changed: update decisions and validator together.');
+  check(pack.releaseLock === null && pack.status === 'foundation-only', 'Foundation validator does not certify a release lock.');
+  check(inventory.status === 'observed-not-approved', 'Inherited inventory must not be presented as an approved lock.');
+  check(inventory.platform.minecraft === pack.minecraft && inventory.platform.forge === pack.forge && inventory.platform.java === pack.java, 'Platform differs between pack and inventory.');
+  check(inventory.mods.length > 0, 'Inventory is empty.');
+  check(new Set(inventory.mods.map(m => m.filename.toLowerCase())).size === inventory.mods.length, 'Duplicate JAR filenames.');
+  for (const m of inventory.mods) {
+    check(safePath(m.filename) && !m.filename.includes('/') && m.filename.endsWith('.jar'), `Unsafe JAR filename: ${m.filename}`);
+    check(/^[a-f0-9]{64}$/.test(m.sha256) && /^[a-f0-9]{40}$/.test(m.sha1), `Invalid hash: ${m.filename}`);
+    check(m.bytes > 0, `Empty JAR: ${m.filename}`);
+    check(Number.isInteger(m.curseforge?.projectId) && Number.isInteger(m.curseforge?.fileId), `Missing source IDs: ${m.filename}`);
+    check(m.metadataHashMatches === true, `Missing/mismatched CurseForge SHA-1: ${m.filename}`);
+    check(m.installSide.status === 'unreviewed' && m.review.runtimeTested === false, `Review state needs a release audit: ${m.filename}`);
+  }
+  check(reconciliation.jarCount === inventory.mods.length && reconciliation.hashMismatches.length === 0 && reconciliation.unmatchedJars.length === 0 && reconciliation.missingAddonJars.length === 0, 'Inventory reconciliation has unresolved file/hash discrepancies.');
+  for (const f of overrides.files) {
+    check(safePath(f.path), `Unsafe override path: ${f.path}`);
+    check(f.authoredOrLicensed === true && Array.isArray(f.targets) && f.targets.length > 0, `Override needs rights and side review: ${f.path}`);
+    if (safePath(f.path)) check(fs.existsSync(path.join(root, f.path)) && hash(f.path) === f.sha256, `Override hash differs: ${f.path}`);
+  }
+  const gitFiles = [...new Set([
+    ...execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0'),
+    ...execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0')
+  ].filter(Boolean))];
+  const allowed = /^(?:AGENTS\.md|README\.md|CHANGELOG\.md|\.gitignore|\.gitattributes|pack\.json|mods\.observed\.json|release-overrides\.json|(?:docs|design|tools|server|\.github|kubejs|config\/winterbound)\/)/;
+  const privatePath = /(?:^|\/)(?:minecraftinstance\.json|servers\.dat(?:_old)?|usercache\.json|usernamecache\.json|\.env(?:\..*)?|.*\.(?:jar|zip|pem|key|log))$/i;
+  const secret = /(?:-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|(?:accessToken|refreshToken|clientToken)\s*["']?\s*[:=]\s*["'][^"']{12,})/;
+  for (const p of gitFiles) {
+    check(allowed.test(p) && !privatePath.test(p), `Unexpected/private file eligible for Git: ${p}`);
+    const full = path.join(root, p);
+    if (fs.existsSync(full) && fs.statSync(full).isFile()) {
+      check(fs.statSync(full).size < 8 * 1024 * 1024, `Large source file needs explicit review: ${p}`);
+      check(!secret.test(fs.readFileSync(full, 'utf8')), `Potential credential in source: ${p}`);
+    }
+  }
+  console.log(`Source checks: ${inventory.mods.length} JAR records, ${overrides.files.length} release overrides, ${gitFiles.length} Git-eligible files.`);
+
+  if (process.argv.includes('--instance')) {
+    const meta = json('minecraftinstance.json');
+    const manifest = json('manifest.json');
+    check(meta.name === pack.name && meta.gameVersion === pack.minecraft && meta.baseModLoader.forgeVersion === pack.forge && meta.isValid === true, 'CurseForge profile platform/name/valid flag differs.');
+    check(manifest.minecraft.version === pack.minecraft && manifest.minecraft.modLoaders.some(x => x.id === `forge-${pack.forge}`), 'Original manifest platform differs.');
+    check(fs.existsSync(path.join(root, '.curseclient')), 'CurseForge local marker missing.');
+    for (const dir of ['mods','config','defaultconfigs','resourcepacks','shaderpacks','saves']) check(fs.statSync(path.join(root, dir)).isDirectory(), `Required runtime directory missing: ${dir}`);
+    const actual = fs.readdirSync(path.join(root, 'mods')).filter(p => p.endsWith('.jar')).sort();
+    check(JSON.stringify(actual) === JSON.stringify(inventory.mods.map(x => x.filename).sort()), 'Installed JAR list differs from observed inventory.');
+    for (const m of inventory.mods) check(hash(`mods/${m.filename}`) === m.sha256, `Installed JAR bytes differ: ${m.filename}`);
+    for (const a of json('docs/inventory/assets.json')) check(hash(a.path) === a.sha256, `Asset archive bytes differ: ${a.path}`);
+    const oculus = read('config/oculus.properties');
+    const shader = oculus.match(/^shaderPack=(.+)$/m)?.[1].trim();
+    check(shader && fs.existsSync(path.join(root, 'shaderpacks', shader)), 'Selected shader pack missing.');
+    const cleanup = json('docs/inventory/cleanup.json');
+    const record = json(cleanup.record);
+    const baselinePath = `.winterbound/baselines/${record.baseline.replace(/\.zip$/, '.json')}`;
+    const baseline = json(baselinePath);
+    check(baseline.verified === true && hash(`.winterbound/baselines/${baseline.archive}`) === baseline.sha256, 'Private baseline archive hash differs.');
+    const moved = new Map(record.entries.map(x => [x.path, x]));
+    // Every original file must be byte-identical, either in place or in quarantine.
+    for (const original of baseline.files) {
+      const current = moved.has(original.path) ? `.winterbound/quarantine/foundation/${original.path}` : original.path;
+      check(fs.existsSync(path.join(root, current)) && hash(current) === original.sha256, `Original file changed or missing: ${original.path}`);
+    }
+    console.log(`Instance checks: launcher metadata, JAR and asset hashes, selected shader, ${baseline.files.length} original files and quarantine verified.`);
+    console.log('Game launch, Forge dependency resolution, Java runtime selection, Linux server and multiplayer remain untested.');
+  }
+} catch (e) { errors.push(e.message); }
+if (errors.length) { for (const e of errors) console.error(`FAIL: ${e}`); process.exitCode = 1; }
+else console.log('PASS');

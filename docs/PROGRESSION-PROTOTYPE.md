@@ -1,0 +1,39 @@
+# Independent progression prototype
+
+Status: acceptance design, not implemented. Build this vertical slice after exact API/dependency selection and before writing the production questbook.
+
+## Architecture to evaluate
+
+Personal: FTB Quests backed by each player's personal/singleton team state. World campaign: a separate server-authoritative ledger keyed by campaign version and stable project IDs, outside FTB team completion. UUID-keyed entitlements track personal reward claims and contract windows. Explore proven adapters/mods first; implement KubeJS only if its exact 1.20.1 APIs can durably provide the required state and transaction behavior.
+
+This proposal constrains FTB party sharing unless an independently verified adapter can preserve personal state in parties. Evaluate claim permissions/allies separately; never silently force everyone into a global party or promise independent progression with ordinary team rewards. Changing teams, leaving, merging and rejoining require explicit tests.
+
+Use one original introductory personal quest, a Last Hearth community project accepting either bakery goods, building material or manufactured supplies, and a capped repeatable contract. Thresholds and exchange rates are prototype values, not final balance. A community display may mirror ledger state into the questbook, but the authoritative state must not be duplicated across separate teams.
+
+## Ledger contract
+
+Store schema/campaign versions, project IDs, accepted contribution totals, milestone transitions, contributor UUIDs and durable claim records. Contract keys include player UUID, contract ID and server-defined time window. Use server-authoritative validation and item consumption; never trust client counts, UI buttons or self-reported completion. Define deterministic rounding and cap contribution credit so multiple roles can substitute without cheap infinite loops.
+
+Each submission and reward needs a unique durable operation ID and replay check. Inventory mutation, credit assignment and reward delivery must have a documented crash-consistency strategy. Mark-before-delivery can lose rewards; deliver-before-mark can duplicate them. A single saved boolean does not solve that window. Prefer durable entitlements with recoverable pending/delivered transitions and an auditable reconciliation rule; if scripts cannot make it reliable, choose a proven mechanism or narrowly scoped server mod after documenting the reason.
+
+Persist with the world, independent of player login and FTB team membership. Use Minecraft server ticks/main-thread mutation for concurrency as appropriate, but test overlapping submissions rather than assuming it prevents replay. Define bounded record growth, migration rules and backup/restore coupling. Late joiners see completed community milestones and can claim only their intended catch-up entitlement once, without duplicating the server's shared reward.
+
+## Acceptance tests — mandatory before full questbook
+
+| Scenario | Required result |
+|---|---|
+| Two independent players | A's personal objective does not complete B's; both see the same campaign state |
+| Three contribution roles | Each accepted route advances the same project at its documented exchange rate |
+| Repeated submission/click or packet replay | One item consumption, one credit, at most one entitlement |
+| Simultaneous final contributions | Threshold resolves once; no negative inventory or duplicated milestone/reward |
+| Normal restart/save/reload | Personal, communal, contract and claim state persists |
+| Crash at every consume/credit/entitle/deliver boundary | No duplicated value; pending operations reconcile under documented policy |
+| Offline player and new UUID joining late | World state is current; personal introduction remains personal; catch-up claim follows policy |
+| Party create/join/leave/merge/rejoin | Chosen personal policy remains valid; no reset farming |
+| Daily/weekly boundary and clock adjustment | Server window policy is explicit; no repeated claim from reconnect or clock rollback |
+| Full inventory, death, disconnect and dropped reward | Delivery/recovery policy works without silently losing or duplicating entitlements |
+| Creative/admin and fake-player automation | Eligibility rules prevent unintended currency minting |
+| World rollback and campaign schema migration | Backed-up world/ledger restore together; migration retains IDs and claim state |
+| PvP/claims/protected community board | Unauthorized players cannot alter ledger, steal protected rewards or bypass contributions |
+
+Record exact mod/API versions, two client identities, world seed/version, ledger snapshots and actual outcomes. Do not label this system proven based on an offline unit model alone. Full campaign, advent calendar and contracts follow only after this gate passes.

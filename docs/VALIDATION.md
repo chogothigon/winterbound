@@ -1,0 +1,38 @@
+# Foundation validation record
+
+Date: 2026-11-30. Environment: Windows live CurseForge instance, PowerShell 7 and Node.js. Minecraft was not launched by this task. Exact game artifact evidence is in mods.observed.json; the private baseline records original runtime hashes.
+
+## Recoverable baseline — passed
+
+Created `.winterbound/baselines/20261130T191530612Z.zip` before cleanup. Read back and SHA-256 checked all 5,650 ZIP entries. Retained per-file path/size/hash and archive hash manifest. Quarantine preflight checked all selected source hashes before any move; post-cleanup instance validation verified original bytes in place or quarantine. No permanent deletions.
+
+## Mod and asset inventory — passed
+
+301 installed JARs matched local CurseForge addon records and original manifest IDs. All 301 SHA-1 values matched metadata. No unmatched JARs, missing addon JARs or hash discrepancies. Calculated SHA-256 for each installed JAR and 12 asset ZIPs. Recorded embedded metadata, source URLs, CF IDs and raw dependencies where available. Kotlin for Forge is a language provider without normal mods.toml entries; inline lowcodefml wrappers are extracted separately. Exact dependency resolution, nested-library inventory completion and installation-side review remain pending.
+
+Repeated tools/Update-Inventory.ps1 and compared hashes of all four generated outputs: identical bytes.
+
+## Source validation — passed
+
+`node tools/validate.mjs` checked platform/inventory agreement, record/hash/source fields, reconciliation, release override rules and Git-eligible path/size/credential patterns. No third-party binaries or private runtime files were eligible for the initial source commit. This is a targeted heuristic credential check plus path review, not a comprehensive secret scanner. Source-only CI uses the same command; the workflow has not run on GitHub and no remote was configured.
+
+## CurseForge instance structure — passed
+
+`node tools/validate.mjs --instance` verified profile name/platform/valid flag, original manifest platform, .curseclient marker, runtime directory locations, actual JAR/asset bytes, selected shader existence, baseline archive hash and every original file's unchanged/quarantined bytes. minecraftinstance.json, manifest.json, saves, all JARs, existing quest definitions and personal options remained byte-identical to baseline.
+
+This establishes structural preservation, not a successful post-change game launch. Vanilla-menu fallback after moving the FancyMenu layout still requires the smoke test.
+
+## Git and documentation review — passed before initial commit
+
+Tracked scope is authored documentation, tools, CI, inert KubeJS README, project metadata and sanitized inventory. Inherited configs/quests, downloaded mods/packs, worlds, maps, logs, player caches, server lists, launcher metadata and private baseline/quarantine remain ignored. Reviewed staged paths and whitespace before committing. Authored relative documentation links were checked after this record was created.
+
+## Runtime compatibility — not run
+
+- CurseForge launch/main-menu/world smoke test.
+- Verification of launcher's actual Java 17 runtime (Java was absent from shell PATH).
+- Forge loader dependency/range resolution and exact Create addon runtime compatibility.
+- Ubuntu LXC headless server boot, systemd stop/save, two-client multiplayer and voice networking.
+- Independent personal/community progression prototype, reward durability and late-join behavior.
+- Worldgen density, recipe/reward balance, performance and visual preset tests.
+
+Use docs/TESTING.md to record these separately. No installed mod or full questbook changes were made. The initial release lock, downloadable client/server release build and production progression system are next-milestone work.

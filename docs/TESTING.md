@@ -1,0 +1,43 @@
+# Testing checklist
+
+Record exact artifact hashes, Java output, OS, Forge version, seed/world and test date for every runtime result. Never replace an unknown with a pass just because the game worked before this task.
+
+## Source validation
+
+- [ ] Run `node tools/validate.mjs` (Node 22+).
+- [ ] Inspect inventory and project platform agreement, source IDs, hash formats and reconciliation.
+- [ ] Review Git eligible/staged paths: no third-party binaries, inherited narratives/assets, launcher metadata, worlds, player/server identities, credentials or generated caches.
+- [ ] Review CI changes, documentation links and future release override path/rights/target/hash checks.
+
+## Local instance preservation
+
+- [ ] Run `node tools/validate.mjs --instance` with the game closed.
+- [ ] Verify installed JAR and asset hashes, profile/manifest platform and selected shader existence.
+- [ ] Verify all original files are unchanged in place or match their quarantine/baseline records.
+
+## CurseForge client smoke test — user playtest
+
+- [ ] Launch the **WinterBound** profile through CurseForge; verify Minecraft 1.20.1, Forge 47.4.6 and actual Java 17 in launch/log information.
+- [ ] Reach main menu; verify normal menu buttons and expected fallback after inherited sponsor layout removal.
+- [ ] Create a disposable world, load terrain, open the inherited FTB questbook and JEI, and check for missing registry/recipe errors. Existing saves should only be opened after confirming their recoverable copy.
+- [ ] Check active shader, resource packs, snow/winter appearance and sounds; note that the older selected Euphoria patch has been deliberately retained.
+- [ ] Place/use Create machinery, holiday blocks, backpack, gravestone recovery and Waystones. Save, quit, relaunch and reload.
+- [ ] Record actual crashes/errors and relevant log excerpts privately. Existing logs do not prove the post-change instance launched.
+
+## Dedicated-server and multiplayer gate — milestone 2
+
+- [ ] Build server staging from a reviewed exact lock; prove no client-only artifacts leaked.
+- [ ] Start native Ubuntu LXC headless server under Java 17/Forge 47.4.6, accept EULA deliberately, create a throwaway world and stop cleanly.
+- [ ] Connect two matching clients; test quest independence/team behavior, shared campaign prototype, graves with all slots/Curios, PvP/protection, Lootr, voice UDP and pings.
+- [ ] Test offline/late joins, restarts, schema migration, reward replay and crash windows from PROGRESSION-PROTOTYPE.md.
+- [ ] Sample multiple seeds for biome diversity/structure density and dimension portals/loot; test cold/fertility/holiday availability rules.
+- [ ] Profile with spark: idle, exploring new chunks, factories/trains, NPC settlements and boss fight. Measure tick times/heap/GC at 5–10 players before fixing CPU/RAM budgets.
+- [ ] Rehearse service stop, full world/ledger backup, deployment and rollback. Confirm Linux filename casing and restore permissions.
+
+## Release gate
+
+- [ ] Fresh CurseForge import and clean Linux install both match the approved lock.
+- [ ] Rights/provenance review covers every shipped config, script, icon, pack/music file and artifact delivery method.
+- [ ] Rebuild twice from one source revision; compare normalized output hashes.
+- [ ] Verify quest ID stability, reward power, recipe loops, time-window caps, alternative campaign roles and event catch-up.
+- [ ] Run high/default/low visual presets and multiplayer soak; publish exact tested limits and known issues with release notes.
