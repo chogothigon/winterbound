@@ -1,0 +1,179 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "e_craft_hearth"
+	group: "5A27C4B18E931003"
+	icon: "farmersdelight:cooking_pot"
+	id: "5A27C4B18E937000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lWhy:&r cabbages, tomatoes, onions and rice give a kitchen far more to work with than wheat alone."
+				"&lDo:&r find wild crops (shown in JEI) and collect their seeds."
+				"&lExpected:&r this completes with Farmer's Delight's own seed advancement."
+				"&lCommon mistake:&r forgetting that water must be covered to stay liquid in winter."
+			]
+			icon: "farmersdelight:cabbage_seeds"
+			id: "5A27C4B18E937001"
+			shape: "rsquare"
+			subtitle: "New crops"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/get_fd_seed"
+					criterion: ""
+					id: "5A27C4B18E937101"
+					type: "advancement"
+				}
+			]
+			title: "Seeds for Winter"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937001"
+			]
+			description: [
+				"&lWhy:&r slicing and chopping turns raw harvests into ingredients for proper meals."
+				"&lDo:&r place a cutting board, put an item on it and use a knife."
+				"&lExpected:&r this completes when you actually use the board, not just craft it."
+			]
+			icon: "farmersdelight:cutting_board"
+			id: "5A27C4B18E937002"
+			shape: "rsquare"
+			subtitle: "Prepare ingredients"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/use_cutting_board"
+					criterion: ""
+					id: "5A27C4B18E937102"
+					type: "advancement"
+				}
+			]
+			title: "The Cutting Board"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937002"
+			]
+			description: [
+				"&lWhy:&r stews and soups feed you for a long time and warm you in the cold."
+				"&lDo:&r place a cooking pot over a heat source (campfire, stove or fire) and cook a vegetable soup."
+				"&lCommon mistake:&r no heat under the pot. It shows steam when it is working."
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "5A27C4B18E937003"
+			rewards: [
+				{
+					count: 4
+					id: "5A27C4B18E937203"
+					item: "farmersdelight:onion"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			subtitle: "A cooking pot on heat"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/place_cooking_pot"
+					criterion: ""
+					id: "5A27C4B18E937103"
+					type: "advancement"
+				}
+				{
+					id: "5A27C4B18E937104"
+					item: "farmersdelight:vegetable_soup"
+					type: "item"
+				}
+			]
+			title: "Over the Fire"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937002"
+			]
+			description: [
+				"&lWhy:&r cut and frosted gingerbread is the best-loved treat at the market."
+				"&lDo:&r make raw gingerbread dough, shape it with a star cutter and bake it."
+				"&lExpected:&r baked gingerbread stars, ready to frost."
+			]
+			icon: "farmers_delight_christmas_editon:star_cookie_cutter"
+			id: "5A27C4B18E937004"
+			shape: "rsquare"
+			subtitle: "Cookie cutters"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B18E937105"
+					item: "farmers_delight_christmas_editon:baked_gingerbread_star"
+					type: "item"
+				}
+			]
+			title: "Shaped Gingerbread"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937003"
+			]
+			description: [
+				"&lWhy:&r warm festive drinks are comfort on a long night and favourites at gatherings."
+				"&lDo:&r make eggnog (see JEI)."
+			]
+			icon: "snowyspirit:eggnog"
+			id: "5A27C4B18E937005"
+			shape: "rsquare"
+			subtitle: "Festive drinks"
+			tasks: [
+				{
+					count: 2
+					id: "5A27C4B18E937106"
+					item: "snowyspirit:eggnog"
+					type: "item"
+				}
+			]
+			title: "A Cup of Eggnog"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937004"
+				"5A27C4B18E937005"
+			]
+			description: [
+				"&5Optional mastery.&r Cook a feast dish (roast chicken, shepherd's pie, honey-glazed ham) and set it down for others to share."
+				"&lExpected:&r completes when you place the feast block."
+				"Completing it once adds a small one-time share to the community projects."
+			]
+			icon: "farmersdelight:roast_chicken_block"
+			id: "5A27C4B18E937006"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: serve a feast"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/place_feast"
+					criterion: ""
+					id: "5A27C4B18E937107"
+					type: "advancement"
+				}
+			]
+			title: "&5A Feast for the Settlement"
+			x: 4.5d
+			y: 5.0d
+		}
+	]
+	subtitle: [
+		"Farming and cooking: the craft that keeps everyone else going. Personal progress."
+	]
+	title: "&6Your Craft: Hearth"
+}

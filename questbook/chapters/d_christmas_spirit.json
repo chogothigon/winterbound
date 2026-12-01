@@ -1,0 +1,95 @@
+{
+  "id": "5A27C4B18E939000",
+  "range": "spirit",
+  "group": "our_winter",
+  "order": 1,
+  "title": "&cChristmas Spirit",
+  "subtitle": "Baking, decorating, sled races and gifts. Christmas is part of every day in the North.",
+  "icon": "christmasfestivity:christmas_present_red",
+  "quests": [
+    {
+      "id": "5A27C4B18E939001", "scope": "personal", "x": 0, "y": 0,
+      "title": "Wild Ginger", "subtitle": "The root of every gingerbread", "icon": "snowyspirit:ginger",
+      "description": [
+        "&lWhy:&r ginger is the base of gingerbread, cookies and festive dough.",
+        "&lDo:&r find wild ginger growing in snowy grass and plant it in your covered garden.",
+        "&lExpected:&r ginger roots to harvest and replant.",
+        "&lCommon mistake:&r looking in warm biomes. Wild ginger grows where it snows."
+      ],
+      "tasks": [{ "id": "5A27C4B18E939101", "type": "item", "item": "snowyspirit:ginger" }]
+    },
+    {
+      "id": "5A27C4B18E939002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E939001"],
+      "title": "Gingerbread Cookies", "subtitle": "Festive baking", "icon": "snowyspirit:gingerbread_cookie",
+      "description": [
+        "&lWhy:&r gingerbread cookies are cheap, filling and welcome at the Winter Market.",
+        "&lDo:&r bake gingerbread cookies (see JEI for the recipe).",
+        "&lNext:&r the &3Hearth&r chapter goes further with cookie cutters and frosting."
+      ],
+      "tasks": [{ "id": "5A27C4B18E939102", "type": "item", "item": "snowyspirit:gingerbread_cookie", "count": 8 }],
+      "rewards": [{ "id": "5A27C4B18E939202", "type": "item", "item": "minecraft:sugar", "count": 8 }]
+    },
+    {
+      "id": "5A27C4B18E939003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E939002"],
+      "title": "Wreaths and Garlands", "subtitle": "Decorate your home", "icon": "snowyspirit:wreath",
+      "description": [
+        "&lWhy:&r decorations make a house feel like home, and wreaths are welcome at the market.",
+        "&lDo:&r craft a wreath and a garland, and hang them where neighbours can see them.",
+        "&7Nothing checks where you hung them; that part is up to you."
+      ],
+      "tasks": [
+        { "id": "5A27C4B18E939103", "type": "item", "item": "snowyspirit:wreath" },
+        { "id": "5A27C4B18E939104", "type": "item", "item": "christmasfestivity:garland" }
+      ]
+    },
+    {
+      "id": "5A27C4B18E939004", "scope": "personal", "x": 0, "y": 2.5, "deps": ["5A27C4B18E939001"],
+      "title": "Downhill!", "subtitle": "Ride a sled fast", "icon": "snowyspirit:sled_spruce",
+      "description": [
+        "&lWhy:&r sleds are the quickest way across open snow, and racing them is half the fun of winter.",
+        "&lDo:&r craft any sled, find a long snowy slope and get up to speed.",
+        "&lExpected:&r this completes when Snowy Spirit's own fast-sled advancement triggers.",
+        "&lTip:&r a sled can be pulled by a wolf on a lead."
+      ],
+      "tasks": [{ "id": "5A27C4B18E939105", "type": "advancement", "advancement": "snowyspirit:adventure/ride_sled_fast", "criterion": "" }]
+    },
+    {
+      "id": "5A27C4B18E939005", "scope": "personal", "x": 3, "y": 2.5, "deps": ["5A27C4B18E939002"],
+      "title": "Christmas Pudding", "subtitle": "A proper festive dessert", "icon": "christmasfestivity:christmas_pudding",
+      "description": [
+        "&lWhy:&r a proper pudding is the centrepiece of a Christmas table.",
+        "&lDo:&r make a Christmas pudding (see JEI).",
+        "&lNext:&r bring treats to the Great Bakery or the Winter Market."
+      ],
+      "tasks": [{ "id": "5A27C4B18E939106", "type": "item", "item": "christmasfestivity:christmas_pudding" }]
+    },
+    {
+      "id": "5A27C4B18E939006", "scope": "personal", "x": 6, "y": 2.5, "deps": ["5A27C4B18E939003"],
+      "title": "Wrapping Paper", "subtitle": "Make presents", "icon": "christmasfestivity:christmas_present_red",
+      "description": [
+        "&lWhy:&r presents are how settlers say thank you.",
+        "&lDo:&r craft three wrapped presents in any colours.",
+        "&lNext:&r give them away."
+      ],
+      "tasks": [{ "id": "5A27C4B18E939107", "type": "item", "item": "christmasfestivity:christmas_present_red", "count": 3 }]
+    },
+    {
+      "id": "5A27C4B18E939007", "scope": "mastery", "size": 1.4, "x": 6, "y": 5, "deps": ["5A27C4B18E939006"],
+      "title": "&5Gift Giver", "subtitle": "Exchange gifts with a neighbour", "icon": "christmasfestivity:christmas_present_tall_red",
+      "description": [
+        "&5Optional.&r Hand a wrapped present to another player, or leave one under their tree.",
+        "&7This cannot be detected automatically yet, so it is self-guided: tick it when you have actually given a gift. Completing it once adds a small one-time share to the community projects."
+      ],
+      "tasks": [{ "id": "5A27C4B18E939108", "type": "checkmark", "title": "I gave a present to another player" }]
+    },
+    {
+      "id": "5A27C4B18E939008", "scope": "optional", "size": 0.85, "x": 3, "y": 5, "deps": ["5A27C4B18E939005"],
+      "title": "Snow Globe Collector", "subtitle": "Optional: a keepsake", "icon": "snowyspirit:snow_globe",
+      "description": [
+        "&7Optional.&r A snow globe is pure decoration, a little winter you can put on a shelf.",
+        "&lDo:&r craft one and find it a home."
+      ],
+      "tasks": [{ "id": "5A27C4B18E939109", "type": "item", "item": "snowyspirit:snow_globe" }]
+    }
+  ]
+}

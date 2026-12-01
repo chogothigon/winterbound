@@ -1,0 +1,85 @@
+{
+  "id": "5A27C4B18E938000",
+  "range": "engineering",
+  "group": "your_craft",
+  "order": 2,
+  "title": "&eYour Craft: Engineering",
+  "subtitle": "Create machinery with a purpose: a small sweet factory. Quests complete when the machines actually run.",
+  "icon": "create:mechanical_press",
+  "quests": [
+    {
+      "id": "5A27C4B18E938001", "scope": "personal", "x": 0, "y": 0,
+      "title": "Sturdier Rocks", "subtitle": "Andesite alloy", "icon": "create:andesite_alloy",
+      "description": [
+        "&lWhy:&r andesite alloy is the base of almost every early machine.",
+        "&lDo:&r mix andesite with iron nuggets (or zinc) in a crafting grid.",
+        "&lNext:&r shafts, cogwheels and something to turn them."
+      ],
+      "tasks": [{ "id": "5A27C4B18E938101", "type": "advancement", "advancement": "create:andesite_alloy", "criterion": "" }]
+    },
+    {
+      "id": "5A27C4B18E938002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E938001"],
+      "title": "Turning Power", "subtitle": "A water wheel", "icon": "create:water_wheel",
+      "description": [
+        "&lWhy:&r machines need rotation. Running water is free and never stops.",
+        "&lDo:&r place a water wheel in flowing water and connect a shaft.",
+        "&lExpected:&r completes when the wheel actually produces torque.",
+        "&lCommon mistake:&r frozen water. Cover it, or use a hand crank or windmill instead."
+      ],
+      "tasks": [{ "id": "5A27C4B18E938102", "type": "advancement", "advancement": "create:water_wheel", "criterion": "" }]
+    },
+    {
+      "id": "5A27C4B18E938003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E938002"],
+      "title": "Shifting Gears", "subtitle": "Change speed", "icon": "create:large_cogwheel",
+      "description": [
+        "&lWhy:&r some machines need more speed; others need more strength. Gears trade one for the other.",
+        "&lDo:&r connect a large cogwheel to a small one.",
+        "&lTip:&r engineer's goggles show speed and stress."
+      ],
+      "tasks": [{ "id": "5A27C4B18E938103", "type": "advancement", "advancement": "create:shifting_gears", "criterion": "" }]
+    },
+    {
+      "id": "5A27C4B18E938004", "scope": "personal", "x": 6, "y": 2.5, "deps": ["5A27C4B18E938003"],
+      "title": "Bonk!", "subtitle": "Press iron sheets", "icon": "create:mechanical_press",
+      "description": [
+        "&lWhy:&r iron sheets feed boilers, gunsmithing tables and most Create machines.",
+        "&lDo:&r power a mechanical press above a depot or belt and feed it iron ingots.",
+        "&lExpected:&r completes when the press makes a sheet."
+      ],
+      "tasks": [{ "id": "5A27C4B18E938104", "type": "advancement", "advancement": "create:mechanical_press", "criterion": "" }],
+      "rewards": [{ "id": "5A27C4B18E938204", "type": "item", "item": "minecraft:iron_ingot", "count": 4 }]
+    },
+    {
+      "id": "5A27C4B18E938005", "scope": "personal", "x": 3, "y": 2.5, "deps": ["5A27C4B18E938004"],
+      "title": "Mixing It Up", "subtitle": "A mechanical mixer", "icon": "create:mechanical_mixer",
+      "description": [
+        "&lWhy:&r the mixer and basin combine ingredients in bulk: dough, chocolate, alloys.",
+        "&lDo:&r place a basin under a powered mechanical mixer and add ingredients for any mixing recipe.",
+        "&lExpected:&r completes when a mix finishes.",
+        "&lCommon mistake:&r a recipe that needs heat. Look for the flame icon in JEI and add a blaze burner."
+      ],
+      "tasks": [{ "id": "5A27C4B18E938105", "type": "advancement", "advancement": "create:mechanical_mixer", "criterion": "" }]
+    },
+    {
+      "id": "5A27C4B18E938006", "scope": "mastery", "size": 1.4, "x": 0, "y": 2.5, "deps": ["5A27C4B18E938005"],
+      "title": "&5A Sweet Production Line", "subtitle": "Mastery: chocolate by the dozen", "icon": "create_confectionery:full_chocolate_bar",
+      "description": [
+        "&5Optional mastery.&r Build a small Create Confectionery line: mix chocolate in a basin, then cast it into bars.",
+        "&lWhy automate:&r the Winter Market and Great Bakery always want treats, and a line keeps making them while you build.",
+        "&lDo:&r collect 16 full chocolate bars. Follow Confectionery's recipes in JEI.",
+        "Completing it once adds a small one-time share to the community projects.",
+        "&7Possession is counted, not the machine itself; the earlier quests prove the parts work."
+      ],
+      "tasks": [{ "id": "5A27C4B18E938106", "type": "item", "item": "create_confectionery:full_chocolate_bar", "count": 16 }]
+    },
+    {
+      "id": "5A27C4B18E938007", "scope": "optional", "size": 0.85, "x": 3, "y": 5, "deps": ["5A27C4B18E938005"],
+      "title": "Complex Curiosities", "subtitle": "Optional: a precision mechanism", "icon": "create:precision_mechanism",
+      "description": [
+        "&7Optional.&r Precision mechanisms unlock trains, advanced machines and modern firearms.",
+        "&lDo:&r assemble one with sequenced assembly, or ask a mage: the Ars enchanting apparatus can make one too."
+      ],
+      "tasks": [{ "id": "5A27C4B18E938107", "type": "advancement", "advancement": "create:precision_mechanism", "criterion": "" }]
+    }
+  ]
+}

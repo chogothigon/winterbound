@@ -1,0 +1,55 @@
+{
+  "id": "5A27C4B18E935000",
+  "range": "steel",
+  "group": "your_craft",
+  "order": 4,
+  "title": "&bYour Craft: Steel",
+  "subtitle": "Medieval melee: blades, shields and the road ahead. Optional for everyone.",
+  "icon": "simplyswords:iron_longsword",
+  "quests": [
+    {
+      "id": "5A27C4B18E935001", "scope": "personal", "x": 0, "y": 0,
+      "title": "Choose a Blade", "subtitle": "Every weapon swings differently", "icon": "simplyswords:iron_longsword",
+      "description": [
+        "&lWhy:&r with Better Combat each weapon type has its own swing: sweeping axes, thrusting spears, fast twin blades, heavy two-handers.",
+        "&lDo:&r craft any iron longsword (Simply Swords). Try others too: the arena demo in the Field Guide shows them side by side.",
+        "&lCommon mistake:&r clicking as fast as possible. Let each swing finish for full damage."
+      ],
+      "tasks": [{ "id": "5A27C4B18E935101", "type": "item", "item": "simplyswords:iron_longsword" }]
+    },
+    {
+      "id": "5A27C4B18E935002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E935001"],
+      "title": "Learn the Swing", "subtitle": "Defeat a few zombies", "icon": "minecraft:zombie_head",
+      "description": [
+        "&lWhy:&r practise reach and timing on something that hits back gently.",
+        "&lDo:&r defeat five zombies. Any weapon counts.",
+        "&lTip:&r stepping back between swings avoids most hits."
+      ],
+      "tasks": [{ "id": "5A27C4B18E935102", "type": "kill", "entity": "minecraft:zombie", "value": 5 }]
+    },
+    {
+      "id": "5A27C4B18E935003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E935002"],
+      "title": "Raise a Shield", "subtitle": "Block instead of trading hits", "icon": "magistuarmory:iron_heatershield",
+      "description": [
+        "&lWhy:&r a raised shield stops almost any frontal hit; one-handed blades leave your off hand free for it.",
+        "&lDo:&r craft an Epic Knights heater shield, hold it in your off hand and hold the use key as an enemy swings.",
+        "&lCommon mistake:&r two-handed weapons. They cannot be used with a shield.",
+        "&7Blocking itself is not detected; this completes when you own the shield."
+      ],
+      "tasks": [{ "id": "5A27C4B18E935103", "type": "item", "item": "magistuarmory:iron_heatershield" }]
+    },
+    {
+      "id": "5A27C4B18E935004", "scope": "mastery", "size": 1.4, "x": 3, "y": 2.5, "deps": ["5A27C4B18E935003"],
+      "title": "&5Ready for the Road", "subtitle": "Mastery: steel for an expedition", "icon": "magistuarmory:steel_ingot",
+      "description": [
+        "&5Optional mastery.&r Steel arms and armour are the step before the Twilight Forest and other expeditions.",
+        "&lDo:&r smelt eight steel ingots and defeat a stray, the frost-hardened skeleton of the northern wilds.",
+        "Completing it once adds a small one-time share to the community projects."
+      ],
+      "tasks": [
+        { "id": "5A27C4B18E935104", "type": "item", "item": "magistuarmory:steel_ingot", "count": 8 },
+        { "id": "5A27C4B18E935105", "type": "kill", "entity": "minecraft:stray", "value": 1 }
+      ]
+    }
+  ]
+}

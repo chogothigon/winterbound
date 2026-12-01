@@ -1,0 +1,19 @@
+// WinterBound questbook theme (original values): deep pine background, warm parchment text, brass and
+// cranberry accents. Properties not listed here keep FTB Quests' defaults.
+[*]
+background:          ftblibrary:textures/gui/background_squares.png; color=#F2172A24; tile_size=64
+text_color:          #F4EAD5
+hover_text_color:    #FFE7A0
+disabled_text_color: #8F9A92
+widget_border:       #2C4A3B
+widget_background:   #66102018
+quest_view_title:    #F0D49A
+tasks_text_color:    #9FD3FF
+rewards_text_color:  #F2B35A
+quest_completed_color:              #C87FD08F
+quest_started_color:                #C8F0D49A
+quest_not_started_color:            #B4F4EAD5
+dependency_line_completed_color:    #7FD08F
+dependency_line_uncompleted_color:  #B4C9A46A
+dependency_line_requires_color:     #E05A6A
+dependency_line_required_for_color: #F0D49A

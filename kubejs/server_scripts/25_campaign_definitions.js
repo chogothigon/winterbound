@@ -67,11 +67,11 @@ global.WB_CAMPAIGN = {
   // Personal accomplishments: a major specialisation milestone gives one-time shared credit per player.
   // Credit goes to the first open project in `projects`; if none is open it waits and applies when one opens.
   accomplishments: {
-    sorcery_brazier: { quest: '5A27C4B18E934004', label: 'Keeper of the Brazier', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
-    engineering_mixer: { quest: '5A27C4B18E935006', label: 'A Sweet Production Line', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
+    sorcery_brazier: { quest: '5A27C4B18E934005', label: 'Keeper of the Brazier', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
+    engineering_mixer: { quest: '5A27C4B18E938006', label: 'A Sweet Production Line', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
     hearth_feast: { quest: '5A27C4B18E937006', label: 'A Feast for the Settlement', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
-    steel_ready: { quest: '5A27C4B18E936004', label: 'Ready for the Road', points: 20, projects: ['winter_market', 'great_bakery', 'last_hearth'] },
-    powder_range: { quest: '5A27C4B18E938004', label: 'Range Day', points: 20, projects: ['winter_market', 'great_bakery', 'last_hearth'] },
+    steel_ready: { quest: '5A27C4B18E935004', label: 'Ready for the Road', points: 20, projects: ['winter_market', 'great_bakery', 'last_hearth'] },
+    powder_range: { quest: '5A27C4B18E936004', label: 'Range Day', points: 20, projects: ['winter_market', 'great_bakery', 'last_hearth'] },
     spirit_gifts: { quest: '5A27C4B18E939007', label: 'Gift Giver', points: 25, projects: ['winter_market', 'great_bakery', 'last_hearth'] }
   },
 

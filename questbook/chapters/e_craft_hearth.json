@@ -1,0 +1,75 @@
+{
+  "id": "5A27C4B18E937000",
+  "range": "hearth",
+  "group": "your_craft",
+  "order": 0,
+  "title": "&6Your Craft: Hearth",
+  "subtitle": "Farming and cooking: the craft that keeps everyone else going. Personal progress.",
+  "icon": "farmersdelight:cooking_pot",
+  "quests": [
+    {
+      "id": "5A27C4B18E937001", "scope": "personal", "x": 0, "y": 0,
+      "title": "Seeds for Winter", "subtitle": "New crops", "icon": "farmersdelight:cabbage_seeds",
+      "description": [
+        "&lWhy:&r cabbages, tomatoes, onions and rice give a kitchen far more to work with than wheat alone.",
+        "&lDo:&r find wild crops (shown in JEI) and collect their seeds.",
+        "&lExpected:&r this completes with Farmer's Delight's own seed advancement.",
+        "&lCommon mistake:&r forgetting that water must be covered to stay liquid in winter."
+      ],
+      "tasks": [{ "id": "5A27C4B18E937101", "type": "advancement", "advancement": "farmersdelight:main/get_fd_seed", "criterion": "" }]
+    },
+    {
+      "id": "5A27C4B18E937002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E937001"],
+      "title": "The Cutting Board", "subtitle": "Prepare ingredients", "icon": "farmersdelight:cutting_board",
+      "description": [
+        "&lWhy:&r slicing and chopping turns raw harvests into ingredients for proper meals.",
+        "&lDo:&r place a cutting board, put an item on it and use a knife.",
+        "&lExpected:&r this completes when you actually use the board, not just craft it."
+      ],
+      "tasks": [{ "id": "5A27C4B18E937102", "type": "advancement", "advancement": "farmersdelight:main/use_cutting_board", "criterion": "" }]
+    },
+    {
+      "id": "5A27C4B18E937003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E937002"],
+      "title": "Over the Fire", "subtitle": "A cooking pot on heat", "icon": "farmersdelight:cooking_pot",
+      "description": [
+        "&lWhy:&r stews and soups feed you for a long time and warm you in the cold.",
+        "&lDo:&r place a cooking pot over a heat source (campfire, stove or fire) and cook a vegetable soup.",
+        "&lCommon mistake:&r no heat under the pot. It shows steam when it is working."
+      ],
+      "tasks": [
+        { "id": "5A27C4B18E937103", "type": "advancement", "advancement": "farmersdelight:main/place_cooking_pot", "criterion": "" },
+        { "id": "5A27C4B18E937104", "type": "item", "item": "farmersdelight:vegetable_soup" }
+      ],
+      "rewards": [{ "id": "5A27C4B18E937203", "type": "item", "item": "farmersdelight:onion", "count": 4 }]
+    },
+    {
+      "id": "5A27C4B18E937004", "scope": "personal", "x": 3, "y": 2.5, "deps": ["5A27C4B18E937002"],
+      "title": "Shaped Gingerbread", "subtitle": "Cookie cutters", "icon": "farmers_delight_christmas_editon:star_cookie_cutter",
+      "description": [
+        "&lWhy:&r cut and frosted gingerbread is the best-loved treat at the market.",
+        "&lDo:&r make raw gingerbread dough, shape it with a star cutter and bake it.",
+        "&lExpected:&r baked gingerbread stars, ready to frost."
+      ],
+      "tasks": [{ "id": "5A27C4B18E937105", "type": "item", "item": "farmers_delight_christmas_editon:baked_gingerbread_star", "count": 4 }]
+    },
+    {
+      "id": "5A27C4B18E937005", "scope": "personal", "x": 6, "y": 2.5, "deps": ["5A27C4B18E937003"],
+      "title": "A Cup of Eggnog", "subtitle": "Festive drinks", "icon": "snowyspirit:eggnog",
+      "description": [
+        "&lWhy:&r warm festive drinks are comfort on a long night and favourites at gatherings.",
+        "&lDo:&r make eggnog (see JEI)."
+      ],
+      "tasks": [{ "id": "5A27C4B18E937106", "type": "item", "item": "snowyspirit:eggnog", "count": 2 }]
+    },
+    {
+      "id": "5A27C4B18E937006", "scope": "mastery", "size": 1.4, "x": 4.5, "y": 5, "deps": ["5A27C4B18E937004", "5A27C4B18E937005"],
+      "title": "&5A Feast for the Settlement", "subtitle": "Mastery: serve a feast", "icon": "farmersdelight:roast_chicken_block",
+      "description": [
+        "&5Optional mastery.&r Cook a feast dish (roast chicken, shepherd's pie, honey-glazed ham) and set it down for others to share.",
+        "&lExpected:&r completes when you place the feast block.",
+        "Completing it once adds a small one-time share to the community projects."
+      ],
+      "tasks": [{ "id": "5A27C4B18E937107", "type": "advancement", "advancement": "farmersdelight:main/place_feast", "criterion": "" }]
+    }
+  ]
+}

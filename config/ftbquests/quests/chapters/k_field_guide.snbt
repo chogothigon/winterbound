@@ -1,0 +1,86 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "k_field_guide"
+	group: "5A27C4B18E931004"
+	icon: "minecraft:book"
+	id: "5A27C4B18E93D000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Hover any item and press &eR&r for its recipes or &eU&r for its uses (JEI)."
+				"For Create machines, hold &eW&r over an item to watch a Ponder scene showing exactly how it works."
+				"Mods with their own guides: Ars Nouveau (Worn Notebook), AE2 (guide key G in its screens), Create (Ponder)."
+			]
+			icon: "minecraft:crafting_table"
+			id: "5A27C4B18E93D001"
+			optional: true
+			shape: "circle"
+			size: 0.85d
+			subtitle: "JEI and Ponder"
+			tasks: [
+				{
+					id: "5A27C4B18E93D101"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Recipes and Uses"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lGuns:&r R reload, G fire mode, Z attachments, H inspect (only while holding a gun)."
+				"&lMagic:&r V cast and X spell wheel (Iron's), Alt+K book and Y radial (Ars)."
+				"&lOther:&r C zoom, Alt+V voice chat menu, Alt+X/C/Y/B Cataclysm armour abilities, Ctrl+C backpack interaction."
+				"Change anything in Options > Controls; your choices are never overwritten."
+			]
+			icon: "minecraft:redstone_torch"
+			id: "5A27C4B18E93D002"
+			optional: true
+			shape: "circle"
+			size: 0.85d
+			subtitle: "Keys that differ from other packs"
+			tasks: [
+				{
+					id: "5A27C4B18E93D102"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "WinterBound Controls"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			description: [
+				"When a community project finishes, every player receives its reward once. If your inventory was full it waits for you."
+				"Use &e/winterbound claim&r after making space, and &e/winterbound project&r to see every project's progress."
+				"Players who join later still receive rewards for projects finished before they arrived."
+			]
+			icon: "minecraft:bell"
+			id: "5A27C4B18E93D003"
+			optional: true
+			shape: "circle"
+			size: 0.85d
+			subtitle: "Where did my reward go?"
+			tasks: [
+				{
+					id: "5A27C4B18E93D103"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Community Rewards"
+			x: 5.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Where to look when something is unfamiliar. Read whenever you need it."
+	]
+	title: "&fField Guide: Help"
+}

@@ -1,0 +1,311 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "a_welcome"
+	group: "5A27C4B18E931001"
+	icon: "minecraft:campfire"
+	id: "5A27C4B18E93A000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"The Northern Star has shattered and winter no longer ends. A handful of settlers, you among them, have decided to stay and make the North a home again."
+				""
+				"There is no single right way to play. Build, cook, farm, tinker, study magic, explore or fight: every path helps the settlement."
+				"&7Tick the box when you are ready. This book will suggest one small next step at a time."
+			]
+			icon: "minecraft:campfire"
+			id: "5A27C4B18E93A001"
+			rewards: [
+				{
+					count: 4
+					id: "5A27C4B18E93A201"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.6d
+			subtitle: "Start here"
+			tasks: [
+				{
+					id: "5A27C4B18E93A101"
+					title: "I'm ready to begin"
+					type: "checkmark"
+				}
+			]
+			title: "&6Welcome to WinterBound"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A001"
+			]
+			description: [
+				"&lRounded squares&r are personal steps you do alone. &lCircles&r are optional discoveries. &lDiamonds&r are community projects the whole server fills together. &lHexagons&r are mastery: extra depth for people who want it."
+				""
+				"Chapters on the left are grouped: &2Start Here&r, &6Our Winter&r (the shared story), &3Your Craft&r (specialisations), &fField Guide&r and &7Optional Expeditions&r."
+				"&7Common mistake:&r thinking you must finish everything. You don't."
+			]
+			icon: "ftbquests:book"
+			id: "5A27C4B18E93A002"
+			shape: "rsquare"
+			subtitle: "Shapes tell you what a quest is"
+			tasks: [
+				{
+					id: "5A27C4B18E93A102"
+					title: "I know what the shapes mean"
+					type: "checkmark"
+				}
+			]
+			title: "Reading This Book"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A002"
+			]
+			description: [
+				"&lWhy:&r the cold is real, but gentle at first. You start with a grace period before it bites."
+				"&lDo:&r spend one in-game day (20 minutes of play) in this world. Gather wood, find food and watch the temperature gauge."
+				"&lExpected:&r the gauge drifts toward blue outside and back toward neutral beside fire and under a roof."
+				"&lNext:&r a shelter and a fire."
+			]
+			icon: "minecraft:clock"
+			id: "5A27C4B18E93A003"
+			shape: "rsquare"
+			subtitle: "Stay alive for one full day"
+			tasks: [
+				{
+					id: "5A27C4B18E93A103"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 24000
+				}
+			]
+			title: "The First Winter Day"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A003"
+			]
+			description: [
+				"&lWhy:&r walls stop the wind and a fire warms everything nearby. Together they keep you comfortable indefinitely."
+				"&lDo:&r build any small roofed room and light a campfire inside it."
+				"&lExpected:&r your temperature recovers to neutral while you stay inside."
+				"&lCommon mistake:&r an open roof. Heat escapes upward."
+			]
+			icon: "minecraft:campfire"
+			id: "5A27C4B18E93A004"
+			rewards: [
+				{
+					count: 4
+					id: "5A27C4B18E93A204"
+					item: "minecraft:coal"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			subtitle: "A roof and a fire"
+			tasks: [
+				{
+					id: "5A27C4B18E93A104"
+					item: "minecraft:campfire"
+					type: "item"
+				}
+			]
+			title: "Shelter and Warmth"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A004"
+			]
+			description: [
+				"&lWhy:&r clothing slows how quickly the cold reaches you."
+				"&lDo:&r craft leather or wool-and-string clothing (WinterBound adds a wool recipe so sheep farmers need no cows)."
+				"&lExpected:&r the cold creeps in noticeably slower outdoors."
+				"&lNext:&r the &fWinter Survival&r chapter covers thermometers, waterskins and heating."
+			]
+			icon: "minecraft:leather_chestplate"
+			id: "5A27C4B18E93A005"
+			shape: "rsquare"
+			subtitle: "Basic winter clothing"
+			tasks: [
+				{
+					id: "5A27C4B18E93A105"
+					item: "minecraft:leather_chestplate"
+					type: "item"
+				}
+			]
+			title: "Dressed for Snow"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A004"
+			]
+			description: [
+				"&lWhy:&r warm meals help you recover from the cold and keep you fed through long nights."
+				"&lDo:&r make a hot cocoa in a Farmer's Delight cooking pot (check JEI for the exact ingredients)."
+				"&lExpected:&r drinking it gives a short warming effect."
+				"&lNext:&r the &3Hearth&r chapter turns cooking into a speciality."
+			]
+			icon: "farmersdelight:hot_cocoa"
+			id: "5A27C4B18E93A006"
+			rewards: [
+				{
+					count: 4
+					id: "5A27C4B18E93A206"
+					item: "minecraft:cocoa_beans"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Hot food and drink"
+			tasks: [
+				{
+					id: "5A27C4B18E93A106"
+					item: "farmersdelight:hot_cocoa"
+					type: "item"
+				}
+			]
+			title: "Something Warm to Eat"
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A006"
+			]
+			description: [
+				"&lWhy:&r crops still grow all year here, but open water freezes. A roof over the water keeps the garden alive."
+				"&lDo:&r till soil beside water, roof it over with glass or wood, and plant any seed."
+				"&lExpected:&r the water stays liquid and the seeds sprout."
+				"&lCommon mistake:&r leaving the water open to the sky."
+			]
+			icon: "minecraft:wheat_seeds"
+			id: "5A27C4B18E93A007"
+			shape: "rsquare"
+			subtitle: "Crops grow in winter"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/plant_seed"
+					criterion: ""
+					id: "5A27C4B18E93A107"
+					type: "advancement"
+				}
+			]
+			title: "A Covered Garden"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A005"
+			]
+			description: [
+				"&lWhy:&r Christmas is part of daily life here, not a once-a-year event."
+				"&lDo:&r craft a string of glow lights and hang them in your home."
+				"&lExpected:&r a warm glow on long nights."
+				"&lNext:&r &6Christmas Spirit&r is full of baking, gifts, sleds and decorating."
+			]
+			icon: "snowyspirit:glow_lights_red"
+			id: "5A27C4B18E93A008"
+			shape: "rsquare"
+			subtitle: "Christmas never leaves the North"
+			tasks: [
+				{
+					id: "5A27C4B18E93A108"
+					item: "snowyspirit:glow_lights_red"
+					type: "item"
+				}
+			]
+			title: "A Festive Touch"
+			x: 3.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A004"
+			]
+			description: [
+				"&lWhy:&r the whole server works on shared projects. Every player's help counts, whatever they like doing."
+				"&lDo:&r craft a Hearth Offering Box (planks, a barrel and a campfire), hold something the current project needs and use the box. Sneak-use it to see the totals."
+				"&lExpected:&r a thank-you message and your points on the community bar in &6Our Winter&r."
+				"&lCommon mistake:&r offering in Creative mode. Offerings only count in Survival."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B18E93A009"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B18E93A209"
+					item: "minecraft:lantern"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Discover the community projects"
+			tasks: [
+				{
+					id: "5A27C4B18E93A109"
+					item: "winterbound:hearth_offering"
+					type: "item"
+				}
+				{
+					icon: "winterbound:hearth_offering"
+					id: "5A27C4B18E93A10A"
+					tags: [
+						"winterbound_first_offering"
+					]
+					title: "Make one offering"
+					type: "custom"
+				}
+			]
+			title: "Your First Offering"
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A007"
+				"5A27C4B18E93A008"
+				"5A27C4B18E93A009"
+			]
+			description: [
+				"You have a home, warmth, food and a place in the community. From here the North is yours."
+				""
+				"&3Your Craft&r holds the specialisations: &lHearth&r (farming and cooking), &lArchitecture&r, &lEngineering&r, &lSorcery&r, &lSteel&r (melee) and &lPowder&r (gunsmithing). Pick one, several or none."
+				"&6Our Winter&r follows the shared story and &6Christmas Spirit&r the festive activities."
+				"&7The &fField Guide&r chapters explain unfamiliar mechanics when you need them."
+			]
+			icon: "minecraft:compass"
+			id: "5A27C4B18E93A00A"
+			shape: "rsquare"
+			size: 1.4d
+			subtitle: "Where to go next"
+			tasks: [
+				{
+					id: "5A27C4B18E93A10B"
+					title: "I've picked something to try"
+					type: "checkmark"
+				}
+			]
+			title: "&bChoose Your Own Path"
+			x: 3.0d
+			y: 7.5d
+		}
+	]
+	subtitle: [
+		"A gentle first week in the endless winter. Nothing here is mandatory; come back whenever you like."
+	]
+	title: "&2Welcome to WinterBound"
+}

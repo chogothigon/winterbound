@@ -1,0 +1,160 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "h_craft_sorcery"
+	group: "5A27C4B18E931003"
+	icon: "ars_nouveau:novice_spell_book"
+	id: "5A27C4B18E934000"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lWhy:&r Source powers rituals that grow crops, carry items and light the settlement."
+				"&lDo:&r read the Worn Notebook you started with, build an Imbuement Chamber and imbue lapis into a Source Gem."
+				"&lAlternative:&r an engineer can make Source Gems by heated Create mixing of lapis and amethyst."
+			]
+			icon: "ars_nouveau:source_gem"
+			id: "5A27C4B18E934001"
+			rewards: [
+				{
+					count: 4
+					id: "5A27C4B18E934201"
+					item: "minecraft:lapis_lazuli"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Your first Source Gem"
+			tasks: [
+				{
+					id: "5A27C4B18E934101"
+					item: "ars_nouveau:source_gem"
+					type: "item"
+				}
+			]
+			title: "A Spark of Source"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934001"
+			]
+			description: [
+				"&lWhy:&r a spell book holds small, practical spells: light, harvest, break, move."
+				"&lDo:&r craft a Novice Spell Book, open it (Alt+K, or sneak-use the book) and write a Projectile + Light spell."
+				"&lExpected:&r casting places a light where the bolt lands. Perfect for mines and snowy evenings."
+				"&lCommon mistake:&r forgetting the form glyph. Every spell starts with Projectile, Touch or Self."
+				"&7The book cannot check which spells you wrote; this completes when you own the spell book."
+			]
+			icon: "ars_nouveau:novice_spell_book"
+			id: "5A27C4B18E934002"
+			shape: "rsquare"
+			subtitle: "A first spell book"
+			tasks: [
+				{
+					id: "5A27C4B18E934102"
+					item: "ars_nouveau:novice_spell_book"
+					type: "item"
+				}
+			]
+			title: "Words of Light"
+			x: 3.0d
+			y: -1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934001"
+			]
+			description: [
+				"&lWhy:&r Source has to live somewhere. Jars store it; sourcelinks fill them from nearby activity."
+				"&lDo:&r craft a Source Jar and an Agronomic Sourcelink, and place them beside a growing farm."
+				"&lExpected:&r the jar slowly fills as crops grow next to the sourcelink."
+			]
+			icon: "ars_nouveau:source_jar"
+			id: "5A27C4B18E934003"
+			shape: "rsquare"
+			subtitle: "Store and generate Source"
+			tasks: [
+				{
+					id: "5A27C4B18E934103"
+					item: "ars_nouveau:source_jar"
+					type: "item"
+				}
+				{
+					id: "5A27C4B18E934104"
+					item: "ars_nouveau:agronomic_sourcelink"
+					type: "item"
+				}
+			]
+			title: "A Jar for the Garden"
+			x: 3.0d
+			y: 1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934003"
+			]
+			description: [
+				"&lWhy:&r the ritual brazier turns stored Source into effects for a whole area."
+				"&lDo:&r craft a Ritual Brazier and a Ritual of Overgrowth tablet."
+				"&lNext:&r actually run the ritual."
+			]
+			icon: "ars_nouveau:ritual_brazier"
+			id: "5A27C4B18E934004"
+			shape: "rsquare"
+			subtitle: "Craft a ritual brazier"
+			tasks: [
+				{
+					id: "5A27C4B18E934105"
+					item: "ars_nouveau:ritual_brazier"
+					type: "item"
+				}
+				{
+					id: "5A27C4B18E934106"
+					item: "ars_nouveau:ritual_overgrowth"
+					type: "item"
+				}
+			]
+			title: "A Brazier of Your Own"
+			x: 6.0d
+			y: 1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934004"
+			]
+			description: [
+				"&5Optional mastery.&r Place the brazier within reach of a Source Jar, use the tablet on it, then use the brazier with an empty hand."
+				"&lExpected:&r completes while you stand near a brazier that is actively running a ritual."
+				"&lTip:&r keep stone, not grass, around a garden: Overgrowth also sprouts wild grass."
+				"Completing it once adds a small one-time share to the community projects."
+			]
+			icon: "ars_nouveau:ritual_overgrowth"
+			id: "5A27C4B18E934005"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: run a ritual"
+			tasks: [
+				{
+					icon: "ars_nouveau:ritual_brazier"
+					id: "5A27C4B18E934107"
+					tags: [
+						"winterbound_ritual_running"
+					]
+					title: "Stand beside a running ritual"
+					type: "custom"
+				}
+			]
+			title: "&5Keeper of the Brazier"
+			x: 9.0d
+			y: 1.2d
+		}
+	]
+	subtitle: [
+		"Gentle, useful magic: Source, spell books and rituals. Personal progress."
+	]
+	title: "&dYour Craft: Sorcery"
+}

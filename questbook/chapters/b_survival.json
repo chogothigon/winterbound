@@ -1,0 +1,61 @@
+{
+  "id": "5A27C4B18E93B000",
+  "range": "survival",
+  "group": "start",
+  "order": 1,
+  "title": "&fWinter Survival",
+  "subtitle": "Tools that make the cold manageable. Useful, never required.",
+  "icon": "cold_sweat:thermometer",
+  "quests": [
+    {
+      "id": "5A27C4B18E93B001", "scope": "personal", "x": 0, "y": 0,
+      "title": "Read the Weather", "subtitle": "A thermometer", "icon": "cold_sweat:thermometer",
+      "description": [
+        "&lWhy:&r knowing the air temperature tells you when to head indoors.",
+        "&lDo:&r craft a thermometer and hold it or place it in an item frame.",
+        "&lExpected:&r it shows the temperature where you stand. Valleys and coasts are milder than peaks."
+      ],
+      "tasks": [{ "id": "5A27C4B18E93B101", "type": "item", "item": "cold_sweat:thermometer" }]
+    },
+    {
+      "id": "5A27C4B18E93B002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E93B001"],
+      "title": "Water on the Road", "subtitle": "A waterskin", "icon": "cold_sweat:waterskin",
+      "description": [
+        "&lWhy:&r a waterskin carries water you can pour over yourself or drink, and a warm one helps on cold trips.",
+        "&lDo:&r craft a waterskin and fill it at any water source.",
+        "&lCommon mistake:&r trying to fill it at frozen water. Break the ice first."
+      ],
+      "tasks": [{ "id": "5A27C4B18E93B102", "type": "item", "item": "cold_sweat:filled_waterskin" }]
+    },
+    {
+      "id": "5A27C4B18E93B003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E93B002"],
+      "title": "Fur-Lined", "subtitle": "Insulate your clothes", "icon": "cold_sweat:sewing_table",
+      "description": [
+        "&lWhy:&r the sewing table adds insulation (wool, fur, feathers) to armour you already like wearing.",
+        "&lDo:&r craft a sewing table and use it to line any piece of armour.",
+        "&lExpected:&r the armour tooltip shows its new insulation."
+      ],
+      "tasks": [{ "id": "5A27C4B18E93B103", "type": "item", "item": "cold_sweat:sewing_table" }]
+    },
+    {
+      "id": "5A27C4B18E93B004", "scope": "personal", "x": 3, "y": 2.5, "deps": ["5A27C4B18E93B001"],
+      "title": "Heat for the Whole House", "subtitle": "A boiler", "icon": "cold_sweat:boiler",
+      "description": [
+        "&lWhy:&r a boiler fed with fuel keeps an entire enclosed building warm, so you can work without standing by a fire.",
+        "&lDo:&r craft a boiler, place it inside a closed building and give it fuel.",
+        "&lExpected:&r rooms connected to it stay warm. Gaps and open doors leak heat.",
+        "&7The agent has not yet confirmed comfortable boiler balance; tell the team if it feels wrong."
+      ],
+      "tasks": [{ "id": "5A27C4B18E93B104", "type": "item", "item": "cold_sweat:boiler" }]
+    },
+    {
+      "id": "5A27C4B18E93B005", "scope": "optional", "size": 0.85, "x": 6, "y": 2.5, "deps": ["5A27C4B18E93B003"],
+      "title": "Glide Over Snow", "subtitle": "Optional: skis", "icon": "skiing:ski",
+      "description": [
+        "&7Optional.&r Skis turn deep snow into a fast road between homesteads.",
+        "&lDo:&r craft a pair of skis and ski poles, then try a gentle slope."
+      ],
+      "tasks": [{ "id": "5A27C4B18E93B105", "type": "item", "item": "skiing:ski" }]
+    }
+  ]
+}

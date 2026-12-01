@@ -77,7 +77,7 @@ try {
     ...execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0'),
     ...execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0')
   ].filter(Boolean))];
-  const allowed = /^(?:AGENTS\.md|README\.md|CHANGELOG\.md|\.gitignore|\.gitattributes|pack\.json|mods\.(?:observed|current)\.json|release-overrides\.json|config\/ftbquests\/quests\/(?:chapters\/(?:winterbound_workshop|winterbound_presentation_test|winterbound_community_prototype|winterbound_craft_sorcery)\.snbt|chapter_groups\.snbt)|config\/defaultoptions\/keybindings\.txt|defaultconfigs\/(?:tacz-server|irons_spellbooks-server)\.toml|(?:docs|design|tools|server|\.github|kubejs|config\/winterbound|config\/sereneseasons|config\/coldsweat)\/|config\/(?:tacz-common\.toml|takesapillage-common\.toml|snowy-common\.toml|snowyspirit-common\.toml|snowrealmagic-common\.yaml|dynamictrees-common\.toml|christmas_festivity_common\.toml))/;
+  const allowed = /^(?:AGENTS\.md|README\.md|CHANGELOG\.md|\.gitignore|\.gitattributes|pack\.json|mods\.(?:observed|current)\.json|release-overrides\.json|config\/ftbquests\/quests\/(?:chapters\/[a-z]_[a-z_]+\.snbt|chapter_groups\.snbt)|config\/defaultoptions\/keybindings\.txt|defaultconfigs\/(?:tacz-server|irons_spellbooks-server)\.toml|(?:docs|design|tools|server|questbook|\.github|kubejs|config\/winterbound|config\/sereneseasons|config\/coldsweat)\/|config\/(?:tacz-common\.toml|takesapillage-common\.toml|snowy-common\.toml|snowyspirit-common\.toml|snowrealmagic-common\.yaml|dynamictrees-common\.toml|christmas_festivity_common\.toml))/;
   const privatePath = /(?:^|\/)(?:minecraftinstance\.json|servers\.dat(?:_old)?|usercache\.json|usernamecache\.json|\.env(?:\..*)?|.*\.(?:jar|zip|pem|key|log))$/i;
   const secret = /(?:-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|(?:accessToken|refreshToken|clientToken)\s*["']?\s*[:=]\s*["'][^"']{12,})/;
   for (const p of gitFiles) {
@@ -88,6 +88,11 @@ try {
       check(!secret.test(fs.readFileSync(full, 'utf8')), `Potential credential in source: ${p}`);
     }
   }
+  // Questbook source: IDs, dependencies, cycles, items, layout and scope (tools/Build-Questbook.mjs --check).
+  try { console.log(execFileSync(process.execPath, [path.join(root, 'tools/Build-Questbook.mjs'), '--check'], { cwd: root, encoding: 'utf8' }).trim()); }
+  catch (e) { errors.push('Questbook source check failed: ' + String(e.stdout || e.message).trim()); }
+  // Generated chapters must match the source (rebuild with node tools/Build-Questbook.mjs).
+  for (const f of fs.readdirSync(path.join(root, 'questbook/chapters')).filter(f => f.endsWith('.json'))) check(fs.existsSync(path.join(root, 'config/ftbquests/quests/chapters', f.replace(/\.json$/, '.snbt'))), `Generated chapter missing for questbook/chapters/${f}`);
   console.log(`Source checks: ${inventory.mods.length} JAR records, ${overrides.files.length} release overrides, ${gitFiles.length} Git-eligible files.`);
 
   if (process.argv.includes('--instance')) {

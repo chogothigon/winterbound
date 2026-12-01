@@ -1,0 +1,64 @@
+{
+  "id": "5A27C4B18E933000",
+  "range": "community",
+  "group": "our_winter",
+  "order": 0,
+  "title": "&6The Endless Winter",
+  "subtitle": "The Endless Winter: shared projects the whole settlement fills together. Every kind of help counts.",
+  "icon": "minecraft:campfire",
+  "quests": [
+    {
+      "id": "5A27C4B18E933004", "scope": "personal", "x": -3.5, "y": 0,
+      "title": "The Endless Winter", "subtitle": "Act I: A Cold Beginning", "icon": "minecraft:snowball",
+      "description": [
+        "Long ago the Northern Star shattered over the mountains, and with it went the turning of the seasons. Now snow never melts and Christmas lights burn all year to keep spirits up.",
+        "",
+        "The settlers' plan is simple: keep one fire burning together, then rebuild what the winter took, one shared project at a time.",
+        "&7Community projects (diamonds) show a bar that is the same for every player. Personal quests count only for you."
+      ],
+      "tasks": [{ "id": "5A27C4B18E933104", "type": "checkmark", "title": "I've read the settlers' story" }]
+    },
+    {
+      "id": "5A27C4B18E933001", "scope": "community", "size": 1.6, "x": 0, "y": 0, "deps": ["5A27C4B18E933004"],
+      "title": "&6Light the Last Hearth", "subtitle": "Act II: The Last Hearth", "icon": "minecraft:campfire",
+      "description": [
+        "Everyone on the server feeds the same hearth. Your share counts no matter how you help.",
+        "",
+        "&lHow to help:&r use a &eHearth Offering Box&r with what you are holding, or &e/winterbound contribute&r.",
+        "&7Baked goods&r 2 points, &7logs, planks, stone bricks, bricks and glass&r 1, &7Create parts, lanterns and source gems&r 3. Each kind is capped at 120 points per player per day.",
+        "&lWhen it is lit:&r every player receives 4 lanterns once, including players who join later."
+      ],
+      "tasks": [{ "id": "5A27C4B18E933101", "type": "custom", "tags": ["winterbound_last_hearth"], "title": "Last Hearth points (shared)", "icon": "minecraft:campfire" }]
+    },
+    {
+      "id": "5A27C4B18E933002", "scope": "personal", "x": 0, "y": -2.8,
+      "title": "A Place to Give", "subtitle": "Build an offering box", "icon": "winterbound:hearth_offering",
+      "description": [
+        "Craft a Hearth Offering Box (planks around a barrel, a campfire on top) so your corner of the settlement has a place to give.",
+        "Every box feeds the same projects, wherever it stands. Sneak-use it to see all the totals."
+      ],
+      "tasks": [{ "id": "5A27C4B18E933102", "type": "item", "item": "winterbound:hearth_offering" }]
+    },
+    {
+      "id": "5A27C4B18E933003", "scope": "community", "size": 1.6, "x": 3.5, "y": -1.6, "deps": ["5A27C4B18E933001"],
+      "title": "&6Raise the Winter Market", "subtitle": "Act III: Rebuilding the North", "icon": "minecraft:bell",
+      "description": [
+        "With the hearth lit, neighbours trade what they make best. Fill the market together.",
+        "&7Festive treats&r (candy canes, gingerbread, eggnog, chocolate, cookies, cake, wreaths) 3 points, &7timber&r 1, &7ironwork&r (chains, lanterns, iron bars, iron sheets, shafts) 2. Capped at 150 per kind per player per day.",
+        "&lWhen it is raised:&r every player receives a market bell once."
+      ],
+      "tasks": [{ "id": "5A27C4B18E933103", "type": "custom", "tags": ["winterbound_winter_market"], "title": "Winter Market points (shared)", "icon": "minecraft:bell" }]
+    },
+    {
+      "id": "5A27C4B18E933005", "scope": "community", "size": 1.6, "x": 3.5, "y": 1.6, "deps": ["5A27C4B18E933001"],
+      "title": "&6Establish the Great Bakery", "subtitle": "Act III: Rebuilding the North", "icon": "minecraft:bread",
+      "description": [
+        "Ovens that never go cold feed the settlement through the long nights. Open at the same time as the market, so the community can choose.",
+        "&7Baked goods&r 2 points, &7pantry ingredients&r (wheat, sugar, eggs, dough, ginger, cocoa powder) 1, &7kitchen fixtures&r (cooking pot, skillet, cutting board, smoker) 15. Capped per player per day.",
+        "Major specialisation milestones (a working ritual, a production line, a feast, range day, a gift exchange) also add shared credit once per player.",
+        "&lWhen it opens:&r every player receives a cake once."
+      ],
+      "tasks": [{ "id": "5A27C4B18E933105", "type": "custom", "tags": ["winterbound_great_bakery"], "title": "Great Bakery points (shared)", "icon": "minecraft:bread" }]
+    }
+  ]
+}

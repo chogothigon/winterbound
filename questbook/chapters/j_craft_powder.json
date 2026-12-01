@@ -1,0 +1,55 @@
+{
+  "id": "5A27C4B18E936000",
+  "range": "powder",
+  "group": "your_craft",
+  "order": 5,
+  "title": "&9Your Craft: Powder",
+  "subtitle": "Gunsmithing built on Create manufacturing. Entirely optional; nothing else depends on it.",
+  "icon": "tacz:gun_smith_table",
+  "quests": [
+    {
+      "id": "5A27C4B18E936001", "scope": "personal", "x": 0, "y": 0,
+      "title": "Workshop Parts", "subtitle": "Iron sheets", "icon": "create:iron_sheet",
+      "description": [
+        "&lWhy:&r every gun in WinterBound is built from Create parts, not just raw iron.",
+        "&lDo:&r press eight iron sheets with a mechanical press (see &eEngineering&r) or trade for them with an engineer."
+      ],
+      "tasks": [{ "id": "5A27C4B18E936101", "type": "item", "item": "create:iron_sheet", "count": 8 }]
+    },
+    {
+      "id": "5A27C4B18E936002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E936001"],
+      "title": "The Gunsmith's Bench", "subtitle": "Gun smith table", "icon": "tacz:gun_smith_table",
+      "description": [
+        "&lWhy:&r the table lists every firearm you can build and what it costs.",
+        "&lDo:&r craft it from logs, iron sheets, an andesite casing and iron.",
+        "&lExpected:&r frontier pistols and lever or bolt rifles need iron sheets; modern rifles need a precision mechanism; heavy weapons need sturdy sheets."
+      ],
+      "tasks": [{ "id": "5A27C4B18E936102", "type": "item", "item": "tacz:gun_smith_table" }]
+    },
+    {
+      "id": "5A27C4B18E936003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E936002"],
+      "title": "Frontier Arms", "subtitle": "A first firearm and ammunition", "icon": "tacz:modern_kinetic_gun",
+      "description": [
+        "&lWhy:&r a reliable sidearm makes travel safer for players who prefer range.",
+        "&lDo:&r build any firearm and 16 matching rounds at the gun smith table.",
+        "&lControls:&r R reload, G fire mode, Z attachments (scopes, grips, extended magazines), H inspect.",
+        "&lCommon mistake:&r the wrong calibre. The table shows which ammunition each gun takes."
+      ],
+      "tasks": [
+        { "id": "5A27C4B18E936103", "type": "item", "item": "tacz:modern_kinetic_gun" },
+        { "id": "5A27C4B18E936104", "type": "item", "item": "tacz:ammo", "count": 16 }
+      ]
+    },
+    {
+      "id": "5A27C4B18E936004", "scope": "mastery", "size": 1.4, "x": 3, "y": 2.5, "deps": ["5A27C4B18E936003"],
+      "title": "&5Range Day", "subtitle": "Mastery: safe target practice", "icon": "tacz:target",
+      "description": [
+        "&5Optional mastery.&r Build a range away from homes (bullets no longer break blocks, but be polite) with a few tacz targets.",
+        "&lDo:&r defeat five hostile mobs with firearms. Only firearm kills count.",
+        "Completing it once adds a small one-time share to the community projects.",
+        "&lNext:&r more advanced manufacturing unlocks modern and heavy weapons at the same table."
+      ],
+      "tasks": [{ "id": "5A27C4B18E936105", "type": "custom", "tags": ["winterbound_gun_practice"], "title": "Firearm defeats (5)", "icon": "tacz:target" }]
+    }
+  ]
+}

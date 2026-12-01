@@ -1,0 +1,64 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "l_expeditions"
+	group: "5A27C4B18E931005"
+	icon: "twilightforest:twilight_portal_miniature_structure"
+	id: "5A27C4B18E93E000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&7Optional.&r Ring a pool of water with flowers, drop a diamond in and stand back."
+				"The Twilight Forest is a long, gentle adventure with its own progression. Bring food, light and a way home."
+			]
+			icon: "twilightforest:twilight_portal_miniature_structure"
+			id: "5A27C4B18E93E001"
+			optional: true
+			shape: "circle"
+			size: 0.85d
+			subtitle: "Optional: the Twilight Forest"
+			tasks: [
+				{
+					dimension: "twilightforest:twilight_forest"
+					id: "5A27C4B18E93E101"
+					type: "dimension"
+				}
+			]
+			title: "Into the Twilight"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E001"
+			]
+			description: [
+				"&5Optional mastery.&r The Naga guards a stone courtyard in the Twilight Forest. Melee, firearms and magic all work against it."
+				"Bring a shield: its charge hits hard."
+			]
+			icon: "minecraft:scute"
+			id: "5A27C4B18E93E002"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: the first guardian"
+			tasks: [
+				{
+					entity: "twilightforest:naga"
+					id: "5A27C4B18E93E102"
+					type: "kill"
+					value: 1
+				}
+			]
+			title: "&5The Naga"
+			x: 3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Optional adventures beyond the settlement. Never required for the community story."
+	]
+	title: "&7First Expeditions"
+}

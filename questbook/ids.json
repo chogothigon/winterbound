@@ -1,0 +1,20 @@
+{
+  "prefix": "5A27C4B18E93",
+  "note": "Central ID allocation. Each chapter owns one range digit: IDs are prefix + digit + three hex digits (e.g. 5A27C4B18E934001). Quests use x001-x0FF, tasks x100-x1FF, rewards x200-x2FF, chapter id x000. Never reuse a retired ID.",
+  "ranges": {
+    "groups": "1",
+    "presentation_retired": "2",
+    "community": "3",
+    "sorcery": "4",
+    "steel": "5",
+    "powder": "6",
+    "hearth": "7",
+    "engineering": "8",
+    "spirit": "9",
+    "start": "A",
+    "survival": "B",
+    "architecture": "C",
+    "fieldguide": "D",
+    "expeditions": "E"
+  }
+}

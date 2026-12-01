@@ -33,16 +33,6 @@
       "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
     },
     {
-      "path": "config/ftbquests/quests/chapters/winterbound_workshop.snbt",
-      "sha256": "83357791fa4d5e098d3333e002278d22189a710ff1dad9c14f6edd25588f3eea",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
-    },
-    {
       "path": "kubejs/data/alexsdelight/recipes/barbecue_on_a_stick.json",
       "sha256": "e5b628964049279006a82dd8e9c10df93f2f13b7054be159656bc1677f984651",
       "targets": [
@@ -752,16 +742,6 @@
       "rightsEvidence": "Original WinterBound Hearth Offering Box registration (vanilla textures by reference)"
     },
     {
-      "path": "config/ftbquests/quests/chapters/winterbound_presentation_test.snbt",
-      "sha256": "96b99734d02c3f521ac0b461bb04f436fba21bb338af65d9290151a44876e39e",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound questbook presentation test chapter (no rewards, not production)"
-    },
-    {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
       "sha256": "b9b6cd11af5af8bf8d2ebda247d204939cab6784b2835f23999300172fe5c1c0",
       "targets": [
@@ -772,34 +752,153 @@
       "rightsEvidence": "Original WinterBound progression prototype ledger, offering box behaviour and questbook mirror"
     },
     {
-      "path": "config/ftbquests/quests/chapters/winterbound_community_prototype.snbt",
-      "sha256": "b75f7ec109b3578fd0eea87044bbce7f14d7f0f0418496fd3fc5b591ab1f6c5d",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound community prototype chapter mirroring the server ledger"
-    },
-    {
-      "path": "config/ftbquests/quests/chapters/winterbound_craft_sorcery.snbt",
-      "sha256": "7329cb3a44032f1eb40dc5b50ff915c26cba1495afa9728ea0cd6c45cf1e469f",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound personal specialisation prototype chapter (Sorcery)"
-    },
-    {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "4d58d282e97409b8a714fe4e69b526656255af31c88bf831cf3d2f4bcae70083",
+      "sha256": "0ddd9a496ab0495afe0d9e27ae208578416f6a3c649dca2655ee78aa88f8cfce",
       "targets": [
         "client",
         "server"
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound campaign definitions (The Endless Winter)"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/a_welcome.snbt",
+      "sha256": "b28e8c6e4e3924e20ef1e1ee4ca0ceb296f84fe581c14621c7d959ba223bacad",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/b_survival.snbt",
+      "sha256": "850935f2b7bb551251b0d8afa483db8c4cdbc1b6f9e2d15894c7b8555ccfca6f",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
+      "sha256": "4cf72f3a34fa25e4f0f3ecf5dce5ace802d4399662c629eb5555b6aafb45ae46",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/d_christmas_spirit.snbt",
+      "sha256": "d2ae5647c60f0c5f97f1eadce18b63030e30755002bbc1c96d12a8d464c0216a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
+      "sha256": "4ad32af7c622f7baa16f02c714fec87930c7f02e509f789248db63416a2edd89",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/f_craft_architecture.snbt",
+      "sha256": "5e2a40a7bcab1e86f668941282eed923f0e6f7dbc843bd501f5bd11b27e1a8fb",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/g_craft_engineering.snbt",
+      "sha256": "0acc82fe137ca442d2fe6c9dcae60fbc8baa0618532a73ff5652fd7c896ce7af",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
+      "sha256": "896a104f90270147e03aa858c077d72dc2a541af6bdcebe0a7daa0b0c2445ac9",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/i_craft_steel.snbt",
+      "sha256": "8ca43a3490ee38dbc00a218906881a620dcf0d4fa5a67f28b0d3d402ba064a7f",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
+      "sha256": "2d0db2df64ffe195b18fa8f1b5a08ca611e1d8b997585d82b977cd7f0dfe2784",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
+      "sha256": "3743a93304164815ac4934f32f6db40e4d4bcd5242edb2a47d1a7191ee80b913",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/l_expeditions.snbt",
+      "sha256": "d16518cfbcf1e25410c933f7ab2c5e6289c28f41deebd73c200f45c5642a4848",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-questbook-chapter"
+    },
+    {
+      "path": "kubejs/server_scripts/35_quest_tasks.js",
+      "sha256": "aec0dba5eef669d3dca809153494cdda62674bf61c4a10deb61b2809a4c943e2",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/assets/ftbquests/ftb_quests_theme.txt",
+      "sha256": "0b3a0dc17db7fd5527d1505d41a9211c25ccd57d8d8e610f115d5c37f12d9fdf",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound questbook theme values"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

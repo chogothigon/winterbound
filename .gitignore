@@ -8,6 +8,7 @@
 !/docs/
 !/design/
 !/tools/
+!/questbook/
 !/server/
 !/.github/
 !/mods.observed.json
@@ -77,3 +78,6 @@
 /defaultconfigs/*
 !/defaultconfigs/tacz-server.toml
 !/defaultconfigs/irons_spellbooks-server.toml
+
+# 0.3.0 questbook (generated from questbook/ by tools/Build-Questbook.mjs) and theme.
+!/config/ftbquests/quests/chapters/[a-z]_*.snbt

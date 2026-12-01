@@ -1,0 +1,138 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "f_craft_architecture"
+	group: "5A27C4B18E931003"
+	icon: "handcrafted:oak_fancy_bed"
+	id: "5A27C4B18E93C000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lWhy:&r a proper cottage is warmer, cosier and the heart of every homestead."
+				"&lChallenge:&r build a cottage with a steep roof (snow slides off), a door, windows and a fireplace or boiler."
+				"&7Self-guided: the book cannot check a building, so tick this when you are happy with yours."
+			]
+			icon: "minecraft:spruce_door"
+			id: "5A27C4B18E93C001"
+			shape: "rsquare"
+			subtitle: "Self-guided build"
+			tasks: [
+				{
+					id: "5A27C4B18E93C101"
+					title: "I built a cottage I'm proud of"
+					type: "checkmark"
+				}
+			]
+			title: "A Winter Cottage"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93C001"
+			]
+			description: [
+				"&lWhy:&r furniture turns a shelter into a home where friends want to sit down."
+				"&lDo:&r craft a Handcrafted chair and table (any wood)."
+				"&lTip:&r the same pieces come in every wood type; mix them freely."
+			]
+			icon: "handcrafted:oak_chair"
+			id: "5A27C4B18E93C002"
+			shape: "rsquare"
+			subtitle: "Tables and chairs"
+			tasks: [
+				{
+					id: "5A27C4B18E93C102"
+					item: "handcrafted:oak_chair"
+					type: "item"
+				}
+				{
+					id: "5A27C4B18E93C103"
+					item: "handcrafted:oak_table"
+					type: "item"
+				}
+			]
+			title: "Furnish It"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93C002"
+			]
+			description: [
+				"&lWhy:&r light keeps hostile mobs away and makes a settlement feel alive in the dark."
+				"&lDo:&r craft fairy lights and string them along eaves or fences."
+			]
+			icon: "christmas_culinary_decorations:fairylights"
+			id: "5A27C4B18E93C003"
+			shape: "rsquare"
+			subtitle: "Light the long nights"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B18E93C104"
+					item: "christmas_culinary_decorations:fairylights"
+					type: "item"
+				}
+			]
+			title: "Fairy Lights"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93C002"
+			]
+			description: [
+				"&lWhy:&r a decorated tree is the centre of every Christmas room."
+				"&lDo:&r craft a Christmas tree and decorate it with baubles and a topper."
+			]
+			icon: "christmasfestivity:christmas_tree"
+			id: "5A27C4B18E93C004"
+			shape: "rsquare"
+			subtitle: "A Christmas tree indoors"
+			tasks: [
+				{
+					id: "5A27C4B18E93C105"
+					item: "christmasfestivity:christmas_tree"
+					type: "item"
+				}
+			]
+			title: "Raise a Tree"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93C003"
+			]
+			description: [
+				"&7Optional.&r Build a small stall for the Winter Market: a counter, an awning, lights and a sign saying what you sell."
+				"&7Self-guided now. A future community festival may judge stalls; nothing here depends on that."
+			]
+			icon: "minecraft:barrel"
+			id: "5A27C4B18E93C005"
+			optional: true
+			shape: "circle"
+			size: 0.85d
+			subtitle: "Optional creative challenge"
+			tasks: [
+				{
+					id: "5A27C4B18E93C106"
+					title: "I built a market stall"
+					type: "checkmark"
+				}
+			]
+			title: "A Market Stall"
+			x: 6.0d
+			y: 2.5d
+		}
+	]
+	subtitle: [
+		"Cottages, furniture, lights and markets. Building challenges are self-guided: the book cannot see your build."
+	]
+	title: "&aYour Craft: Architecture"
+}
