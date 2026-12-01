@@ -742,8 +742,28 @@
       "rightsEvidence": "Original WinterBound questbook navigation groups"
     },
     {
+      "path": "kubejs/server_scripts/30_progression_ledger.js",
+      "sha256": "9c43ae0b9c84f34eef510a75a9becde1f9769d3f30823dfea1fbda08c73e2180",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound progression prototype ledger, offering box behaviour and questbook mirror"
+    },
+    {
+      "path": "kubejs/startup_scripts/10_community_blocks.js",
+      "sha256": "c1adb6c015111abd55af5c48f004794adcab14ba0a8860c48618ae26cf66356b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound Hearth Offering Box registration (vanilla textures by reference)"
+    },
+    {
       "path": "config/ftbquests/quests/chapters/winterbound_presentation_test.snbt",
-      "sha256": "5beaa510c364aaec3a3cd7836487384e1b052a28e42399576c87cf620701fc95",
+      "sha256": "96b99734d02c3f521ac0b461bb04f436fba21bb338af65d9290151a44876e39e",
       "targets": [
         "client",
         "server"
@@ -752,14 +772,14 @@
       "rightsEvidence": "Original WinterBound questbook presentation test chapter (no rewards, not production)"
     },
     {
-      "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "56b32670f4ad3c06c84b6cc15f248003807e7fbcebde5d2031d22edd2405299a",
+      "path": "config/ftbquests/quests/chapters/winterbound_community_prototype.snbt",
+      "sha256": "16d1c062567c79b3de26f7394fc9c0bb774d6d7cbc6088aa29977e9f87ba191e",
       "targets": [
         "client",
         "server"
       ],
       "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound progression prototype ledger (0.3.0 slice)"
+      "rightsEvidence": "Original WinterBound community prototype chapter mirroring the server ledger"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

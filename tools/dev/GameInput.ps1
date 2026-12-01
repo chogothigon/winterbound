@@ -1,6 +1,6 @@
 # Developer-only input/screenshot helper for the offline dev client (Windows PowerShell 5.1).
 # Usage: powershell -File tools/dev/GameInput.ps1 -Steps "focus;key:T;text:/give @s stone;key:ENTER;wait:500;shot:name"
-# Steps: cmd:<chat command> | focus | click:<clientX>:<clientY> (background mode) | key:<VK name or letter> | down:<key> | up:<key> | text:<string> | wait:<ms> | lmb | rmb | lmbdown | lmbup | rmbdown | rmbup
+# Steps: cmd:<chat command> | focus | click:<clientX>:<clientY> | hover:<clientX>:<clientY> (background mode) | key:<VK name or letter> | down:<key> | up:<key> | text:<string> | wait:<ms> | lmb | rmb | lmbdown | lmbup | rmbdown | rmbup
 #        hold:<key>:<ms> | move:<dx>:<dy> | shot:<file stem>  (screenshots go to .winterbound/dev-shots/)
 param([Parameter(Mandatory=$true)][string]$Steps, [switch]$Background)
 $ErrorActionPreference = 'Stop'
@@ -56,6 +56,7 @@ foreach ($step in $Steps.Split(';')) {
     'rmbdown' { Send-Button 0x8 0x204 }
     'rmbup' { Send-Button 0x10 0x205 }
     'click' { $q = $a.Split(':'); $l = [IntPtr](([int]$q[1] -shl 16) -bor [int]$q[0]); [WbInput]::PostMessage($h, 0x200, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 80; [WbInput]::PostMessage($h, 0x201, [IntPtr]1, $l) | Out-Null; Start-Sleep -Milliseconds 70; [WbInput]::PostMessage($h, 0x202, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 120 }
+    'hover' { $q = $a.Split(':'); $l = [IntPtr](([int]$q[1] -shl 16) -bor [int]$q[0]); [WbInput]::PostMessage($h, 0x200, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 150 }
     'move' { $q = $a.Split(':'); [WbInput]::Mouse(0x1, [int]$q[0], [int]$q[1]) }
     'shot' {
       $r = New-Object WbInput+RECT; [WbInput]::GetWindowRect($h, [ref]$r) | Out-Null

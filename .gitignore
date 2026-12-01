@@ -71,6 +71,7 @@
 !/config/defaultoptions/keybindings.txt
 !/config/ftbquests/quests/chapter_groups.snbt
 !/config/ftbquests/quests/chapters/winterbound_presentation_test.snbt
+!/config/ftbquests/quests/chapters/winterbound_community_prototype.snbt
 !/defaultconfigs/
 /defaultconfigs/*
 !/defaultconfigs/tacz-server.toml

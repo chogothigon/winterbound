@@ -1,0 +1,58 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "diamond"
+	filename: "winterbound_community_prototype"
+	group: "5A27C4B18E931002"
+	icon: "minecraft:campfire"
+	id: "5A27C4B18E933000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&6Community milestone (prototype).&r Everyone on the server fills the same hearth. Your share counts no matter how you help."
+				""
+				"&lHow to help:&r right-click a &eHearth Offering Box&r with what you are holding, or use &e/winterbound contribute&r."
+				"&7Baked goods&r: 2 points each. &7Logs, planks, stone bricks, bricks, glass&r: 1 point. &7Create parts, lanterns, source gems&r: 3 points."
+				"Each kind of help is capped at 120 points per player per day, so nobody has to carry the whole server."
+				""
+				"&lWhen it is lit:&r every player receives 4 lanterns once, including players who join later."
+				"&7Prototype values. The bar mirrors the server ledger and is the same for everyone."
+			]
+			icon: "minecraft:campfire"
+			id: "5A27C4B18E933001"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: the Last Hearth"
+			tasks: [{
+				icon: "minecraft:campfire"
+				id: "5A27C4B18E933101"
+				tags: ["winterbound_last_hearth"]
+				title: "Last Hearth points (shared)"
+				type: "custom"
+			}]
+			title: "&6Light the Last Hearth"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&7Personal tutorial.&r Craft a Hearth Offering Box so your corner of the settlement has a place to give."
+				"Sneak and use the box to see the shared total."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B18E933002"
+			shape: "rsquare"
+			subtitle: "Personal: build an offering box"
+			tasks: [{
+				id: "5A27C4B18E933102"
+				item: "winterbound:hearth_offering"
+				type: "item"
+			}]
+			title: "A Place to Give"
+			x: 3.0d
+			y: 0.0d
+		}
+	]
+	title: "&6Our Winter: Community Prototype"
+}

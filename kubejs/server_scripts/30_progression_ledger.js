@@ -156,6 +156,12 @@ const wbRouteFor = (stack, pid) => {
   return found
 }
 
+ServerEvents.recipes(event => {
+  event.shaped('winterbound:hearth_offering', ['PCP', 'PBP', 'PPP'], {
+    P: '#minecraft:planks', C: 'minecraft:campfire', B: 'minecraft:barrel'
+  }).id('winterbound:progression/hearth_offering')
+})
+
 ServerEvents.tags('item', event => {
   event.add('winterbound:contrib/bakery', ['minecraft:bread', 'minecraft:cookie', 'minecraft:cake', 'minecraft:pumpkin_pie', '#winterbound:gingerbread_men', '#winterbound:candy_canes'])
   event.add('winterbound:contrib/building', ['#minecraft:logs', '#minecraft:planks', 'minecraft:stone_bricks', 'minecraft:bricks', 'minecraft:glass'])
@@ -169,6 +175,66 @@ PlayerEvents.loggedIn(event => {
   if (n > 0) event.player.tell(Text.gold(`[WinterBound] The community left you ${n} reward(s) while you were away.`))
 })
 
+// Shared by the command and the Hearth Offering Box. Consumes and credits in one server tick, then saves.
+const wbContribute = (server, player) => {
+  const stack = player.mainHandItem
+  if (!stack || stack.isEmpty()) { player.tell('Hold something to contribute.'); return false }
+  const route = wbRouteFor(stack, 'last_hearth')
+  if (!route) { player.tell('The Last Hearth does not need that. Try baked goods, building stone or wood, or workshop parts.'); return false }
+  const state = wbLoad(server)
+  if (!state) return false
+  const per = WB_PROJECTS.last_hearth.routes[route].points
+  const accepted = wbCredit(state, String(player.uuid), 'last_hearth', route, stack.count * per, wbWindow(server))
+  const used = Math.ceil(accepted / per)
+  if (used <= 0) { player.tell(`You have given all the ${route} help the hearth can use today.`); return false }
+  stack.shrink(used)
+  wbSave(server, state)
+  console.info(`[WinterBound ledger] ${player.username} gave ${used} via ${route} for ${accepted} points`)
+  const total = wbProject(state, 'last_hearth').total
+  player.tell(Text.green(`Thank you! +${accepted} points (${route}). Last Hearth: ${total}/${WB_PROJECTS.last_hearth.goal}`))
+  if (wbProject(state, 'last_hearth').reached.last_hearth_lit) server.players.forEach(p => wbDeliver(server, p, wbLoad(server)))
+  return true
+}
+
+// Right-clicking the offering box with an item contributes the held stack; sneak-use shows the total.
+BlockEvents.rightClicked('winterbound:hearth_offering', event => {
+  if (event.hand != 'MAIN_HAND') return
+  const player = event.player
+  const server = event.server
+  if (player.isShiftKeyDown()) {
+    const state = wbLoad(server)
+    if (state) player.tell(Text.gold(`Last Hearth: ${wbProject(state, 'last_hearth').total}/${WB_PROJECTS.last_hearth.goal}`))
+  } else wbContribute(server, player)
+  event.cancel()
+})
+
+// Questbook display: an FTB Quests custom task tagged winterbound_last_hearth mirrors the shared total.
+// FTB Quests posts this event when the quest file loads, so after editing scripts in a running world use
+// /reload and then /ftbquests reload (editing mode) to rebind.
+// Progress is written to each viewer's team data but always copied from the one ledger, so it cannot diverge.
+try {
+  FTBQuestsEvents.customTask(event => {
+    // Match by the stable task id (and tag) rather than relying on the event filter.
+    const task = event.getTask()
+    const tags = String(task.getTags ? task.getTags() : '')
+    if (tags.indexOf('winterbound_last_hearth') < 0 && String(task.getCodeString ? task.getCodeString() : '') != '5A27C4B18E933101') return
+    console.info('[WinterBound ledger] questbook mirror bound to the Last Hearth task')
+    event.setMaxProgress(WB_PROJECTS.last_hearth.goal)
+    event.setCheckTimer(40)
+    event.setCheck((data, player) => {
+      const state = wbLoad(player.server)
+      if (!state) return
+      const shown = Math.min(WB_PROJECTS.last_hearth.goal, wbProject(state, 'last_hearth').total)
+      if (Number(data.getProgress()) != shown) {
+        data.setProgress(shown)
+        console.info(`[WinterBound ledger] questbook mirror for ${player.username}: ${shown}/${WB_PROJECTS.last_hearth.goal}`)
+      }
+    })
+  })
+} catch (e) {
+  console.error(`[WinterBound ledger] FTB Quests custom task unavailable: ${e}`)
+}
+
 ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
   const project = ctx => {
@@ -181,25 +247,8 @@ ServerEvents.commandRegistry(event => {
   }
   const contribute = ctx => {
     const player = ctx.source.player
-    const server = ctx.source.server
     if (!player) return 0
-    const stack = player.mainHandItem
-    if (!stack || stack.isEmpty()) { player.tell('Hold something to contribute.'); return 0 }
-    const route = wbRouteFor(stack, 'last_hearth')
-    if (!route) { player.tell('The Last Hearth does not need that. Try baked goods, building stone or wood, or workshop parts.'); return 0 }
-    const state = wbLoad(server)
-    if (!state) return 0
-    const per = WB_PROJECTS.last_hearth.routes[route].points
-    const accepted = wbCredit(state, String(player.uuid), 'last_hearth', route, stack.count * per, wbWindow(server))
-    const used = Math.ceil(accepted / per)
-    if (used <= 0) { player.tell(`You have given all the ${route} help the hearth can use today.`); return 0 }
-    // Consume and credit in the same server tick, then save before anything else can run.
-    stack.shrink(used)
-    wbSave(server, state)
-    console.info(`[WinterBound ledger] ${player.username} gave ${used} via ${route} for ${accepted} points`)
-    player.tell(Text.green(`Thank you! +${accepted} points (${route}).`))
-    if (wbProject(state, 'last_hearth').reached.last_hearth_lit) server.players.forEach(p => wbDeliver(server, p, wbLoad(server)))
-    return 1
+    return wbContribute(ctx.source.server, player) ? 1 : 0
   }
   const contract = ctx => {
     const player = ctx.source.player

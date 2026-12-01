@@ -1,6 +1,6 @@
 # WinterBound project status
 
-Updated **2026-11-30**. Version **0.2.0-alpha.5 "Steel and Sorcery"**. Phase: **combat, firearms and magic foundation installed; limited client runtime tests passed; progression ledger slice passing in singleplayer; dedicated-server work deferred by standing instruction**. Milestone 2 continues. The repository is authoritative; start with [instructions](../AGENTS.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [changelog](../CHANGELOG.md).
+Updated **2026-12-01**. **Paused for handoff: see [HANDOFF.md](HANDOFF.md).** Version **0.2.0-alpha.5 "Steel and Sorcery"**. Phase: **combat, firearms and magic foundation installed; limited client runtime tests passed; progression ledger slice passing in singleplayer; dedicated-server work deferred by standing instruction**. Milestone 2 continues. The repository is authoritative; start with [instructions](../AGENTS.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [changelog](../CHANGELOG.md).
 
 ## Workflow (standing, ADR-017)
 
@@ -28,7 +28,7 @@ Winter foundation (accepted as provisional): Snowy permanent Overworld winter, C
 - **Balance**: TaCZ damage multiplier 0.6 for new worlds (provisional). [Combat tiers](COMBAT-TIERS.md) list styles, tiers and found interactions (bullets ignore projectile immunities; Ignis rejects bullets/arrows).
 - **Integration** ([script](../kubejs/server_scripts/20_alpha5_integration.js)): gunsmith table and 70 gun recipes tiered on Create parts; Ars apparatus can make a precision mechanism; Create heated mixing can make Source Gems; duplicate festive foods share `winterbound:`/`forge:` tags.
 - **Questbook**: original navigation groups (Start Here, Our Winter, Your Craft, Field Guide, Optional Expeditions) and an 8-node [presentation test chapter](../config/ftbquests/quests/chapters/winterbound_presentation_test.snbt). Not the production questbook.
-- **Progression prototype (ADR-023)**: the [ledger script](../kubejs/server_scripts/30_progression_ledger.js) implements the Last Hearth community project with three contribution routes, daily caps, one-time milestone entitlements with late-join catch-up and a capped daily contract. [Evidence](testing/progression-01.json): 15/15 logic tests, live contributions, milestone, contract, save/restart persistence and a second identity's catch-up. Questbook display, a protected contribution block and multiplayer tests remain.
+- **Progression prototype (ADR-023)**: the [ledger script](../kubejs/server_scripts/30_progression_ledger.js) implements the Last Hearth community project with three contribution routes, daily caps, one-time milestone entitlements with late-join catch-up and a capped daily contract. [Evidence](testing/progression-01.json): 15/15 logic tests, live contributions, milestone, contract, save/restart persistence and a second identity's catch-up. A Hearth Offering Box block takes contributions by right-click, and an FTB Quests community quest mirrors the shared total (tested to completion). Ledger hardening and multiplayer tests remain.
 
 ## Testing results
 
@@ -48,7 +48,7 @@ Winter foundation (accepted as provisional): Snowy permanent Overworld winter, C
 
 1. Ryan: optional quick play of the [alpha.5 demos](ALPHA5-DEMOS.md) for feel (guns vs melee vs magic). Not blocking.
 2. Live boss fights per tier and style; decide whether bullets should respect projectile immunities.
-3. Progression: show the ledger in an FTB Quests community quest, add a protected contribution block, run crash and concurrency tests.
+3. Progression: ledger hardening (crash window, audit log), a second project and one personal specialisation chapter.
 4. Remaining integrations (equipment upgrades from exploration resources), Slice & Dice / train / Confectionery / AE2 tutorials, and the FTB Chunks / JER fixes.
 
 ## Implementation references

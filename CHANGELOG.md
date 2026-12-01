@@ -4,6 +4,7 @@
 
 - Added the KubeJS community ledger prototype: Last Hearth project with three contribution routes and daily caps, one-time milestone entitlements with late-join catch-up, a capped daily contract, `/winterbound` commands and 15 self-tests. Passed in singleplayer including save/restart ([progression-01](docs/testing/progression-01.json)).
 - Controls: Just Zoom on C, Ars book on Alt+K, backpack interaction on Ctrl+C; Z is now TaCZ attachments only. TaCZ bullets tagged as projectiles.
+- Added the Hearth Offering Box block and an Our Winter community prototype chapter whose custom task mirrors the ledger (tested to 300/300 completion). Quest text uses readable light gray.
 - Verified TaCZ attachment fitting in game. Magic demo garden floor is stone so Overgrowth stays in the beds. Traced FTB Chunks and JER log errors to handled causes with no upstream fix.
 
 ## 0.2.0-alpha.5 — 2026-11-30 — Steel and Sorcery (client candidate)

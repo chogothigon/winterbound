@@ -16,7 +16,7 @@
       "WBLate (5de9d315-df1b-3ae6-a352-59f87b373c80)"
     ]
   },
-  "implementation": "kubejs/server_scripts/30_progression_ledger.js",
+  "implementation": "kubejs/server_scripts/30_progression_ledger.js, kubejs/startup_scripts/10_community_blocks.js, config/ftbquests/quests/chapters/winterbound_community_prototype.snbt",
   "passed": [
     "/winterbound selftest: 15/15 logic tests (route credit, shared total across routes, daily route cap and reset, per-player contribution, single milestone transition, one entitlement and one delivery, late-joiner catch-up once, contract cap per window, no reopening on rollback, JSON round trip, legacy migration)",
     "Live: bread (bakery, 2 points each), stone bricks (building, 1 point) and andesite alloy (manufactured, 3 points) advanced one shared Last Hearth total; only the accepted items were consumed",
@@ -24,16 +24,20 @@
     "Live: total reached 304/300, milestone fired once and 4 lanterns were delivered once; /winterbound claim then delivered 0",
     "Live: daily bread contract accepted once, refused the second time",
     "Save, quit and full relaunch: total 304 (lit) persisted, contract stayed filled for the same game-time window, claim delivered 0, lantern count unchanged",
-    "Second identity (WBLate) joining the same world later received exactly one catch-up entitlement on login with a chat notice"
+    "Second identity (WBLate) joining the same world later received exactly one catch-up entitlement on login with a chat notice",
+    "Hearth Offering Box (winterbound:hearth_offering): right-click with bread and oak logs credited 80 and 50 points and consumed only accepted items; sneak-use reported the total",
+    "FTB Quests community quest (custom task tagged winterbound_last_hearth via FTB XMod Compat): showed 130 / 300 [43%] from the ledger, bound automatically on world start, updated to 194 and 300/300, and completed with a check mark when the hearth was lit",
+    "Lighting through the box delivered the 4-lantern entitlement once (8 to 12 lanterns); /winterbound claim then delivered 0"
   ],
   "findings": [
     "Production KubeJS here cannot call Level#getGameTime (neither mojmap nor SRG); level.time returns the persistent game time and is used for contract windows",
     "Rhino rejects const declared inside try blocks on repeat calls (\"redeclaration of var\"); use let",
     "An unreadable ledger is refused rather than overwritten; a NaN window during development produced exactly that, proving the guard; operators reset disposable worlds with /winterbound resetledger confirm",
-    "In singleplayer the host always loads the level.dat player inventory, so the second identity inherited WBTester's items; its 8 lanterns are 4 inherited + 4 catch-up"
+    "In singleplayer the host always loads the level.dat player inventory, so the second identity inherited WBTester's items; its 8 lanterns are 4 inherited + 4 catch-up",
+    "FTB Quests posts custom-task registration when the quest file loads; after /reload of scripts in a running world, /ftbquests reload (editing mode) is needed to rebind",
+    "Dark-gray (&8) quest text is unreadable on the default quest background; chapters now use &7"
   ],
   "notRun": [
-    "FTB Quests custom-task display of the ledger (XMod Compat method names still unprobed)",
     "Crash between item consumption and save; simultaneous final contributions; party/team changes; protected contribution block",
     "Two players online at once and every multiplayer scenario in PROGRESSION-PROTOTYPE.md (deferred, ADR-017)"
   ],

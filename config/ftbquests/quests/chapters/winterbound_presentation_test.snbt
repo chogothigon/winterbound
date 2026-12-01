@@ -10,13 +10,13 @@
 	quests: [
 		{
 			description: [
-				"&8Presentation test only.&r This chapter shows how WinterBound quests will look. It grants no rewards and no campaign progress."
+				"&7Presentation test only.&r This chapter shows how WinterBound quests will look. It grants no rewards and no campaign progress."
 				""
 				"&lHow to read this page"
-				"&8Rounded square:&r a personal tutorial you can do alone."
-				"&8Circle:&r optional. Useful, never required."
-				"&8Diamond:&r a community milestone the whole server builds together."
-				"&8Hexagon:&r mastery. Extra depth for players who want it."
+				"&7Rounded square:&r a personal tutorial you can do alone."
+				"&7Circle:&r optional. Useful, never required."
+				"&7Diamond:&r a community milestone the whole server builds together."
+				"&7Hexagon:&r mastery. Extra depth for players who want it."
 			]
 			icon: "minecraft:lantern"
 			id: "5A27C4B18E932001"
@@ -104,9 +104,9 @@
 		{
 			dependencies: ["5A27C4B18E932003"]
 			description: [
-				"&8Optional.&r Place a Ritual of Overgrowth tablet in a ritual brazier near a Source jar and covered crops."
+				"&7Optional.&r Place a Ritual of Overgrowth tablet in a ritual brazier near a Source jar and covered crops."
 				"Activate it with an empty hand. Crops nearby grow faster while the ritual has Source."
-				"&8Tip:&r put stone, not grass, around the garden or wild grass will spring up too."
+				"&7Tip:&r put stone, not grass, around the garden or wild grass will spring up too."
 			]
 			icon: "ars_nouveau:ritual_overgrowth"
 			id: "5A27C4B18E932005"
@@ -126,7 +126,7 @@
 		{
 			dependencies: ["5A27C4B18E932002"]
 			description: [
-				"&8Optional.&r Heraldic shields are as much decoration as defence."
+				"&7Optional.&r Heraldic shields are as much decoration as defence."
 				"Craft any iron Epic Knights shield and hang it in your hall, or carry it into the arena."
 			]
 			icon: "magistuarmory:iron_heatershield"
@@ -148,7 +148,7 @@
 			dependencies: ["5A27C4B18E932001"]
 			description: [
 				"&6Community milestone (layout only).&r Everyone's contributions would fill one shared goal: lanterns from the smith, food from the farmers, light spells from the mages."
-				"&8Not functional yet.&r Shared server-wide progress needs the progression prototype; this node only shows the shape and size we intend to use."
+				"&7Not functional yet.&r Shared server-wide progress needs the progression prototype; this node only shows the shape and size we intend to use."
 			]
 			icon: "minecraft:lantern"
 			id: "5A27C4B18E932007"
