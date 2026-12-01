@@ -27,7 +27,11 @@
     "Second identity (WBLate) joining the same world later received exactly one catch-up entitlement on login with a chat notice",
     "Hearth Offering Box (winterbound:hearth_offering): right-click with bread and oak logs credited 80 and 50 points and consumed only accepted items; sneak-use reported the total",
     "FTB Quests community quest (custom task tagged winterbound_last_hearth via FTB XMod Compat): showed 130 / 300 [43%] from the ledger, bound automatically on world start, updated to 194 and 300/300, and completed with a check mark when the hearth was lit",
-    "Lighting through the box delivered the 4-lantern entitlement once (8 to 12 lanterns); /winterbound claim then delivered 0"
+    "Lighting through the box delivered the 4-lantern entitlement once (8 to 12 lanterns); /winterbound claim then delivered 0",
+    "2026-12-01: /winterbound selftest 21/21 (adds second-project locking/opening, separate crediting, bounded 200-entry audit log, legacy migration)",
+    "2026-12-01: Raise the Winter Market opened only after the hearth was lit; cookies (festive, 3 points), spruce planks (timber, 1) and chains (ironwork, 2) credited 90, 64 and 40 points; bread was refused with a hint because no open project wanted it; the second questbook bar mirrored 90, 154 and 194 of 400; /winterbound log listed the operations",
+    "2026-12-01: crash window: after contributing (market 254/400) the game process was force-killed; on relaunch both the ledger (market 0/400) and the inventory (items given after the last save absent, earlier cookies present) had reverted to the same last save, with no lost or duplicated value",
+    "2026-12-01: Your Craft: Sorcery personal chapter: obtaining a Source Gem and a Novice Spell Book completed the first two quests for WBTester only; the per-identity FTB Quests team files show WBLate and the original profile team with no completions"
   ],
   "findings": [
     "Production KubeJS here cannot call Level#getGameTime (neither mojmap nor SRG); level.time returns the persistent game time and is used for contract windows",
@@ -35,10 +39,12 @@
     "An unreadable ledger is refused rather than overwritten; a NaN window during development produced exactly that, proving the guard; operators reset disposable worlds with /winterbound resetledger confirm",
     "In singleplayer the host always loads the level.dat player inventory, so the second identity inherited WBTester's items; its 8 lanterns are 4 inherited + 4 catch-up",
     "FTB Quests posts custom-task registration when the quest file loads; after /reload of scripts in a running world, /ftbquests reload (editing mode) is needed to rebind",
-    "Dark-gray (&8) quest text is unreadable on the default quest background; chapters now use &7"
+    "Dark-gray (&8) quest text is unreadable on the default quest background; chapters now use &7",
+    "Integrated singleplayer has no /save-all; the crash test relied on the last automatic or load-time save. Player data and KubeJS persistent data were saved and reverted together",
+    "FTB Quests already gives each identity its own solo team file (saves/<world>/ftbquests/<uuid>.snbt), so personal chapters stay personal without extra code"
   ],
   "notRun": [
-    "Crash between item consumption and save; simultaneous final contributions; party/team changes; protected contribution block",
+    "Simultaneous final contributions; party/team changes; protected contribution block permissions (deferred multiplayer cases)",
     "Two players online at once and every multiplayer scenario in PROGRESSION-PROTOTYPE.md (deferred, ADR-017)"
   ],
   "limits": "Integrated singleplayer only; identities simulated with offline names. Does not prove multiplayer correctness."

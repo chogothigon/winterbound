@@ -742,16 +742,6 @@
       "rightsEvidence": "Original WinterBound questbook navigation groups"
     },
     {
-      "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "9c43ae0b9c84f34eef510a75a9becde1f9769d3f30823dfea1fbda08c73e2180",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound progression prototype ledger, offering box behaviour and questbook mirror"
-    },
-    {
       "path": "kubejs/startup_scripts/10_community_blocks.js",
       "sha256": "c1adb6c015111abd55af5c48f004794adcab14ba0a8860c48618ae26cf66356b",
       "targets": [
@@ -772,14 +762,34 @@
       "rightsEvidence": "Original WinterBound questbook presentation test chapter (no rewards, not production)"
     },
     {
+      "path": "kubejs/server_scripts/30_progression_ledger.js",
+      "sha256": "46bc6d05cdb4df31035feef46c196739350c48d2bbb0a38d75938ecd56910149",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound progression prototype ledger, offering box behaviour and questbook mirror"
+    },
+    {
       "path": "config/ftbquests/quests/chapters/winterbound_community_prototype.snbt",
-      "sha256": "16d1c062567c79b3de26f7394fc9c0bb774d6d7cbc6088aa29977e9f87ba191e",
+      "sha256": "b75f7ec109b3578fd0eea87044bbce7f14d7f0f0418496fd3fc5b591ab1f6c5d",
       "targets": [
         "client",
         "server"
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound community prototype chapter mirroring the server ledger"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/winterbound_craft_sorcery.snbt",
+      "sha256": "7329cb3a44032f1eb40dc5b50ff915c26cba1495afa9728ea0cd6c45cf1e469f",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound personal specialisation prototype chapter (Sorcery)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

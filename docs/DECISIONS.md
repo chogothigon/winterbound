@@ -4,6 +4,8 @@
 
 Personal progress stays in FTB Quests with solo player teams. Shared community state lives in one JSON ledger in KubeJS persistent data (`winterbound_campaign`), written only by server commands in `kubejs/server_scripts/30_progression_ledger.js`: projects with alternative contribution routes and per-player daily caps, per-UUID entitlements (`pending` to `delivered` in one tick, reconciled on login), and per-UUID contract windows from persistent game time. An unreadable ledger is never overwritten. No helper mod is needed so far. Remaining before quests rely on it: FTB Quests custom-task display, a protected contribution block instead of a command, crash-window and simultaneous-contribution tests, and the deferred multiplayer acceptance list.
 
+Amendment 2026-12-01: projects run in campaign order (`requires` a previous milestone); an item goes to the first open project that accepts it. Every operation is appended to a bounded audit log inside the ledger. Personal specialisation chapters rely on FTB Quests' per-identity solo teams; no extra state is needed for them. The crash window was tested: ledger and inventories are saved and reverted together, so consumption without credit or double rewards were not observed.
+
 Keymap amendment: Just Zoom moves to C and Ars Nouveau's book to Alt+K (or sneak-use), so Z belongs only to TaCZ attachments; Sophisticated Backpacks inventory interaction moves to Ctrl+C. TaCZ bullet damage types are added to `minecraft:is_projectile` for consistency with vanilla ranged rules; the Wither's armored phase still accepts bullets because it only rejects arrow entities.
 
 ## ADR-022 — Offline development client and probe harness (accepted, 2026-11-30)

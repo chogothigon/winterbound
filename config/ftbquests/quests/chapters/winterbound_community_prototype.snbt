@@ -53,6 +53,33 @@
 			x: 3.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["5A27C4B18E933001"]
+			description: [
+				"&6Community milestone (prototype).&r With the hearth lit, the settlement can trade. Fill the market together."
+				""
+				"&lHow to help:&r the same offering box or &e/winterbound contribute&r now sends goods here."
+				"&7Festive treats&r (candy canes, gingerbread, eggnog, chocolate, cookies, cake): 3 points. &7Timber&r (logs, planks, slabs, fences): 1 point. &7Ironwork&r (chains, lanterns, iron bars, iron sheets, shafts): 2 points."
+				"Each kind is capped at 150 points per player per day."
+				""
+				"&lWhen it is raised:&r every player receives a market bell once, including players who join later."
+			]
+			icon: "minecraft:bell"
+			id: "5A27C4B18E933003"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: the Winter Market"
+			tasks: [{
+				icon: "minecraft:bell"
+				id: "5A27C4B18E933103"
+				tags: ["winterbound_winter_market"]
+				title: "Winter Market points (shared)"
+				type: "custom"
+			}]
+			title: "&6Raise the Winter Market"
+			x: 0.0d
+			y: 3.0d
+		}
 	]
 	title: "&6Our Winter: Community Prototype"
 }

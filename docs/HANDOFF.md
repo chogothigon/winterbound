@@ -1,4 +1,4 @@
-# Handoff: where WinterBound stopped (2026-12-01)
+# Handoff: where WinterBound stopped (2026-12-01, updated after the second session)
 
 Pausing point for another agent or conversation. Read [AGENTS.md](../AGENTS.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md) first; this page only says what was in flight and how to resume.
 
@@ -16,8 +16,8 @@ Pausing point for another agent or conversation. Read [AGENTS.md](../AGENTS.md) 
 
 ## Next steps, in order
 
-1. **Ledger hardening:** a crash-window test (kill the client between consumption and save), simultaneous final contributions (needs two players, so record as deferred), and an audit log of operations.
-2. **Second project and personal specialisation:** prove a second community project with different routes and one personal specialisation chapter (Steel, Sorcery or Powder) that stays per-player. Keep quest IDs stable (prefix `5A27C4B18E93`).
+1. **Done 2026-12-01:** audit log, crash-window test, second project (Winter Market) and the Your Craft: Sorcery personal chapter. See [progression-01](testing/progression-01.json).
+2. **More personal chapters:** Steel (melee), Powder (gunsmithing) and Hearth (cooking/building), 3–5 quests each, using the same structure as `winterbound_craft_sorcery.snbt`. Keep quest IDs stable: prefix `5A27C4B18E93`, with block 5xxx for Steel, 6xxx for Powder and 7xxx for Hearth. Then decide whether finishing quests should also feed community projects.
 3. **Live boss fights** per tier and style, following [COMBAT-TIERS.md](COMBAT-TIERS.md).
 4. **Tutorials needing a human or focused window:** Ars spell crafting and Starbuncle courier, Iron's spell wheel, shield blocking damage, and Slice & Dice, train, Confectionery and AE2 demonstrations ([ALPHA5-DEMOS.md](ALPHA5-DEMOS.md)).
 5. Then economy candidates (Lightman's Currency, Pufferfish's Skills), which come after the ledger is trusted.

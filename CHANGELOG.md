@@ -4,6 +4,7 @@
 
 - Added the KubeJS community ledger prototype: Last Hearth project with three contribution routes and daily caps, one-time milestone entitlements with late-join catch-up, a capped daily contract, `/winterbound` commands and 15 self-tests. Passed in singleplayer including save/restart ([progression-01](docs/testing/progression-01.json)).
 - Controls: Just Zoom on C, Ars book on Alt+K, backpack interaction on Ctrl+C; Z is now TaCZ attachments only. TaCZ bullets tagged as projectiles.
+- Added a second community project (Raise the Winter Market, opens after the hearth), a bounded audit log with `/winterbound log`, 21 ledger self-tests, a force-kill crash test, and the first personal chapter (Your Craft: Sorcery).
 - Added the Hearth Offering Box block and an Our Winter community prototype chapter whose custom task mirrors the ledger (tested to 300/300 completion). Quest text uses readable light gray.
 - Verified TaCZ attachment fitting in game. Magic demo garden floor is stone so Overgrowth stays in the beds. Traced FTB Chunks and JER log errors to handled causes with no upstream fix.
 

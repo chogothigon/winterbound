@@ -1,0 +1,110 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "winterbound_craft_sorcery"
+	group: "5A27C4B18E931003"
+	icon: "ars_nouveau:novice_spell_book"
+	id: "5A27C4B18E934000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&7Personal path (prototype).&r Your own progress through gentle, useful magic. Nobody else's book changes when you finish these."
+				""
+				"&lWhy:&r Source powers rituals that grow crops, carry items and light the settlement."
+				"&lDo:&r read the Worn Notebook you started with. Its first pages explain Source Gems and the Imbuement Chamber."
+				"&lNext:&r make a Source Gem from lapis in an Imbuement Chamber, or ask an engineer: heated Create mixing of lapis and amethyst also works."
+			]
+			icon: "ars_nouveau:source_gem"
+			id: "5A27C4B18E934001"
+			subtitle: "Personal: your first Source Gem"
+			tasks: [{
+				id: "5A27C4B18E934101"
+				item: "ars_nouveau:source_gem"
+				type: "item"
+			}]
+			rewards: [{
+				count: 4
+				id: "5A27C4B18E934201"
+				item: "minecraft:lapis_lazuli"
+				type: "item"
+			}]
+			title: "A Spark of Source"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5A27C4B18E934001"]
+			description: [
+				"&lWhy:&r a spell book holds the small, practical spells: light, harvest, break, move."
+				"&lDo:&r craft a Novice Spell Book, then open it (Alt+K or sneak-use) and make a Projectile + Light spell."
+				"&lExpected:&r casting places a light where the bolt lands. Useful in dark mines and snowy evenings."
+				"&lCommon mistake:&r forgetting the form glyph. Every spell starts with Projectile, Touch or Self."
+			]
+			icon: "ars_nouveau:novice_spell_book"
+			id: "5A27C4B18E934002"
+			subtitle: "Personal: a first spell book"
+			tasks: [{
+				id: "5A27C4B18E934102"
+				item: "ars_nouveau:novice_spell_book"
+				type: "item"
+			}]
+			title: "Words of Light"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5A27C4B18E934001"]
+			description: [
+				"&lWhy:&r Source has to live somewhere. Jars store it; sourcelinks fill them from nearby activity."
+				"&lDo:&r craft a Source Jar and an Agronomic Sourcelink and place them beside a growing farm."
+				"&lExpected:&r the jar slowly fills as crops grow next to the sourcelink."
+			]
+			icon: "ars_nouveau:source_jar"
+			id: "5A27C4B18E934003"
+			subtitle: "Personal: store Source"
+			tasks: [
+				{
+					id: "5A27C4B18E934103"
+					item: "ars_nouveau:source_jar"
+					type: "item"
+				}
+				{
+					id: "5A27C4B18E934104"
+					item: "ars_nouveau:agronomic_sourcelink"
+					type: "item"
+				}
+			]
+			title: "A Jar for the Garden"
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934002"
+				"5A27C4B18E934003"
+			]
+			description: [
+				"&5Mastery (optional).&r A ritual brazier turns stored Source into effects for the whole settlement: faster crops, sunrise, harvest."
+				"Mastery never gates building, farming, food or community projects."
+			]
+			icon: "ars_nouveau:ritual_brazier"
+			id: "5A27C4B18E934004"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: the garden ritual"
+			tasks: [{
+				id: "5A27C4B18E934105"
+				item: "ars_nouveau:ritual_brazier"
+				type: "item"
+			}]
+			title: "&5Keeper of the Brazier"
+			x: 5.0d
+			y: 1.0d
+		}
+	]
+	subtitle: ["Prototype personal specialisation: progress here belongs to you alone."]
+	title: "&dYour Craft: Sorcery"
+}
