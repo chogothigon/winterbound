@@ -783,7 +783,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
-      "sha256": "4cf72f3a34fa25e4f0f3ecf5dce5ace802d4399662c629eb5555b6aafb45ae46",
+      "sha256": "768ee04e5d5c78d5dff4a40523aedc12b8a8aa0cdabeb20891a3d1ea29215751",
       "targets": [
         "client",
         "server"
@@ -899,6 +899,16 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound questbook theme values"
+    },
+    {
+      "path": "config/ftbquests/quests/data.snbt",
+      "sha256": "fdaea59b1258f34b0f16624292c9f0beb6bbb8f463465b2955980e74aa70740e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "FTB Quests file settings with WinterBound values (flexible progression, no autoclaim)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

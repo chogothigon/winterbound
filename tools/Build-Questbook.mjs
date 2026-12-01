@@ -57,6 +57,8 @@ for (const ch of chapters) {
     if (!SHAPES[q.scope]) err(`${qw}: scope must be personal, optional, community or mastery`);
     if (q.shape && q.shape !== SHAPES[q.scope]) err(`${qw}: shape ${q.shape} contradicts scope ${q.scope}`);
     if (q.scope === 'community' && !q.tasks.some(t => t.type === 'custom')) err(`${qw}: community quests must mirror the ledger with a custom task`);
+    // FTB Quests stops task progress until dependencies are complete, so a community bar must never wait on a personal quest.
+    if (q.scope === 'community') for (const d of q.deps || []) if (chapters.some(c => c.quests.some(x => x.id === d && x.scope !== 'community'))) err(`${qw}: community quests may only depend on other community quests`);
     if (q.scope !== 'community' && q.tasks.some(t => t.type === 'custom' && (t.tags || []).some(x => /^winterbound_(last_hearth|winter_market|great_bakery)$/.test(x)))) err(`${qw}: ledger mirror used outside a community quest`);
     if (!q.description || !q.description.length) err(`${qw}: missing description`);
     if (q.icon) checkItem(q.icon, `${qw} icon`);

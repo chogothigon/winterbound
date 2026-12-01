@@ -19,7 +19,7 @@
       "tasks": [{ "id": "5A27C4B18E933104", "type": "checkmark", "title": "I've read the settlers' story" }]
     },
     {
-      "id": "5A27C4B18E933001", "scope": "community", "size": 1.6, "x": 0, "y": 0, "deps": ["5A27C4B18E933004"],
+      "id": "5A27C4B18E933001", "scope": "community", "size": 1.6, "x": 0, "y": 0,
       "title": "&6Light the Last Hearth", "subtitle": "Act II: The Last Hearth", "icon": "minecraft:campfire",
       "description": [
         "Everyone on the server feeds the same hearth. Your share counts no matter how you help.",

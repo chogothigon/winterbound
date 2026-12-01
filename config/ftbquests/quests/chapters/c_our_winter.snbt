@@ -31,9 +31,6 @@
 			y: 0.0d
 		}
 		{
-			dependencies: [
-				"5A27C4B18E933004"
-			]
 			description: [
 				"Everyone on the server feeds the same hearth. Your share counts no matter how you help."
 				""

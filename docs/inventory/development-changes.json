@@ -84,6 +84,11 @@
       "path": "config/defaultoptions/keybindings.txt",
       "sha256": "1e5ca36fae0b290408450cf0ffa86ce3ec65bca0606a57dd0f89bee6fa927718",
       "reason": "Alpha.5 control scheme generated from config/winterbound/keymap.json by tools/Apply-Keymap.mjs (ADR-021)."
+    },
+    {
+      "path": "config/ftbquests/quests/data.snbt",
+      "sha256": "fdaea59b1258f34b0f16624292c9f0beb6bbb8f463465b2955980e74aa70740e",
+      "reason": "0.3.0 questbook: flexible progression mode so players are never locked out of later quests by unticked tutorials (ADR-025)."
     }
   ],
   "mutableFileReasons": {
