@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-alpha.5 — 2026-11-30 — Steel and Sorcery (client candidate)
+
+- Standing workflow change: dedicated-server, LXC and multiplayer tests deferred until the pack is feature-complete; recorded as deferred, never blocking (ADR-017). Server tooling preserved.
+- Replaced Just Enough Guns with TaCZ 1.2.0-hotfix (default pack only); added Better Combat 1.9.0, playerAnimator, Simply Swords 1.70.2 (+ Fzzy Config, Simply Tooltips), Epic Knights 10.15, Ars Nouveau 4.12.7, Iron's Spells 3.16.4 + Iron's Lib. 310 JARs. Combat Roll deferred.
+- Added a WinterBound control scheme, settlement-safe TaCZ/It Takes a Pillage/Iron's settings and a provisional 0.6 gun damage multiplier.
+- Added first integration recipes: Create-tiered gunsmithing (70 recipes), Ars route to precision mechanisms, Create route to Source Gems, shared festive food tags.
+- Added questbook navigation groups and an original 8-node presentation test chapter; drafted combat tiers and the progression prototype implementation plan.
+- Added an offline dev launcher, background input helper, damage probe, demo-world installer and four demo functions (firearms range, melee arena, magic garden, boss gallery); Node port of the inventory tool; validator compares normalized text for mod-rewritten configs.
+- Agent client tests passed in limited scope ([alpha5-01](docs/testing/alpha5-01.json)); live boss fights, Ars spell crafting/Starbuncle transport and all multiplayer checks are open or deferred.
+
 ## 0.2.0-alpha.4 — 2026-11-30 — experimental Winter World / headless checkpoint
 
 - Added pinned Cold Sweat 2.4.5, Tectonic 3.0.17, Lithostitched 1.4.11 and Blue Skies 1.3.31. Removed TFM, Deeper and Darker, Afterdark, Dungeon Crawl and two redundant Nether/End medieval structure packs; 301 active JARs. Quarantined inherited quests; retained the authored technical chapter.

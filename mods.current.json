@@ -1171,6 +1171,93 @@
       }
     },
     {
+      "filename": "ars_nouveau-1.20.1-4.12.7-all.jar",
+      "bytes": 12430237,
+      "sha256": "1f1debc282a0c379c1141f2840ea294eede6f6b544c589663f40bbe17b59a1af",
+      "sha1": "6c23a97d771ea7ad43bee9bd71d2f2a1f2084170",
+      "metadataSha1": "6c23a97d771ea7ad43bee9bd71d2f2a1f2084170",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "ars_nouveau",
+          "displayName": "Ars Nouveau",
+          "declaredVersion": "${file.jarVersion}",
+          "resolvedVersion": "4.12.7"
+        }
+      ],
+      "additionalSource": {
+        "filename": "ars_nouveau-1.20.1-4.12.7-all.jar",
+        "name": "Ars Nouveau",
+        "version": "4.12.7",
+        "projectId": 401955,
+        "fileId": 6688854,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/ars-nouveau/files/6688854",
+        "downloadUrl": "https://cdn.modrinth.com/data/TKB6INcv/versions/Hw2aD01e/ars_nouveau-1.20.1-4.12.7-all.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/6688/854/ars_nouveau-1.20.1-4.12.7-all.jar",
+        "modrinthProjectId": "TKB6INcv",
+        "modrinthVersionId": "Hw2aD01e",
+        "sha1": "6c23a97d771ea7ad43bee9bd71d2f2a1f2084170",
+        "sha512": "f3e3abf260fb3ef4c5b6b7324c055802135f82f4c550986f4e93b1a186c9b495cd8b6396ed89ab088b95e6176c0b9e290ccc69a528c521cd1bff19935ac36836",
+        "sha256": "1f1debc282a0c379c1141f2840ea294eede6f6b544c589663f40bbe17b59a1af",
+        "bytes": 12430237,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-All-Rights-Reserved",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Publisher environment client=required, server=required"
+          ]
+        },
+        "dependencies": [],
+        "decision": "KEEP",
+        "reason": "Primary utility magic specialization: spell crafting, source, rituals and creature automation (ADR-020).",
+        "batch": "m5-magic-01",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 401955,
+        "fileId": 6688854,
+        "name": "Ars Nouveau",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/ars-nouveau",
+        "downloadUrl": "https://edge.forgecdn.net/files/6688/854/ars_nouveau-1.20.1-4.12.7-all.jar",
+        "versionLabels": [
+          "NeoForge",
+          "1.20.1",
+          "Forge"
+        ],
+        "dependencies": [],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "GNU GENERAL PUBLIC LICENSE",
+        "modLoader": "javafml",
+        "loaderVersion": "[40,)",
+        "modsToml": "# This is an example mods.toml file. It contains the data relating to the loading mods.\r\n# There are several mandatory fields (#mandatory), and many more that are optional (#optional).\r\n# The overall format is standard TOML format, v0.5.0.\r\n# Note that there are a couple of TOML lists in this file.\r\n# Find more information on toml format here:  https://github.com/toml-lang/toml\r\n# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml\r\nmodLoader=\"javafml\" #mandatory\r\n# A version range to match for said mod loader - for regular FML @Mod it will be the forge version\r\nloaderVersion=\"[40,)\" #mandatory (28 is current forge version)\r\n# A URL to refer people to when problems occur with this mod\r\nissueTrackerURL=\"https://github.com/baileyholl/Ars-Nouveau\" #optional\r\nlicense=\"GNU GENERAL PUBLIC LICENSE\"\r\n# A list of mods - how many allowed here is determined by the individual mod loader\r\n[[mods]] #mandatory\r\n# The modid of the mod\r\nmodId=\"ars_nouveau\" #mandatory\r\n# The version number of the mod - there's a few well known ${} variables useable here or just hardcode it\r\nversion=\"${file.jarVersion}\" #mandatory\r\n # A display name for the mod\r\ndisplayName=\"Ars Nouveau\" #mandatory\r\n# A file name (in the root of the mod JAR) containing a logo for display\r\nlogoFile=\"examplemod.png\" #optional\r\n# A text field displayed in the mod UI\r\ncredits=\"Vazkii, Azanor, Elucent, Gigaherz\" #optional\r\nlicense=\"GNU GENERAL PUBLIC LICENSE\"\r\n# A text field displayed in the mod UI\r\nauthors=\"Bailey Hollingsworth\" #optional\r\n# The description text for the mod (multi line!) (#mandatory)\r\ndescription='''\r\nCraft spells, create powerful baubles, and summon magical creatures!\r\n'''\r\n# A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.\r\n[[dependencies.ars_nouveau]] #optional\r\n    # the modid of the dependency\r\n    modId=\"forge\" #mandatory\r\n    # Does this dependency have to exist - if not, ordering below must be specified\r\n    mandatory=true #mandatory\r\n    # The version range of the dependency\r\n    versionRange=\"[47.1.0,)\" #mandatory\r\n    # An ordering relationship for the dependency - BEFORE or AFTER required if the relationship is not mandatory\r\n    ordering=\"NONE\"\r\n    # Side this dependency is applied on - BOTH, CLIENT or SERVER\r\n    side=\"BOTH\"\r\n\r\n#[[dependencies.ars_nouveau]]\r\n#    modId=\"patchouli\"\r\n#    mandatory = true\r\n#versionRange = \"[1.19-77,)\"\r\n#ordering = \"AFTER\"\r\n#    side=\"BOTH\"\r\n\r\n[[dependencies.ars_nouveau]]\r\n    modId=\"curios\"\r\n    mandatory=true\r\n    versionRange=\"[1.19-5.0.7.1,)\"\r\n    ordering=\"AFTER\"\r\n    side=\"BOTH\"\r\n[[dependencies.ars_nouveau]]\r\n    modId=\"geckolib\"\r\n    mandatory=true\r\n    versionRange=\"[4.2.1,)\"\r\n    ordering=\"AFTER\"\r\n    side=\"BOTH\"\r\n",
+        "jarjarMetadata": "{\r\n  \"jars\": [\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"com.github.llamalad7.mixinextras\",\r\n        \"artifact\": \"mixinextras-forge\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[0.2.0-beta.8,)\",\r\n        \"artifactVersion\": \"0.2.0-beta.8\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/mixinextras-forge-0.2.0-beta.8.jar\",\r\n      \"isObfuscated\": false\r\n    },\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"software.bernie.geckolib\",\r\n        \"artifact\": \"geckolib-forge-1.20.1\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[4.0,)\",\r\n        \"artifactVersion\": \"4.4.4\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/geckolib-forge-1.20.1-4.4.4.jar\",\r\n      \"isObfuscated\": false\r\n    }\r\n  ]\r\n}\r\n",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher environment client=required, server=required"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "KEEP",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
+      }
+    },
+    {
       "filename": "artifacts-forge-9.5.16.jar",
       "bytes": 850457,
       "sha256": "b39b1aa5882b81f4a53710f841232e25c2eecb577bbde2f399c34bba5fee6e04",
@@ -1965,6 +2052,118 @@
         "runtimeTested": false,
         "runtimeScope": "none",
         "testEvidence": null
+      }
+    },
+    {
+      "filename": "bettercombat-forge-1.9.0+1.20.1.jar",
+      "bytes": 1054339,
+      "sha256": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1",
+      "sha1": "ea7e7247132cb3acacadd96b2b6b635c4cc63a74",
+      "metadataSha1": "ea7e7247132cb3acacadd96b2b6b635c4cc63a74",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "bettercombat",
+          "displayName": "Better Combat",
+          "declaredVersion": "1.9.0+1.20.1",
+          "resolvedVersion": "1.9.0+1.20.1"
+        }
+      ],
+      "additionalSource": {
+        "filename": "bettercombat-forge-1.9.0+1.20.1.jar",
+        "name": "Better Combat",
+        "version": "1.9.0+1.20.1-forge",
+        "projectId": 639842,
+        "fileId": 7287334,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus/files/7287334",
+        "downloadUrl": "https://cdn.modrinth.com/data/5sy6g3kz/versions/rnhiaw3t/bettercombat-forge-1.9.0%2B1.20.1.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/7287/334/bettercombat-forge-1.9.0%2B1.20.1.jar",
+        "modrinthProjectId": "5sy6g3kz",
+        "modrinthVersionId": "rnhiaw3t",
+        "sha1": "ea7e7247132cb3acacadd96b2b6b635c4cc63a74",
+        "sha512": "0778902ce693ae56afd9a928e0629470095dff0324c6856fc45ee51a8efcfa622cc22edaa07ed40814d3b13851d62b27d144e9858e5209a6cf70fd3651f081e8",
+        "sha256": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1",
+        "bytes": 1054339,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-All-Rights-Reserved",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Publisher environment client=required, server=required",
+            "Server validates attack ranges; client renders animations. Dedicated test deferred (ADR-013)."
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "gedNE4y2",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "9s6osm5g",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ],
+        "decision": "KEEP",
+        "reason": "Melee baseline: animated swings, weapon attributes, reach and combos. Required by the melee batch (ADR-019).",
+        "batch": "m5-arsenal-01",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 639842,
+        "fileId": 7287334,
+        "name": "Better Combat [Fabric & Forge]",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus",
+        "downloadUrl": "https://edge.forgecdn.net/files/7287/334/bettercombat-forge-1.9.0%2b1.20.1.jar",
+        "versionLabels": [
+          "1.20.1",
+          "Forge",
+          "1.20",
+          "NeoForge"
+        ],
+        "dependencies": [
+          {
+            "addonId": 348521,
+            "type": 3
+          },
+          {
+            "addonId": 658587,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "GPL-3.0",
+        "modLoader": "javafml",
+        "loaderVersion": "[39,)",
+        "modsToml": "# This is an example mods.toml file. It contains the data relating to the loading mods.\n# There are several mandatory fields (#mandatory), and many more that are optional (#optional).\n# The overall format is standard TOML format, v0.5.0.\n# Note that there are a couple of TOML lists in this file.\n# Find more information on toml format here:  https://github.com/toml-lang/toml\n# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml\nmodLoader=\"javafml\" #mandatory\n# A version range to match for said mod loader - for regular FML @Mod it will be the forge version\nloaderVersion=\"[39,)\"\n\n# A URL to refer people to when problems occur with this mod\n#issueTrackerURL=\"\" #optional\n\ndisplayURL=\"https://github.com/ZsoltMolnarrr/BetterCombat\"\n\nlicense=\"GPL-3.0\"\n\n# A list of mods - how many allowed here is determined by the individual mod loader\n[[mods]] #mandatory\n\nlogoFile = \"logo.png\"\n\n# The modid of the mod\nmodId=\"bettercombat\" #mandatory\n\n# The version number of the mod - there's a few well known null variables useable here or just hardcode it\nversion=\"1.9.0+1.20.1\" #mandatory\n\n# A display name for the mod\ndisplayName=\"Better Combat\" #mandatory\n\ncredits=\"KosmX, Gecko, LukeGrahamLandry\" #optional\n\n# A text field displayed in the mod UI\nauthors=\"Daedelus\" #optional\n\n# The description text for the mod (multi line!) (#mandatory)\ndescription='''\nEasy, spectacular and fun melee combat system from Minecraft Dungeons.\n'''\n\n# A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.\n[[dependencies.bettercombat]] #optional\n# the modid of the dependency\nmodId=\"forge\" #mandatory\n# Does this dependency have to exist - if not, ordering below must be specified\nmandatory=true #mandatory\n# The version range of the dependency\nversionRange=\"[47.1,)\" #mandatory\n# An ordering relationship for the dependency - BEFORE or AFTER required if the relationship is not mandatory\nordering=\"NONE\"\n# Side this dependency is applied on - BOTH, CLIENT or SERVER\nside=\"BOTH\"\n# Here's another dependency\n[[dependencies.bettercombat]]\nmodId=\"minecraft\"\nmandatory=true\nversionRange=\"[1.20,)\"\nordering=\"NONE\"\nside=\"BOTH\"\n[[dependencies.bettercombat]]\nmodId=\"playeranimator\"\nmandatory=true\nversionRange=\"[1,)\"\nordering=\"AFTER\"\nside=\"BOTH\"\n[[dependencies.bettercombat]]\nmodId=\"cloth_config\"\nmandatory=true\nversionRange=\"[11.0.0,)\"\nordering=\"AFTER\"\nside=\"BOTH\"",
+        "jarjarMetadata": "{\n  \"jars\": [\n    {\n      \"identifier\": {\n        \"group\": \"io.github.llamalad7\",\n        \"artifact\": \"mixinextras-forge\"\n      },\n      \"version\": {\n        \"range\": \"[0.2.0,)\",\n        \"artifactVersion\": \"0.2.0\"\n      },\n      \"path\": \"META-INF/jars/mixinextras-forge-0.2.0.jar\"\n    }\n  ]\n}",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher environment client=required, server=required",
+          "Server validates attack ranges; client renders animations. Dedicated test deferred (ADR-013)."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "KEEP",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
       }
     },
     {
@@ -6356,6 +6555,117 @@
       }
     },
     {
+      "filename": "epic-knights-1.20.1-forge-10.15.jar",
+      "bytes": 2904252,
+      "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d",
+      "sha1": "8f6019735436fb5a0056916e25f62b363baddafa",
+      "metadataSha1": "8f6019735436fb5a0056916e25f62b363baddafa",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "magistuarmory",
+          "displayName": "Epic-Knights: Shields, Armor and Weapons",
+          "declaredVersion": "10.15",
+          "resolvedVersion": "10.15"
+        }
+      ],
+      "additionalSource": {
+        "filename": "epic-knights-1.20.1-forge-10.15.jar",
+        "name": "Epic Knights: Shields, Armor and Weapons",
+        "version": "10.15",
+        "projectId": 509041,
+        "fileId": 8931670,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/epic-knights-armor-and-weapons/files/8931670",
+        "downloadUrl": "https://cdn.modrinth.com/data/L6jvzao4/versions/gJ59URg4/epic-knights-1.20.1-forge-10.15.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8931/670/epic-knights-1.20.1-forge-10.15.jar",
+        "modrinthProjectId": "L6jvzao4",
+        "modrinthVersionId": "gJ59URg4",
+        "sha1": "8f6019735436fb5a0056916e25f62b363baddafa",
+        "sha512": "7ee5bb4a9ec80a2dd443846ed330b3c38b251e2a43c090900ac25aee3103672d0e11dd488b058d4b68e4177fec25e91373bf62b48c24648659b3fcd48c78fe5e",
+        "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d",
+        "bytes": 2904252,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-All-Rights-Reserved",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Publisher lists Client & Server; registers items/recipes"
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "9s6osm5g",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "lhGA9TYQ",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ],
+        "decision": "KEEP",
+        "reason": "Medieval armor, heraldic shields and weapon properties for the melee path and builders (ADR-019).",
+        "batch": "m5-arsenal-02",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 509041,
+        "fileId": 8931670,
+        "name": "Epic Knights: Shields, Armor and Weapons [Fabric/Forge/NeoForge]",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/epic-knights-armor-and-weapons",
+        "downloadUrl": "https://edge.forgecdn.net/files/8931/670/epic-knights-1.20.1-forge-10.15.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "1.20",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 348521,
+            "type": 3
+          },
+          {
+            "addonId": 419699,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "All Rights Reserved",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "modLoader = \"javafml\"\nlicense = \"All Rights Reserved\"\nloaderVersion = \"[47,)\"\ndisplayURL = \"https://www.curseforge.com/minecraft/mc-mods/epic-knights-armor-and-weapons\"\nissueTrackerURL = \"https://github.com/Magistu/Epic-Knights/issues\"\nlogoFile = \"icon.png\"\n\n[[mods]]\nmodId = \"magistuarmory\"\nversion = \"10.15\"\ndisplayName = \"Epic-Knights: Shields, Armor and Weapons\"\nauthors = \"Magistu\"\ncredits = \"StaxiHD, Mino, Lexiolty, Jackiecrazy, CrazyBarkley, Ryuje, Witchkings, Cole3050, taizazanek, thyreo\"\ndescription = \"Adds medieval stuff to the game\"\n\n[[dependencies.\"magistuarmory\"]]\nmodId = \"forge\"\nmandatory = true\nversionRange = \"[47,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.\"magistuarmory\"]]\nmodId = \"minecraft\"\nmandatory = true\nversionRange = \"[1.20,1.20.2)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.\"magistuarmory\"]]\nmodId = \"architectury\"\nmandatory = true\nversionRange = \"[9.0.8,)\"\nordering = \"AFTER\"\nside = \"BOTH\"\n\n[[dependencies.\"magistuarmory\"]]\nmodId = \"cloth_config\"\nmandatory = true\nversionRange = \"[11.0.99,)\"\nordering = \"AFTER\"\nside = \"BOTH\"\n",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher lists Client & Server; registers items/recipes"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "KEEP",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
+      }
+    },
+    {
       "filename": "epicpowerbracelets-forge-1.20.X-1.1.0.jar",
       "bytes": 47227,
       "sha256": "db0aff00c3cc8f0aa91d0dd3300784fc47776a59b8cbd520caaea2c5e8ecb98e",
@@ -8151,6 +8461,107 @@
       }
     },
     {
+      "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+      "bytes": 2397175,
+      "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+      "sha1": "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+      "metadataSha1": "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "fzzy_config",
+          "displayName": "Fzzy Config",
+          "declaredVersion": "0.7.7+1.20.1+forge",
+          "resolvedVersion": "0.7.7+1.20.1+forge"
+        }
+      ],
+      "additionalSource": {
+        "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+        "name": "Fzzy Config",
+        "version": "0.7.7+1.20.1+forge",
+        "projectId": 1005914,
+        "fileId": 8883366,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config/files/8883366",
+        "downloadUrl": "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8883/366/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar",
+        "modrinthProjectId": "hYykXjDp",
+        "modrinthVersionId": "53kg5uoF",
+        "sha1": "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+        "sha512": "d082b2fcdd2411312f0ce096c35e6167c453f85c979c4273cc92cf246cd0855d825865d79d47933a1bf3f1caaaf17b5a9415d4cb58ace26582434843380e3c1d",
+        "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+        "bytes": 2397175,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-TDL-M",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Required by simplyswords mods.toml (side BOTH); config sync"
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "ordsPcFz",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ],
+        "decision": "DEPENDENCY",
+        "reason": "Required config library for Simply Swords 1.70 and Simply Tooltips.",
+        "batch": "m5-arsenal-02",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 1005914,
+        "fileId": 8883366,
+        "name": "Fzzy Config",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config",
+        "downloadUrl": "https://edge.forgecdn.net/files/8883/366/fzzy_config-0.7.7%2b1.20.1%2bforge.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "NeoForge",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 351264,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "TDL-M (https://github.com/fzzyhmstrs/Timefall-Development-Licence-Modified)",
+        "modLoader": "javafml",
+        "loaderVersion": "[1,)",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"[1,)\"\nissueTrackerURL = \"https://github.com/fzzyhmstrs/fconfig/issues\"\nlicense = \"TDL-M (https://github.com/fzzyhmstrs/Timefall-Development-Licence-Modified)\"\n\n[[mods]]\nmodId = \"fzzy_config\"\nversion = \"0.7.7+1.20.1+forge\"\ndisplayName = \"Fzzy Config\"\nauthors = \"fzzyhmstrs\"\ndescription = '''\nConfiguration engine with automatic GUI generation, client-server syncing, powerful validation and error handling, and much more.\n'''\nlogoFile = \"icon.png\"\n\n[[dependencies.fzzy_config]]\nmodId = \"forge\"\nmandatory = true\nversionRange = \"[47,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.fzzy_config]]\nmodId = \"minecraft\"\nmandatory = true\nversionRange = \"[1.20.1]\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.fzzy_config]]\nmodId = \"kotlinforforge\"\nmandatory = true\nversionRange = \"[4.11.0,4.99.0]\"\nordering = \"NONE\"\nside = \"BOTH\"",
+        "jarjarMetadata": "{\n  \"jars\": [\n    {\n      \"identifier\": {\n        \"group\": \"net.peanuuutz.tomlkt\",\n        \"artifact\": \"tomlkt-jvm\"\n      },\n      \"version\": {\n        \"range\": \"[0.3.7,)\",\n        \"artifactVersion\": \"0.3.7\"\n      },\n      \"path\": \"META-INF/jars/tomlkt-jvm-0.3.7.jar\"\n    },\n    {\n      \"identifier\": {\n        \"group\": \"blue.endless\",\n        \"artifact\": \"jankson\"\n      },\n      \"version\": {\n        \"range\": \"[1.2.3,)\",\n        \"artifactVersion\": \"1.2.3\"\n      },\n      \"path\": \"META-INF/jars/jankson-1.2.3.jar\"\n    }\n  ]\n}",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Required by simplyswords mods.toml (side BOTH); config sync"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "DEPENDENCY",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
+      }
+    },
+    {
       "filename": "geckolib-forge-1.20.1-4.8.2.jar",
       "bytes": 1038979,
       "sha256": "a2e4bcc986ce360f4e85d545a86b04c8c9350543ebd17069b6a44c0a8939ffdc",
@@ -9309,6 +9720,211 @@
       }
     },
     {
+      "filename": "irons_lib-1.20.1-2.4.0.jar",
+      "bytes": 1152936,
+      "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d",
+      "sha1": "30f90c83ac5a2c0f1ccc9a11666a1d5469b524c0",
+      "metadataSha1": "30f90c83ac5a2c0f1ccc9a11666a1d5469b524c0",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "irons_lib",
+          "displayName": "Iron's Lib",
+          "declaredVersion": "1.20.1-2.4.0",
+          "resolvedVersion": "1.20.1-2.4.0"
+        }
+      ],
+      "additionalSource": {
+        "filename": "irons_lib-1.20.1-2.4.0.jar",
+        "name": "Iron's Lib",
+        "version": "1.20.1-2.4.0",
+        "projectId": 1492763,
+        "fileId": 9687937,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/irons-lib/files/9687937",
+        "downloadUrl": "https://cdn.modrinth.com/data/9nfaJPtX/versions/GxKHQobH/irons_lib-1.20.1-2.4.0.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/9687/937/irons_lib-1.20.1-2.4.0.jar",
+        "modrinthProjectId": "9nfaJPtX",
+        "modrinthVersionId": "GxKHQobH",
+        "sha1": "30f90c83ac5a2c0f1ccc9a11666a1d5469b524c0",
+        "sha512": "583d8354257e39583124b6150c6b0f0109267bcbfbdbe046451157bc5066515d0e691f8c4a5776034569275dd878ad1f6e94a1f50d00037d34ae6a977265242c",
+        "bytes": 1152936,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-All-Rights-Reserved",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "irons_spellbooks mods.toml requires irons_lib [1.20.1-2,1.20.1-3) side BOTH"
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "8BmcQJ2H",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ],
+        "decision": "DEPENDENCY",
+        "reason": "Required library for Iron's Spells 3.16.",
+        "batch": "m5-magic-02",
+        "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 1492763,
+        "fileId": 9687937,
+        "name": "Iron's Lib",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/irons-lib",
+        "downloadUrl": "https://edge.forgecdn.net/files/9687/937/irons_lib-1.20.1-2.4.0.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 388172,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "All Rights Reserved",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"[47,)\"\nlicense = \"All Rights Reserved\"\n\n[[mods]]\nmodId = \"irons_lib\"\nversion = \"1.20.1-2.4.0\"\ndisplayName = \"Iron's Lib\"\nauthors = \"Iron431\"\ndescription = '''Provides common functionality and content for Iron431's mods.'''\n\n[[mixins]]\nconfig = \"irons_lib.mixins.json\"\n\n[[dependencies.irons_lib]]\nmodId = \"forge\"\nmandatory = true\nversionRange = \"[47.4.0,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.irons_lib]]\nmodId = \"geckolib\"\nmandatory = true\nversionRange = \"[1.20.1:4.8.2,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n",
+        "jarjarMetadata": "{\r\n  \"jars\": [\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"io.github.llamalad7\",\r\n        \"artifact\": \"mixinextras-forge\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[0.5.5,)\",\r\n        \"artifactVersion\": \"0.5.5\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/mixinextras-forge-0.5.5.jar\",\r\n      \"isObfuscated\": false\r\n    }\r\n  ]\r\n}\r\n",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "irons_spellbooks mods.toml requires irons_lib [1.20.1-2,1.20.1-3) side BOTH"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "DEPENDENCY",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
+      }
+    },
+    {
+      "filename": "irons_spellbooks-1.20.1-3.16.4.jar",
+      "bytes": 15553271,
+      "sha256": "fcb035bb4041d4d9b0288da31ee770535c51aa6fa1f79476428e50a116dba20c",
+      "sha1": "7b41fc23ef37f9fa6f1ba747e5d24dae8ac4c3ed",
+      "metadataSha1": "7b41fc23ef37f9fa6f1ba747e5d24dae8ac4c3ed",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "irons_spellbooks",
+          "displayName": "Iron's Spells 'n Spellbooks",
+          "declaredVersion": "1.20.1-3.16.4",
+          "resolvedVersion": "1.20.1-3.16.4"
+        }
+      ],
+      "additionalSource": {
+        "filename": "irons_spellbooks-1.20.1-3.16.4.jar",
+        "name": "Iron's Spells 'n Spellbooks",
+        "version": "1.20.1-3.16.4",
+        "projectId": 855414,
+        "fileId": 9702213,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks/files/9702213",
+        "downloadUrl": "https://cdn.modrinth.com/data/s4OWxYQQ/versions/cBUZsds9/irons_spellbooks-1.20.1-3.16.4.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/9702/213/irons_spellbooks-1.20.1-3.16.4.jar",
+        "modrinthProjectId": "s4OWxYQQ",
+        "modrinthVersionId": "cBUZsds9",
+        "sha1": "7b41fc23ef37f9fa6f1ba747e5d24dae8ac4c3ed",
+        "sha512": "c370a1d5f63a4d1b0fc6102acb01bde5af0512cc3aa8ef501f02c14b38ebc26eb12860dc1107b53128920b99919ffdd7850faffae2e4b3af3e16b243b16938f9",
+        "sha256": "fcb035bb4041d4d9b0288da31ee770535c51aa6fa1f79476428e50a116dba20c",
+        "bytes": 15553271,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-All-Rights-Reserved",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Publisher environment client=required, server=required"
+          ]
+        },
+        "dependencies": [],
+        "decision": "TEST",
+        "reason": "Candidate complementary combat/support magic after Ars baseline (ADR-020); structures, loot and spell power under review.",
+        "batch": "m5-magic-02",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 855414,
+        "fileId": 9702213,
+        "name": "Iron's Spells 'n Spellbooks",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks",
+        "downloadUrl": "https://edge.forgecdn.net/files/9702/213/irons_spellbooks-1.20.1-3.16.4.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 658587,
+            "type": 3
+          },
+          {
+            "addonId": 309927,
+            "type": 3
+          },
+          {
+            "addonId": 1492763,
+            "type": 3
+          },
+          {
+            "addonId": 388172,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "All Rights Reserved",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "# This is an example mods.toml file. It contains the data relating to the loading mods.\n# There are several mandatory fields (#mandatory), and many more that are optional (#optional).\n# The overall format is standard TOML format, v0.5.0.\n# Note that there are a couple of TOML lists in this file.\n# Find more information on toml format here:  https://github.com/toml-lang/toml\n# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml\nmodLoader = \"javafml\" #mandatory\n# A version range to match for said mod loader - for regular FML @Mod it will be the forge version\nloaderVersion = \"[47,)\" #mandatory This is typically bumped every Minecraft version by Forge. See our download page for lists of versions.\n# The license for you mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.\n# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.\nlicense = \"All Rights Reserved\"\n# A URL to refer people to when problems occur with this mod\nissueTrackerURL = \"https://github.com/iron431/Irons-Spells-n-Spellbooks/issues\" #optional\n# A list of mods - how many allowed here is determined by the individual mod loader\n[[mods]] #mandatory\n# The modid of the mod\nmodId = \"irons_spellbooks\" #mandatory\n# The version number of the mod - there's a few well known null variables useable here or just hardcode it\n# see the associated build.gradle script for how to populate this completely automatically during a build\nversion = \"1.20.1-3.16.4\" #mandatory\n# A display name for the mod\ndisplayName = \"Iron's Spells 'n Spellbooks\" #mandatory\n# A URL to query for updates for this mod. See the JSON update specification https://mcforge.readthedocs.io/en/latest/gettingstarted/autoupdate/\n#updateJSONURL=\"https://change.me.example.invalid/updates.json\" #optional\n# A URL for the \"homepage\" for this mod, displayed in the mod UI\ndisplayURL = \"https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks\" #optional\n# A file name (in the root of the mod JAR) containing a logo for display\nlogoFile = \"spellbooks title small background low res.png\" #optional\n# A text field displayed in the mod UI\ncredits = \"\"\"\n\n  Crispytwig: Ring textures, Scroll textures, Arcane Cloth texture\n  Crydigo: Ink, Spellbook, Mithril, Hogskin, and Dragonskin textures; Priest Armor and Dead King models\n  Hazentouvel: Ice Spider Texture/Model\n  Cakeman: Spellbook models\n  RenovatedStudios: Various spell icons\n  Caner Crebes: Dead King and Tyros boss music; Music Discs\n  Amo: Spellbook Apotheosis compat\n  Some assets remixed from J. W. Bjerk (eleazzaar)'s Painterly Spell Icon Packs -- www.jwbjerk.com/art  -- find this and other open art at: http://opengameart.org.\"\"\" #optional\n# A text field displayed in the mod UI\nauthors = \"Iron431, Lab3\" #optional\n# The description text for the mod (multi line!) (#mandatory)\ndescription = '''A magic mod for Minecraft returning to the classic RPG spellcasting fantasy.'''\n# A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.\n[[dependencies.irons_spellbooks]] #optional\n# the modid of the dependency\nmodId = \"forge\" #mandatory\n# Does this dependency have to exist - if not, ordering below must be specified\nmandatory = true #mandatory\n# The version range of the dependency\nversionRange = \"[47.4.0,)\" #mandatory\n# An ordering relationship for the dependency - BEFORE or AFTER required if the dependency is not mandatory\n# BEFORE - This mod is loaded BEFORE the dependency\n# AFTER - This mod is loaded AFTER the dependency\nordering = \"NONE\"\n# Side this dependency is applied on - BOTH, CLIENT, or SERVER\nside = \"BOTH\"\n[[dependencies.irons_spellbooks]]\n    modId = \"playeranimator\" #mandatory\n    mandatory = true #mandatory\n    versionRange = \"[1.0.2-rc1+1.20,)\" #mandatory\n    ordering = \"AFTER\"\n    side = \"BOTH\"\n[[dependencies.irons_spellbooks]]\n    modId = \"geckolib\" #mandatory\n    mandatory = true #mandatory\n    versionRange = \"[1.20.1:4.8.2,)\" #mandatory\n    ordering = \"NONE\"\n    side = \"BOTH\"\n[[dependencies.irons_spellbooks]]\n    modId = \"curios\" #mandatory\n    mandatory = true #mandatory\n    versionRange = \"[5.14.1+1.20.1,)\" #mandatory\n    ordering = \"NONE\"\n    side = \"BOTH\"\n[[dependencies.irons_spellbooks]]\n    modId = \"irons_lib\"\n    mandatory = true\n    versionRange = \"[1.20.1-2,1.20.1-3)\"\n    ordering = \"NONE\"\n    side = \"BOTH\"",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher environment client=required, server=required"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "TEST",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
+      }
+    },
+    {
       "filename": "item-filters-forge-2001.1.0-build.59.jar",
       "bytes": 110191,
       "sha256": "99417b1342ba51ccb9611b17ab01fc1299971aa34e8f9d2a8b3c63df5713eb49",
@@ -9750,83 +10366,6 @@
       "review": {
         "status": "inherited",
         "decision": "KEEP",
-        "redistribution": "unreviewed",
-        "runtimeTested": false,
-        "runtimeScope": "none",
-        "testEvidence": null
-      }
-    },
-    {
-      "filename": "JustEnoughGuns-0.13.2-1.20.1.jar",
-      "bytes": 9877729,
-      "sha256": "c1802f0bdc1526dcecf89d944606e0685f92aaf663e8837c73dae02890d5f6da",
-      "sha1": "b18f76ba9bcf4a19b7a14506d72ed6806feabf9e",
-      "metadataSha1": "b18f76ba9bcf4a19b7a14506d72ed6806feabf9e",
-      "metadataHashMatches": true,
-      "mods": [
-        {
-          "modId": "jeg",
-          "displayName": "Just Enough Guns",
-          "declaredVersion": "0.13.2",
-          "resolvedVersion": "0.13.2"
-        }
-      ],
-      "additionalSource": null,
-      "curseforge": {
-        "projectId": 820727,
-        "fileId": 6808139,
-        "name": "Just Enough Guns",
-        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/just-enough-guns",
-        "downloadUrl": "https://edge.forgecdn.net/files/6808/139/JustEnoughGuns-0.13.2-1.20.1.jar",
-        "versionLabels": [
-          "Client",
-          "1.20.1",
-          "Forge",
-          "1.20",
-          "Server"
-        ],
-        "dependencies": [
-          {
-            "addonId": 388172,
-            "type": 3
-          },
-          {
-            "addonId": 978748,
-            "type": 2
-          },
-          {
-            "addonId": 549225,
-            "type": 3
-          }
-        ],
-        "manifestEntryPresent": true,
-        "distributionFlag": true
-      },
-      "embedded": {
-        "license": "GNU GPLv3",
-        "modLoader": "javafml",
-        "loaderVersion": "[40,)",
-        "modsToml": "modLoader=\"javafml\"\nloaderVersion=\"[40,)\"\nlicense=\"GNU GPLv3\"\n\n[[mods]]\nmodId=\"jeg\"\nversion=\"0.13.2\"\ndisplayName=\"Just Enough Guns\"\nauthors=\"MigaMi\"\ncredits=\"MrCrayfish, Bomb787, NineZero\"\ndescription=\"The essentials needed for a survival friendly Gun system done the right way!\"\n\n[[dependencies.jeg]]\n    modId=\"forge\"\n    mandatory=true\n    versionRange=\"[46, 48)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n[[dependencies.jeg]]\n    modId=\"minecraft\"\n    mandatory=true\n    versionRange=\"[1.20, 1.20.2)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n[[dependencies.jeg]]\n    modId=\"framework\"\n    mandatory=true\n    versionRange=\"[0.7.0,)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n[[dependencies.jeg]]\n    modId=\"controllable\"\n    mandatory=false\n    versionRange=\"[0.16.3,)\"\n    ordering=\"AFTER\"\n    side=\"CLIENT\"\n[[dependencies.jeg]]\n    modId=\"geckolib\"\n    mandatory=true\n    versionRange=\"[4.4.4,)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n[[dependencies.jeg]]\n    modId=\"jei\"\n    mandatory=false\n    versionRange=\"[12.1.1,)\"\n    ordering=\"AFTER\"\n    side=\"CLIENT\"\n[[dependencies.jeg]]\n    modId=\"valkyrienskies\"\n    mandatory=false\n    versionRange=\"[2,)\"\n    ordering=\"AFTER\"\n    side=\"BOTH\"\n[[dependencies.jeg]]\n    modId=\"mdf\"\n    mandatory=false\n    versionRange=\"[0.2,)\"\n    ordering=\"AFTER\"\n    side=\"BOTH\"",
-        "jarjarMetadata": null,
-        "languageProvider": false
-      },
-      "installSide": {
-        "client": true,
-        "server": true,
-        "remoteClientRequired": true,
-        "status": "reviewed-install-targets",
-        "upstreamSideVerified": true,
-        "evidence": [
-          "Exact SHA-1 matches official Modrinth version d4cHjOUl",
-          "https://modrinth.com/project/n1EbSfq3/version/d4cHjOUl",
-          "Publisher environment: client=required, server=required; dedicated-server test still required",
-          "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
-        ],
-        "serverBootEvidence": "docs/testing/server-01.json"
-      },
-      "review": {
-        "status": "inherited",
-        "decision": "TEST",
         "redistribution": "unreviewed",
         "runtimeTested": false,
         "runtimeScope": "none",
@@ -15167,6 +15706,105 @@
       }
     },
     {
+      "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "bytes": 181437,
+      "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+      "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+      "metadataSha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "playeranimator",
+          "displayName": "Player Animator",
+          "declaredVersion": "1.0.2-rc1+1.20",
+          "resolvedVersion": "1.0.2-rc1+1.20"
+        }
+      ],
+      "additionalSource": {
+        "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+        "name": "playerAnimator",
+        "version": "1.0.2-rc1+1.20-forge",
+        "projectId": 658587,
+        "fileId": 4587214,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/playeranimator/files/4587214",
+        "downloadUrl": "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/4587/214/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
+        "modrinthProjectId": "gedNE4y2",
+        "modrinthVersionId": "xe2EVE6q",
+        "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+        "sha512": "cb9f6a3aaa943823a85fdd716ddb3c7623af2b3520926c3a98d170c52d31908894808fb61c52bea39bae622dbab59d50b4bad56f7ca0533a9c3350d412c33729",
+        "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+        "bytes": 181437,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "MIT",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Required by bettercombat and irons_spellbooks mods.toml (side BOTH)"
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "aRnIEV0F",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ],
+        "decision": "DEPENDENCY",
+        "reason": "Required animation library for Better Combat and Iron's Spells.",
+        "batch": "m5-arsenal-01",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 658587,
+        "fileId": 4587214,
+        "name": "playerAnimator",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/playeranimator",
+        "downloadUrl": "https://edge.forgecdn.net/files/4587/214/player-animation-lib-forge-1.0.2-rc1%2b1.20.jar",
+        "versionLabels": [
+          "1.20.1",
+          "Forge",
+          "1.20"
+        ],
+        "dependencies": [
+          {
+            "addonId": 623373,
+            "type": 2
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "MIT",
+        "modLoader": "javafml",
+        "loaderVersion": "[46.0.0,)",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"[46.0.0,)\"\n#issueTrackerURL = \"\"\nlicense = \"MIT\"\n\n[[mods]]\nmodId = \"playeranimator\"\nversion = \"1.0.2-rc1+1.20\"\ndisplayName = \"Player Animator\"\nauthors = \"KosmX\"\ndescription = '''\nLook for FabricMC (or QuiltMC) builds...\n'''\n#logoFile = \"\"\n\n[[dependencies.playeranimator]]\nmodId = \"minecraft\"\nmandatory = true\nversionRange = \"[1.20,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Required by bettercombat and irons_spellbooks mods.toml (side BOTH)"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "DEPENDENCY",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
+      }
+    },
+    {
       "filename": "polymorph-forge-0.49.10+1.20.1.jar",
       "bytes": 299601,
       "sha256": "cbe63a0a1cb6ae8dbc0e29bb96d149a137cd4e714b295fa49d230994091d157f",
@@ -15949,6 +16587,246 @@
         "runtimeTested": false,
         "runtimeScope": "none",
         "testEvidence": null
+      }
+    },
+    {
+      "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "bytes": 15765792,
+      "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+      "sha1": "7e8b9cc255f57df9ed00b507435308d600aebc24",
+      "metadataSha1": "7e8b9cc255f57df9ed00b507435308d600aebc24",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "simplyswords",
+          "displayName": "Simply Swords",
+          "declaredVersion": "1.70.2-1.20.1",
+          "resolvedVersion": "1.70.2-1.20.1"
+        }
+      ],
+      "additionalSource": {
+        "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+        "name": "Simply Swords",
+        "version": "1.70.2-1.20.1",
+        "projectId": 659887,
+        "fileId": 8746028,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/simply-swords/files/8746028",
+        "downloadUrl": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8746/28/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+        "modrinthProjectId": "bK3Ubu9p",
+        "modrinthVersionId": "Na6e94J1",
+        "sha1": "7e8b9cc255f57df9ed00b507435308d600aebc24",
+        "sha512": "f4ba377dc5a3cfa99859933c45746f2c730e5fa2b7a0af40fc3b93a396fa3f671799231af0286e9766e5629a334105f1ede63668a3aa9fff72fbf5f97a76ac61",
+        "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+        "bytes": 15765792,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-Custom",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Publisher lists Client & Server; registers items and loot injection"
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "5sy6g3kz",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "6avVoBVB",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "lhGA9TYQ",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "hYykXjDp",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ],
+        "decision": "KEEP",
+        "reason": "Melee weapon variety with Better Combat movesets; rare uniques curated through loot (ADR-019).",
+        "batch": "m5-arsenal-02",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 659887,
+        "fileId": 8746028,
+        "name": "Simply Swords [Fabric & Forge]",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/simply-swords",
+        "downloadUrl": "https://edge.forgecdn.net/files/8746/28/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "NeoForge",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 639842,
+            "type": 2
+          },
+          {
+            "addonId": 1475755,
+            "type": 3
+          },
+          {
+            "addonId": 1005914,
+            "type": 3
+          },
+          {
+            "addonId": 419699,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "Timefall Development License",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"[47,)\"\nissueTrackerURL = \"https://github.com/Sweenus/SimplySwords/issues\"\nlicense = \"Timefall Development License\"\n\n[[mixins]]\nconfig = \"simplyswords.mixins.json\"\n[[mixins]]\nconfig = \"simplyswords-common.mixins.json\"\n\n[[mods]]\nmodId = \"simplyswords\"\nversion = \"1.70.2-1.20.1\"\ndisplayName = \"Simply Swords\"\nauthors = \"Sweenus\"\ncredits=\"Hootea (Art), Konsyliarz42 (Art), KreloX (Contributor), Fzzyhmstrs (Contributor), RosemaryThyme (Contributor), DestrSpirit (Contributor)\"\ndescription = '''\nA variety of unique weapons to add to your minecraft repertoire\n'''\nlogoFile = \"icon.png\"\nmodProperties={fzzy_config=\"simplyswords:loot\"}\n\n[[dependencies.simplyswords]]\nmodId = \"forge\"\nmandatory = true\nversionRange = \"[47,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.simplyswords]]\nmodId = \"minecraft\"\nmandatory = true\nversionRange = \"[1.20.1, 1.20.2)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.simplyswords]]\nmodId = \"architectury\"\nmandatory = true\nversionRange = \"[9.2.14,)\"\nordering = \"AFTER\"\nside = \"BOTH\"\n\n[[dependencies.simplyswords]]\nmodId = \"fzzy_config\"\nmandatory = true\nversionRange = \"[0.6.6,)\"\nordering = \"AFTER\"\nside = \"BOTH\"\n\n[[dependencies.simplyswords]]\nmodId = \"simplytooltips\"\nmandatory = true\nversionRange = \"[0.1,)\"\nordering = \"NONE\"\nside = \"CLIENT\"\n",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher lists Client & Server; registers items and loot injection"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "KEEP",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
+      }
+    },
+    {
+      "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "bytes": 5418741,
+      "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+      "sha1": "6f437b9269a171bf88eb6215f0dfab6e614f9f00",
+      "metadataSha1": "6f437b9269a171bf88eb6215f0dfab6e614f9f00",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "simplytooltips",
+          "displayName": "Simply Tooltips",
+          "declaredVersion": "0.1.5-1.20.1",
+          "resolvedVersion": "0.1.5-1.20.1"
+        }
+      ],
+      "additionalSource": {
+        "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+        "name": "Simply Tooltips",
+        "version": "0.1.5-1.20.1",
+        "projectId": 1475755,
+        "fileId": 8715158,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/simply-tooltips/files/8715158",
+        "downloadUrl": "https://cdn.modrinth.com/data/6avVoBVB/versions/s87jNabF/SimplyTooltips-forge-0.1.5-1.20.1.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8715/158/SimplyTooltips-forge-0.1.5-1.20.1.jar",
+        "modrinthProjectId": "6avVoBVB",
+        "modrinthVersionId": "s87jNabF",
+        "sha1": "6f437b9269a171bf88eb6215f0dfab6e614f9f00",
+        "sha512": "802790a630344de51c74f30e02ac1a2454b6dbc8450e7ea0101495a9196a7d320ad746b4a4628fa43f6e615b6bf15acd9574791c69c4ce5caea756e71dfc5895",
+        "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+        "bytes": 5418741,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "LicenseRef-Timefall-Development-License-1.2",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": false,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "simplyswords declares simplytooltips mandatory side=CLIENT; Modrinth server_side=unsupported"
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "hYykXjDp",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "lhGA9TYQ",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ],
+        "decision": "DEPENDENCY",
+        "reason": "Client-only tooltip renderer required by Simply Swords on the client.",
+        "batch": "m5-arsenal-02",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 1475755,
+        "fileId": 8715158,
+        "name": "Simply Tooltips",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/simply-tooltips",
+        "downloadUrl": "https://edge.forgecdn.net/files/8715/158/SimplyTooltips-forge-0.1.5-1.20.1.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge"
+        ],
+        "dependencies": [
+          {
+            "addonId": 1005914,
+            "type": 3
+          },
+          {
+            "addonId": 419699,
+            "type": 3
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "Timefall Development License 1.2",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "modLoader = \"javafml\"\nloaderVersion = \"[47,)\"\nlicense = \"Timefall Development License 1.2\"\n\n[[mods]]\nmodId = \"simplytooltips\"\nversion = \"0.1.5-1.20.1\"\ndisplayName = \"Simply Tooltips\"\nauthors = \"Sweenus\"\ndescription = '''\nModern data driven tooltip renderer for Simply mods. Optionally available for other vanilla and modded items.\n'''\n\n[[dependencies.simplytooltips]]\nmodId = \"forge\"\nmandatory = true\nversionRange = \"[47,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.simplytooltips]]\nmodId = \"minecraft\"\nmandatory = true\nversionRange = \"[1.20.1,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n\n[[dependencies.simplytooltips]]\nmodId = \"architectury\"\nmandatory = true\nversionRange = \"[9,)\"\nordering = \"AFTER\"\nside = \"BOTH\"\n\n[[dependencies.simplytooltips]]\nmodId = \"fzzy_config\"\nmandatory = true\nversionRange = \"[0.6.6,)\"\nordering = \"AFTER\"\nside = \"BOTH\"\n\n[[mixins]]\nconfig = \"simplytooltips.mixins.json\"\n",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": false,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "simplyswords declares simplytooltips mandatory side=CLIENT; Modrinth server_side=unsupported"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "DEPENDENCY",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
       }
     },
     {
@@ -18145,6 +19023,96 @@
         "runtimeTested": false,
         "runtimeScope": "none",
         "testEvidence": null
+      }
+    },
+    {
+      "filename": "tacz-forge-1.20.1-1.2.0-hotfix.jar",
+      "bytes": 68740249,
+      "sha256": "6b26506e73cfbc8ad56c39d4da09b9463dfa7e23b8b13389b80354e526548f5d",
+      "sha1": "32af2ec6ca6d30678e29fa8e632c35123a2971ac",
+      "metadataSha1": "32af2ec6ca6d30678e29fa8e632c35123a2971ac",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "tacz",
+          "displayName": "Timeless & Classics Guns: Zero",
+          "declaredVersion": "${file.jarVersion}",
+          "resolvedVersion": "1.2.0-hotfix"
+        }
+      ],
+      "additionalSource": {
+        "filename": "tacz-forge-1.20.1-1.2.0-hotfix.jar",
+        "name": "Timeless and Classics Zero",
+        "version": "1.2.0-hotfix",
+        "projectId": 1028108,
+        "fileId": 9623132,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/9623132",
+        "downloadUrl": "https://cdn.modrinth.com/data/SzzJttH8/versions/4yAbMXbz/tacz-forge-1.20.1-1.2.0-hotfix.jar",
+        "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/9623/132/tacz-forge-1.20.1-1.2.0-hotfix.jar",
+        "modrinthProjectId": "SzzJttH8",
+        "modrinthVersionId": "4yAbMXbz",
+        "sha1": "32af2ec6ca6d30678e29fa8e632c35123a2971ac",
+        "sha512": "293708e01cc997834f6ab1ae62b1e67c11aecbd834d5fd81f08a647dc550f5dbe460ce5c1a85b68781d733d16ce3422996514fcf3acd722e7cf73e9cabb81937",
+        "sha256": "6b26506e73cfbc8ad56c39d4da09b9463dfa7e23b8b13389b80354e526548f5d",
+        "bytes": 68740249,
+        "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+        "license": "GPL-3.0-only",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Exact CurseForge/Modrinth Forge 1.20.1 file; publisher lists Client & Server",
+            "Registers items/entities/recipes and synchronizes gun data; both sides required. Dedicated-server test deferred (ADR-013)."
+          ]
+        },
+        "dependencies": [],
+        "decision": "KEEP",
+        "reason": "Single primary firearm ecosystem replacing Just Enough Guns (ADR-018). Base gun pack only; workbench crafting, attachments and ammunition. Client runtime test required.",
+        "batch": "m5-arsenal-01",
+        "clientTestEvidence": "docs/testing/alpha5-01.json"
+      },
+      "curseforge": {
+        "projectId": 1028108,
+        "fileId": 9623132,
+        "name": "[TaCZ] Timeless and Classics Zero Guns",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero",
+        "downloadUrl": "https://edge.forgecdn.net/files/9623/132/tacz-forge-1.20.1-1.2.0-hotfix.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "Server"
+        ],
+        "dependencies": [],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "GPL3 / CC BY-NC-ND 4.0",
+        "modLoader": "javafml",
+        "loaderVersion": "[46,)",
+        "modsToml": "modLoader = \"javafml\"\r\nloaderVersion = \"[46,)\"\r\nlicense = \"GPL3 / CC BY-NC-ND 4.0\"\r\n\r\n[[mods]]\r\nmodId = \"tacz\"\r\nversion = \"${file.jarVersion}\"\r\ndisplayName = \"Timeless & Classics Guns: Zero\"\r\nlogoFile = \"logo.png\"\r\nupdateJSONURL = \"\"\r\ndisplayURL = \"\"\r\nauthors = \"Serene Wave Studio | Timeless Squad\"\r\ndescription = '''\r\n'''\r\n\r\n[[dependencies.tacz]]\r\nmodId = \"forge\"\r\nmandatory = true\r\nversionRange = \"[46,)\"\r\nordering = \"NONE\"\r\nside = \"BOTH\"\r\n\r\n[[dependencies.tacz]]\r\nmodId = \"minecraft\"\r\nmandatory = true\r\nversionRange = \"[1.20,1.20.2)\"\r\nordering = \"NONE\"\r\nside = \"BOTH\"\r\n\r\n[[dependencies.tacz]]\r\nmodId = \"shouldersurfing\"\r\nmandatory = false\r\nversionRange = \"[1.20.1-4.0.0,)\"\r\nordering = \"NONE\"\r\nside = \"CLIENT\"\r\n\r\n[modproperties.tacz]\r\ncatalogueItemIcon = \"tacz:gun_smith_table\"",
+        "jarjarMetadata": "{\r\n  \"jars\": [\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"com.github.mcmodderanchor\",\r\n        \"artifact\": \"simplebedrockmodel\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[2.6.3,)\",\r\n        \"artifactVersion\": \"2.6.3-forge-mc1.20.1\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/simplebedrockmodel-2.6.3-forge-mc1.20.1.jar\",\r\n      \"isObfuscated\": true\r\n    },\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"org.apache.commons\",\r\n        \"artifact\": \"commons-math3\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[3.6.1,)\",\r\n        \"artifactVersion\": \"3.6.1\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/commons-math3-3.6.1.jar\",\r\n      \"isObfuscated\": false\r\n    },\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"com.github.FiguraMC.luaj\",\r\n        \"artifact\": \"luaj-core\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[3.0.8,)\",\r\n        \"artifactVersion\": \"3.0.8-figura\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/luaj-core-3.0.8-figura.jar\",\r\n      \"isObfuscated\": false\r\n    },\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"com.github.FiguraMC.luaj\",\r\n        \"artifact\": \"luaj-jse\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[3.0.8,)\",\r\n        \"artifactVersion\": \"3.0.8-figura\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/luaj-jse-3.0.8-figura.jar\",\r\n      \"isObfuscated\": false\r\n    },\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"org.apache.bcel\",\r\n        \"artifact\": \"bcel\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[6.6.1,)\",\r\n        \"artifactVersion\": \"6.6.1\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/bcel-6.6.1.jar\",\r\n      \"isObfuscated\": false\r\n    },\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"io.github.llamalad7\",\r\n        \"artifact\": \"mixinextras-forge\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[0.3.6,)\",\r\n        \"artifactVersion\": \"0.3.6\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/mixinextras-forge-0.3.6.jar\",\r\n      \"isObfuscated\": false\r\n    }\r\n  ]\r\n}\r\n",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Exact CurseForge/Modrinth Forge 1.20.1 file; publisher lists Client & Server",
+          "Registers items/entities/recipes and synchronizes gun data; both sides required. Dedicated-server test deferred (ADR-013)."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "KEEP",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/alpha5-01.json"
       }
     },
     {

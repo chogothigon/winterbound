@@ -37,3 +37,24 @@ Persist with the world, independent of player login and FTB team membership. Use
 | PvP/claims/protected community board | Unauthorized players cannot alter ledger, steal protected rewards or bypass contributions |
 
 Record exact mod/API versions, two client identities, world seed/version, ledger snapshots and actual outcomes. Do not label this system proven based on an offline unit model alone. Full campaign, advent calendar and contracts follow only after this gate passes.
+
+## Alpha.5 API research and implementation plan (2026-11-30)
+
+Installed: KubeJS 2001.6.5, FTB Quests 2001.4.17, FTB Teams 2001.3.1, FTB XMod Compat 2.1.3. Inspected class lists, not every method signature; a probe script must confirm exact names before the slice is written.
+
+- **FTB XMod Compat 2.1.3** exposes KubeJS events for FTB Quests (`QuestObjectCompletedEventJS`, `QuestObjectStartedEventJS`, `CustomTaskEventJS`, `CustomRewardEventJS`), team data wrappers (`FTBQuestsKubeJSTeamData`, `FTBQuestsKubeJSPlayerData`), FTB Teams player-team events and a KubeJS stage provider for quest stage tasks.
+- **KubeJS `server.persistentData`** is saved with the world in `kubejs_persistent_data.nbt` (seen in our saves), independent of login and team membership.
+- **FTB Quests progress is per team.** Every player keeps a solo player team for personal progress; party teams stay optional and are excluded from campaign authority.
+
+Simplest reliable design, no helper mod yet:
+
+1. **Personal:** ordinary FTB Quests chapters with solo player teams. Party sharing is disabled for campaign chapters by policy.
+2. **Shared ledger:** `persistentData.winterbound.campaign` holds schema version, project totals per stable project ID, milestone transitions and contributor UUIDs. Only server-side KubeJS writes it.
+3. **Contributions:** a protected contribution block or command consumes items server-side, converts them at documented rates (bakery goods, building materials or manufactured supplies) and records an operation ID before crediting. Credits are capped per role.
+4. **Display:** community quests use FTB Quests custom tasks whose check reads the ledger, so every player's book shows the same shared total. Late joiners complete the display task the first time the check runs.
+5. **Entitlements:** per-UUID records `pending → delivered`, keyed by milestone or contract and window. Login and a periodic tick reconcile pending records; delivery happens only from pending and flips to delivered in the same tick. A crash between give and flip can duplicate one stack, so rewards stay small and the reconcile log is auditable.
+6. **Repeatable contracts:** window = in-game day index from the Overworld day counter; counters per UUID per contract per window; reconnect cannot reset them.
+
+A narrowly scoped helper mod becomes justified only if the probe shows KubeJS cannot mark persistent data dirty reliably on every write, or if the crash window above proves unacceptable in testing.
+
+Singleplayer plan: probe script, then the vertical slice with automated logic checks (replay, cap, window rollover, schema migration) and integrated tests of save/reload. Two-player independence, simultaneous final contributions, party join/leave and protection tests are recorded for the deferred server phase (ADR-017).

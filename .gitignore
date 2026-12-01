@@ -62,3 +62,16 @@
 !/config/coldsweat/world.toml
 !/config/coldsweat/item.toml
 !/config/christmas_festivity_common.toml
+
+# Authored alpha.5 combat/magic settings, controls and questbook presentation test.
+!/config/tacz-common.toml
+!/config/takesapillage-common.toml
+!/config/defaultoptions/
+/config/defaultoptions/*
+!/config/defaultoptions/keybindings.txt
+!/config/ftbquests/quests/chapter_groups.snbt
+!/config/ftbquests/quests/chapters/winterbound_presentation_test.snbt
+!/defaultconfigs/
+/defaultconfigs/*
+!/defaultconfigs/tacz-server.toml
+!/defaultconfigs/irons_spellbooks-server.toml

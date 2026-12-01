@@ -5,10 +5,10 @@
   "scope": "All 301 original JARs; four framework additions are tracked separately in additions.json.",
   "sideEvidence": "Publisher Modrinth versions found by hashes read from the public GitHub inventory; project environment labels are candidates, not runtime certification. Client distribution includes logical-server mods for singleplayer.",
   "decisionCounts": {
-    "TEST": 57,
+    "TEST": 56,
     "DEPENDENCY": 49,
     "KEEP": 183,
-    "REMOVE": 12
+    "REMOVE": 13
   },
   "mods": [
     {
@@ -9519,9 +9519,9 @@
       "versions": [
         "0.13.2"
       ],
-      "decision": "TEST",
+      "decision": "REMOVE",
       "category": "firearms",
-      "reason": "Current guns work in the baseline; compare manufacturing, attachments, rendering and server behavior with TaCZ before choosing one ecosystem. No replacement applied yet.",
+      "reason": "Replaced by TaCZ as the single firearm ecosystem (ADR-018, alpha.5). Avoids two competing gun systems, unavoidable gunner raids and durability/jamming upkeep for relaxed settlements.",
       "applied": true,
       "sha256": "c1802f0bdc1526dcecf89d944606e0685f92aaf663e8837c73dae02890d5f6da",
       "source": {

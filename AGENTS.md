@@ -7,14 +7,14 @@ Hardcore players get more depth, not more importance. Christmas is a gameplay pi
 
 The Christmas Chronicles is a starting scaffold, not a design constraint. The user explicitly authorizes reworking or replacing the inherited mod selection, configurations, quests, progression and world design when that improves WinterBound. Retain content for its gameplay value, not because it was inherited. As confirmed 2026-11-30, all current worlds are disposable and none contains important progress. Do not make legacy-save compatibility or repeated full-instance backups a routine development gate.
 
-## Client-first development phase (standing instruction, 2026-12-01)
+## Client-first development phase (standing instruction, 2026-11-30)
 Complete the modpack before dedicated-server testing. Until gameplay, progression, quests, community systems and presentation are substantially complete:
 - Defer all dedicated-server runtime testing. Do not deploy to Proxmox, ask the user to establish a staging server, or rebuild experimental server packages for each batch.
 - Test through the local CurseForge client and disposable singleplayer worlds, using commands, fixtures and Computer Use where available.
 - Keep tracking exact versions, dependencies, installation sides and dedicated-server concerns. Do not knowingly add mods that cannot support the eventual multiplayer target.
 - Preserve the server packaging tools (server/) and earlier server evidence for the later phase.
 - Record dedicated-server and multiplayer tests as **deferred**, never as passed or failed, and do not block milestones on them. Where behaviour fundamentally needs several players, implement it and record the multiplayer acceptance test for the server phase. Singleplayer evidence never proves multiplayer correctness.
-- A dedicated multiplayer compatibility and stabilization phase follows feature completion. See ADR-013.
+- A dedicated multiplayer compatibility and stabilization phase follows feature completion. See ADR-017.
 
 ## Project status, documentation and commits
 - Maintain docs/PROJECT_STATUS.md throughout development. Update it at the end of every meaningful development milestone, including documentation or architecture milestones. Keep it self-contained so another ChatGPT conversation with repository access can review progress, give design feedback, research alternatives and prepare implementation instructions without the full Codex conversation history.

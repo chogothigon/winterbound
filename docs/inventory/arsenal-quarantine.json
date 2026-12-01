@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "batch": "m5-arsenal-01",
+  "entries": [
+    {
+      "path": "config/jeg/assets/jeg/animations/fire_sweeper.animation.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/animations/fire_sweeper.animation.json",
+      "sha256": "2f4eed3d187cf1892d781f859ef26bc9f4c6f479345c7c81865271d135354b94",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/animations/primitive_blowpipe.animation.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/animations/primitive_blowpipe.animation.json",
+      "sha256": "569baa24a7717b6f180cae2084fcd3c3027a5523e97dd57812b893e032a127b0",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/animations/vindicator_smg.animation.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/animations/vindicator_smg.animation.json",
+      "sha256": "d65d1771ed682c65d9535b114c28b024a9c58bb64e2689774bf4ef17d735983f",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/geo/fire_sweeper.geo.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/geo/fire_sweeper.geo.json",
+      "sha256": "d2b5cdecbb9173f9d87114e9a0e47d17f129655a231b093ea999bbd68aef7f34",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/geo/primitive_blowpipe.geo.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/geo/primitive_blowpipe.geo.json",
+      "sha256": "697cf6b6a0fe37e6ca87558145720226821807c0eb24353b49b4f721ad30abda",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/geo/vindicator_smg.geo.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/geo/vindicator_smg.geo.json",
+      "sha256": "54c4372c17bac659136879f4044b69aec66114ab381611ca93009585a013fd79",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/lang/en_us.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/lang/en_us.json",
+      "sha256": "53cf533c3ef674c8a5a427b8c337e6024786f85e5730ad7a3a5c6ffa05488774",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/textures/fire_sweeper.png",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/textures/fire_sweeper.png",
+      "sha256": "d4fa326b5123f274a5d681dea472e2a749b0c95884e2e3d2fdd56209fa6367e5",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/textures/fire_sweeper.png.mcmeta",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/textures/fire_sweeper.png.mcmeta",
+      "sha256": "161e927cff017e626ba156b8c4e61c6bb9af5c4ca88dec0df1cb2fbf8bfa6ad1",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/textures/primitive_blowpipe.png",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/textures/primitive_blowpipe.png",
+      "sha256": "3a1b4c4007c1ae559e1ca9f4a3dfcd1b8cce143e244f4f7bfa7128285e3e15dc",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/assets/jeg/textures/vindicator_smg.png",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/assets/jeg/textures/vindicator_smg.png",
+      "sha256": "f2fbf213a06714813ccd042457ecd04523da7bdf804e233f6d17022edcc59008",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/data/guns/fire_sweeper.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/data/guns/fire_sweeper.json",
+      "sha256": "ead4b9d8bdb24b48ff798dd0cc29ae3669e15b5706ae2e99cfb0ff2182eed5cd",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/data/guns/primitive_blowpipe.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/data/guns/primitive_blowpipe.json",
+      "sha256": "33393d3eaf64c4d36a3f2ec08b7324a3ddab7c3f28d9b7961ad0bc3970adee1a",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/data/guns/vindicator_smg.json",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/data/guns/vindicator_smg.json",
+      "sha256": "a24e5c63177a57acc2604a504a66f4d966b0317e0273858dcba8b7d309f7db53",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg/pack.mcmeta",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg/pack.mcmeta",
+      "sha256": "82b0bfa6c644e674d31fae1abb7950a9b6ab9442a5509aa50a7e99968d5cd44e",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg-client.toml",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg-client.toml",
+      "sha256": "660211e61e9d0434576a99b5475f224d8b17dc064875dde07d17ddb980b3003c",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    },
+    {
+      "path": "config/jeg-common.toml",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/config/jeg-common.toml",
+      "sha256": "140dfa2c2661620d31b1049e63dbe348ce2daa6480a9068ead168ed9bf58f61d",
+      "reason": "Retire Just Enough Guns configuration and gun data with the JEG quarantine; TaCZ replaces the firearm ecosystem (ADR-018)."
+    }
+  ]
+}

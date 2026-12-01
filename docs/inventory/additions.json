@@ -500,6 +500,413 @@
       "reason": "Two complementary expedition dimensions, Everbright and Everdawn, with four dungeons; Structure Gel 2.16.2 satisfies [2.13.0,].",
       "clientTestEvidence": "docs/testing/winter-01.json",
       "dedicatedServerTestEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "filename": "tacz-forge-1.20.1-1.2.0-hotfix.jar",
+      "name": "Timeless and Classics Zero",
+      "version": "1.2.0-hotfix",
+      "projectId": 1028108,
+      "fileId": 9623132,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/9623132",
+      "downloadUrl": "https://cdn.modrinth.com/data/SzzJttH8/versions/4yAbMXbz/tacz-forge-1.20.1-1.2.0-hotfix.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/9623/132/tacz-forge-1.20.1-1.2.0-hotfix.jar",
+      "modrinthProjectId": "SzzJttH8",
+      "modrinthVersionId": "4yAbMXbz",
+      "sha1": "32af2ec6ca6d30678e29fa8e632c35123a2971ac",
+      "sha512": "293708e01cc997834f6ab1ae62b1e67c11aecbd834d5fd81f08a647dc550f5dbe460ce5c1a85b68781d733d16ce3422996514fcf3acd722e7cf73e9cabb81937",
+      "sha256": "6b26506e73cfbc8ad56c39d4da09b9463dfa7e23b8b13389b80354e526548f5d",
+      "bytes": 68740249,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "GPL-3.0-only",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Exact CurseForge/Modrinth Forge 1.20.1 file; publisher lists Client & Server",
+          "Registers items/entities/recipes and synchronizes gun data; both sides required. Dedicated-server test deferred (ADR-013)."
+        ]
+      },
+      "dependencies": [],
+      "decision": "KEEP",
+      "reason": "Single primary firearm ecosystem replacing Just Enough Guns (ADR-018). Base gun pack only; workbench crafting, attachments and ammunition. Client runtime test required.",
+      "batch": "m5-arsenal-01",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "bettercombat-forge-1.9.0+1.20.1.jar",
+      "name": "Better Combat",
+      "version": "1.9.0+1.20.1-forge",
+      "projectId": 639842,
+      "fileId": 7287334,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus/files/7287334",
+      "downloadUrl": "https://cdn.modrinth.com/data/5sy6g3kz/versions/rnhiaw3t/bettercombat-forge-1.9.0%2B1.20.1.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/7287/334/bettercombat-forge-1.9.0%2B1.20.1.jar",
+      "modrinthProjectId": "5sy6g3kz",
+      "modrinthVersionId": "rnhiaw3t",
+      "sha1": "ea7e7247132cb3acacadd96b2b6b635c4cc63a74",
+      "sha512": "0778902ce693ae56afd9a928e0629470095dff0324c6856fc45ee51a8efcfa622cc22edaa07ed40814d3b13851d62b27d144e9858e5209a6cf70fd3651f081e8",
+      "sha256": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1",
+      "bytes": 1054339,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher environment client=required, server=required",
+          "Server validates attack ranges; client renders animations. Dedicated test deferred (ADR-013)."
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "gedNE4y2",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "KEEP",
+      "reason": "Melee baseline: animated swings, weapon attributes, reach and combos. Required by the melee batch (ADR-019).",
+      "batch": "m5-arsenal-01",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "name": "playerAnimator",
+      "version": "1.0.2-rc1+1.20-forge",
+      "projectId": 658587,
+      "fileId": 4587214,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/playeranimator/files/4587214",
+      "downloadUrl": "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/4587/214/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
+      "modrinthProjectId": "gedNE4y2",
+      "modrinthVersionId": "xe2EVE6q",
+      "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+      "sha512": "cb9f6a3aaa943823a85fdd716ddb3c7623af2b3520926c3a98d170c52d31908894808fb61c52bea39bae622dbab59d50b4bad56f7ca0533a9c3350d412c33729",
+      "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+      "bytes": 181437,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "MIT",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Required by bettercombat and irons_spellbooks mods.toml (side BOTH)"
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "aRnIEV0F",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "decision": "DEPENDENCY",
+      "reason": "Required animation library for Better Combat and Iron's Spells.",
+      "batch": "m5-arsenal-01",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "name": "Simply Swords",
+      "version": "1.70.2-1.20.1",
+      "projectId": 659887,
+      "fileId": 8746028,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/simply-swords/files/8746028",
+      "downloadUrl": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8746/28/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "modrinthProjectId": "bK3Ubu9p",
+      "modrinthVersionId": "Na6e94J1",
+      "sha1": "7e8b9cc255f57df9ed00b507435308d600aebc24",
+      "sha512": "f4ba377dc5a3cfa99859933c45746f2c730e5fa2b7a0af40fc3b93a396fa3f671799231af0286e9766e5629a334105f1ede63668a3aa9fff72fbf5f97a76ac61",
+      "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+      "bytes": 15765792,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-Custom",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher lists Client & Server; registers items and loot injection"
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "5sy6g3kz",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "6avVoBVB",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "hYykXjDp",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "KEEP",
+      "reason": "Melee weapon variety with Better Combat movesets; rare uniques curated through loot (ADR-019).",
+      "batch": "m5-arsenal-02",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+      "name": "Fzzy Config",
+      "version": "0.7.7+1.20.1+forge",
+      "projectId": 1005914,
+      "fileId": 8883366,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config/files/8883366",
+      "downloadUrl": "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8883/366/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar",
+      "modrinthProjectId": "hYykXjDp",
+      "modrinthVersionId": "53kg5uoF",
+      "sha1": "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+      "sha512": "d082b2fcdd2411312f0ce096c35e6167c453f85c979c4273cc92cf246cd0855d825865d79d47933a1bf3f1caaaf17b5a9415d4cb58ace26582434843380e3c1d",
+      "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+      "bytes": 2397175,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-TDL-M",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Required by simplyswords mods.toml (side BOTH); config sync"
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "ordsPcFz",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "DEPENDENCY",
+      "reason": "Required config library for Simply Swords 1.70 and Simply Tooltips.",
+      "batch": "m5-arsenal-02",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "name": "Simply Tooltips",
+      "version": "0.1.5-1.20.1",
+      "projectId": 1475755,
+      "fileId": 8715158,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/simply-tooltips/files/8715158",
+      "downloadUrl": "https://cdn.modrinth.com/data/6avVoBVB/versions/s87jNabF/SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8715/158/SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "modrinthProjectId": "6avVoBVB",
+      "modrinthVersionId": "s87jNabF",
+      "sha1": "6f437b9269a171bf88eb6215f0dfab6e614f9f00",
+      "sha512": "802790a630344de51c74f30e02ac1a2454b6dbc8450e7ea0101495a9196a7d320ad746b4a4628fa43f6e615b6bf15acd9574791c69c4ce5caea756e71dfc5895",
+      "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+      "bytes": 5418741,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-Timefall-Development-License-1.2",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": false,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "simplyswords declares simplytooltips mandatory side=CLIENT; Modrinth server_side=unsupported"
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "hYykXjDp",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "DEPENDENCY",
+      "reason": "Client-only tooltip renderer required by Simply Swords on the client.",
+      "batch": "m5-arsenal-02",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "epic-knights-1.20.1-forge-10.15.jar",
+      "name": "Epic Knights: Shields, Armor and Weapons",
+      "version": "10.15",
+      "projectId": 509041,
+      "fileId": 8931670,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/epic-knights-armor-and-weapons/files/8931670",
+      "downloadUrl": "https://cdn.modrinth.com/data/L6jvzao4/versions/gJ59URg4/epic-knights-1.20.1-forge-10.15.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/8931/670/epic-knights-1.20.1-forge-10.15.jar",
+      "modrinthProjectId": "L6jvzao4",
+      "modrinthVersionId": "gJ59URg4",
+      "sha1": "8f6019735436fb5a0056916e25f62b363baddafa",
+      "sha512": "7ee5bb4a9ec80a2dd443846ed330b3c38b251e2a43c090900ac25aee3103672d0e11dd488b058d4b68e4177fec25e91373bf62b48c24648659b3fcd48c78fe5e",
+      "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d",
+      "bytes": 2904252,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher lists Client & Server; registers items/recipes"
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "KEEP",
+      "reason": "Medieval armor, heraldic shields and weapon properties for the melee path and builders (ADR-019).",
+      "batch": "m5-arsenal-02",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "ars_nouveau-1.20.1-4.12.7-all.jar",
+      "name": "Ars Nouveau",
+      "version": "4.12.7",
+      "projectId": 401955,
+      "fileId": 6688854,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/ars-nouveau/files/6688854",
+      "downloadUrl": "https://cdn.modrinth.com/data/TKB6INcv/versions/Hw2aD01e/ars_nouveau-1.20.1-4.12.7-all.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/6688/854/ars_nouveau-1.20.1-4.12.7-all.jar",
+      "modrinthProjectId": "TKB6INcv",
+      "modrinthVersionId": "Hw2aD01e",
+      "sha1": "6c23a97d771ea7ad43bee9bd71d2f2a1f2084170",
+      "sha512": "f3e3abf260fb3ef4c5b6b7324c055802135f82f4c550986f4e93b1a186c9b495cd8b6396ed89ab088b95e6176c0b9e290ccc69a528c521cd1bff19935ac36836",
+      "sha256": "1f1debc282a0c379c1141f2840ea294eede6f6b544c589663f40bbe17b59a1af",
+      "bytes": 12430237,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher environment client=required, server=required"
+        ]
+      },
+      "dependencies": [],
+      "decision": "KEEP",
+      "reason": "Primary utility magic specialization: spell crafting, source, rituals and creature automation (ADR-020).",
+      "batch": "m5-magic-01",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "irons_spellbooks-1.20.1-3.16.4.jar",
+      "name": "Iron's Spells 'n Spellbooks",
+      "version": "1.20.1-3.16.4",
+      "projectId": 855414,
+      "fileId": 9702213,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks/files/9702213",
+      "downloadUrl": "https://cdn.modrinth.com/data/s4OWxYQQ/versions/cBUZsds9/irons_spellbooks-1.20.1-3.16.4.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/9702/213/irons_spellbooks-1.20.1-3.16.4.jar",
+      "modrinthProjectId": "s4OWxYQQ",
+      "modrinthVersionId": "cBUZsds9",
+      "sha1": "7b41fc23ef37f9fa6f1ba747e5d24dae8ac4c3ed",
+      "sha512": "c370a1d5f63a4d1b0fc6102acb01bde5af0512cc3aa8ef501f02c14b38ebc26eb12860dc1107b53128920b99919ffdd7850faffae2e4b3af3e16b243b16938f9",
+      "sha256": "fcb035bb4041d4d9b0288da31ee770535c51aa6fa1f79476428e50a116dba20c",
+      "bytes": 15553271,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher environment client=required, server=required"
+        ]
+      },
+      "dependencies": [],
+      "decision": "TEST",
+      "reason": "Candidate complementary combat/support magic after Ars baseline (ADR-020); structures, loot and spell power under review.",
+      "batch": "m5-magic-02",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "irons_lib-1.20.1-2.4.0.jar",
+      "name": "Iron's Lib",
+      "version": "1.20.1-2.4.0",
+      "projectId": 1492763,
+      "fileId": 9687937,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/irons-lib/files/9687937",
+      "downloadUrl": "https://cdn.modrinth.com/data/9nfaJPtX/versions/GxKHQobH/irons_lib-1.20.1-2.4.0.jar",
+      "curseforgeDownloadUrl": "https://edge.forgecdn.net/files/9687/937/irons_lib-1.20.1-2.4.0.jar",
+      "modrinthProjectId": "9nfaJPtX",
+      "modrinthVersionId": "GxKHQobH",
+      "sha1": "30f90c83ac5a2c0f1ccc9a11666a1d5469b524c0",
+      "sha512": "583d8354257e39583124b6150c6b0f0109267bcbfbdbe046451157bc5066515d0e691f8c4a5776034569275dd878ad1f6e94a1f50d00037d34ae6a977265242c",
+      "bytes": 1152936,
+      "hashEvidence": "Publisher Modrinth SHA-512 verified; identical bytes downloaded from the matching CurseForge file before installation",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "irons_spellbooks mods.toml requires irons_lib [1.20.1-2,1.20.1-3) side BOTH"
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "decision": "DEPENDENCY",
+      "reason": "Required library for Iron's Spells 3.16.",
+      "batch": "m5-magic-02",
+      "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d",
+      "clientTestEvidence": "docs/testing/alpha5-01.json"
     }
   ]
 }

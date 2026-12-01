@@ -70,3 +70,19 @@ The four additions and authored scripts/quest **have not been runtime tested**. 
 | Licensing | Third-party assets and inherited narratives remain local | CurseForge distribution flags and embedded license strings are evidence, not blanket permission | Complete source/license/delivery review |
 
 Library/dependency decisions are deferred alongside their owning features; the complete inventory includes them rather than treating every JAR as gameplay content. No JAR was removed or upgraded in this milestone. For candidate names not shown individually above, use the complete brief and exact inventory; absence of a standalone filename does not prove absence of a nested dependency.
+
+## Alpha.5 findings (2026-11-30, integrated singleplayer only)
+
+Evidence: [alpha5-01](testing/alpha5-01.json). Multiplayer synchronization, claims and friendly fire are deferred (ADR-017).
+
+| Area | Observation | Disposition |
+|---|---|---|
+| Dependencies | TaCZ embeds its own libraries; Better Combat needs playerAnimator (≥1) and Cloth Config; Simply Swords 1.70 needs Fzzy Config (needs Kotlin for Forge 4.11–4.99, installed 4.12.0) and client-side Simply Tooltips; Iron's 3.16.4 needs Iron's Lib [2,3), playerAnimator, GeckoLib ≥4.8.2, Curios ≥5.14.1; Ars bundles GeckoLib 4.4.4 and MixinExtras via JarJar (installed GeckoLib 4.8.2 wins) | All satisfied; five clean loads |
+| Keybindings | TaCZ R/G/H/Z/V/C/O defaults collided with Iris reload, Iron's (R wheel, V cast), Ars (C, V, X, Z, G), Curios/GuideMe (G), voice chat (V), Cataclysm (X/C/Y/V), Just Zoom (Z) | WinterBound keymap (ADR-021); Z overlap remains |
+| It Takes a Pillage | "Replace Iron Golems" turned a summoned iron golem into a hostile Clay Golem that killed test mobs and the player; night pillage sieges enabled | Both disabled |
+| TaCZ damage types | `tacz:bullet*` are not `minecraft:is_projectile`; projectile immunities do not apply. Ignis ignored bullet and arrow damage types | Recorded in [combat tiers](COMBAT-TIERS.md); decide after live fights |
+| TaCZ input | Guns do not fire while the window lacks focus (automation limit) | Agent limitation only |
+| Ars rituals | Overgrowth spreads tall grass and flowers onto grass blocks around the brazier | Demo/tutorial guidance |
+| Rhino | Repeated `const` inside loops in KubeJS server scripts throws "redeclaration" | Use helpers/`let` outside loops |
+| Config rewrites | Cold Sweat, Serene Seasons, Snowy and others rewrite authored TOML with CRLF and an extra newline each launch | Validator compares normalized text |
+| Shaders | Guns, spell projectiles, ritual beams and boss bars rendered with the existing Oculus shader pack; no visual corruption observed in captures | No clean-render certification |

@@ -1,0 +1,24 @@
+{
+	chapter_groups: [
+		{
+			id: "5A27C4B18E931001"
+			title: "&2Start Here"
+		}
+		{
+			id: "5A27C4B18E931002"
+			title: "&6Our Winter"
+		}
+		{
+			id: "5A27C4B18E931003"
+			title: "&3Your Craft"
+		}
+		{
+			id: "5A27C4B18E931004"
+			title: "&fField Guide"
+		}
+		{
+			id: "5A27C4B18E931005"
+			title: "&7Optional Expeditions"
+		}
+	]
+}

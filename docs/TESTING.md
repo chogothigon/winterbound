@@ -1,6 +1,10 @@
 # Testing checklist
 
-## Current winter checkpoint
+## Current alpha.5 checkpoint
+
+Agent client evidence: [alpha5-01](testing/alpha5-01.json), collected through the offline dev launch (ADR-022). Demonstrations: [ALPHA5-DEMOS](ALPHA5-DEMOS.md). Dedicated-server and multiplayer checks below are **deferred** under ADR-017 and do not block milestones.
+
+## Winter checkpoint (alpha.4)
 
 See [short player plan](M2-WINTER-CHECKPOINT.md), [actual server evidence](testing/server-01.json) and [worldgen samples](testing/worldgen-01.json). Alpha.4 has isolated Windows headless passes and a [limited client warmth/crop/persistence pass](testing/winter-01.json) in the prepared local station. The user handled the initial Windows Security prompt; it is resolved. Do not extrapolate earlier framework/storage passes to new temperature/fertility code. Native Ubuntu/systemd, two-client joins, claims/graves/voice and final performance are unrun. [Deployment procedure](../server/README.md). Historical tests below retain their original version/scope.
 
@@ -32,7 +36,7 @@ Record exact artifact hashes, Java output, OS, Forge version, seed/world and tes
 - [ ] Place/use Create machinery, holiday blocks, backpack, gravestone recovery and Waystones. Save, quit, relaunch and reload.
 - [ ] Record actual crashes/errors and relevant log excerpts privately. Existing logs do not prove the post-change instance launched.
 
-## Dedicated-server and multiplayer gate — milestone 2
+## Dedicated-server and multiplayer gate — deferred to the stabilization phase (ADR-017)
 
 - [ ] Build server staging from a reviewed exact lock; prove no client-only artifacts leaked.
 - [ ] Start native Ubuntu LXC headless server under Java 17/Forge 47.4.6, accept EULA deliberately, create a throwaway world and stop cleanly.

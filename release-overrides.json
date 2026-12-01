@@ -671,6 +671,85 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound configuration of automatic calendar rewards."
+    },
+    {
+      "path": "kubejs/server_scripts/20_alpha5_integration.js",
+      "sha256": "55e48346a9b7cfa140e8106b91f89fe05181a4457c48c0a74317158ef83fef95",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound alpha.5 integration recipes and tags"
+    },
+    {
+      "path": "config/tacz-common.toml",
+      "sha256": "a6a7516c61f715b5f09b05a78902c5e6fe441d7beaa61f609d56f3103a8b666e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Mod-generated TaCZ common config with WinterBound-authored settlement-safety values (no block destruction, glass breaking or block ignition)"
+    },
+    {
+      "path": "config/takesapillage-common.toml",
+      "sha256": "858cbf525463b07e00deb10812afd0c8f34feddcbc190209913617a263fbda71",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Mod-generated It Takes a Pillage config with WinterBound-authored values (no iron golem replacement, no night sieges)"
+    },
+    {
+      "path": "config/defaultoptions/keybindings.txt",
+      "sha256": "a6949141e3a640788f54afe72a4167cd18f885315a2867be031501c36b21a845",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Default Options key list generated from the original WinterBound keymap (config/winterbound/keymap.json)"
+    },
+    {
+      "path": "defaultconfigs/tacz-server.toml",
+      "sha256": "52326357bcc1bc97e05cfe0cda4b9771b57c1f8ed2293f62a4ebecc52ab2f9ce",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Mod-generated TaCZ server defaults with WinterBound-authored damage multiplier 0.6; copied into new worlds"
+    },
+    {
+      "path": "defaultconfigs/irons_spellbooks-server.toml",
+      "sha256": "0027c9b7f115137b67c74f8dc2299410f3c33bbb94734b2cac9b3e205ac5c152",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Mod-generated Iron's Spells server defaults with ice spider patrols disabled; copied into new worlds"
+    },
+    {
+      "path": "config/ftbquests/quests/chapter_groups.snbt",
+      "sha256": "66c9117482c9a2ce7388845b0c1d78b26034dfe99f70315b059ee6659d6327e2",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound questbook navigation groups"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/winterbound_presentation_test.snbt",
+      "sha256": "5beaa510c364aaec3a3cd7836487384e1b052a28e42399576c87cf620701fc95",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound questbook presentation test chapter (no rewards, not production)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

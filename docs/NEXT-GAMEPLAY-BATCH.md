@@ -1,5 +1,7 @@
 # Next gameplay batch — research recommendations
 
+**Implemented in alpha.5 (2026-11-30):** TaCZ replaced JEG; Better Combat, Simply Swords, Epic Knights, Ars Nouveau and Iron's Spells installed; Combat Roll deferred; Skills/economy still follow the progression prototype. See [status](PROJECT_STATUS.md) and ADR-018–021. The text below is the original proposal.
+
 Reviewed 2026-11-30. **No mods in this proposal were installed during the winter stage.** These are design recommendations, not a tested lock. Recheck exact Forge 1.20.1 binaries, mandatory dependencies and hashes before each isolated installation; current publisher pages also describe newer game versions.
 
 ## Firearms

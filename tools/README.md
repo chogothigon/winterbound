@@ -11,6 +11,11 @@ PowerShell scripts require PowerShell 7. Node validator requires Node 22+ and Gi
 | Quarantine-CuratedMods.ps1 | Apply dependency-safe REMOVE decisions with verified baseline hashes and checked recovery paths; refuses existing destinations |
 | Write-RecipeRepairs.mjs | Regenerate original scoped recipe data from the reviewed repair ledger |
 | Invoke-FoundationCleanup.ps1 | One-time exact-path quarantine, verifying baseline hashes before moving anything |
+| Update-Inventory.mjs | Node port of Update-Inventory.ps1 for machines without PowerShell 7; same outputs |
+| Apply-Keymap.mjs | Apply config/winterbound/keymap.json to Default Options keybindings (`--live` also updates options.txt, `--check` lists conflicts) |
+| dev/Launch-DevClient.mjs | Offline development launch of this instance into a named disposable save (`--world`, `--console`); no launcher credentials |
+| dev/GameInput.ps1 | Background key/click/chat-command input and window captures for the dev client (Windows PowerShell 5.1) |
+| dev/Install-DemoFunctions.mjs | Copy a world to WB-Dev-<name> and install tools/demos functions; optional one-time autorun |
 | validate.mjs | Source/Git hygiene checks; add --instance for launcher, hashes and original-file preservation |
 
 The framework installer downloads only the four recorded artifacts; no tool publishes content, modifies other instances or generates the full questbook. Review inventory diffs before committing. See docs/RECOVERY.md for restoration. The baseline script excludes authored development directories; preserve those through Git, and use the private archive for original runtime content. This batch still requires the manual tests in docs/M2-FRAMEWORK-CHECKPOINT.md.

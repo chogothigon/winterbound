@@ -1,5 +1,33 @@
 # Decision log
 
+## ADR-022 — Offline development client and probe harness (accepted, 2026-11-30)
+
+No desktop Computer Use tool was available, so the agent launches the same instance offline with `tools/dev/Launch-DevClient.mjs` (Forge 47.4.6 from the local CurseForge Install folder, read-only, no launcher credentials) and drives it with background window messages and window captures (`tools/dev/GameInput.ps1`). `kubejs/server_scripts/90_dev_probe.js` logs `[WB-PROBE]` damage lines only in worlds with the `wb_dev` scoreboard objective created by the demo functions; it is excluded from release overrides. Limits: guns do not fire without window focus, timing can drop keystrokes, and the offline launch is not a CurseForge UI test. Evidence recorded this way is labelled as such.
+
+## ADR-021 — Controls, settlement safety and first integration recipes (accepted for testing, 2026-11-30)
+
+Ship one WinterBound control scheme (`config/winterbound/keymap.json` → Default Options keybindings): TaCZ keeps R/G/H/Z while a gun is held; Iron's casts on V with its wheel on X; Ars opens its book on C and its radial on Y; voice chat menu, Cataclysm armor abilities, Supplementaries quiver and Alex's Caves ability move to Alt combinations; Iris reload, Curios, developer tools and duplicate selectors are unbound. Z still overlaps TaCZ attachments and Just Zoom.
+
+Settlement safety: TaCZ explosive ammunition and bullets no longer destroy or ignite blocks; It Takes a Pillage no longer replaces village iron golems with hostile Clay Golems and has no night sieges; Iron's ice spider patrols are off. TaCZ server damage multiplier is a provisional 0.6 for new worlds. Integration: gunsmith table and all 70 default-pack gun recipes gain Create tiers (iron sheets; precision mechanism; sturdy sheets for heavy weapons); mages can make a precision mechanism in the enchanting apparatus and engineers can mix Source Gems, so neither specialization is mandatory; duplicate candy canes, gingerbread men, eggnog and chocolate bars share tags. Ordinary food, decoration and basic tools are unchanged. No endgame gates.
+
+## ADR-020 — Ars Nouveau first, Iron's Spells as tested candidate (accepted for testing, 2026-11-30)
+
+Install Ars Nouveau 4.12.7 as the primary utility-magic specialization (rituals, source, creature automation, spell crafting) and Iron's Spells 'n Spellbooks 3.16.4 with required Iron's Lib 2.4.0 as the combat/support complement. Both load together with TaCZ and Better Combat. Iron's structures are winter-relevant (ice spider den, impaled icebreaker); their density and loot remain under review, and Iron's stays TEST. Ars Creo, Ars Elemental and other addons are not installed until a specific purpose is shown; no shared-mana bridges.
+
+## ADR-019 — Better Combat melee baseline with Simply Swords and Epic Knights (accepted for testing, 2026-11-30)
+
+Better Combat 1.9.0 (with playerAnimator 1.0.2-rc1) is the melee baseline. Simply Swords 1.70.2 (requiring Fzzy Config 0.7.7 and client-only Simply Tooltips 0.1.5) adds weapon variety with conservative default loot; Epic Knights 10.15 adds medieval armor, heraldic shields and two-handers useful to builders as well as fighters. Combat Roll is deferred: its 2024 beta for 1.20.1 adds another key and dodge balance without a current need. Epic Fight and other competing overhauls are not installed.
+
+## ADR-018 — TaCZ replaces Just Enough Guns (accepted for testing, 2026-11-30)
+
+Quarantine Just Enough Guns 0.13.2 and its configuration/gun data; install TaCZ 1.2.0-hotfix with its default gun pack only. JEG's gunner patrols, durability/jamming and second workbench chain conflict with relaxed settlements; no retained mod required `jeg`. Framework and GeckoLib remain for other dependents. Better Enchanted Books still carries inert JEG book models. Additional gun packs are evaluated only for distinct progression value. Firearms stay optional: no survival or community task requires them.
+
+## ADR-017 — Client-first development; dedicated-server testing deferred (accepted, 2026-11-30)
+
+The user changed the development workflow for 0.2.0-alpha.5 onward: finish an enjoyable, comprehensive modpack before dedicated-server work. Dedicated-server runtime tests, Proxmox/LXC staging and per-batch experimental server rebuilds are deferred until gameplay, progression, quests, community systems and presentation are substantially complete. Gameplay evidence comes from the local CurseForge client and disposable singleplayer worlds.
+
+Consequences: keep pinning versions, dependencies and installation sides and avoid mods that cannot support the eventual 5–10 player server. Preserve `server/` tooling and the alpha.4 headless evidence unchanged for the later phase; the alpha.4 experimental manifest is a historical selection, not the current one. Record server and multiplayer checks as **deferred** (not failed, not passed) and never let them block a milestone. Implement multi-player behaviour (claims, shared projects, team rewards) as designed and list its acceptance test for the server phase. Integrated singleplayer tests prove only singleplayer behaviour. Supersedes the multiplayer-baseline gating in earlier roadmap text; does not relax the release gate in TESTING.md.
+
 ## ADR-016 — Experimental server evidence and curated exploration (accepted for testing, 2026-11-30)
 
 Stage a reproducible native Forge server early, using exact hosted artifact URLs/hashes and only reviewed authored overrides. Separate integrated-client distribution, dedicated selection and nullable remote-client necessity. Publisher evidence, feature-purpose review and collective headless bootstrap justify an experimental 256-JAR selection; 60 unverified upstream-side labels remain explicit rather than being relabelled as certified. Unknown evidence still prevents release approval. Record recursive embedded bytes and let the actual Forge resolver supply scoped runtime evidence. Native Ubuntu/systemd and two-client tests are required before multiplayer claims.
@@ -85,9 +113,3 @@ After user framework smoke-test passes and clean script-load evidence, assign an
 Quarantine six additional optimizer/policy layers with no required retained owner: AllTheLeaks (observed constructor failure), BadOptimizations (Citadel redirect overlap), Recipe Essentials (ModernFix overlap), Fast Async World Save and Smooth Chunk (extra save paths), and Limited Chunkloading (cleanup policy during claims/force-load tests). Preserve normal Forge saving and the conservative core. Do not attribute measured performance improvement, corruption or FTB map exceptions to those mods without evidence. TFM's planned replacement remains unapplied until quest/content migration.
 
 Repair three food integrations using installed item namespaces/tags; disable only 19 unusable compatibility recipes, not their owning mods or valid recipes. Apply original functional data overrides and keep an exact recipe-ID register. Test this batch before new gameplay systems. FTB Chunks map exceptions and JER villager-wrapper errors remain independent open issues.
-
-## ADR-013 — Client-first development; dedicated-server testing deferred (accepted, 2026-12-01)
-
-The user changed the development workflow for 0.2.0-alpha.5 onward: finish an enjoyable, comprehensive modpack before dedicated-server work. Dedicated-server runtime tests, Proxmox/LXC staging and per-batch experimental server rebuilds are deferred until gameplay, progression, quests, community systems and presentation are substantially complete. Gameplay evidence comes from the local CurseForge client and disposable singleplayer worlds.
-
-Consequences: keep pinning versions, dependencies and installation sides and avoid mods that cannot support the eventual 5–10 player server. Preserve `server/` tooling and the alpha.4 headless evidence unchanged for the later phase; the alpha.4 experimental manifest is a historical selection, not the current one. Record server and multiplayer checks as **deferred** (not failed, not passed) and never let them block a milestone. Implement multi-player behaviour (claims, shared projects, team rewards) as designed and list its acceptance test for the server phase. Integrated singleplayer tests prove only singleplayer behaviour. Supersedes the multiplayer-baseline gating in earlier roadmap text; does not relax the release gate in TESTING.md.

@@ -195,6 +195,22 @@
       "baseline": "existing-original-archive; no fresh full snapshot",
       "decision": "REMOVE",
       "runtimeResult": "pending-final-worldgen-regression"
+    },
+    {
+      "filename": "JustEnoughGuns-0.13.2-1.20.1.jar",
+      "modIds": [
+        "jeg"
+      ],
+      "versions": [
+        "0.13.2"
+      ],
+      "sha256": "c1802f0bdc1526dcecf89d944606e0685f92aaf663e8837c73dae02890d5f6da",
+      "originalPath": "mods/JustEnoughGuns-0.13.2-1.20.1.jar",
+      "quarantinePath": ".winterbound/quarantine/m5-arsenal-01/mods/JustEnoughGuns-0.13.2-1.20.1.jar",
+      "reason": "Replaced by TaCZ as the single firearm ecosystem (ADR-018). Gunner patrols/raids, durability/jamming and a second gun workbench chain conflict with the relaxed-settlement default; no retained mod requires jeg. Framework and GeckoLib stay for other dependents.",
+      "baseline": "existing-original-archive; no fresh full snapshot",
+      "decision": "REMOVE",
+      "runtimeResult": "passed-alpha5-client-load: docs/testing/alpha5-01.json"
     }
   ]
 }

@@ -1,0 +1,195 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "winterbound_presentation_test"
+	group: "5A27C4B18E931003"
+	icon: "minecraft:lantern"
+	id: "5A27C4B18E932000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&8Presentation test only.&r This chapter shows how WinterBound quests will look. It grants no rewards and no campaign progress."
+				""
+				"&lHow to read this page"
+				"&8Rounded square:&r a personal tutorial you can do alone."
+				"&8Circle:&r optional. Useful, never required."
+				"&8Diamond:&r a community milestone the whole server builds together."
+				"&8Hexagon:&r mastery. Extra depth for players who want it."
+			]
+			icon: "minecraft:lantern"
+			id: "5A27C4B18E932001"
+			shape: "rsquare"
+			size: 1.6d
+			subtitle: "Start here: how this book works"
+			tasks: [{
+				id: "5A27C4B18E932101"
+				title: "I have read the legend"
+				type: "checkmark"
+			}]
+			title: "&6Find Your Footing"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5A27C4B18E932001"]
+			description: [
+				"&lWhy:&r a steady blade needs no ammunition and no source."
+				"&lSetup:&r hold any sword and swing at a training dummy. Each weapon has its own swing pattern; heavier blades sweep wider but swing slower."
+				"&lExpected result:&r you see the swing animation and the dummy's health drop."
+				"&lCommon mistake:&r spamming the button. Wait for the swing to finish for full damage."
+				"&lNext:&r try a two-handed weapon, or a shield in your off hand."
+			]
+			icon: "minecraft:iron_sword"
+			id: "5A27C4B18E932002"
+			subtitle: "Personal tutorial"
+			tasks: [{
+				id: "5A27C4B18E932102"
+				item: {
+					Count: 1
+					id: "itemfilters:tag"
+					tag: {
+						value: "minecraft:swords"
+					}
+				}
+				type: "item"
+			}]
+			title: "&fSteel: Feel the Swing"
+			x: -3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["5A27C4B18E932001"]
+			description: [
+				"&lWhy:&r magic here is mostly about growing, carrying and building, not only fighting."
+				"&lSetup:&r read the Worn Notebook every new player receives. Its first pages explain Source and your first spell book."
+				"&lExpected result:&r you know where Source comes from and how to make a Novice Spell Book."
+				"&lCommon mistake:&r skipping straight to combat spells. Start with light, harvest or movement."
+				"&lNext:&r the garden ritual on the right."
+			]
+			icon: "ars_nouveau:worn_notebook"
+			id: "5A27C4B18E932003"
+			subtitle: "Personal tutorial"
+			tasks: [{
+				id: "5A27C4B18E932103"
+				item: "ars_nouveau:worn_notebook"
+				type: "item"
+			}]
+			title: "&dSorcery: Open the Notebook"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5A27C4B18E932001"]
+			description: [
+				"&lWhy:&r firearms are a specialist trade built on Create machinery, not a requirement."
+				"&lSetup:&r press iron into sheets, make an andesite casing, then craft the Gun Smith Table."
+				"&lExpected result:&r the table lists frontier pistols and lever rifles you can already afford."
+				"&lCommon mistake:&r expecting modern rifles early. They need a precision mechanism."
+				"&lNext:&r ammunition comes from copper, gunpowder and iron nuggets at the ammo bench."
+			]
+			icon: "tacz:gun_smith_table"
+			id: "5A27C4B18E932004"
+			subtitle: "Personal tutorial"
+			tasks: [{
+				id: "5A27C4B18E932104"
+				item: "tacz:gun_smith_table"
+				type: "item"
+			}]
+			title: "&7Powder: A Gunsmith's Bench"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["5A27C4B18E932003"]
+			description: [
+				"&8Optional.&r Place a Ritual of Overgrowth tablet in a ritual brazier near a Source jar and covered crops."
+				"Activate it with an empty hand. Crops nearby grow faster while the ritual has Source."
+				"&8Tip:&r put stone, not grass, around the garden or wild grass will spring up too."
+			]
+			icon: "ars_nouveau:ritual_overgrowth"
+			id: "5A27C4B18E932005"
+			optional: true
+			shape: "circle"
+			size: 0.85d
+			subtitle: "Optional: garden magic"
+			tasks: [{
+				id: "5A27C4B18E932105"
+				item: "ars_nouveau:ritual_overgrowth"
+				type: "item"
+			}]
+			title: "&aGarden Ritual"
+			x: 1.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["5A27C4B18E932002"]
+			description: [
+				"&8Optional.&r Heraldic shields are as much decoration as defence."
+				"Craft any iron Epic Knights shield and hang it in your hall, or carry it into the arena."
+			]
+			icon: "magistuarmory:iron_heatershield"
+			id: "5A27C4B18E932006"
+			optional: true
+			shape: "circle"
+			size: 0.85d
+			subtitle: "Optional: heraldry"
+			tasks: [{
+				id: "5A27C4B18E932106"
+				item: "magistuarmory:iron_heatershield"
+				type: "item"
+			}]
+			title: "&eRaise a Banner Shield"
+			x: -4.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["5A27C4B18E932001"]
+			description: [
+				"&6Community milestone (layout only).&r Everyone's contributions would fill one shared goal: lanterns from the smith, food from the farmers, light spells from the mages."
+				"&8Not functional yet.&r Shared server-wide progress needs the progression prototype; this node only shows the shape and size we intend to use."
+			]
+			icon: "minecraft:lantern"
+			id: "5A27C4B18E932007"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: the Lantern Square"
+			tasks: [{
+				id: "5A27C4B18E932107"
+				title: "Layout preview"
+				type: "checkmark"
+			}]
+			title: "&6Light the Lantern Square"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E932002"
+				"5A27C4B18E932003"
+				"5A27C4B18E932004"
+			]
+			description: [
+				"&5Mastery (optional).&r For players who want depth: learn one tutorial in each discipline."
+				"Mastery never gates ordinary building, farming, food or community projects."
+			]
+			icon: "minecraft:nether_star"
+			id: "5A27C4B18E932008"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: three disciplines"
+			tasks: [{
+				id: "5A27C4B18E932108"
+				title: "Completed one tutorial in each discipline"
+				type: "checkmark"
+			}]
+			title: "&5Steel, Sorcery and Powder"
+			x: 0.0d
+			y: 6.5d
+		}
+	]
+	subtitle: ["Presentation experiment for alpha.5: shapes, sizes, labels and dependency lines. Not the production questbook."]
+	title: "&3Visual Test: Steel and Sorcery"
+}

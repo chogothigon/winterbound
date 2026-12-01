@@ -34,7 +34,7 @@ group('sophisticatedbackpacks sophisticatedstorage ironchest',
   'KEEP','storage','Accessible physical storage before proposed AE2 convenience; later balance capacities/recipes without deleting established storage blocks.');
 group('artifacts cataclysm hunters_return illagerinvasion mowziesmobs mutantmonsters takesapillage theorcs tinyskeletons zombie_variants',
   'KEEP','combat-and-encounters','Optional encounter and collection depth; tier loot and test melee/firearm/magic alternatives rather than requiring combat specialization.');
-group('jeg','TEST','firearms','Current guns work in the baseline; compare manufacturing, attachments, rendering and server behavior with TaCZ before choosing one ecosystem. No replacement applied yet.');
+group('jeg','REMOVE','firearms','Replaced by TaCZ as the single firearm ecosystem (ADR-018, alpha.5). Avoids two competing gun systems, unavoidable gunner raids and durability/jamming upkeep for relaxed settlements.');
 group('epicpowerbracelets exclusive_weapons more_bows_and_arrows more_useful_copper super_ore_block trimeffects',
   'TEST','equipment-balance','Extra equipment/progression can overlap the intended coherent arsenal; inspect recipes and power before keeping or replacing. Preserve alternatives to guns.');
 group('tfms_best_of_all_worlds','REMOVE','mixed-equipment-and-magic',"Remove disconnected lightsaber/wand/equipment bundle and Vader/oil structures; replace with the planned coherent combat/magic systems later. Disposable inherited progression is not a constraint.");

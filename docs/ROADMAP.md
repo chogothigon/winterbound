@@ -1,8 +1,8 @@
 # Development roadmap
 
-Current: **milestone 2 in progress, working toward 0.2.0-alpha.5 "Steel and Sorcery"** (combat, firearms and magic foundation) from the accepted alpha.4 Winter World foundation. [Status](PROJECT_STATUS.md) is authoritative. Update it with this roadmap, CHANGELOG.md and DECISIONS.md at meaningful milestones; commit logical verified batches and push reviewed source under AGENTS.md.
+Current: **milestone 2 in progress, 0.2.0-alpha.5 "Steel and Sorcery" client candidate** (combat, firearms and magic foundation) on the accepted alpha.4 Winter World foundation. [Status](PROJECT_STATUS.md) is authoritative. Update it with this roadmap, CHANGELOG.md and DECISIONS.md at meaningful milestones; commit logical verified batches and push reviewed source under AGENTS.md.
 
-**Standing workflow (ADR-013, 2026-12-01):** build the complete modpack first. Gameplay is tested in the local CurseForge client and disposable singleplayer worlds. Dedicated-server, Linux/LXC and multi-client tests are **deferred** to stage 6, recorded as deferred rather than failed, and never block earlier milestones. Server tooling in `server/` and alpha.4 headless evidence are preserved but not rebuilt per batch.
+**Standing workflow (ADR-017, 2026-11-30):** build the complete modpack first. Gameplay is tested in the local CurseForge client and disposable singleplayer worlds. Dedicated-server, Linux/LXC and multi-client tests are **deferred** to stage 6, recorded as deferred rather than failed, and never block earlier milestones. Server tooling in `server/` and alpha.4 headless evidence are preserved but not rebuilt per batch.
 
 | Stage | Deliverables | Exit criteria / current state |
 |---|---|---|
@@ -14,14 +14,16 @@ Current: **milestone 2 in progress, working toward 0.2.0-alpha.5 "Steel and Sorc
 | 6. Multiplayer compatibility and stabilization | Approved lock, server package, native Ubuntu LXC/systemd deployment, two-client and 5–10-player tests | Deferred until stages 2–5 are substantially complete. Runs every deferred server/multiplayer test recorded in PROJECT_STATUS.md |
 | 7. Presentation/release | Original menus/art, tested visual presets, client export, upgrades | Clean installs, rights review, Linux recovery rehearsal and soak |
 
-## Alpha.5 batches and exit criteria
+## Alpha.5 batches and exit criteria (state 2026-11-30)
 
-1. **Firearms**: quarantine Just Enough Guns with a full reference audit; install pinned TaCZ base content only. Exit: client crafting, ammo, reload, aim, attachments, keybinds and shader rendering observed in a disposable world.
-2. **Melee**: Better Combat baseline, then Simply Swords and Epic Knights, Combat Roll only if justified. Exit: swords/axes, shields, two-handers, reach, animations, armor and firearm coexistence observed.
-3. **Magic**: Ars Nouveau with a working noncombat demonstration; Iron's Spells candidate after Ars passes. Exit: spell creation, source, farming/transport utility and support spell observed.
-4. **Balance and integration**: preliminary boss tier table, representative encounter tests, a small set of original cross-mod recipes and shared tags.
-5. **Presentation and planning**: 5–8 node original questbook visual test chapter inspected in game; progression prototype API plan.
-6. **Stability**: keybinding conflict resolution; narrow FTB Chunks / JER fixes where proven.
+1. **Firearms (done, limited client pass)**: quarantine Just Enough Guns with a full reference audit; install pinned TaCZ base content only. Exit: client crafting, ammo, reload, aim, attachments, keybinds and shader rendering observed in a disposable world.
+2. **Melee (done, limited client pass; shields vs live attacker open)**: Better Combat baseline, then Simply Swords and Epic Knights, Combat Roll only if justified. Exit: swords/axes, shields, two-handers, reach, animations, armor and firearm coexistence observed.
+3. **Magic (installed; ritual and Iron's casting observed; spell crafting and Starbuncle open)**: Ars Nouveau with a working noncombat demonstration; Iron's Spells candidate after Ars passes. Exit: spell creation, source, farming/transport utility and support spell observed.
+4. **Balance and integration (tier draft, frozen-boss damage gallery and first recipes done; live fights open)**: preliminary boss tier table, representative encounter tests, a small set of original cross-mod recipes and shared tags.
+5. **Presentation and planning (done)**: 5–8 node original questbook visual test chapter inspected in game; progression prototype API plan.
+6. **Stability**: keybinding scheme done; FTB Chunks / JER fixes still open.
+
+Next milestone (0.3.0 progression slice): API probe, singleplayer vertical slice of personal + shared progress, live boss tier tests, remaining tutorials. See [status](PROJECT_STATUS.md).
 
 Deferred to stage 6: Ubuntu LXC staging, two-client joins, claims/graves/voice, multiplayer sync of firearms/spells, raid balancing. Previously deferred Slice & Dice, train, Confectionery and AE2 demonstrations remain future tutorial material and do not block alpha.5.
 
