@@ -40,6 +40,10 @@ No community objective needs any single boss: Star Fragments have 28 sources, 16
 5. **Twilight uncrafting** cannot unmake Frost Tokens, Star Shards, gifts or laurels (tags added).
 6. **Iron's ice spider patrols** stay disabled near settlements.
 
+## Live evidence so far
+
+- **Naga, tier-1 melee** ([echoes-01](testing/echoes-01.json), partial): iron longsword + iron armour, no healing, assisted aim. 28 hits / ~70 s took it to 23% health while the tester dropped to 1% (interrupted by an outside mode change). Tier 1 assignment confirmed; food, a raised shield or a partner are expected.
+
 ## Residual live tests (precise)
 
 Run each in a disposable world, AI on, no invulnerability; record kit, perks, time to kill, ammunition/mana used, damage taken, deaths, phases and loot in `docs/testing/`.

@@ -49,13 +49,13 @@ export default [{
         'Ender pearls, chorus fruit and digging through walls do not work inside. Success: enter a blinding dungeon in either land.',
         'Next: the Summoner (Everbright) or the Alchemist (Everdawn).'],
       tasks: [{ type: 'advancement', advancement: 'blue_skies:enter_blinding_dungeon', criterion: '' }], deps: ['b_both'] },
-    { key: 'b_summoner', x: 12, y: -2.5, scope: 'mastery', size: 1.4, title: '&5The Summoner', subtitle: 'Mastery: Everbright\'s blinding dungeon', icon: 'blue_skies:summoner_trophy',
+    { key: 'b_summoner', x: 12, y: -2.5, scope: 'mastery', size: 1.4, title: '&5The Summoner', subtitle: 'Mastery: Everbright\'s blinding dungeon', icon: 'blue_skies:summoning_tome',
       description: [
         '&5Optional mastery.&r The Summoner calls minions and teleports. Clear the minions first, then pressure it with native weapons; borrowed Overworld gear is weakened here.',
         'Credit goes to everyone who wounds it and is nearby when it falls.',
         'The first victory on the server recovers a Star Fragment. Recognised with a Frost Token.'],
       tasks: [boss('summoner', 'Help defeat the Summoner')], deps: ['b_blinding'] },
-    { key: 'b_alchemist', x: 12, y: 2.5, scope: 'mastery', size: 1.4, title: '&5The Alchemist', subtitle: 'Mastery: Everdawn\'s blinding dungeon', icon: 'blue_skies:alchemist_trophy',
+    { key: 'b_alchemist', x: 12, y: 2.5, scope: 'mastery', size: 1.4, title: '&5The Alchemist', subtitle: 'Mastery: Everdawn\'s blinding dungeon', icon: 'blue_skies:alchemy_scroll',
       description: [
         '&5Optional mastery.&r The Alchemist throws potions and changes the arena. Bring milk or healing, and keep moving between throws.',
         'The first victory on the server recovers a Star Fragment. Recognised with a Frost Token.'],
@@ -65,7 +65,7 @@ export default [{
         'After the Summoner, the nature dungeon in Everbright opens with its own key. Vines and ents block the way.',
         'Success: enter the nature dungeon.'],
       tasks: [{ type: 'advancement', advancement: 'blue_skies:everbright/enter_nature_dungeon', criterion: '' }], deps: ['b_summoner'] },
-    { key: 'b_crusher', x: 18, y: -2.5, scope: 'mastery', size: 1.4, title: '&5The Starlit Crusher', subtitle: 'Mastery: the living forest', icon: 'blue_skies:starlit_crusher_trophy',
+    { key: 'b_crusher', x: 18, y: -2.5, scope: 'mastery', size: 1.4, title: '&5The Starlit Crusher', subtitle: 'Mastery: the living forest', icon: 'blue_skies:starlit_axe',
       description: [
         '&5Optional mastery.&r A giant made of starlit wood. It shakes the ground and grows roots; fight on the move and strike its exposed core.',
         'The first victory on the server recovers a Star Fragment. Recognised with a Frost Token.'],
@@ -75,7 +75,7 @@ export default [{
         'After the Alchemist, the poison dungeon in Everdawn opens. Antidotes or milk are worth their weight here.',
         'Success: enter the poison dungeon.'],
       tasks: [{ type: 'advancement', advancement: 'blue_skies:everdawn/enter_poison_dungeon', criterion: '' }], deps: ['b_alchemist'] },
-    { key: 'b_arachnarch', x: 18, y: 2.5, scope: 'mastery', size: 1.4, title: '&5The Arachnarch', subtitle: 'Mastery: the spider queen', icon: 'blue_skies:arachnarch_trophy',
+    { key: 'b_arachnarch', x: 18, y: 2.5, scope: 'mastery', size: 1.4, title: '&5The Arachnarch', subtitle: 'Mastery: the spider queen', icon: 'blue_skies:venom_sac',
       description: [
         '&5Optional mastery.&r The Arachnarch climbs the ceiling and spits venom. Light the room, watch above you and strike when she lands.',
         'The first victory on the server recovers a Star Fragment. Recognised with a Frost Token.'],

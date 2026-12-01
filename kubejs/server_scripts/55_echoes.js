@@ -21,6 +21,18 @@ ServerEvents.recipes(event => {
   event.shapeless('christmasfestivity:christmas_tree_star_topper_one', ['winterbound:frost_token', 'minecraft:gold_nugget']).id('winterbound:echoes/token_star_topper')
   event.shapeless('8x snowyspirit:glow_lights_prismatic', ['winterbound:frost_token', 'minecraft:glowstone_dust']).id('winterbound:echoes/token_lights')
   event.shapeless('waystones:warp_stone', ['winterbound:frost_token', 'winterbound:frost_token', 'minecraft:ender_pearl']).id('winterbound:echoes/token_warp_stone')
+
+  // Selective cross-discipline routes (ADR-038): expedition finds feed magic and manufacturing. Each is an
+  // alternative; the original recipes stay, and nothing here is cheaper than a full expedition.
+  // Ice rune for frost mages from Twilight arctic fur (Ars imbuement apparatus).
+  event.custom({ type: 'ars_nouveau:imbuement', count: 1, input: { item: 'irons_spellbooks:blank_rune' }, output: 'irons_spellbooks:ice_rune',
+    pedestalItems: [{ item: { item: 'twilightforest:arctic_fur' } }, { item: { item: 'minecraft:blue_ice' } }, { item: { item: 'twilightforest:arctic_fur' } }], source: 1000 }).id('winterbound:echoes/ice_rune_imbuement')
+  // Holy rune for healers from skyland moonstone.
+  event.custom({ type: 'ars_nouveau:imbuement', count: 1, input: { item: 'irons_spellbooks:blank_rune' }, output: 'irons_spellbooks:holy_rune',
+    pedestalItems: [{ item: { item: 'blue_skies:moonstone_shard' } }, { item: { item: 'minecraft:golden_apple' } }, { item: { item: 'blue_skies:moonstone_shard' } }], source: 1000 }).id('winterbound:echoes/holy_rune_imbuement')
+  // Engineers stretch Hydra blood: heated Create mixing makes two fiery ingots from one blood and two iron.
+  event.custom({ type: 'create:mixing', heatRequirement: 'heated', ingredients: [{ item: 'twilightforest:fiery_blood' }, { item: 'minecraft:iron_ingot' }, { item: 'minecraft:iron_ingot' }],
+    results: [{ item: 'twilightforest:fiery_ingot', count: 2 }] }).id('winterbound:echoes/fiery_ingot_mixing')
 })
 
 // ---- Night-sky survey ---------------------------------------------------------------------------------------

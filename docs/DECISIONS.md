@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-038 — Selective cross-discipline recipes (accepted for testing, 2026-12-01)
+
+Three alternative routes join expedition finds to other roles, each costing a real expedition: Iron's ice rune from a blank rune with Twilight arctic fur and blue ice, and holy rune with skyland moonstone and a golden apple (both by Ars imbuement, 1000 source); and heated Create mixing of one Hydra fiery blood with two iron into two fiery ingots. Original recipes remain. No broad recipe rewrite.
+
 ## ADR-037 — Skill experience behind the eligibility gate (accepted, 2026-12-01)
 
 Pufferfish's data-driven craft, smelt, eat and kill sources ignored WinterBound's production eligibility (Creative, spectator, fake players, developer worlds). All experience is now granted by `40_skills.js` through `global.wbSkillXp` with the same values: meals crafted 4, cooked items smelted 1, meals eaten 3, building items 1, Create parts 2. Warrior experience counts hostile kills only, not by firearms (those go to Gunsmith), min(1 + max health/10, 25), at most 12 per player per chunk per 5 game minutes. Farmer's Delight cooking pots and Create machines still give no crafting experience because no reliable player-attributed event exists; this stays a documented limitation. The Harvest Festival perk was fixed: it called `FoodData.eat(0, x)`, which adds no saturation.

@@ -1500,7 +1500,7 @@
     },
     {
       "path": "kubejs/server_scripts/55_echoes.js",
-      "sha256": "0e90840602ba349a347fe15c70181136779542ab654cbd6482ac96e0642523f1",
+      "sha256": "575f654d935469952bb4173aa1644748777783b8502c9b00c77441787375429b",
       "targets": [
         "client",
         "server"
@@ -1520,7 +1520,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/s_skies.snbt",
-      "sha256": "f49e2cdab3e9495334d595f6e6ae1385150a130e2dac3e6be66ec5b63ee9f5a4",
+      "sha256": "085464518c7563be78b1b7c36a81bf07ea3b0eef35d296e18c7899e53984774f",
       "targets": [
         "client",
         "server"

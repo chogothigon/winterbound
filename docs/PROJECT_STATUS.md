@@ -26,7 +26,8 @@ Runtime evidence is **integrated singleplayer**, agent-observed, offline develop
 - **Passed:** scripts load (5 startup, 12 server, 0 errors); ledger self-test 47/47 in game; registry dump with all 279 quests validated; Observatory and Winter Guard completed through real offerings with refusals after completion; milestone rewards and fragment applications; a real fragment from travelling to both skylands; boss participation (attributed damage), Creative refusal, a Frost Token issued once; sky survey with night, sky, region and developer checks; empty and anonymous gifts; Survival meal and hostile-kill skill experience, passive kills ignored.
 - **Failed then fixed in the run:** `event.cancel()` ends KubeJS 6 handlers (survey code never ran); `level.dayTime` not numeric (now `getDayTime()`).
 - **Logic:** Test-Progression 23 scenarios + 47 assertions; Test-Questbook 27 fixtures; `validate.mjs` and `--instance` pass.
-- **Unrun (residual):** any live AI boss fight to completion (Naga fixture prepared; automated aim could not land hits), Blue Skies foreign-gear nerf against firearms/spells, train-ride movement, counted ritual/gift/shield/firearm tasks, token recipes and uncrafting bans, lens Create/Ars routes, unique-weapon chest sampling, visual review of the four new chapters. **Deferred (ADR-017):** all dedicated, Linux/LXC and multiplayer runtime; see [multiplayer acceptance](MULTIPLAYER-ACCEPTANCE.md).
+- **Follow-up session (same day):** new chapters visually reviewed (Blue Skies boss icons made distinct); all 13 new recipes resolve; a live Naga fight in a sky arena with the tier-1 melee kit took it to 23% health while the tester fell to 1% before an outside game-mode change interrupted it; the pistol run produced no data.
+- **Unrun (residual):** a live boss fight to completion and any firearm/magic encounter, Blue Skies foreign-gear nerf against firearms/spells, train-ride movement, counted ritual/gift/shield/firearm tasks, token recipes and uncrafting bans, lens Create/Ars routes, unique-weapon chest sampling, visual review of the four new chapters. **Deferred (ADR-017):** all dedicated, Linux/LXC and multiplayer runtime; see [multiplayer acceptance](MULTIPLAYER-ACCEPTANCE.md).
 
 ## Known issues
 
@@ -40,8 +41,8 @@ Runtime evidence is **integrated singleplayer**, agent-observed, offline develop
 
 1. Live encounters per tier with each style (fixtures prepared; precise list in [COMBAT-TIERS](COMBAT-TIERS.md)); review TaCZ 0.6 with evidence.
 2. Carried demonstrations: Confectionery line, Slice & Dice, two-station train (also exercises the ride tasks), powered AE2 autocrafting, Ars spell construction and Starbuncle, Iron's spell wheel, Create toy line.
-3. Visual pass over every chapter, especially the four new ones.
-4. Selective advanced equipment recipes linking expedition materials, manufacturing and magic (not started).
+3. Visual pass over the older chapters (the four new ones are done).
+4. Machine execution of the new Create/Ars routes, including three cross-discipline recipes (ADR-038).
 
 ## Implementation references
 
