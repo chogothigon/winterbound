@@ -46,3 +46,18 @@ EntityEvents.death(event => {
   if (!attacker || !attacker.isPlayer()) return
   console.info(`[WB-PROBE] death target=${event.entity.type} source=${event.source.type().msgId()}`)
 })
+
+// Developer-only registry dump for the quest validator: /wbdev dumpitems (permission 2).
+// Writes local/winterbound/registry-items.json (ignored runtime folder). Not shipped in release overrides.
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands } = event
+  event.register(Commands.literal('wbdev').requires(s => s.hasPermission(2))
+    .then(Commands.literal('dumpitems').executes(ctx => {
+      let ids = []
+      try { Item.list.forEach(st => ids.push(String(st.id))) } catch (e) { console.error(`[WB-PROBE] Item.list failed: ${e}`) }
+      ids = ids.filter((v, i, a) => a.indexOf(v) === i).sort()
+      JsonIO.write('local/winterbound/registry-items.json', { count: ids.length, items: ids })
+      ctx.source.sendSuccess(Text.of(`[WB-PROBE] wrote ${ids.length} item ids`), false)
+      return 1
+    })))
+})

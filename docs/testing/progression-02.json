@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "packVersion": "0.3.0-dev",
+  "observer": "agent via offline dev launch (ADR-022)",
+  "result": "passed-singleplayer-ledger-hardening-multiplayer-deferred",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "kubejs": "2001.6.5-build.26",
+    "world": "disposable WB-Dev-Alpha5",
+    "identity": "WBTester"
+  },
+  "implementation": [
+    "kubejs/server_scripts/25_campaign_definitions.js",
+    "kubejs/server_scripts/30_progression_ledger.js"
+  ],
+  "passed": [
+    "/winterbound selftest 33/33: retained route, cap, window, contract, entitlement and migration cases plus partial acceptance to the goal, cap rounding, goal clamping, closed/locked/future refusal, item rejection, no-space pending rewards, accomplishments (waiting, applied once per player, per-player independence), one-time activities with clamping, v1 to v2 migration, bounded log and campaign-definition consistency",
+    "Creative player refused (\"Contributions are only accepted in Survival or Adventure mode\"); same stack accepted in Survival",
+    "Winter Market filled through three routes (90 festive, 128 + 22 ironwork, 64 + 36 timber): the final stack of 64 planks gave only 36 to reach exactly 400/400, leaving 28 in hand",
+    "With a full inventory the bell entitlement stayed pending with a reminder; /winterbound claim delivered 0; after freeing one slot it delivered exactly 1 bell",
+    "Great Bakery (0/450) shows as a third project; definitions load from 25_campaign_definitions.js"
+  ],
+  "notRun": [
+    "Accomplishment hook from real quest completion (tested after the specialisation chapters exist)",
+    "Fake-player and rate-limit refusal in game (code paths only)",
+    "All multiplayer cases (deferred, ADR-017)"
+  ],
+  "limits": "Integrated singleplayer only."
+}

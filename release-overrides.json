@@ -763,7 +763,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "46bc6d05cdb4df31035feef46c196739350c48d2bbb0a38d75938ecd56910149",
+      "sha256": "b9b6cd11af5af8bf8d2ebda247d204939cab6784b2835f23999300172fe5c1c0",
       "targets": [
         "client",
         "server"
@@ -790,6 +790,16 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound personal specialisation prototype chapter (Sorcery)"
+    },
+    {
+      "path": "kubejs/server_scripts/25_campaign_definitions.js",
+      "sha256": "4d58d282e97409b8a714fe4e69b526656255af31c88bf831cf3d2f4bcae70083",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound campaign definitions (The Endless Winter)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

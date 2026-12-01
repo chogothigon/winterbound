@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-024 — Hardened ledger rules and data-driven campaign (accepted for testing, 2026-12-01)
+
+Campaign content (acts, projects, routes, milestones, accomplishments, activities, contracts, questbook task IDs) moves to `25_campaign_definitions.js` as `global.WB_CAMPAIGN`; `30_progression_ledger.js` holds only reusable logic. Contributions consume at most what the goal and the player's daily route cap allow, clamp totals at the goal, and refuse creative, spectator and fake players and rapid repeats. Rewards stay pending until inventory space exists. Personal accomplishments credit once per player per stable ID, and community activities once per server-wide ID. Schema 2 migrates v1 data in place. Atomic inventory/ledger transactions are not claimed; the residual save-boundary risk is documented and rewards stay low-value. Boxes are interchangeable worldwide. The full rules are in PROGRESSION-PROTOTYPE.md.
+
 ## ADR-023 — KubeJS community ledger for the progression slice (accepted for testing, 2026-11-30)
 
 Personal progress stays in FTB Quests with solo player teams. Shared community state lives in one JSON ledger in KubeJS persistent data (`winterbound_campaign`), written only by server commands in `kubejs/server_scripts/30_progression_ledger.js`: projects with alternative contribution routes and per-player daily caps, per-UUID entitlements (`pending` to `delivered` in one tick, reconciled on login), and per-UUID contract windows from persistent game time. An unreadable ledger is never overwritten. No helper mod is needed so far. Remaining before quests rely on it: FTB Quests custom-task display, a protected contribution block instead of a command, crash-window and simultaneous-contribution tests, and the deferred multiplayer acceptance list.
