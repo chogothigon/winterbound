@@ -114,3 +114,11 @@ Evidence: [alpha5-01](testing/alpha5-01.json). Multiplayer synchronization, clai
 ## Economy pilot compatibility — 2026-12-01
 
 Lightman's Currency1.20.1-2.3.0.6 exact Forge file CF9048567 has mandatory MC[1.20.1,1.20.2)/Forge[47,) only; existing platform satisfies them. MATCH_VERSION and publisher client/server requirements justify both installation sides; dedicated runtime remains deferred. [economy-01](testing/economy-01.json) passes scoped integrated-client GUI/native transfers, finite stock, coin contract/persistence. No new crash/load failure observed; inherited map/JER/recipe warnings persist. Initial API purchase refusal came from an omitted coin-input container, corrected in the fixture and explained in tutorials, not a confirmed incompatibility. Wallet/bank/exchange/sinks and new chapter/lang visual checks remain unrun. No other mod changed in this isolated batch.
+
+## 0.5.0 Echoes of the Star notes (2026-12-01)
+
+- No JAR changes. New KubeJS content registers five original items and uses Create `sandpaper_polishing` and Ars Nouveau `imbuement` recipe types; recipe execution of those two routes is unrun.
+- FTB Quests 2001.4.17 `structure` tasks are used for Twilight landmarks and the Gatekeeper house (`#blue_skies:gatekeeper_houses`); visual check of those tasks is open.
+- KubeJS 2001.6.5: `event.cancel()` in item/block events throws `EventExit`; any code after it does not run.
+- Blue Skies 1.3.31 weakens non-native weapons and tools in its dimensions; interaction with TaCZ bullets and Iron's spell projectiles is unmeasured.
+- Twilight Forest uncrafting: WinterBound items added to `banned_uncrafting_ingredients` and `banned_uncraftables`.

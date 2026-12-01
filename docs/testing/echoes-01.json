@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.5.0-dev",
+  "batch": "echoes-of-the-star-01",
+  "result": "passed-limited-client-mechanisms-live-balance-open",
+  "observer": "agent",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17,
+    "jarCount": 311,
+    "kubejs": "2001.6.5-build.26",
+    "mode": "offline integrated singleplayer, one identity, developer launcher plus background input harness; one client launch, several /reload cycles",
+    "world": "WB-Dev-Echoes (disposable copy of WB-Dev-M4-Hardening with tools/demos fixtures); ledger reset then /wbdev seedcampaign marked Acts II-III complete; wb_dev removed and Survival used for every progress check; wb_probe kept for damage logging"
+  },
+  "tests": [
+    { "id": "scripts-load", "result": "passed", "observed": "5/5 startup and 12/12 server scripts with 0 errors; later /reload cycles reported no KubeJS errors." },
+    { "id": "ledger-selftest", "result": "passed", "observed": "/winterbound selftest 47/47 in game (33 earlier plus 14 fragment/token assertions)." },
+    { "id": "registry-dump-and-quest-validation", "result": "passed", "observed": "/wbdev dumpregistries: 30833 items (5 new winterbound items), 1171 entities, 175 biomes, 8 dimensions, 18388 advancements. All 279 quests validate against it; registry-evidence.json refreshed (299 items, 105 advancements, 30 entities, 21 biomes, 5 dimensions referenced)." },
+    { "id": "item-textures", "result": "passed", "observed": "Star Chart and Frost Token textures render in inventory and hotbar; Star Shard and Lens appear only as quest icons in this run." },
+    { "id": "act4-observatory", "result": "passed", "observed": "Fixture m5_act4 offered real stacks through the normal ledger with explicit project selection: lenses 120, books 120, amethyst 100, source gems 100, stone bricks 120, glass 40 of 100 (goal reached) = 600/600. Further glass refused with nothing taken. Milestones lens_ground and built reached; the Observatory's milestone fragment applied immediately." },
+    { "id": "act4-winter-guard", "result": "passed", "observed": "Steel 120, arrows 80 (route cap), golden carrots 100, rations 120, wool 80 (goal) = 500/500; stone bricks afterwards refused, nothing taken. The Guard's milestone fragment applied." },
+    { "id": "milestone-rewards-delivery", "result": "passed", "observed": "Inventory received catch-up rewards for seeded Acts II-III plus 4 Star Charts, Frost Tokens and 6 golden carrots; /winterbound claim later reported nothing pending." },
+    { "id": "fragments-command", "result": "passed", "observed": "/winterbound fragments lists 28 sources with category and combat flags, recovered ones with finder names, total N/12." },
+    { "id": "fragment-real-activity", "result": "passed", "observed": "After the Gatekeeper prerequisite was completed by command, real /tp travel into Everbright and Everdawn completed Forever Bright, Forever Dawn and Two Skies (Blue Skies advancement thinking_with_portals); the ledger recovered frag_bs_two_skies for WBTester and broadcast it. 3/12." },
+    { "id": "boss-participation", "result": "passed-mechanism", "observed": "Naga summoned and wounded/finished with /damage ... by @p (player-attributed, not a weapon test): participation record naga=1, The Naga quest completed and frag_tf_naga recovered (4/12). In Creative the same sequence left the record unchanged. Minoshroom: participation recorded, quest completed and tf_minoshroom Frost Token granted once; a second Minoshroom raised the count to 2 without a second token. A boss killed by /kill after being wounded also credited the nearby wounded player (documented rule)." },
+    { "id": "sky-survey", "result": "passed", "observed": "Night, open sky, Overworld: [Survey 1] message, chart consumed. Same 512-block region refused without consuming. Noon refused ('Wait for night'). New region at night: [Survey 2]. Developer objective present: refused. Two defects found and fixed during the run: event.cancel() ends KubeJS 6 handlers (code after it never ran) and level.dayTime was not numeric (now getDayTime())." },
+    { "id": "gift-hardening", "result": "passed", "observed": "A Wrapped Gift with no Toy NBT unwrapped to wrapping paper only with the 'empty gift' message; an anonymous gift containing a plush bear unwrapped to the bear with no giver credit." },
+    { "id": "skill-xp-eligibility", "result": "passed-limited", "observed": "Eating Vegetable Soup in Survival: Farmer 204 -> 207 (+3). Player-attributed zombie kill: Warrior 26 -> 29 (+3); cow kill +0. Creative eating could not be exercised (Creative players do not get hungry). Crafting/smelting grants, firearm routing to Gunsmith and anti-farming cap not exercised." },
+    { "id": "live-naga-tier1-melee", "result": "unrun-residual", "observed": "Fixture m5_live_naga (iron longsword, shield, full iron armour, AI on, no invulnerability) with m5_live_aim (assisted facing) spawned the Naga; the Naga dealt 2.0 per contact into full iron armour, but automated clicks never connected in the spawn-platform terrain, so no time-to-kill or player-damage totals exist. Residual: run the fixture on flat open ground (or manually) and record kit, time, hits taken and deaths." },
+    { "id": "questbook-render", "result": "passed-partial", "observed": "Collections of the North appears in Our Winter; The Endless Winter renders the three Act IV diamonds (Observatory and Winter Guard checked, Fragments in progress) and the personal companions without overlaps. Twilight, Skylands and Legendary Hunts chapters were not opened visually." }
+  ],
+  "unrun": ["Train-ride movement tasks (48 and 600 blocks)", "Rituals, gifts, shield and firearm counted tasks", "Frost Token keepsake recipes and Twilight uncrafting bans", "Create sandpaper and Ars imbuement lens routes", "Simply Swords loot pacing in actual chests", "Live encounter balance for any boss", "Blue Skies foreign-gear nerf against TaCZ and Iron's projectiles"],
+  "deferred": "All multiplayer, dedicated-server and Linux behaviour (ADR-017); see docs/MULTIPLAYER-ACCEPTANCE.md."
+}

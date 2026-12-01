@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0-dev — Echoes of the Star (in progress, 2026-12-01)
+
+[Brief](design/ECHOES-OF-THE-STAR-BRIEF.md). No JAR changes (311). Evidence: [echoes-01](docs/testing/echoes-01.json).
+
+- **Act IV community campaign** (ADR-033/034): Northern Observatory (7 routes, milestones at 300 and 600), Winter Guard (7 routes, milestones at 250 and 500) and Star Fragments (28 bounded sources, goal 12, 16 noncombat). Echoes found before the Observatory are kept; `/winterbound fragments` shows who found what.
+- **Boss participation** credit for 27 bosses across Twilight Forest, Blue Skies, Cataclysm, Mowzie's, Iron's Spells and vanilla; replaces the Naga killing-blow task (retired `5A27C4B18E93E102`) and adds participation to the Lich and Alpha Yeti quests.
+- **Frost Tokens** (ADR-035): once-per-player ledger entitlements for remarkable deeds; spent on the Frost Laurel and small keepsakes; no Hearth Coin exchange.
+- **Original items**: Hand-Ground Star Lens (hand, Create sandpaper, Ars imbuement), Blank Star Chart and the Night Sky Survey, Frost Token, Star Shard Keepsake, Frost Laurel.
+- **Questbook**: 279 quests in 19 chapters (+96). New chapters *Expedition: The Twilight Forest* (21), *Expedition: Everbright and Everdawn* (15), *Legendary Hunts* (14), *Collections of the North* (9); First Expeditions extended with Overworld, caves, Nether and End (13); Act IV quests (10); expert objectives in eight craft chapters (14). New task kinds: structure, boss participation, sky surveys, rail journeys, counted gifts/rituals/shield blocks/firearm kills, project contribution, fragment finder.
+- **Fixes**: train rides now need 48 blocks of real travel (600 for the Long Haul Express); empty or invalid gifts unwrap to paper only and cannot be gifted to villagers; unwrapping never drops items; Ready for the Road needs a recorded shield block; skill experience now respects production eligibility and the Harvest Festival perk works (ADR-037); KubeJS 6 `event.cancel()` ordering bug avoided in new handlers.
+- **Loot**: Simply Swords uniques paced toward late structures (ADR-036); Twilight uncrafting cannot unmake tokens, shards, laurels or gifts.
+- **Docs**: [Combat roster](docs/COMBAT-TIERS.md) rewritten from installed progression data; [Longest Night design](design/LONGEST-NIGHT-DESIGN.md) proposal.
+- **Tools**: validator rules for fragment/token evidence, boss tags and structure tasks; 27 questbook fixtures, 23 progression scenarios plus 47 ledger assertions; disposable fixtures `m5_act4_*`, `m5_boss_probe`, `m5_live_naga`; `/wbdev seedcampaign` and a `wb_probe` logging flag that does not block progress.
+
 ## 0.4.0-dev — Rebuilding the North (in progress, 2026-12-01)
 
 First batch: scalable quest IDs preserving all existing IDs, explicit ownership/retirement, campaign-driven mirror/graph/registry validation and obsolete-output checks. Schema 3 routes ambiguous/capped contributions explicitly and unifies contract/milestone pending rewards with eligibility, snapshots, replay guards and interrupted-delivery review holds. Ritual observation and own-brazier mastery now have distinct criteria; 65 quests in 12 chapters. Added progression/validator fixtures and reusable disposable client probes; CI no longer routinely rebuilds server packages. Actual integrated-client contract/routing/normal save-reopen evidence passes within its recorded scope; mastery detector and physical crash windows remain unrun. Economy, skills and substantial content expansion are still outstanding. No JAR changes in this batch; no dedicated or multiplayer runtime tests.

@@ -83,3 +83,15 @@ Exact publisher pins reviewed for upcoming isolated batches: Lightman's Currency
 ## Economy pilot adoption — 2026-12-01
 
 Adopt original bounded settings/tutorials around the exact Apache2.0 Lightman's Currency source referenced above. Native TraderBlockEntity.initialize, finite ItemTraderData storage/owner controls and TryExecuteTrade with its explicit coin container underpin original developer demonstrations, not a replacement production transaction engine. Actual GUI payment slots explain the initial API setup refusal. Verified tenfold main-chain values; chocolate items do not appear in the main chain. Inspected embedded Forge-conditional mint/melt recipes against canMint/canMelt=false. No third-party art or quest prose copied; original language overrides retain installed coin textures. Client evidence economy-01 is scoped; wallet/bank/exchange/fees and exhaustive loot generation still need testing.
+
+## Echoes of the Star (0.5.0) — installed-mod research, 2026-12-01
+
+| Source (installed jar, inspected locally) | Observed | WinterBound use |
+|---|---|---|
+| Twilight Forest 4.3.2508 `data/twilightforest/twilight/restrictions/*.json`, `advancements/progress_*.json` | Biome locks by progression advancement with status-effect enforcement; boss advancements accept a held trophy; Final Castle has no boss | Twilight chapter follows the locks; trophies treated as unlocks; participation for victories; honest "unfinished" node |
+| Blue Skies 1.3.31 classes `SkiesEntityHooks`, `PlayerHooks`, `SkiesPlayerEvents$DungeonBalancingChecks`; advancements | Non-native weapons/tools weakened in its dimensions; dungeons block pearls, chorus and most block edits; Gatekeeper sells the Zeal Lighter; dungeon order Summoner/Alchemist then Crusher/Arachnarch | Skylands chapter teaches native gear; no extra WinterBound restriction added |
+| Cataclysm 3.16, Mowzie's 1.7.3, Iron's Spells 3.16.4 advancements and structure lists | Kill advancements require the killing blow; boss lairs by structure | Participation records instead of kill advancements; locations in Hunts text |
+| Dungeons and Taverns 3.0.3 (`nova_structures`), Alex's Caves 2.0.2 | Location advancements for taverns, the Nether powder-snow keep and the Gingerbread Town | Noncombat expedition quests and fragment sources |
+| Simply Swords 1.70.2 `loot.toml` | Unique weight 0.05 everywhere outside villages, hard pity 75 | Paced to late structures (ADR-036) |
+
+All observations come from the locally installed files; no third-party text, assets or code were copied.

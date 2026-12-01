@@ -1,37 +1,51 @@
-# Combat styles and preliminary encounter tiers
+# Combat styles and encounter roster
 
-Drafted 2026-11-30 for 0.2.0-alpha.5. **Proposal, not a balanced roster.** Boss names and order come from the installed mods' own progression; health values below were read from frozen test spawns ([evidence](testing/alpha5-01.json)). No live boss fight, arena, phase or loot table has been tested yet.
+Updated 2026-12-01 for 0.5.0 Echoes of the Star. **Design roster, not a balance certificate.** Tier assignments follow each mod's own progression and the health values read in [alpha5-01](testing/alpha5-01.json). Live AI-enabled evidence is listed per encounter in [echoes-01](testing/echoes-01.json); anything not listed there is untested. Multiplayer raid scaling is deferred (ADR-017).
 
 ## Distinct styles
 
 | Style | Mechanical identity | Cost and limit |
 |---|---|---|
-| Medieval melee (Better Combat, Simply Swords, Epic Knights) | Swing patterns, reach, combos, shields; no consumables | Positioning and stamina of attack timing; armor matters most |
+| Medieval melee (Better Combat, Simply Swords, Epic Knights) | Swing patterns, reach, shields; no consumables | Positioning; armour matters most |
 | Ranged traditional (bows, crossbows) | Cheap ammunition, vanilla projectile rules | Lower burst; projectile immunities apply |
-| Firearms (TaCZ) | Burst damage at range, armor-piercing share, headshots | Create-tier manufacturing, ammunition crafting, reload windows. Server damage multiplier 0.6 (ADR-021) |
-| Combat magic (Iron's Spells) | Elemental spells, mana pool, cooldowns | Mana regeneration and spell tiers; school resistances |
-| Utility/support magic (Ars Nouveau, Iron's holy/nature) | Healing, growth, transport, building, light | Source infrastructure; rituals tie up a brazier |
+| Firearms (TaCZ) | Burst damage at range, armour piercing, headshots | Create-tier manufacturing, ammunition crafting, reloads. Damage multiplier 0.6 (ADR-021) |
+| Combat magic (Iron's Spells) | Elemental spells, mana, cooldowns | Mana regeneration and spell tiers; school resistances |
+| Support magic (Ars Nouveau, Iron's holy/nature) | Healing, growth, transport, wards | Source infrastructure; rituals |
 
-Hybrid adventure equipment (Twilight Forest, Cataclysm, Mowzie's, Blue Skies drops) should complement a style rather than replace all of them.
+## Roster (questbook: Legendary Hunts, Twilight and Skyland chapters)
 
-## Preliminary tiers
+Credit for every listed boss is **participation**: wound it and be within its radius when it dies (64 blocks; 96 for Hydra, Ur-Ghast, Leviathan, Wither; 192 for the Ender Dragon), in Survival/Adventure, without the developer objective. Killing blows and trophies are not required and not sufficient.
 
-| Tier | Expected kit | Representative encounters (installed) | Notes |
+| Tier | Encounters | Expected kit | Notes |
 |---|---|---|---|
-| 0 Settlement | Wood/stone/iron tools, leather/wool clothing | Ordinary mobs, cold | Casual players never need to leave this tier for building, food, Christmas or community work |
-| 1 Early adventure | Iron/steel melee, bow, frontier firearms (pistols, lever/bolt rifles), novice spells | Twilight Naga (120 HP) and Lich (100 HP), Mowzie's Frostmaw (250 HP, winter-themed), Ferrous Wroughtnaut, Iron's ice spider dens, YUNG dungeons, Elder Guardian | Frostmaw is a strong winter set piece but has 2× Naga health; consider it late tier 1 |
-| 2 Mid adventure | Diamond/steel, workshop firearms (precision mechanism), mage-tier spellbooks | Twilight Minoshroom (120 HP) and Hydra, Knight Phantoms; Blue Skies Summoner (350 HP) and Alchemist; Cataclysm Netherite Monstrosity (600 HP, armor 12); Iron's catacombs/citadel bosses; Wither (300 HP) | Wither and Monstrosity resist ordinary hits strongly; plan cooperative fights |
-| 3 Late expedition | Netherite, heavy firearms, archmage spells | Twilight Ur-Ghast, Alpha Yeti, Snow Queen; Blue Skies Starlit Crusher and Arachnarch; Cataclysm Ignis (450 HP), Ender Guardian, Harbinger, Leviathan, Ancient Remnant, Maledictus; Ender Dragon, Warden | Ignis ignores bullet and arrow damage types (observed), so melee or magic is required |
+| 0 Settlement | Ordinary mobs, cold | Wood/stone/iron, leather and wool | Casual players never need to leave this tier |
+| 1 Early | Naga, Lich, Minoshroom, Alpha Yeti; Elder Guardian; Umvuthi; Ferrous Wroughtnaut; Frostmaw (late tier 1) | Iron/steel melee, bow, frontier firearms, novice spells | Twilight guardians unlock regions; Frostmaw is the winter set piece |
+| 2 Intermediate | Hydra, Knight Phantoms (six), Ur-Ghast; Summoner, Alchemist; Netherite Monstrosity; Dead King; Wither; Ender Dragon (2–3) | Diamond/steel, workshop firearms, mage spellbooks, native skyland gear | Wither and Monstrosity resist ordinary hits; Blue Skies weakens imported gear |
+| 3 Advanced | Snow Queen, Starlit Crusher, Arachnarch; Maledictus; Ignis; Echo of Tyros | Netherite, heavy firearms, archmage spells | Ignis ignores arrows and bullets (observed alpha.5): melee or magic only |
+| 4 Legendary | Harbinger, Ender Guardian, Leviathan, Ancient Remnant | Best kit, potions, groups | Intended for experienced players or eventual cooperative groups |
 
-## Progression-breaking interactions found or suspected
+No community objective needs any single boss: Star Fragments have 28 sources, 16 without combat, and a goal of 12.
 
-1. **Guns and projectile immunities.** TaCZ bullet types are now tagged `minecraft:is_projectile` (ADR-023), so tag-based ranged rules apply. The Wither's armored phase checks for arrow entities instead, so a powered Wither still takes bullets (observed). Accepted for now: firearms are the costly answer to the Wither's ranged resistance.
-2. **Ignis rejects bullets and arrows.** Ranged-only players cannot finish Ignis. Acceptable as a late challenge if the questbook never makes Ignis mandatory.
-3. **Raw-iron guns were too early.** TaCZ default recipes made an AK from 38 iron. Alpha.5 re-tiers guns on Create parts (ADR-021).
-4. **DPS gap.** At the default multiplier an AK delivered ~90 damage per second against ~10 for an iron sword. The 0.6 multiplier narrows this; ammunition cost does the rest. Re-measure after live fights.
-5. **Simply Swords uniques** use a soft-pity loot system (unique weight 0.05, villages excluded). Their power versus tier is unreviewed.
-6. **Iron's ice spider patrols** would roam an always-snowy Overworld; disabled for settlement safety.
+## Progression restrictions verified (installed jars)
 
-## Next measurements
+- **Twilight Forest 4.3.2508** restriction data: swamp, dark forest and snowy forest locked until `progress_lich`; fire swamp until `progress_labyrinth`; dark-forest centre until `progress_knights`; glacier until `progress_yeti`; highlands until `progress_merge`; thornlands/final plateau until `progress_troll`. Enforcement is by status effect in the region (hunger, darkness, fire, frost, acid rain), so flight, teleportation, firearms or magic do not lift a lock; only the progression advancement does. Portals outside the Overworld are disabled (`allowPortalsInOtherDimensions = false`). The Final Castle has no boss in this version.
+- **Blue Skies 1.3.31**: non-native weapons deal reduced direct and projectile damage and non-native tools mine slower inside Everbright/Everdawn (`SkiesEntityHooks.nerfDamage`, `nerfIndirectDamage`, `PlayerHooks.modifyBreakSpeed`); dungeons block ender pearls, chorus teleport and most block breaking/placing (`DungeonBalancingChecks`). Whether TaCZ bullets and Iron's spell projectiles fall under the indirect nerf is **untested**; see residuals.
 
-Live fights (AI on) per tier with one kit per style, recording time-to-kill, ammunition and mana spent, deaths and loot. Record encounters needing multiplayer raid balancing: Hydra, Ur-Ghast, Netherite Monstrosity, Ignis, Harbinger, Leviathan, Wither, Ender Dragon. These belong to the deferred server phase for group scaling.
+## Interactions and decisions
+
+1. **Wither armour vs bullets.** The armoured phase rejects arrow entities only; TaCZ bullets still hit (observed alpha.5). Decision: accepted tradeoff. Firearms are expensive (Create parts, ammunition) and the Wither is optional; it remains a meaningful reason to own guns.
+2. **Ignis rejects bullets and arrows.** Accepted: Ignis is one optional advanced hunt that favours melee and magic, balanced by firearm-favoured encounters (flyers, the Ur-Ghast with traps).
+3. **TaCZ multiplier 0.6.** Kept pending live encounter evidence; the stationary alpha.5 numbers (AK ~90 DPS vs iron sword ~10 at multiplier 1.0) are not balance evidence.
+4. **Simply Swords uniques** were reachable from the first dungeon (weight 0.05 everywhere outside villages, hard pity 75 openings). 0.5.0 makes them late finds: weight 0.03, soft pity from 50 openings, hard pity 150, removed from early tables (simple dungeon, mineshaft, shipwrecks, ruins, temples, outposts, buried treasure) and favoured in late tables (End city, ancient city, bastion treasure, stronghold library, mansion). Ordinary and runic loot unchanged.
+5. **Twilight uncrafting** cannot unmake Frost Tokens, Star Shards, gifts or laurels (tags added).
+6. **Iron's ice spider patrols** stay disabled near settlements.
+
+## Residual live tests (precise)
+
+Run each in a disposable world, AI on, no invulnerability; record kit, perks, time to kill, ammunition/mana used, damage taken, deaths, phases and loot in `docs/testing/`.
+
+- Naga with an iron longsword and shield (tier 1 melee), then with a pistol and 64 rounds (tier 1 firearms).
+- Knight Phantoms with a steel kit and with novice/mage spells.
+- Blue Skies Summoner with native vs Overworld diamond sword; then a TaCZ rifle in Everbright to measure the indirect-damage nerf.
+- Wither with bullets during its armoured phase (confirm still effective), Ignis with melee only.
+- Ender Dragon with a bow and with firearms.

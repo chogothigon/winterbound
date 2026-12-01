@@ -47,3 +47,16 @@ Run exact LC2.3.0.6 plus current authored settings with two real identities: cus
 - [ ] Northern Railway contributions from several players across all six routes, including the coin sink, reach surveyed/connected once; milestone rewards reach late joiners once; weekly freight opens only after connection.
 - [ ] The "All Aboard" task completes for a passenger riding another player's train.
 - [ ] The two-per-game-day daily contract budget is per player and survives relog.
+
+## Echoes of the Star additions — deferred until server phase (2026-12-01)
+
+- [ ] Two players wound the same boss and both stand within radius at its death: both gain participation, both can complete the quest, the fragment goes to whichever completes first, and each receives their own Frost Token once.
+- [ ] A player who wounds a boss and then leaves the area, logs out or dies before its death is not credited; a player who never wounded it is not credited.
+- [ ] Multipart bosses (Hydra, Ender Dragon) credit every attacker, not only the killer.
+- [ ] Two players complete the same fragment quest in the same tick: exactly one fragment recorded; the ledger names one finder.
+- [ ] Echoes recorded by an offline player apply when the Observatory opens; the finder's keepsake is delivered at next login.
+- [ ] Simultaneous offerings to the Observatory and Winter Guard from several players across all routes, with route caps per player.
+- [ ] Sky surveys are per player (two players at one site each record their own); rail-journey distance is per rider on a shared train.
+- [ ] Frost Token entitlements survive relog, quest resets and team changes without duplication; Creative operators cannot gain them.
+- [ ] Twilight Forest progression with shared trophies: a friend's trophy unlocks regions for others while personal participation still gates the mastery quests.
+- [ ] Blue Skies native-gear nerf and dungeon restrictions behave identically on a dedicated server.

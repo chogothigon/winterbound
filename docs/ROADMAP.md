@@ -1,31 +1,32 @@
 # Development roadmap
 
-Updated **2026-12-01**. Current: **0.4.0-dev Rebuilding the North**, on the existing development branch; main stays alpha.4. [Status](PROJECT_STATUS.md) describes implementation; [current brief](../design/REBUILDING-THE-NORTH-BRIEF.md) defines the milestone.
+Updated **2026-12-01**. Current: **0.5.0-dev Echoes of the Star**, on the existing development branch; main stays alpha.4. [Status](PROJECT_STATUS.md) describes implementation; [current brief](../design/ECHOES-OF-THE-STAR-BRIEF.md) defines the milestone.
 
-| 0.4.0 area | State |
+| 0.5.0 area | State |
 |---|---|
-| Framework | Done (ADR-026). Own-brazier live check still unrun. |
-| Economy | Done for the pilot: bounded issuance (two daily contracts per game day, weekly contracts), coin patronage sink, auction fees destroyed. Wallet/bank/exchange/auction screens unrun. |
-| Skills | Done: seven trees installed and client-tested for Farmer/Builder/Explorer paths, respec and persistence (skills-01). Live XP for the other roles unrun. |
-| Questbook | Done: 183 quests in 15 chapters including Storage & Logistics and Wildlife & Companions; validator covers layout and formatting. Full visual pass after final layout fixes still open. |
-| Christmas | Done: original Toy Workshop with manual and Create routes, real gift giving, festive routes. Create machine execution unrun. |
-| Community | Done: Northern Railway with six routes, two milestones, freight contract; Observatory follows the railway. Train-ride task and in-game completion unrun. |
-| Demonstrations | **Open:** Confectionery, Slice & Dice, two-station train, AE2 autocrafting, Ars spell construction/Starbuncle, Iron's spell wheel as player tutorials. Shield blocking, skill trees and toy production were demonstrated. |
+| Act IV community | Done: Observatory, Winter Guard, Star Fragments (28 sources, 16 noncombat). Tested through real offerings and real travel in singleplayer. |
+| Twilight Forest | Done: 21 quests following installed biome locks; existing Naga/Lich/Yeti quests use participation. Visual review open. |
+| Blue Skies | Done: 15 quests; native-gear rules taught. Foreign-gear nerf on firearms/spells unmeasured. |
+| Overworld, Nether, End | Done: 13 expedition quests including Alex's Caves and the Gingerbread Town. |
+| Boss progression | Roster and 14-quest Legendary Hunts done; **live AI encounter evidence open** (fixtures prepared). |
+| Equipment and loot | Unique-weapon pacing and uncrafting bans done; chest sampling and cross-discipline equipment recipes open. |
+| Specialisations | 14 expert objectives in eight chapters. |
+| Frost Tokens and collections | Done: ledger-issued tokens, keepsake uses; 9 ownership collections. |
+| Carry-overs | Train, gift, skills, accomplishment fixes done; demonstrations still open (see status). |
+| Longest Night | Design proposal written; not implemented. |
 
-Exit for 0.4.0: the open demonstrations exist as tutorials, the unrun live checks in [status](PROJECT_STATUS.md) are run or explicitly carried into 0.5.0, and a visual pass over all chapters is recorded.
+Exit for 0.5.0: at least one live AI encounter per tier recorded with kit, time and damage; the four new chapters visually reviewed; train ride and one counted task exercised; remaining gaps carried into 0.6.0 explicitly.
 
-## Next: 0.5.0 Echoes of the Star (recommended scope)
+## Next: 0.6.0 The Longest Night (recommended)
 
-1. Northern Observatory project (stable `northern_observatory_built`), unlocked by the connected railway, with astronomy, building and magic routes.
-2. Star Fragment expeditions (`star_fragments_found`) through existing dimensions and bosses, with noncombat contribution paths (scouting, supplies, mapping).
-3. Winter Guard preparation (`winter_guard_ready`) for defence-minded players, without forcing combat on others.
-4. Live encounter balance for the bosses the Steel, Powder and Expeditions chapters already reference.
-5. Close 0.4.0 carry-overs: demonstrations, train-ride check, Create toy line in operation.
+1. Implement the [Longest Night](../design/LONGEST-NIGHT-DESIGN.md) as a controlled, recoverable event at a Star Ward site, with stations for defenders, ranged/magic support, healers, engineers, cooks, builders and casual lantern bearers.
+2. Singleplayer Story-difficulty prototype first; scaling and simultaneous stations recorded for the server phase.
+3. Close 0.5.0 residuals: live balance, demonstrations, visual pass.
 
 ## Later stages
 
-1. Feature completion: the six-act campaign through Christmas Reborn, about 350 meaningful optional quests overall, presentation polish.
-2. **Dedicated multiplayer compatibility and stabilization, deferred until feature completion (ADR-017):** approved lock, packaging, Ubuntu LXC/systemd/Java 17, the [multiplayer acceptance](MULTIPLAYER-ACCEPTANCE.md) list and a 5–10 player soak. No deployment, headless tests or routine server-package rebuilds now.
+1. Feature completion: Christmas Reborn (workshop, festival, Northern Star), about 350 meaningful optional quests overall, presentation polish.
+2. **Dedicated multiplayer compatibility and stabilization, deferred until feature completion (ADR-017):** approved lock, packaging, Ubuntu LXC/systemd/Java 17, the [multiplayer acceptance](MULTIPLAYER-ACCEPTANCE.md) list and a 5–10 player soak.
 3. Release: clean client install/export, rights review, visual presets, recovery rehearsal and persistence checks.
 
 All worlds are disposable; no legacy migration or routine full-backup gate.
