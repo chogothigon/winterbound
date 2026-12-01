@@ -8,7 +8,8 @@ Read [AGENTS](../AGENTS.md), [status](PROJECT_STATUS.md), [0.5.0 brief](../desig
 - Campaign data in `25_campaign_definitions.js`: projects, `bosses` (participation radius/count), `activityAdvancements` (advancements verified as activity evidence), `fragmentSources`, `frostTokens`. The validator rejects possession/checkmark quests as fragment or token sources.
 - New custom quest task families (35_quest_tasks.js; registry in `tools/lib/quest-inputs.mjs`): `winterbound_boss_<key>`, `winterbound_sky_survey_<n>`, `winterbound_gifts_<n>`, `winterbound_rituals_<n>`, `winterbound_shield_blocks_<n>`, `winterbound_gun_kills_<n>`, `winterbound_contributed_<project>`, `winterbound_fragment_finder`, `winterbound_rail_journey`; FTB `structure` tasks are allowed (syntax-checked).
 - Skill trees: edit `tools/Build-Skills.mjs`; all experience is now script-granted in `40_skills.js`. Textures: `tools/Build-Textures.mjs`.
-- **KubeJS 6 pitfall:** `event.cancel()` throws and ends the handler; call it last.
+- **KubeJS 6 pitfalls:** `event.cancel()` throws and ends the handler; call it last. In startup `ForgeEvents`, raw Mojang method names (e.g. `getDirectEntity`) are not remapped; use KubeJS accessors (`source.immediate`, `source.actual`, `entity.type`, `level.dimension`).
+- Background input cannot hold a shield up or reliably switch hotbar slots; swap weapons with `/item replace entity @s weapon.mainhand ...` instead. Twilight bosses fully heal when they lose their target, so fight them in one continuous run.
 
 ## Client testing
 

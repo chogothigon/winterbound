@@ -13,6 +13,7 @@
 - **Loot**: Simply Swords uniques paced toward late structures (ADR-036); Twilight uncrafting cannot unmake tokens, shards, laurels or gifts.
 - **Docs**: [Combat roster](docs/COMBAT-TIERS.md) rewritten from installed progression data; [Longest Night design](design/LONGEST-NIGHT-DESIGN.md) proposal.
 - **Follow-up**: cross-discipline recipes (ice and holy runes from expedition finds, Hydra-blood fiery ingots by heated mixing; ADR-038); distinct Blue Skies boss icons; sky-arena, kit, live-aim, Everbright nerf-range and Create toy-line fixtures; a partial live Naga melee encounter recorded.
+- **Skyland firearms** (ADR-039): player bullets in Everbright/Everdawn scaled to match Blue Skies' native-gear rule (measured 71% -> 42% of Overworld damage). Live pistol Naga fight and Create press route recorded.
 - **Tools**: validator rules for fragment/token evidence, boss tags and structure tasks; 27 questbook fixtures, 23 progression scenarios plus 47 ledger assertions; disposable fixtures `m5_act4_*`, `m5_boss_probe`, `m5_live_naga`; `/wbdev seedcampaign` and a `wb_probe` logging flag that does not block progress.
 
 ## 0.4.0-dev — Rebuilding the North (in progress, 2026-12-01)

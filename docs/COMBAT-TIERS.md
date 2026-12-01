@@ -42,6 +42,8 @@ No community objective needs any single boss: Star Fragments have 28 sources, 16
 
 ## Live evidence so far
 
+- **Naga, tier-1 pistol** ([echoes-01](testing/echoes-01.json)): M1911, iron armour, assisted aim. Killed in 21 s with about 19 rounds; tester lost about one heart. About four times the melee damage rate with perfect aim; ammunition cost and real aim are the balancing factors. **Decision:** keep the 0.6 multiplier for now (the brief rules out removing firearm effectiveness); revisit .45 ACP and early-gun costs if unassisted players show the same gap.
+- **Blue Skies foreign gear**: Blue Skies alone left imported pistols at about 71% while melee dropped to 30%; ADR-039 scales player bullets in its dimensions so a pistol shot is about 42% (roughly a native wooden sword). Native gear keeps its purpose; firearms remain usable.
 - **Naga, tier-1 melee** ([echoes-01](testing/echoes-01.json), partial): iron longsword + iron armour, no healing, assisted aim. 28 hits / ~70 s took it to 23% health while the tester dropped to 1% (interrupted by an outside mode change). Tier 1 assignment confirmed; food, a raised shield or a partner are expected.
 
 ## Residual live tests (precise)

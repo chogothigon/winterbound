@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-039 — Firearms in the skylands (accepted for testing, 2026-12-01)
+
+Measured: Blue Skies 1.3.31 cuts imported melee to about 30% in its dimensions but TaCZ bullets kept about 71%, because only the main damage share is reduced and the armour-piercing share is not, so an Overworld pistol out-damaged native skyland swords and bypassed the dimension's native-gear progression. `kubejs/startup_scripts/35_dimension_rules.js` scales damage from player-fired `tacz:bullet` entities in Everbright and Everdawn by 0.42 (measured result about 42% per shot, close to a native wooden sword). Native weapons, spells, other dimensions and non-player bullets are unaffected; firearms remain usable. Iron's Spells and Ars projectiles were not measured and are unchanged.
+
 ## ADR-038 — Selective cross-discipline recipes (accepted for testing, 2026-12-01)
 
 Three alternative routes join expedition finds to other roles, each costing a real expedition: Iron's ice rune from a blank rune with Twilight arctic fur and blue ice, and holy rune with skyland moonstone and a golden apple (both by Ars imbuement, 1000 source); and heated Create mixing of one Hydra fiery blood with two iron into two fiery ingots. Original recipes remain. No broad recipe rewrite.
