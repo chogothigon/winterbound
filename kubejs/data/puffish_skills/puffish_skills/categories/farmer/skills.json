@@ -1,0 +1,43 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "roots",
+    "root": true
+  },
+  "b1": {
+    "x": -48,
+    "y": -48,
+    "definition": "bountiful"
+  },
+  "b2": {
+    "x": -96,
+    "y": -48,
+    "definition": "sturdy"
+  },
+  "b3": {
+    "x": -144,
+    "y": 0,
+    "definition": "reach"
+  },
+  "c1": {
+    "x": 48,
+    "y": -48,
+    "definition": "hearty"
+  },
+  "c2": {
+    "x": 96,
+    "y": -48,
+    "definition": "healing"
+  },
+  "c3": {
+    "x": 144,
+    "y": 0,
+    "definition": "regen"
+  },
+  "cap": {
+    "x": 0,
+    "y": 96,
+    "definition": "cap"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "roots": {
+    "title": "Patient Hands",
+    "description": "Mature harvests have a 5% chance to yield one extra crop.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:wooden_hoe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "wb_perk_bountiful_1"
+        }
+      }
+    ]
+  },
+  "bountiful": {
+    "title": "Bountiful Rows",
+    "description": "A further 5% chance of one extra crop (10% total).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:carrot"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "wb_perk_bountiful_2"
+        }
+      }
+    ]
+  },
+  "sturdy": {
+    "title": "Field Stamina",
+    "description": "+3% sprinting speed.",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "speed"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "hearty": {
+    "title": "Hearty Cooking",
+    "description": "Proper meals restore 1 extra hunger point.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "farmersdelight:cooking_pot"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "wb_perk_hearty"
+        }
+      }
+    ]
+  },
+  "healing": {
+    "title": "Good Food, Good Health",
+    "description": "+5% healing received.",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "regeneration"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "regen": {
+    "title": "Warm Kitchen",
+    "description": "+5% natural regeneration.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:campfire"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "reach": {
+    "title": "Long Rows",
+    "description": "+0.5 block reach.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_hoe"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "forge:block_reach",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "cap": {
+    "title": "Harvest Festival",
+    "description": "Proper meals also restore 1 extra saturation.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cake"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "wb_perk_feast"
+        }
+      }
+    ]
+  }
+}

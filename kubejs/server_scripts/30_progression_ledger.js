@@ -228,6 +228,12 @@ const wbContract = (C, state, uuid, cid, window) => {
   const old = state.contracts[uuid][cid]
   const rec = { w: window, n: old && old.w === window ? old.n : 0 }
   if (rec.n >= def.perWindow) return false
+  // Shared daily budget: at most contractDailyLimit different daily contracts per player per game day.
+  if (!(def.windowDays > 1) && C.contractDailyLimit && rec.n === 0) {
+    let used = 0
+    Object.keys(state.contracts[uuid]).forEach(k => { const d = C.contracts[k]; const r = state.contracts[uuid][k]; if (k !== cid && d && !(d.windowDays > 1) && r && r.w === window && r.n > 0) used++ })
+    if (used >= C.contractDailyLimit) return false
+  }
   rec.n += 1
   if (!state.ent[uuid]) state.ent[uuid] = {}
   const eid = `contract:${cid}:${window}:${rec.n}`
@@ -412,8 +418,9 @@ const wbFulfillContract = (server, player, cid) => {
   if (wbCountItem(player, def.item) < def.count) { player.tell(`${cid} needs ${def.count} ${def.item}. Nothing was taken.`); return false }
   const state = wbLoad(server)
   if (!state) return false
+  if (def.requires && !wbReached(state, def.requires)) { player.tell(`${cid} opens when the settlement reaches ${def.requires}. Nothing was taken.`); return false }
   const window = Math.floor(wbWindow(server) / (def.windowDays || 1))
-  if (!wbContract(wbC(), state, String(player.uuid), cid, window)) { player.tell('That contract is already complete for this game-time window. Nothing was taken.'); return false }
+  if (!wbContract(wbC(), state, String(player.uuid), cid, window)) { player.tell(`That contract is already complete for this game-time window, or you already filled today's ${wbC().contractDailyLimit || ""} daily contracts. Nothing was taken.`); return false }
   if (wbRemoveItem(player, def.item, def.count) !== def.count) { player.tell('Inventory changed; contract was not recorded and any partial removal was restored.'); return false }
   wbSave(server, state)
   wbDeliver(server, player, state)
@@ -586,7 +593,7 @@ ServerEvents.commandRegistry(event => {
       return 1
     })))
     .then(Commands.literal('contracts').executes(ctx => {
-      Object.keys(wbC().contracts).forEach(id => { const d = wbC().contracts[id]; ctx.source.sendSuccess(Text.of(`${id}: ${d.count} ${d.item}; reward ${d.reward.count} ${d.reward.item}; ${d.perWindow} per ${d.windowDays || 1} game day(s).`), false) })
+      Object.keys(wbC().contracts).forEach(id => { const d = wbC().contracts[id]; ctx.source.sendSuccess(Text.of(`${id}: ${d.count} ${d.item}; reward ${d.reward.count} ${d.reward.item}; ${d.perWindow} per ${d.windowDays || 1} game day(s).${d.requires ? ' Opens after ' + d.requires + '.' : ''}`), false) })
       return 1
     }))
     .then(Commands.literal('contract').executes(ctx => ctx.source.player && wbFulfillContract(ctx.source.server, ctx.source.player, 'daily_bread') ? 1 : 0)

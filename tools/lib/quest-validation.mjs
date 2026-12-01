@@ -64,7 +64,10 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
  for(const [id,a] of Object.entries(campaign.activities||{}))if(!/^[a-z][a-z0-9_]*$/.test(id)||!projects[a.project]||!(a.points>0))err(`Invalid activity ${id}`);
  const taskOwners=new Map(),mirrorCounts=new Map();
  for(const ch of chapters){
-  const where=`chapter ${ch.file}`;claim(ch.id,'chapter',ch.range,where);if(!groupKeys.has(ch.group))err(`${where}: unknown group`);if(ch.icon)resource(ch.icon,'item',where);
+  const where=`chapter ${ch.file}`;claim(ch.id,'chapter',ch.range,where);
+  // FTB text: '&' must start a formatting code (&0-9, &a-f, &k-o, &r) or be escaped as \&.
+  const fmt=(t,w)=>{if(typeof t==='string'&&/(^|[^\\])&(?![0-9a-fk-orA-FK-OR])/.test(t))err(`${w}: unescaped '&' is not a formatting code`);};
+  [ch.title,ch.subtitle].forEach(t=>fmt(t,where));for(const q of ch.quests||[])[q.title,q.subtitle,...(q.description||[]),...(q.tasks||[]).map(t=>t.title)].forEach(t=>fmt(t,`${ch.file} quest ${q.id}`));if(!groupKeys.has(ch.group))err(`${where}: unknown group`);if(ch.icon)resource(ch.icon,'item',where);
   for(const q of ch.quests||[]){
    const qw=`${ch.file} quest ${q.id} "${q.title}"`;claim(q.id,'quest',ch.range,qw);allQuests.set(q.id,{...q,chapter:ch.file});
    if(!QUEST_SHAPES[q.scope]||(q.shape&&q.shape!==QUEST_SHAPES[q.scope]))err(`${qw}: invalid scope/shape`);
@@ -94,6 +97,8 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
    for(const r of q.rewards||[]){claim(r.id,'reward',ch.range,qw+' reward');if(r.type==='item')resource(r.item,'item',qw);else err(`${qw}: unsupported reward ${r.type}`);if(!(r.count>0&&r.count<=64))err(`${qw}: reward count must be 1..64`);}
   }
   for(let i=0;i<ch.quests.length;i++)for(let j=i+1;j<ch.quests.length;j++){const a=ch.quests[i],b=ch.quests[j];if(Math.hypot(a.x-b.x,a.y-b.y)<((a.size||1)+(b.size||1))/2*0.9)err(`${ch.file}: overlapping nodes ${a.id}/${b.id}`);}
+  // A dependency line must not run through another quest node (it reads as a false prerequisite).
+  {const by=new Map(ch.quests.map(q=>[q.id,q]));for(const q of ch.quests)for(const d of q.deps||[]){const a=by.get(d);if(!a)continue;const dx=q.x-a.x,dy=q.y-a.y,L=dx*dx+dy*dy;if(!L)continue;for(const m of ch.quests){if(m===q||m===a)continue;const t=((m.x-a.x)*dx+(m.y-a.y)*dy)/L;if(t<=0||t>=1)continue;if(Math.hypot(m.x-(a.x+t*dx),m.y-(a.y+t*dy))<0.7)err(`${ch.file}: dependency ${a.id}->${q.id} passes through ${m.id}`);}}}
  }
  for(const [id,q] of allQuests)for(const dep of q.deps||[]){if(!allQuests.has(dep))err(`${q.chapter}: missing dependency ${dep}`);else if(q.scope==='community'&&allQuests.get(dep).scope!=='community')err(`${q.chapter}: community progress cannot depend on personal quests`);}
  cycles(new Set(allQuests.keys()),id=>allQuests.get(id).deps||[],'quest');

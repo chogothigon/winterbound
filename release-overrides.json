@@ -743,7 +743,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "190ce6031665c62a10431318762575904a53b36eb8ff859e9039ff9aefbe7bd4",
+      "sha256": "d19c1fd4ab87bf09b528967f15842700c3f31afd4966baf66783165eadfe4c10",
       "targets": [
         "client",
         "server"
@@ -753,7 +753,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "9c28d4e68209fc91740898d3b217815aacc56e3eaeab9ca6e7bb9f1f5ba593f6",
+      "sha256": "e6ad80a7ceb098456e6aa66bc4db34f350156064f3d8f8f807b58bceb228b183",
       "targets": [
         "client",
         "server"
@@ -763,7 +763,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/a_welcome.snbt",
-      "sha256": "b28e8c6e4e3924e20ef1e1ee4ca0ceb296f84fe581c14621c7d959ba223bacad",
+      "sha256": "bb9ef8c377893851f582e8d5935dc23b451a40260b6fed1cee8198e910c7d0db",
       "targets": [
         "client",
         "server"
@@ -773,7 +773,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/b_survival.snbt",
-      "sha256": "850935f2b7bb551251b0d8afa483db8c4cdbc1b6f9e2d15894c7b8555ccfca6f",
+      "sha256": "cc698c3fc365395097c76bdb395afb62ab80222d482ed210d3421c5186f22e26",
       "targets": [
         "client",
         "server"
@@ -783,7 +783,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
-      "sha256": "768ee04e5d5c78d5dff4a40523aedc12b8a8aa0cdabeb20891a3d1ea29215751",
+      "sha256": "65d71ec07317eb7d55a6b076340c1c16350c5f5b7aca153c83db65581c53d349",
       "targets": [
         "client",
         "server"
@@ -793,7 +793,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/d_christmas_spirit.snbt",
-      "sha256": "d2ae5647c60f0c5f97f1eadce18b63030e30755002bbc1c96d12a8d464c0216a",
+      "sha256": "bba8c041966e2fb9977915eec9209a0f1c96902ab0bb7666933955cd7f4c525b",
       "targets": [
         "client",
         "server"
@@ -803,7 +803,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
-      "sha256": "4ad32af7c622f7baa16f02c714fec87930c7f02e509f789248db63416a2edd89",
+      "sha256": "38e29a48ff6a5a18e1cc06cd2044bc3b8ed8c4e3ef472d92a52685d030c8a5b5",
       "targets": [
         "client",
         "server"
@@ -813,7 +813,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/f_craft_architecture.snbt",
-      "sha256": "5e2a40a7bcab1e86f668941282eed923f0e6f7dbc843bd501f5bd11b27e1a8fb",
+      "sha256": "6ae3a16593135e86eb0281ccec941cc32d62e06d889b976d09dac990b196d330",
       "targets": [
         "client",
         "server"
@@ -823,7 +823,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/g_craft_engineering.snbt",
-      "sha256": "0acc82fe137ca442d2fe6c9dcae60fbc8baa0618532a73ff5652fd7c896ce7af",
+      "sha256": "fc57af65445abc3bcf8131e81e01d55bbd9715d1ae814985c5523581579b4b8a",
       "targets": [
         "client",
         "server"
@@ -833,7 +833,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
-      "sha256": "054b289e61542e58f86c3c6feb8791f2f6c3cfc88c44df3ab53930176fc83f11",
+      "sha256": "397c23f4ef819bde6dfda13935c2b26a0a0a6e46ef849f529f1c2e7d6e6ccd59",
       "targets": [
         "client",
         "server"
@@ -843,7 +843,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/i_craft_steel.snbt",
-      "sha256": "8ca43a3490ee38dbc00a218906881a620dcf0d4fa5a67f28b0d3d402ba064a7f",
+      "sha256": "391a5a3db2cf510dc995976359bf3811d12b69724d44e85c636f95e2b0b5380d",
       "targets": [
         "client",
         "server"
@@ -853,7 +853,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
-      "sha256": "2d0db2df64ffe195b18fa8f1b5a08ca611e1d8b997585d82b977cd7f0dfe2784",
+      "sha256": "951d19453b1cf64ebb0c4320f1beab30206dc2dbb648cfab882d485f3c09f93f",
       "targets": [
         "client",
         "server"
@@ -863,7 +863,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
-      "sha256": "28abc7d59e6eaa27d06dc6480c37729c23492a813abfa8262f61aee17353f21f",
+      "sha256": "afa3a0a75483cc5005fc8b6b73799e0e7e32e967a11c8a697c8a9e6f3cffa92f",
       "targets": [
         "client",
         "server"
@@ -873,7 +873,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/l_expeditions.snbt",
-      "sha256": "d16518cfbcf1e25410c933f7ab2c5e6289c28f41deebd73c200f45c5642a4848",
+      "sha256": "0d7ef274d2a11ee8b4a5f8530129caa0b64ca48a0d1231fe70330f13a0555b9e",
       "targets": [
         "client",
         "server"
@@ -883,7 +883,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "361065d9a67ec9fbfa9d8038130e4b11f366795f883a9717c9178f50a6171c90",
+      "sha256": "b059d17cd560e04bb98bc12a53016bb5ca2e3e2022150a110304c57c1f69b128",
       "targets": [
         "client",
         "server"
@@ -922,7 +922,7 @@
     },
     {
       "path": "config/lightmanscurrency-server.txt",
-      "sha256": "adbbd1bb2afe117bd46f9c1d41232c34d4299de2cac5cf08468501609ff77e53",
+      "sha256": "7ba0b0aa8537d8ccc8a474cf288e1ba81aa6ed714ad1e40ed1b6b5fad3b0506d",
       "targets": [
         "client",
         "server"
@@ -951,13 +951,542 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
-      "sha256": "0965bd0636c761f3d9dcd46a0d1885771af93fd466b425402b7d7c6fb707e7d7",
+      "sha256": "04e6e96c8de8ff064d1e1515c9d419cc9a6c39bd7e8c7a89bfa036959cfd6e95",
       "targets": [
         "client",
         "server"
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/server_scripts/40_skills.js",
+      "sha256": "3544845e0c1782f8527e115aed9352cc6776aea6ec6f3432839fc9d94b9a584a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/server_scripts/45_toy_workshop.js",
+      "sha256": "d81b28a594be2069d2431775b2185fabd46886873d7ee52a0cc40db15b10898b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/server_scripts/50_curation.js",
+      "sha256": "dc98ca754546bd5dc4e270d47532f8f752ea6ddfa782822667e75ab63aa96f29",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/startup_scripts/20_toy_workshop.js",
+      "sha256": "79eb5f24875dee1b62fcf0f63c7ca5e1cef417efef61ed4dda692c492d97719e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/startup_scripts/40_skill_events.js",
+      "sha256": "329ea1a23da729d9fc477140393b36b3a436f40b094a72081c1a3068f34e6a1a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/p_storage_logistics.snbt",
+      "sha256": "d4368c502033ec2bcbeca278e021951a08d5bc6196f49f288bf7b2220e8bf238",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/q_wildlife.snbt",
+      "sha256": "81a57b4d0ea827423b18ae5c68717ed9c64fa1f747a1e0b083b72f5849cbfaf4",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/category.json",
+      "sha256": "122aeec0a06c05a214e38100ac1aa1943dd63880583ca4cddd475250417308a6",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/definitions.json",
+      "sha256": "590541662f23c209a72b7232440480f5fdbd65bb04e87137eb2ffefc580c17cb",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/experience.json",
+      "sha256": "353e948c186751873c660bd7fdf72fca208e1327666017227a082de7534e6617",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/skills.json",
+      "sha256": "de44f39fd9aefade2b61438f9a1ef2010b7086e9e9945b7a038ace7f5069410a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/category.json",
+      "sha256": "c2cf2d2e7bf69434f9fbf63ac2bed8004e82efba551a1296cc0e872ef3c855eb",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/definitions.json",
+      "sha256": "2c1f7ae7b7588801fd0f57eb32aa9bda047748cf5e8b58e147b58e648ff78880",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/experience.json",
+      "sha256": "a7f740b1abe5f5f36772d5a48e5136fc9747e084d1678466c65169730e007042",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/skills.json",
+      "sha256": "296b64d340d856690045455571315365dc8b7f0ef7c8d52fc518ca7252d34092",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/category.json",
+      "sha256": "1e610e1aec595a0f092694c57cabff0fd86017bab8bf85c676088cf7c070ca2c",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/definitions.json",
+      "sha256": "388b38f8284a32d6008f92c41707a0647ecf5347c6cf9ca45dfd1c63cf1c8914",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/experience.json",
+      "sha256": "1fb7f7bd196a029a9e583a29d3ac8f54a8b72f7cad30d9f1ba62e9fbfc59da17",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/skills.json",
+      "sha256": "6c635bcb3999be4f8aaa32965f1e9818af88bad9db64dc091d09a39fb459b57b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/category.json",
+      "sha256": "55a28fb100812693a2228d1d063769b1096438bfb29fdb7d73a8b8acfec01cf8",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/connections.json",
+      "sha256": "5230de08e4d539f04731a6befc55a0f1e64276b36c35522566f0a7e6793b6903",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/definitions.json",
+      "sha256": "5e0497fb65ddb3bdd1cf36172a034beb56e618344197d96700bc7ef419bcc0c7",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/experience.json",
+      "sha256": "fa275324ae5944ce4c617ed32894d4f2055cada91892bad6f5f8aba095f6e043",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/skills.json",
+      "sha256": "fd71416ec8b004905464790116ff9d6a66a1ca6397b832f50c2adf68f9d9be67",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/category.json",
+      "sha256": "d15cb66931f5ebd4664b2da4f3e9fb41c97e85f275453c0496e8180518765459",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/definitions.json",
+      "sha256": "1b487965c3826ffa3da164349e697b6ad798de832bc5486ba0fc5c94344e8c01",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/skills.json",
+      "sha256": "f2f5b82a161ee55d5e367e3f853b94036183684a17a7d7480511c55803731ca2",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/category.json",
+      "sha256": "1dca19ae1f63ec4c1f1e6032524e890f474e2b08f971cf8a8c7f06a5cb93c161",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/definitions.json",
+      "sha256": "ce13cc691f6c5f206ebc23e714429edb202aecf57b3c354bec867000cf21a7d4",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/skills.json",
+      "sha256": "7a09ba5f23e840d2c866109ad65ca46744d17f944662fcb4ab2e56105e60ce5b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/category.json",
+      "sha256": "a083f9f4ba47bac73cd44cf135825f997be58c6794719a9b98561eb25a06591d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/definitions.json",
+      "sha256": "391d7cff0d06f2e321954668913cd529921e09ef77d50bd59874331d4266cf46",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/experience.json",
+      "sha256": "c9d37a46bfce704c4ce416b0ead943063dfd837f4bca98f8248c42a7c4a11654",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/skills.json",
+      "sha256": "c5c8f033a3189deb133c743adc06283d31d961dc209d40ab156a55903d2611fe",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/config.json",
+      "sha256": "430ff13ed4fc49ac7407bc110b7b4a78f65602a09c856f54f277b47b35a3ce66",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content"
+    },
+    {
+      "path": "kubejs/client_scripts/50_curation.js",
+      "sha256": "880410ab74d416c7a3f4885171e80c9e9c8c1d23252be970c996d7261f4be7ac",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/clockwork_spring.png",
+      "sha256": "38a7360c0299c072d9dbde34b7d1bbe5ab5312343b8f434a7cec6ad9bfbe71bd",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/incomplete_toy_train.png",
+      "sha256": "1e74a6771b4e0491a9fccbbf6c002c0bc9a77c8b1ea0f714af2ba8119608b169",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/plush_bear.png",
+      "sha256": "4e666567d2261394f6dc3f57298bc941ba6df29aa3f07b638b1fdb22f1eb3853",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/railway_ration.png",
+      "sha256": "50fe9fb89db5f3261be2cca0b9df8547f7f41c9e3da5bae91e5c8a592fa0b2e7",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/ribbon.png",
+      "sha256": "432aa249a00ece14fef4d5ca0ba61716737c8f1e51719033063f425d930b6701",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/toy_parts.png",
+      "sha256": "09ea759fa9c87fee02c8b62f14e66421edd953668c474b1af6fdc44c70b9c76f",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/toy_soldier.png",
+      "sha256": "d3d5f14efe88591ce8527a0196900b5504c9cf9fe2f5615046867b65776d00fd",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/toy_train.png",
+      "sha256": "dbbf1cad33da2337dc533dde6ad0fa7e3bc1d2b60c976f1228ff9f7ef37c4257",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/wrapped_gift.png",
+      "sha256": "1916d167775960e7ee17ee7efa6f1708f1a098f8d2db4f06deb6e40d3e4357d4",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/wrapping_paper.png",
+      "sha256": "7194feb81dded6b68ab9527aa1b00269de06751a48b8a27e61fbb9d4b7be1c13",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.4.0-content-(textures-drawn-by-tools/Build-Textures.mjs)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

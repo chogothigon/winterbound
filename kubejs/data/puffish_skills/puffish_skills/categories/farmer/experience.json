@@ -1,0 +1,73 @@
+{
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(40 + level * 25, 300)"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "matches": {
+            "operations": [
+              {
+                "type": "get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#winterbound:skills/meals"
+                }
+              }
+            ]
+          }
+        },
+        "experience": "matches * 4"
+      }
+    },
+    {
+      "type": "puffish_skills:smelt_item",
+      "data": {
+        "variables": {
+          "matches": {
+            "operations": [
+              {
+                "type": "get_smelted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#winterbound:skills/cooked"
+                }
+              }
+            ]
+          }
+        },
+        "experience": "matches * 1"
+      }
+    },
+    {
+      "type": "puffish_skills:eat_food",
+      "data": {
+        "variables": {
+          "matches": {
+            "operations": [
+              {
+                "type": "get_eaten_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#winterbound:skills/meals"
+                }
+              }
+            ]
+          }
+        },
+        "experience": "matches * 3"
+      }
+    }
+  ]
+}

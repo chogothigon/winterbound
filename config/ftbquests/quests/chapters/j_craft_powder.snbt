@@ -115,6 +115,204 @@
 			x: 3.0d
 			y: 2.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E936002"
+			]
+			description: [
+				"TaCZ separates gun, ammunition and attachment benches. WinterBound recipes use Create sheets and mechanisms, so engineers supply gunsmiths."
+				"Place the ammunition workbench."
+			]
+			icon: "tacz:workbench_b"
+			id: "5A27C4B18E936005"
+			shape: "rsquare"
+			subtitle: "TaCZ workbench"
+			tasks: [
+				{
+					advancement: "tacz:ammo_workbench"
+					criterion: ""
+					id: "5A27C4B18E936100"
+					type: "advancement"
+				}
+			]
+			title: "The Ammunition Bench"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E936005"
+			]
+			description: [
+				"An ammo box keeps rounds tidy and out of your hotbar."
+				"Fill an ammo box past the reserve advancement threshold."
+			]
+			icon: "tacz:ammo_box"
+			id: "5A27C4B18E936006"
+			shape: "rsquare"
+			subtitle: "Ammo box"
+			tasks: [
+				{
+					advancement: "tacz:ammo_reserve"
+					criterion: ""
+					id: "5A27C4B18E936106"
+					type: "advancement"
+				}
+			]
+			title: "Ammo Discipline"
+			x: 3.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E936002"
+			]
+			description: [
+				"Attachments change handling: scopes, grips, stocks and suppressors."
+				"Place the attachment workbench."
+			]
+			icon: "tacz:workbench_c"
+			id: "5A27C4B18E936007"
+			shape: "rsquare"
+			subtitle: "Sights and grips"
+			tasks: [
+				{
+					advancement: "tacz:attachment_workbench"
+					criterion: ""
+					id: "5A27C4B18E936107"
+					type: "advancement"
+				}
+			]
+			title: "The Attachment Bench"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E936007"
+			]
+			description: [
+				"Craft an attachment and fit it in the gun refit screen."
+				"Success is your first crafted attachment."
+			]
+			icon: "tacz:attachment"
+			id: "5A27C4B18E936008"
+			shape: "rsquare"
+			subtitle: "Customise a weapon"
+			tasks: [
+				{
+					advancement: "tacz:craft_first_attachment"
+					criterion: ""
+					id: "5A27C4B18E936108"
+					type: "advancement"
+				}
+			]
+			title: "First Attachment"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E936003"
+			]
+			description: [
+				"Practice on targets, not neighbours. Hit a TaCZ target block."
+				"Build a range away from homes and livestock."
+			]
+			icon: "tacz:target"
+			id: "5A27C4B18E936009"
+			shape: "rsquare"
+			subtitle: "The firing range"
+			tasks: [
+				{
+					advancement: "tacz:target_hit"
+					criterion: ""
+					id: "5A27C4B18E936109"
+					type: "advancement"
+				}
+			]
+			title: "On Target"
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E936009"
+			]
+			description: [
+				"Hit a target from long range. Recoil and bullet drop reward patience."
+				"Complete TaCZ's range advancement."
+			]
+			icon: "tacz:target_minecart"
+			id: "5A27C4B18E93600A"
+			shape: "rsquare"
+			subtitle: "Distance shooting"
+			tasks: [
+				{
+					advancement: "tacz:range_time"
+					criterion: ""
+					id: "5A27C4B18E93610A"
+					type: "advancement"
+				}
+			]
+			title: "Range Time"
+			x: 9.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E936008"
+			]
+			description: [
+				"&7Optional.&r Hang a gun on a pegboard. A tidy armoury is part of the Winter Guard's future preparations."
+				"Place a gun on a pegboard."
+			]
+			icon: "tacz:gun_pegboard"
+			id: "5A27C4B18E93600B"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional • display"
+			tasks: [
+				{
+					advancement: "tacz:pegboard_place_gun"
+					criterion: ""
+					id: "5A27C4B18E93610B"
+					type: "advancement"
+				}
+			]
+			title: "The Gun Rack"
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93600A"
+			]
+			description: [
+				"Better guns need brass and precision mechanisms from Create. Partner with an engineer or build the line yourself."
+				"Bring eight brass ingots and a precision mechanism."
+			]
+			icon: "create:brass_ingot"
+			id: "5A27C4B18E93600C"
+			shape: "rsquare"
+			subtitle: "Create manufacturing"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B18E93610C"
+					item: "create:brass_ingot"
+					type: "item"
+				}
+				{
+					id: "5A27C4B18E93610D"
+					item: "create:precision_mechanism"
+					type: "item"
+				}
+			]
+			title: "Brass-Tier Arms"
+			x: 9.0d
+			y: 7.5d
+		}
 	]
 	subtitle: [
 		"Gunsmithing built on Create manufacturing. Entirely optional; nothing else depends on it."

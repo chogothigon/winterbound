@@ -1,0 +1,301 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "p_storage_logistics"
+	group: "5A27C4B18E931003"
+	icon: "sophisticatedstorage:iron_chest"
+	id: "5A27C4B200010000"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Sophisticated Storage chests and barrels hold more, accept upgrades and can be tiered up in place without emptying them."
+				"Craft a barrel. A label on the front helps friends find things in a shared storeroom."
+			]
+			icon: "sophisticatedstorage:barrel"
+			id: "5A27C4B200010001"
+			shape: "rsquare"
+			subtitle: "Introduction • upgradable storage"
+			tasks: [
+				{
+					id: "5A27C4B200011000"
+					item: "sophisticatedstorage:barrel"
+					type: "item"
+				}
+			]
+			title: "A Sophisticated Barrel"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010001"
+			]
+			description: [
+				"Tier upgrades turn a wooden chest or barrel into iron, gold or diamond without moving the contents."
+				"Craft a wood-to-iron tier upgrade and use it on a placed container."
+			]
+			icon: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+			id: "5A27C4B200010002"
+			shape: "rsquare"
+			subtitle: "Tier upgrades"
+			tasks: [
+				{
+					id: "5A27C4B200011001"
+					item: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+					type: "item"
+				}
+			]
+			title: "Upgrade in Place"
+			x: 3.0d
+			y: -1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010002"
+			]
+			description: [
+				"A storage controller joins touching Sophisticated containers into one searchable inventory. Storage links extend its reach."
+				"This is the recommended non-digital storeroom; nothing here needs AE2."
+			]
+			icon: "sophisticatedstorage:controller"
+			id: "5A27C4B200010003"
+			shape: "rsquare"
+			subtitle: "Storage controller"
+			tasks: [
+				{
+					id: "5A27C4B200011002"
+					item: "sophisticatedstorage:controller"
+					type: "item"
+				}
+				{
+					id: "5A27C4B200011003"
+					item: "sophisticatedstorage:storage_link"
+					type: "item"
+				}
+			]
+			title: "One Screen for Many Chests"
+			x: 6.0d
+			y: -1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010001"
+			]
+			description: [
+				"Backpacks carry a chest's worth on your back and take upgrades for feeding, magnets and crafting."
+				"Craft a backpack. Wear it in the back slot to keep your hands free."
+			]
+			icon: "sophisticatedbackpacks:backpack"
+			id: "5A27C4B200010004"
+			shape: "rsquare"
+			subtitle: "Sophisticated Backpacks"
+			tasks: [
+				{
+					id: "5A27C4B200011004"
+					item: "sophisticatedbackpacks:backpack"
+					type: "item"
+				}
+			]
+			title: "A Pack for the Road"
+			x: 3.0d
+			y: 1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010004"
+			]
+			description: [
+				"Pickup and magnet upgrades gather drops while you work; a feeding upgrade keeps you fed on long trips."
+				"Craft a magnet upgrade and a feeding upgrade."
+			]
+			icon: "sophisticatedbackpacks:magnet_upgrade"
+			id: "5A27C4B200010005"
+			shape: "rsquare"
+			subtitle: "Backpack upgrades"
+			tasks: [
+				{
+					id: "5A27C4B200011005"
+					item: "sophisticatedbackpacks:magnet_upgrade"
+					type: "item"
+				}
+				{
+					id: "5A27C4B200011006"
+					item: "sophisticatedbackpacks:feeding_upgrade"
+					type: "item"
+				}
+			]
+			title: "Pick It All Up"
+			x: 6.0d
+			y: 1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010001"
+				"5A27C4B18E938001"
+			]
+			description: [
+				"Create item vaults are huge, simple and machine-friendly: belts and funnels feed them directly."
+				"Craft a vault. Placed side by side, they merge into one larger vault."
+			]
+			icon: "create:item_vault"
+			id: "5A27C4B200010006"
+			shape: "rsquare"
+			subtitle: "Create bulk storage"
+			tasks: [
+				{
+					id: "5A27C4B200011007"
+					item: "create:item_vault"
+					type: "item"
+				}
+			]
+			title: "The Item Vault"
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010006"
+			]
+			description: [
+				"Brass funnels with filters sort a belt into the right chests. This is the classic Create storeroom."
+				"Craft a brass funnel and a list filter."
+			]
+			icon: "create:filter"
+			id: "5A27C4B200010007"
+			shape: "rsquare"
+			subtitle: "Funnels and filters"
+			tasks: [
+				{
+					id: "5A27C4B200011008"
+					item: "create:brass_funnel"
+					type: "item"
+				}
+				{
+					id: "5A27C4B200011009"
+					item: "create:filter"
+					type: "item"
+				}
+			]
+			title: "Sorting by Machine"
+			x: 3.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010007"
+			]
+			description: [
+				"Frogports throw and catch addressed packages along chain conveyors. Neighbours can run deliveries between homes."
+				"Place a frogport and send a package."
+			]
+			icon: "create:package_frogport"
+			id: "5A27C4B200010008"
+			shape: "rsquare"
+			subtitle: "Packages between buildings"
+			tasks: [
+				{
+					advancement: "create:frogport"
+					criterion: ""
+					id: "5A27C4B20001100A"
+					type: "advancement"
+				}
+			]
+			title: "Frogport Deliveries"
+			x: 6.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010003"
+			]
+			description: [
+				"&7Optional.&r Applied Energistics 2 is a digital storage network. It is powerful, never required, and Create storage does the same jobs."
+				"Grow or find certus quartz, charge it, and make fluix crystals."
+			]
+			icon: "ae2:fluix_crystal"
+			id: "5A27C4B200010009"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional • AE2 materials"
+			tasks: [
+				{
+					advancement: "ae2:main/fluix"
+					criterion: ""
+					id: "5A27C4B20001100B"
+					type: "advancement"
+				}
+			]
+			title: "Certus and Fluix"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200010009"
+			]
+			description: [
+				"&7Optional.&r The inscriber prints processors; a controller, drive and storage cell make a working network."
+				"Build a powered network with a terminal. Energy acceptors take Create rotation through compatible generators or other power."
+			]
+			icon: "ae2:controller"
+			id: "5A27C4B20001000A"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional • controller, drive and cell"
+			tasks: [
+				{
+					advancement: "ae2:main/presses"
+					criterion: ""
+					id: "5A27C4B20001100C"
+					type: "advancement"
+				}
+				{
+					advancement: "ae2:main/controller"
+					criterion: ""
+					id: "5A27C4B20001100D"
+					type: "advancement"
+				}
+				{
+					id: "5A27C4B20001100E"
+					item: "ae2:item_storage_cell_1k"
+					type: "item"
+				}
+			]
+			title: "An ME Network"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B20001000A"
+			]
+			description: [
+				"&5Mastery.&r Encode patterns, add a crafting CPU and let the network craft on request. Create factory gauges are the non-digital equivalent."
+				"Complete the AE2 crafting CPU advancement."
+			]
+			icon: "ae2:molecular_assembler"
+			id: "5A27C4B20001000B"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Optional • patterns and CPUs"
+			tasks: [
+				{
+					advancement: "ae2:main/crafting_cpu"
+					criterion: ""
+					id: "5A27C4B20001100F"
+					type: "advancement"
+				}
+			]
+			title: "&5Autocrafting"
+			x: 12.0d
+			y: 2.5d
+		}
+	]
+	subtitle: [
+		"From a tidy chest wall to automated deliveries. Digital storage is optional; every step has a non-digital route."
+	]
+	title: "&bYour Craft: Storage and Logistics"
+}

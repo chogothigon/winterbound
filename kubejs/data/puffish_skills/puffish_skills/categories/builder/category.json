@@ -1,0 +1,13 @@
+{
+  "title": "Builder",
+  "description": "Shape homes and the settlement. Experience comes from crafting and firing building materials, never from placing or breaking blocks.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:bricks"
+    }
+  },
+  "background": "textures/block/spruce_planks.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

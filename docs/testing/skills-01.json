@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.4.0-dev",
+  "batch": "m4-skills-01",
+  "result": "passed-limited-client-regression-open-issues",
+  "observer": "agent",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17,
+    "jarCount": 311,
+    "mode": "offline integrated singleplayer, one identity, same instance via developer launcher; background input harness",
+    "world": "WB-Dev-M4-Hardening (disposable)"
+  },
+  "artifactPins": [
+    { "filename": "puffish_skills-0.19.2-1.20-forge.jar", "sha256": "b5df0b2d3561486076bdfa9318cf143d05b3eab0ccb93a009b396eee1312ca8d" }
+  ],
+  "tests": [
+    { "id": "artifact-bootstrap", "result": "passed", "observed": "Pufferfish's Skills 0.19.2 loaded with installed puffish_attributes 0.8.0; Default Skill Trees quarantined. Log: 'Data pack puffish_skills loaded successfully'. KubeJS 9/9 then 11/11 server scripts, 0 errors." },
+    { "id": "trees-render", "result": "passed", "observed": "K opens seven tabs (Farmer & Chef, Builder, Engineer, Explorer, Warrior, Gunsmith, Magician); Farmer tree nodes, links and tooltips render." },
+    { "id": "farmer-harvest-xp", "result": "passed", "observed": "Mature wheat broken by hand and by Right Click Harvest each gave 1 farmer XP; immature wheat (age 3) gave 0. Developer objective present -> 0 XP (eligibility gate)." },
+    { "id": "builder-craft-xp", "result": "passed", "observed": "Crafting 4 stone bricks in the 2x2 grid gave 4 builder XP (craft_item, vanilla result slot)." },
+    { "id": "explorer-region-xp", "result": "passed", "observed": "New 128-block regions gave +5 explorer XP; revisiting a region gave nothing. First region is free of XP by design." },
+    { "id": "perk-unlock-and-effect", "result": "passed", "observed": "GUI unlock of Patient Hands and Bountiful Rows added wb_perk_bountiful_1/2 tags; harvesting with perks ran without errors. Builder Long Arms raised forge:block_reach 4.5 -> 5.0. Builder fall-reduction perk: fall damage 0.0 with perk vs 0.67 without from the same height." },
+    { "id": "free-respec", "result": "passed", "observed": "/winterbound skills reset farmer confirm removed perk tags and returned points; builder reset restored reach 4.5." },
+    { "id": "save-reload", "result": "passed", "observed": "After Save and Quit plus a full client restart: farmer root perk tag kept, explorer XP 10 kept, builder reset state kept." }
+  ],
+  "notRun": [
+    "Engineer, Warrior, Gunsmith and Magician XP sources in live play (data/script paths load cleanly; not exercised)",
+    "Farmer & Chef extra-crop chance distribution, Hearty Cooking food bonus",
+    "Iron's/Ars spell-cast event hooks and Ars/Iron's mana attributes in play",
+    "Puffish attribute values are opaque to /attribute get (NaN); only reach and fall damage were measured",
+    "Dedicated server and two-client behaviour (deferred, ADR-017)"
+  ],
+  "limits": "Singleplayer integrated client only. Not release approval."
+}

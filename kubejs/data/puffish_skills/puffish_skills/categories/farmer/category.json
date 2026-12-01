@@ -1,0 +1,13 @@
+{
+  "title": "Farmer & Chef",
+  "description": "Grow, harvest and cook for the settlement. Experience comes from harvesting mature crops (script), cooking and eating proper meals.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "background": "textures/block/farmland_moist.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

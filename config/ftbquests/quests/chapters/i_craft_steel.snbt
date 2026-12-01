@@ -112,6 +112,203 @@
 			x: 3.0d
 			y: 2.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E935001"
+			]
+			description: [
+				"Epic Knights steel comes from blasting iron ingots. Steel plates and rings are its armour components."
+				"WinterBound removed the tin, bronze and silver weapon tiers because the pack has no tin or silver ore; steel, iron and the vanilla metals are the supported tiers."
+				"Craft a steel plate."
+			]
+			icon: "magistuarmory:steel_plate"
+			id: "5A27C4B18E935005"
+			shape: "rsquare"
+			subtitle: "Epic Knights steel"
+			tasks: [
+				{
+					id: "5A27C4B18E935100"
+					item: "magistuarmory:steel_plate"
+					type: "item"
+				}
+			]
+			title: "Steel from the Blast Furnace"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E935005"
+			]
+			description: [
+				"The blacksmith hammer decorates and repairs Epic Knights armour."
+				"Craft one."
+			]
+			icon: "magistuarmory:blacksmith_hammer"
+			id: "5A27C4B18E935006"
+			shape: "rsquare"
+			subtitle: "Armour decoration"
+			tasks: [
+				{
+					id: "5A27C4B18E935106"
+					item: "magistuarmory:blacksmith_hammer"
+					type: "item"
+				}
+			]
+			title: "The Smith's Hammer"
+			x: 3.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E935006"
+			]
+			description: [
+				"Chainmail is the bridge between leather and plate. Make steel chainmail from steel rings."
+				"Craft steel chainmail."
+			]
+			icon: "magistuarmory:steel_chainmail"
+			id: "5A27C4B18E935007"
+			shape: "rsquare"
+			subtitle: "Steel rings"
+			tasks: [
+				{
+					id: "5A27C4B18E935107"
+					item: "magistuarmory:steel_chainmail"
+					type: "item"
+				}
+			]
+			title: "Chainmail"
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E935007"
+			]
+			description: [
+				"An armet is a full steel helm. Pair it with an insulated lining (Winter Survival) to stay warm under it."
+				"Craft an armet."
+			]
+			icon: "magistuarmory:armet"
+			id: "5A27C4B18E935008"
+			shape: "rsquare"
+			subtitle: "Armet"
+			tasks: [
+				{
+					id: "5A27C4B18E935108"
+					item: "magistuarmory:armet"
+					type: "item"
+				}
+			]
+			title: "A Knight's Helm"
+			x: 9.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E935003"
+			]
+			description: [
+				"A shield only matters if you raise it in time. Block five real attacks from hostile creatures with any shield."
+				"Blocks are counted from actual blocked hits, not from owning a shield."
+			]
+			icon: "magistuarmory:steel_heatershield"
+			id: "5A27C4B18E935009"
+			shape: "rsquare"
+			subtitle: "Block real attacks"
+			tasks: [
+				{
+					icon: "minecraft:shield"
+					id: "5A27C4B18E935109"
+					tags: [
+						"winterbound_shield_block"
+					]
+					title: "Block 5 hostile attacks"
+					type: "custom"
+				}
+			]
+			title: "Shield Discipline"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E935009"
+			]
+			description: [
+				"Pillager patrols raid roads between settlements. Clearing them is a service to everyone travelling the North."
+				"Defeat five pillagers."
+			]
+			icon: "minecraft:crossbow"
+			id: "5A27C4B18E93500A"
+			shape: "rsquare"
+			subtitle: "Optional patrol duty"
+			tasks: [
+				{
+					entity: "minecraft:pillager"
+					id: "5A27C4B18E93510A"
+					type: "kill"
+					value: 5
+				}
+			]
+			title: "Keep the Road Clear"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93500A"
+				"5A27C4B18E935008"
+			]
+			description: [
+				"&5Mastery.&r A slow, armoured giant in its underground hall. Attack its exposed back after it swings."
+				"Defeat the Ferrous Wroughtnaut."
+			]
+			icon: "minecraft:iron_axe"
+			id: "5A27C4B18E93500B"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "An armoured guardian"
+			tasks: [
+				{
+					advancement: "mowziesmobs:kill_ferrous_wroughtnaut"
+					criterion: ""
+					id: "5A27C4B18E93510B"
+					type: "advancement"
+				}
+			]
+			title: "&5The Ferrous Wroughtnaut"
+			x: 6.0d
+			y: 8.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93500B"
+			]
+			description: [
+				"&5Mastery.&r A sleeping frost beast guards an ice crystal in the snowy wilds. Wake it only when prepared and warm."
+				"Defeat the Frostmaw."
+			]
+			icon: "minecraft:blue_ice"
+			id: "5A27C4B18E93500C"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "The cold's own beast"
+			tasks: [
+				{
+					advancement: "mowziesmobs:kill_frostmaw"
+					criterion: ""
+					id: "5A27C4B18E93510C"
+					type: "advancement"
+				}
+			]
+			title: "&5The Frostmaw"
+			x: 9.0d
+			y: 8.5d
+		}
 	]
 	subtitle: [
 		"Medieval melee: blades, shields and the road ahead. Optional for everyone."

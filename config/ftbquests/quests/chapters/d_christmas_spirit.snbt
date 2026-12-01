@@ -172,20 +172,24 @@
 				"5A27C4B18E939006"
 			]
 			description: [
-				"&5Optional.&r Hand a wrapped present to another player, or leave one under their tree."
-				"&7This cannot be detected automatically yet, so it is self-guided: tick it when you have actually given a gift. Completing it once adds a small one-time share to the community projects."
+				"&5Optional.&r Give three wrapped gifts. A gift counts when someone else unwraps a gift you hand-wrapped, or when you hand a gift to a villager (one per villager per game day)."
+				"Progress comes from real gifts, so completing this adds a small one-time share to the community projects. See the Field Guide for the details."
 			]
 			icon: "christmasfestivity:christmas_present_tall_red"
 			id: "5A27C4B18E939007"
 			optional: true
 			shape: "hexagon"
 			size: 1.4d
-			subtitle: "Exchange gifts with a neighbour"
+			subtitle: "Give three gifts"
 			tasks: [
 				{
-					id: "5A27C4B18E939108"
-					title: "I gave a present to another player"
-					type: "checkmark"
+					icon: "winterbound:wrapped_gift"
+					id: "5A27C4B18E939116"
+					tags: [
+						"winterbound_gift_given"
+					]
+					title: "Give 3 gifts"
+					type: "custom"
 				}
 			]
 			title: "&5Gift Giver"
@@ -216,6 +220,279 @@
 			title: "Snow Globe Collector"
 			x: 3.0d
 			y: 5.0d
+		}
+		{
+			description: [
+				"WinterBound's toy workshop turns ordinary planks into toys for the festival, the market and the community projects."
+				"Craft Carved Toy Parts from two planks and a stick. A saw (Create) cuts more parts from the same planks if you later automate."
+				"Next: springs, soldiers, bears and trains."
+			]
+			icon: "winterbound:toy_parts"
+			id: "5A27C4B18E939009"
+			shape: "rsquare"
+			subtitle: "Carved Toy Parts"
+			tasks: [
+				{
+					count: 6
+					id: "5A27C4B18E939100"
+					item: "winterbound:toy_parts"
+					type: "item"
+				}
+			]
+			title: "The Toy Workshop"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E939009"
+			]
+			description: [
+				"A Clockwork Spring makes a toy move by itself. Four iron nuggets make one by hand; a Create press turns one iron sheet into three."
+				"Success is one spring. Keep a few: the toy train needs one each."
+			]
+			icon: "winterbound:clockwork_spring"
+			id: "5A27C4B18E93900A"
+			shape: "rsquare"
+			subtitle: "Clockwork Spring"
+			tasks: [
+				{
+					id: "5A27C4B18E93910A"
+					item: "winterbound:clockwork_spring"
+					type: "item"
+				}
+			]
+			title: "Wound Up"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E939009"
+			]
+			description: [
+				"Red coat, black hat, wooden legs: craft a Nutcracker Soldier from toy parts and dyes."
+				"Toys stack to 16. Wrap them as gifts, offer them to the Winter Market's festive route, or sell them at a stall."
+			]
+			icon: "winterbound:toy_soldier"
+			id: "5A27C4B18E93900B"
+			shape: "rsquare"
+			subtitle: "First toy"
+			tasks: [
+				{
+					id: "5A27C4B18E93910B"
+					item: "winterbound:toy_soldier"
+					type: "item"
+				}
+			]
+			title: "A Nutcracker Soldier"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E939009"
+			]
+			description: [
+				"Brown wool and a little string make a Plush Bear. Shepherds and farmers can make toys too; no workshop machinery is required."
+				"Success is one bear. A mechanical crafter makes two from the same pattern if you automate later."
+			]
+			icon: "winterbound:plush_bear"
+			id: "5A27C4B18E93900C"
+			shape: "rsquare"
+			subtitle: "Plush Bear"
+			tasks: [
+				{
+					id: "5A27C4B18E93910C"
+					item: "winterbound:plush_bear"
+					type: "item"
+				}
+			]
+			title: "A Plush for Someone Small"
+			x: 1.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93900A"
+			]
+			description: [
+				"The festival favourite: toy parts, a spring and iron nuggets. By hand it is one crafting step."
+				"Engineers can build it on a Create sequenced assembly line (deploy a spring, deploy a part, press). JEI shows both routes."
+			]
+			icon: "winterbound:toy_train"
+			id: "5A27C4B18E93900D"
+			shape: "rsquare"
+			subtitle: "Springs and parts"
+			tasks: [
+				{
+					id: "5A27C4B18E93910D"
+					item: "winterbound:toy_train"
+					type: "item"
+				}
+			]
+			title: "Wind-up Toy Train"
+			x: 3.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93900A"
+			]
+			description: [
+				"Festive Wrapping Paper is paper with red and green dye; Gift Ribbon is string with red dye. A mixer makes a little more of each."
+				"Success is holding both. Next: wrap a toy."
+			]
+			icon: "winterbound:wrapping_paper"
+			id: "5A27C4B18E93900E"
+			shape: "rsquare"
+			subtitle: "Gift materials"
+			tasks: [
+				{
+					count: 3
+					id: "5A27C4B18E93910E"
+					item: "winterbound:wrapping_paper"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5A27C4B18E93910F"
+					item: "winterbound:ribbon"
+					type: "item"
+				}
+			]
+			title: "Paper and Ribbon"
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93900E"
+			]
+			description: [
+				"Combine any toy (a snow globe counts) with wrapping paper and ribbon. Hand-wrapped gifts remember who wrapped them and what is inside."
+				"Give it to a friend, who opens it with use, or hand it to a villager (one gift per villager per day). Sneak and use to unwrap your own."
+				"Next: Gift Giver records gifts you actually give."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B18E93900F"
+			shape: "rsquare"
+			subtitle: "Your first wrapped gift"
+			tasks: [
+				{
+					id: "5A27C4B18E939110"
+					item: "winterbound:wrapped_gift"
+					type: "item"
+				}
+			]
+			title: "Wrapped with Care"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93900F"
+				"5A27C4B18E93900D"
+			]
+			description: [
+				"&7Optional.&r Santa's helpers have machines. Mechanical crafters wrap two gifts per pattern, saws cut toy parts and a sequenced assembly line builds trains."
+				"Success is a mechanical crafter and 16 wrapped gifts, however you made them. Manual wrapping remains just as valid; automation only saves time."
+			]
+			icon: "create:mechanical_crafter"
+			id: "5A27C4B18E939010"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional • Create route"
+			tasks: [
+				{
+					id: "5A27C4B18E939111"
+					item: "create:mechanical_crafter"
+					type: "item"
+				}
+				{
+					count: 16
+					id: "5A27C4B18E939112"
+					item: "winterbound:wrapped_gift"
+					type: "item"
+				}
+			]
+			title: "An Automated Toy Line"
+			x: 4.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E939003"
+			]
+			description: [
+				"Candy canes decorate trees, fill stockings and count toward festive community routes."
+				"Any candy cane recipe works; JEI lists several mods' versions, which WinterBound treats as interchangeable in recipes."
+			]
+			icon: "snowyspirit:candy_cane"
+			id: "5A27C4B18E939011"
+			shape: "rsquare"
+			subtitle: "Peppermint and sugar"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B18E939113"
+					item: "snowyspirit:candy_cane"
+					type: "item"
+				}
+			]
+			title: "Candy Canes"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E939011"
+			]
+			description: [
+				"Music makes a settlement feel like home. Craft any Immersive Melodies instrument and play a tune."
+				"The advancement fires when you obtain an instrument. Gather friends to play together at the festival."
+			]
+			icon: "immersive_melodies:lute"
+			id: "5A27C4B18E939012"
+			shape: "rsquare"
+			subtitle: "Play an instrument"
+			tasks: [
+				{
+					advancement: "immersive_melodies:misc/instruments"
+					criterion: ""
+					id: "5A27C4B18E939114"
+					type: "advancement"
+				}
+			]
+			title: "Carols by the Fire"
+			x: 9.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E939012"
+				"5A27C4B18E93900F"
+			]
+			description: [
+				"&5Mastery.&r Lights on every roof, a tree in the square, wreaths on doors and somewhere to sled."
+				"Success is a village you would be proud to show a newcomer. &7Self-guided: the book cannot see this, so tick it honestly. It gives no reward and no community credit."
+			]
+			icon: "christmasfestivity:christmas_tree_star_topper_one"
+			id: "5A27C4B18E939013"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Decorate the settlement"
+			tasks: [
+				{
+					id: "5A27C4B18E939115"
+					title: "Our village is ready for Christmas"
+					type: "checkmark"
+				}
+			]
+			title: "&5A Festive Village"
+			x: 9.0d
+			y: 8.5d
 		}
 	]
 	subtitle: [

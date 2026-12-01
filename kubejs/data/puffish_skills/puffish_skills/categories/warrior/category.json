@@ -1,0 +1,13 @@
+{
+  "title": "Warrior",
+  "description": "Defend the roads. Experience comes from defeating hostile creatures, with per-area farming limits.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:iron_sword"
+    }
+  },
+  "background": "textures/block/stone_bricks.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

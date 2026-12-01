@@ -8,54 +8,380 @@
   "icon": "handcrafted:oak_fancy_bed",
   "quests": [
     {
-      "id": "5A27C4B18E93C001", "scope": "personal", "x": 0, "y": 0,
-      "title": "A Winter Cottage", "subtitle": "Self-guided build", "icon": "minecraft:spruce_door",
+      "id": "5A27C4B18E93C001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "title": "A Winter Cottage",
+      "subtitle": "Self-guided build",
+      "icon": "minecraft:spruce_door",
       "description": [
         "&lWhy:&r a proper cottage is warmer, cosier and the heart of every homestead.",
         "&lChallenge:&r build a cottage with a steep roof (snow slides off), a door, windows and a fireplace or boiler.",
         "&7Self-guided: the book cannot check a building, so tick this when you are happy with yours."
       ],
-      "tasks": [{ "id": "5A27C4B18E93C101", "type": "checkmark", "title": "I built a cottage I'm proud of" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C101",
+          "type": "checkmark",
+          "title": "I built a cottage I'm proud of"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E93C002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E93C001"],
-      "title": "Furnish It", "subtitle": "Tables and chairs", "icon": "handcrafted:oak_chair",
+      "id": "5A27C4B18E93C002",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E93C001"
+      ],
+      "title": "Furnish It",
+      "subtitle": "Tables and chairs",
+      "icon": "handcrafted:oak_chair",
       "description": [
         "&lWhy:&r furniture turns a shelter into a home where friends want to sit down.",
         "&lDo:&r craft a Handcrafted chair and table (any wood).",
         "&lTip:&r the same pieces come in every wood type; mix them freely."
       ],
       "tasks": [
-        { "id": "5A27C4B18E93C102", "type": "item", "item": "handcrafted:oak_chair" },
-        { "id": "5A27C4B18E93C103", "type": "item", "item": "handcrafted:oak_table" }
+        {
+          "id": "5A27C4B18E93C102",
+          "type": "item",
+          "item": "handcrafted:oak_chair"
+        },
+        {
+          "id": "5A27C4B18E93C103",
+          "type": "item",
+          "item": "handcrafted:oak_table"
+        }
       ]
     },
     {
-      "id": "5A27C4B18E93C003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E93C002"],
-      "title": "Fairy Lights", "subtitle": "Light the long nights", "icon": "christmas_culinary_decorations:fairylights",
+      "id": "5A27C4B18E93C003",
+      "scope": "personal",
+      "x": 6,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E93C002"
+      ],
+      "title": "Fairy Lights",
+      "subtitle": "Light the long nights",
+      "icon": "christmas_culinary_decorations:fairylights",
       "description": [
         "&lWhy:&r light keeps hostile mobs away and makes a settlement feel alive in the dark.",
         "&lDo:&r craft fairy lights and string them along eaves or fences."
       ],
-      "tasks": [{ "id": "5A27C4B18E93C104", "type": "item", "item": "christmas_culinary_decorations:fairylights", "count": 4 }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C104",
+          "type": "item",
+          "item": "christmas_culinary_decorations:fairylights",
+          "count": 4
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E93C004", "scope": "personal", "x": 3, "y": 2.5, "deps": ["5A27C4B18E93C002"],
-      "title": "Raise a Tree", "subtitle": "A Christmas tree indoors", "icon": "christmasfestivity:christmas_tree",
+      "id": "5A27C4B18E93C004",
+      "scope": "personal",
+      "x": 3,
+      "y": 2.5,
+      "deps": [
+        "5A27C4B18E93C002"
+      ],
+      "title": "Raise a Tree",
+      "subtitle": "A Christmas tree indoors",
+      "icon": "christmasfestivity:christmas_tree",
       "description": [
         "&lWhy:&r a decorated tree is the centre of every Christmas room.",
         "&lDo:&r craft a Christmas tree and decorate it with baubles and a topper."
       ],
-      "tasks": [{ "id": "5A27C4B18E93C105", "type": "item", "item": "christmasfestivity:christmas_tree" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C105",
+          "type": "item",
+          "item": "christmasfestivity:christmas_tree"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E93C005", "scope": "optional", "size": 0.85, "x": 6, "y": 2.5, "deps": ["5A27C4B18E93C003"],
-      "title": "A Market Stall", "subtitle": "Optional creative challenge", "icon": "minecraft:barrel",
+      "id": "5A27C4B18E93C005",
+      "scope": "optional",
+      "size": 0.85,
+      "x": 6,
+      "y": 2.5,
+      "deps": [
+        "5A27C4B18E93C003"
+      ],
+      "title": "A Market Stall",
+      "subtitle": "Optional creative challenge",
+      "icon": "minecraft:barrel",
       "description": [
         "&7Optional.&r Build a small stall for the Winter Market: a counter, an awning, lights and a sign saying what you sell.",
         "&7Self-guided now. A future community festival may judge stalls; nothing here depends on that."
       ],
-      "tasks": [{ "id": "5A27C4B18E93C106", "type": "checkmark", "title": "I built a market stall" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C106",
+          "type": "checkmark",
+          "title": "I built a market stall"
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C006",
+      "scope": "personal",
+      "x": 0,
+      "y": 5,
+      "title": "A Thousand Variations",
+      "subtitle": "Chipped workbenches",
+      "icon": "chipped:mason_table",
+      "description": [
+        "Chipped workbenches turn one block into dozens of styles. The Mason Table handles stone; the Carpenter's Table handles wood.",
+        "Craft both. Variants are free to swap back, so experiment."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C100",
+          "type": "item",
+          "item": "chipped:mason_table"
+        },
+        {
+          "id": "5A27C4B18E93C107",
+          "type": "item",
+          "item": "chipped:carpenters_table"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C001"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C007",
+      "scope": "personal",
+      "x": 3,
+      "y": 5,
+      "title": "A Proper Roof",
+      "subtitle": "Macaw's Roofs",
+      "icon": "mcwroofs:spruce_roof",
+      "description": [
+        "Steep roofs shed snow and make a cottage read as a home from a distance.",
+        "Craft 16 roof pieces of any one style shown; spruce is listed, but use what suits your build."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C108",
+          "type": "item",
+          "item": "mcwroofs:spruce_planks_roof",
+          "count": 16
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C006"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C008",
+      "scope": "personal",
+      "x": 6,
+      "y": 5,
+      "title": "Windows Against the Snow",
+      "subtitle": "Macaw's Windows",
+      "icon": "mcwwindows:spruce_four_window",
+      "description": [
+        "Framed windows and shutters let light in and keep drifts out.",
+        "Craft four framed windows. Pair them with curtains for a warmer room."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C109",
+          "type": "item",
+          "item": "mcwwindows:spruce_four_window",
+          "count": 4
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C007"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C009",
+      "scope": "personal",
+      "x": 0,
+      "y": 7.5,
+      "title": "A Kitchen to Cook In",
+      "subtitle": "Refurbished Furniture",
+      "icon": "refurbished_furniture:oak_kitchen_sink",
+      "description": [
+        "Builders make the rooms cooks work in. Kitchen cabinetry, a sink and storage turn a hut into a restaurant.",
+        "Craft a kitchen sink and a cabinet. Place them where your Hearth friends will use them."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C10A",
+          "type": "item",
+          "item": "refurbished_furniture:oak_kitchen_sink"
+        },
+        {
+          "id": "5A27C4B18E93C10B",
+          "type": "item",
+          "item": "refurbished_furniture:oak_kitchen_cabinetry"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C002"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C00A",
+      "scope": "personal",
+      "x": 3,
+      "y": 7.5,
+      "title": "Over the Frozen River",
+      "subtitle": "Macaw's Bridges",
+      "icon": "mcwbridges:spruce_rail_bridge",
+      "description": [
+        "Bridges join homesteads and later carry the railway across rivers.",
+        "Craft eight bridge sections. Build one across real water when you can."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C10C",
+          "type": "item",
+          "item": "mcwbridges:spruce_rail_bridge",
+          "count": 8
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C007"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C00B",
+      "scope": "personal",
+      "x": 6,
+      "y": 7.5,
+      "title": "Paths Between Homes",
+      "subtitle": "Macaw's Paths",
+      "icon": "mcwpaths:andesite_basket_weave_paving",
+      "description": [
+        "Clear paths keep neighbours from getting lost in a whiteout.",
+        "Craft 32 paving blocks in any pattern and lay a path to a friend's door."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C10D",
+          "type": "item",
+          "item": "mcwpaths:andesite_basket_weave_paving",
+          "count": 32
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C008"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C00C",
+      "scope": "personal",
+      "x": 9,
+      "y": 7.5,
+      "title": "Lamps for the Long Night",
+      "subtitle": "Lighting",
+      "icon": "mcwlights:bell_lantern",
+      "description": [
+        "Long nights need warm light. Lanterns along paths make the settlement safe and welcoming.",
+        "Craft 16 lanterns and two decorative lamps. The Northern Railway also accepts lanterns for station lighting."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C10E",
+          "type": "item",
+          "item": "minecraft:lantern",
+          "count": 16
+        },
+        {
+          "id": "5A27C4B18E93C10F",
+          "type": "item",
+          "item": "mcwlights:bell_lantern",
+          "count": 2
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C003"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C00D",
+      "scope": "personal",
+      "x": 1.5,
+      "y": 10,
+      "title": "A Workshop Building",
+      "subtitle": "Self-guided build",
+      "icon": "createdeco:andesite_catwalk",
+      "description": [
+        "Engineers need a roof over their machines. Build a workshop with room for belts and a loading door.",
+        "&7Self-guided: the book cannot see this, so tick it honestly. It gives no reward and no community credit."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C110",
+          "type": "checkmark",
+          "title": "I built a workshop someone uses"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C009"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C00E",
+      "scope": "personal",
+      "x": 4.5,
+      "y": 10,
+      "title": "A Railway Station",
+      "subtitle": "Self-guided build",
+      "icon": "create:track_station",
+      "description": [
+        "A station with a platform, shelter and lights gives the Northern Railway somewhere to stop.",
+        "&7Self-guided: the book cannot see this, so tick it honestly. It gives no reward and no community credit."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C111",
+          "type": "checkmark",
+          "title": "I built a station platform"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C00A",
+        "5A27C4B18E93C00C"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93C00F",
+      "scope": "mastery",
+      "x": 4.5,
+      "y": 12.5,
+      "size": 1.4,
+      "title": "&5The Village Square",
+      "subtitle": "A shared heart for the settlement",
+      "icon": "minecraft:bell",
+      "description": [
+        "&5Mastery.&r Market stalls, a tree, benches, paths and lamps around a central bell: the place friends meet.",
+        "&7Self-guided: the book cannot see this, so tick it honestly. It gives no reward and no community credit."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C112",
+          "type": "checkmark",
+          "title": "Our village has a square"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C00E",
+        "5A27C4B18E93C00B",
+        "5A27C4B18E93C00D"
+      ]
     }
   ]
 }

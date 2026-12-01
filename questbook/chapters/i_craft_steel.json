@@ -8,47 +8,301 @@
   "icon": "simplyswords:iron_longsword",
   "quests": [
     {
-      "id": "5A27C4B18E935001", "scope": "personal", "x": 0, "y": 0,
-      "title": "Choose a Blade", "subtitle": "Every weapon swings differently", "icon": "simplyswords:iron_longsword",
+      "id": "5A27C4B18E935001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "title": "Choose a Blade",
+      "subtitle": "Every weapon swings differently",
+      "icon": "simplyswords:iron_longsword",
       "description": [
         "&lWhy:&r with Better Combat each weapon type has its own swing: sweeping axes, thrusting spears, fast twin blades, heavy two-handers.",
         "&lDo:&r craft any iron longsword (Simply Swords). Try others too: the arena demo in the Field Guide shows them side by side.",
         "&lCommon mistake:&r clicking as fast as possible. Let each swing finish for full damage."
       ],
-      "tasks": [{ "id": "5A27C4B18E935101", "type": "item", "item": "simplyswords:iron_longsword" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E935101",
+          "type": "item",
+          "item": "simplyswords:iron_longsword"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E935002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E935001"],
-      "title": "Learn the Swing", "subtitle": "Defeat a few zombies", "icon": "minecraft:zombie_head",
+      "id": "5A27C4B18E935002",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E935001"
+      ],
+      "title": "Learn the Swing",
+      "subtitle": "Defeat a few zombies",
+      "icon": "minecraft:zombie_head",
       "description": [
         "&lWhy:&r practise reach and timing on something that hits back gently.",
         "&lDo:&r defeat five zombies. Any weapon counts.",
         "&lTip:&r stepping back between swings avoids most hits."
       ],
-      "tasks": [{ "id": "5A27C4B18E935102", "type": "kill", "entity": "minecraft:zombie", "value": 5 }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E935102",
+          "type": "kill",
+          "entity": "minecraft:zombie",
+          "value": 5
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E935003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E935002"],
-      "title": "Raise a Shield", "subtitle": "Block instead of trading hits", "icon": "magistuarmory:iron_heatershield",
+      "id": "5A27C4B18E935003",
+      "scope": "personal",
+      "x": 6,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E935002"
+      ],
+      "title": "Raise a Shield",
+      "subtitle": "Block instead of trading hits",
+      "icon": "magistuarmory:iron_heatershield",
       "description": [
         "&lWhy:&r a raised shield stops almost any frontal hit; one-handed blades leave your off hand free for it.",
         "&lDo:&r craft an Epic Knights heater shield, hold it in your off hand and hold the use key as an enemy swings.",
         "&lCommon mistake:&r two-handed weapons. They cannot be used with a shield.",
         "&7Blocking itself is not detected; this completes when you own the shield."
       ],
-      "tasks": [{ "id": "5A27C4B18E935103", "type": "item", "item": "magistuarmory:iron_heatershield" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E935103",
+          "type": "item",
+          "item": "magistuarmory:iron_heatershield"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E935004", "scope": "mastery", "size": 1.4, "x": 3, "y": 2.5, "deps": ["5A27C4B18E935003"],
-      "title": "&5Ready for the Road", "subtitle": "Mastery: steel for an expedition", "icon": "magistuarmory:steel_ingot",
+      "id": "5A27C4B18E935004",
+      "scope": "mastery",
+      "size": 1.4,
+      "x": 3,
+      "y": 2.5,
+      "deps": [
+        "5A27C4B18E935003"
+      ],
+      "title": "&5Ready for the Road",
+      "subtitle": "Mastery: steel for an expedition",
+      "icon": "magistuarmory:steel_ingot",
       "description": [
         "&5Optional mastery.&r Steel arms and armour are the step before the Twilight Forest and other expeditions.",
         "&lDo:&r smelt eight steel ingots and defeat a stray, the frost-hardened skeleton of the northern wilds.",
         "Completing it once adds a small one-time share to the community projects."
       ],
       "tasks": [
-        { "id": "5A27C4B18E935104", "type": "item", "item": "magistuarmory:steel_ingot", "count": 8 },
-        { "id": "5A27C4B18E935105", "type": "kill", "entity": "minecraft:stray", "value": 1 }
+        {
+          "id": "5A27C4B18E935104",
+          "type": "item",
+          "item": "magistuarmory:steel_ingot",
+          "count": 8
+        },
+        {
+          "id": "5A27C4B18E935105",
+          "type": "kill",
+          "entity": "minecraft:stray",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E935005",
+      "scope": "personal",
+      "x": 0,
+      "y": 5,
+      "title": "Steel from the Blast Furnace",
+      "subtitle": "Epic Knights steel",
+      "icon": "magistuarmory:steel_plate",
+      "description": [
+        "Epic Knights steel comes from blasting iron ingots. Steel plates and rings are its armour components.",
+        "WinterBound removed the tin, bronze and silver weapon tiers because the pack has no tin or silver ore; steel, iron and the vanilla metals are the supported tiers.",
+        "Craft a steel plate."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E935100",
+          "type": "item",
+          "item": "magistuarmory:steel_plate"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E935001"
+      ]
+    },
+    {
+      "id": "5A27C4B18E935006",
+      "scope": "personal",
+      "x": 3,
+      "y": 5,
+      "title": "The Smith's Hammer",
+      "subtitle": "Armour decoration",
+      "icon": "magistuarmory:blacksmith_hammer",
+      "description": [
+        "The blacksmith hammer decorates and repairs Epic Knights armour.",
+        "Craft one."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E935106",
+          "type": "item",
+          "item": "magistuarmory:blacksmith_hammer"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E935005"
+      ]
+    },
+    {
+      "id": "5A27C4B18E935007",
+      "scope": "personal",
+      "x": 6,
+      "y": 5,
+      "title": "Chainmail",
+      "subtitle": "Steel rings",
+      "icon": "magistuarmory:steel_chainmail",
+      "description": [
+        "Chainmail is the bridge between leather and plate. Make steel chainmail from steel rings.",
+        "Craft steel chainmail."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E935107",
+          "type": "item",
+          "item": "magistuarmory:steel_chainmail"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E935006"
+      ]
+    },
+    {
+      "id": "5A27C4B18E935008",
+      "scope": "personal",
+      "x": 9,
+      "y": 5,
+      "title": "A Knight's Helm",
+      "subtitle": "Armet",
+      "icon": "magistuarmory:armet",
+      "description": [
+        "An armet is a full steel helm. Pair it with an insulated lining (Winter Survival) to stay warm under it.",
+        "Craft an armet."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E935108",
+          "type": "item",
+          "item": "magistuarmory:armet"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E935007"
+      ]
+    },
+    {
+      "id": "5A27C4B18E935009",
+      "scope": "personal",
+      "x": 0,
+      "y": 7.5,
+      "title": "Shield Discipline",
+      "subtitle": "Block real attacks",
+      "icon": "magistuarmory:steel_heatershield",
+      "description": [
+        "A shield only matters if you raise it in time. Block five real attacks from hostile creatures with any shield.",
+        "Blocks are counted from actual blocked hits, not from owning a shield."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E935109",
+          "type": "custom",
+          "tags": [
+            "winterbound_shield_block"
+          ],
+          "title": "Block 5 hostile attacks",
+          "icon": "minecraft:shield"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E935003"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93500A",
+      "scope": "personal",
+      "x": 3,
+      "y": 7.5,
+      "title": "Keep the Road Clear",
+      "subtitle": "Optional patrol duty",
+      "icon": "minecraft:crossbow",
+      "description": [
+        "Pillager patrols raid roads between settlements. Clearing them is a service to everyone travelling the North.",
+        "Defeat five pillagers."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93510A",
+          "type": "kill",
+          "entity": "minecraft:pillager",
+          "value": 5
+        }
+      ],
+      "deps": [
+        "5A27C4B18E935009"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93500B",
+      "scope": "mastery",
+      "x": 6,
+      "y": 8.5,
+      "size": 1.4,
+      "title": "&5The Ferrous Wroughtnaut",
+      "subtitle": "An armoured guardian",
+      "icon": "minecraft:iron_axe",
+      "description": [
+        "&5Mastery.&r A slow, armoured giant in its underground hall. Attack its exposed back after it swings.",
+        "Defeat the Ferrous Wroughtnaut."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93510B",
+          "type": "advancement",
+          "advancement": "mowziesmobs:kill_ferrous_wroughtnaut",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93500A",
+        "5A27C4B18E935008"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93500C",
+      "scope": "mastery",
+      "x": 9,
+      "y": 8.5,
+      "size": 1.4,
+      "title": "&5The Frostmaw",
+      "subtitle": "The cold's own beast",
+      "icon": "minecraft:blue_ice",
+      "description": [
+        "&5Mastery.&r A sleeping frost beast guards an ice crystal in the snowy wilds. Wake it only when prepared and warm.",
+        "Defeat the Frostmaw."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93510C",
+          "type": "advancement",
+          "advancement": "mowziesmobs:kill_frostmaw",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93500B"
       ]
     }
   ]

@@ -171,6 +171,310 @@
 			x: 4.5d
 			y: 5.0d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E937002"
+			]
+			description: [
+				"A knife on a cutting board turns crops and meat into ingredients, and harvests straw from grass."
+				"Craft any knife. Keep it in the hotbar while farming."
+			]
+			icon: "farmersdelight:flint_knife"
+			id: "5A27C4B18E937007"
+			shape: "rsquare"
+			subtitle: "Farmer's Delight knife"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/craft_knife"
+					criterion: ""
+					id: "5A27C4B18E937100"
+					type: "advancement"
+				}
+			]
+			title: "A Sharp Knife"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937007"
+			]
+			description: [
+				"Organic compost slowly becomes rich soil, which speeds crops and grows mushroom colonies."
+				"Success is rich soil in your inventory. Compost needs light and neighbouring mushrooms or water to mature."
+			]
+			icon: "farmersdelight:rich_soil"
+			id: "5A27C4B18E937008"
+			shape: "rsquare"
+			subtitle: "Organic compost"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/get_rich_soil"
+					criterion: ""
+					id: "5A27C4B18E937108"
+					type: "advancement"
+				}
+			]
+			title: "Rich Soil"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937008"
+			]
+			description: [
+				"Rice grows in one block of water over dirt. It feeds many Farmer's Delight meals."
+				"Plant rice. If it pops off, the water is too deep."
+			]
+			icon: "farmersdelight:rice"
+			id: "5A27C4B18E937009"
+			shape: "rsquare"
+			subtitle: "A new staple"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/plant_rice"
+					criterion: ""
+					id: "5A27C4B18E937109"
+					type: "advancement"
+				}
+			]
+			title: "Rice in Shallow Water"
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937007"
+			]
+			description: [
+				"Hold a skillet over heat and right-click food to cook it quickly, or swing it in an emergency."
+				"Success is cooking with a placed or held skillet."
+			]
+			icon: "farmersdelight:skillet"
+			id: "5A27C4B18E93700A"
+			shape: "rsquare"
+			subtitle: "Cook with a skillet"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/use_skillet"
+					criterion: ""
+					id: "5A27C4B18E93710A"
+					type: "advancement"
+				}
+			]
+			title: "Sizzle"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937007"
+			]
+			description: [
+				"Livestock feed the settlement too. A knife on a pig or hoglin yields ham for slow-cooked meals."
+				"Breed animals before you harvest them; the Wildlife chapter covers caring for them."
+			]
+			icon: "farmersdelight:ham"
+			id: "5A27C4B18E93700B"
+			shape: "rsquare"
+			subtitle: "Ham"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/get_ham"
+					criterion: ""
+					id: "5A27C4B18E93710B"
+					type: "advancement"
+				}
+			]
+			title: "The Smokehouse"
+			x: 3.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93700B"
+			]
+			description: [
+				"Comfort food lets you shrug off the cold's worst. Eat any comfort meal from the cooking pot."
+				"Success is the advancement firing when you eat it. Share stews with friends returning from expeditions."
+			]
+			icon: "farmersdelight:beef_stew"
+			id: "5A27C4B18E93700C"
+			shape: "rsquare"
+			subtitle: "A bowl of something warm"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/eat_comfort_food"
+					criterion: ""
+					id: "5A27C4B18E93710C"
+					type: "advancement"
+				}
+			]
+			title: "Comfort Food"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937009"
+			]
+			description: [
+				"Croptopia adds dozens of crops and dishes. A mortar and pestle unlocks flour, spices and pastes."
+				"Craft one, then explore JEI for what your climate can grow."
+			]
+			icon: "croptopia:mortar_and_pestle"
+			id: "5A27C4B18E93700D"
+			shape: "rsquare"
+			subtitle: "Croptopia mortar"
+			tasks: [
+				{
+					advancement: "croptopia:mortar_and_pestle"
+					criterion: ""
+					id: "5A27C4B18E93710D"
+					type: "advancement"
+				}
+			]
+			title: "Grinding Spices"
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93700D"
+			]
+			description: [
+				"Croptopia's crafted dishes combine tools (pot, frying pan, mortar) with your harvest."
+				"Eat any crafted Croptopia dish. These also give Farmer and Chef skill experience when cooked."
+			]
+			icon: "croptopia:apple_pie"
+			id: "5A27C4B18E93700E"
+			shape: "rsquare"
+			subtitle: "A crafted Croptopia dish"
+			tasks: [
+				{
+					advancement: "croptopia:eatcrafted"
+					criterion: ""
+					id: "5A27C4B18E93710E"
+					type: "advancement"
+				}
+			]
+			title: "Cooked from Scratch"
+			x: 9.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937001"
+			]
+			description: [
+				"The Great Bakery and daily bread contracts both run on bread. Bake a real batch."
+				"Success is 32 bread at once. Common mistake: eating the batch before it reaches the bakery."
+			]
+			icon: "minecraft:bread"
+			id: "5A27C4B18E93700F"
+			rewards: [
+				{
+					count: 8
+					id: "5A27C4B18E937200"
+					item: "minecraft:wheat_seeds"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Bake in quantity"
+			tasks: [
+				{
+					count: 32
+					id: "5A27C4B18E93710F"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			title: "Bread for the Village"
+			x: 1.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93700F"
+				"5A27C4B200030002"
+			]
+			description: [
+				"Use /winterbound contract daily_bread with 16 bread. The world ledger records the delivery, and this quest reads that record."
+				"One delivery per game day; missing a day costs nothing. See the Winter Market chapter for how payment works."
+			]
+			icon: "minecraft:bread"
+			id: "5A27C4B18E937010"
+			shape: "rsquare"
+			subtitle: "Fill the daily bread contract"
+			tasks: [
+				{
+					icon: "minecraft:bread"
+					id: "5A27C4B18E937110"
+					tags: [
+						"winterbound_contract_daily_bread"
+					]
+					title: "Fill a daily_bread contract"
+					type: "custom"
+				}
+			]
+			title: "A Delivery for the Bakery"
+			x: 3.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937010"
+			]
+			description: [
+				"&7Optional.&r Open a stall that sells your baking to neighbours: bread, pies, cakes. Price fairly; Hearth Coins are scarce on purpose."
+				"Create a Lightman's trader of your own; the advancement detects it. What you stock is up to you."
+			]
+			icon: "lightmanscurrency:display_case"
+			id: "5A27C4B18E937011"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional business challenge"
+			tasks: [
+				{
+					advancement: "lightmanscurrency:currency/trader"
+					criterion: ""
+					id: "5A27C4B18E937111"
+					type: "advancement"
+				}
+			]
+			title: "The Bakery Counter"
+			x: 6.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93700C"
+				"5A27C4B18E93700E"
+			]
+			description: [
+				"&5Mastery.&r Cook and eat every meal Farmer's Delight offers. This is a long, gentle goal for dedicated cooks."
+				"The Farmer's Delight advancement tracks progress; open it from the advancements screen to see what is left."
+			]
+			icon: "farmersdelight:roast_chicken_block"
+			id: "5A27C4B18E937012"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Every Farmer's Delight meal"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/master_chef"
+					criterion: ""
+					id: "5A27C4B18E937112"
+					type: "advancement"
+				}
+			]
+			title: "&5Master Chef"
+			x: 9.0d
+			y: 13.0d
+		}
 	]
 	subtitle: [
 		"Farming and cooking: the craft that keeps everyone else going. Personal progress."

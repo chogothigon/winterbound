@@ -1,0 +1,52 @@
+{
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(40 + level * 25, 300)"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "matches": {
+            "operations": [
+              {
+                "type": "get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#winterbound:skills/building"
+                }
+              }
+            ]
+          }
+        },
+        "experience": "matches * 1"
+      }
+    },
+    {
+      "type": "puffish_skills:smelt_item",
+      "data": {
+        "variables": {
+          "matches": {
+            "operations": [
+              {
+                "type": "get_smelted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#winterbound:skills/building_fired"
+                }
+              }
+            ]
+          }
+        },
+        "experience": "matches * 1"
+      }
+    }
+  ]
+}

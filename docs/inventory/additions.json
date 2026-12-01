@@ -950,6 +950,36 @@
       "reason": "Authorized bounded economy pilot; scoped integrated-client shop/transfers/pending coin payout/normal persistence passed. Dedicated and multiplayer deferred; not release approval.",
       "batch": "m4-economy-01",
       "clientTestEvidence": "docs/testing/economy-01.json"
+    },
+    {
+      "filename": "puffish_skills-0.19.2-1.20-forge.jar",
+      "name": "Pufferfish's Skills",
+      "version": "0.19.2",
+      "projectId": 835091,
+      "fileId": 9101387,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/puffish-skills/files/9101387",
+      "downloadUrl": "https://cdn.modrinth.com/data/hqQqvaa4/versions/zfbPzmtb/puffish_skills-0.19.2-1.20-forge.jar",
+      "modrinthProjectId": "hqQqvaa4",
+      "modrinthVersionId": "zfbPzmtb",
+      "sha1": "7646e1a377506dcdd6d3b0806321ba429392155a",
+      "sha512": "5e9392f66663d197b1a2c938b64f19ba2c66e593ffe514838ffb64700bd2cffaf29935c3d2f07855b3b6a9f1cc7c939031f666164f029670daca421750cbe4a6",
+      "sha256": "b5df0b2d3561486076bdfa9318cf143d05b3eab0ccb93a009b396eee1312ca8d",
+      "hashEvidence": "Publisher Modrinth SHA1/SHA512 verified; CurseForge file 9101387 is the same filename/size (646512 bytes)",
+      "license": "LicenseRef-Custom (https://github.com/pufmat/skillsmod/wiki/License); JAR says All Rights Reserved - no redistribution assumed",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher lists client_and_server; mods.toml requires Forge[46,) and Minecraft[1.20,1.21), satisfied by 1.20.1/47.4.6. Uses installed puffish_attributes 0.8.0 attributes. Dedicated runtime deferred (ADR-017)."
+        ]
+      },
+      "dependencies": [],
+      "decision": "TEST",
+      "reason": "Optional role skill trees authored by WinterBound (Farmer/Chef, Builder, Engineer, Explorer, Warrior, Gunsmith, Magician); replaces inert Default Skill Trees data. Integrated-client scope only.",
+      "batch": "m4-skills-01",
+      "clientTestEvidence": "docs/testing/skills-01.json"
     }
   ]
 }

@@ -137,6 +137,87 @@
 			x: 3.5d
 			y: 1.6d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E933003"
+				"5A27C4B18E933005"
+			]
+			description: [
+				"Tracks between homesteads carry food, coal and friends through the snow. Everyone can help, and no single craft is required."
+				"Routes: railway parts (track, girders, train parts), building stone and timber, crew food (rations and bakery goods), station lighting and arcane supplies (Source gems)."
+				"Opens once both the Winter Market and the Great Bakery are complete. Contribute with an Offering Box or /winterbound contribute northern_railway. The bar shows the shared total; it is not a personal checklist."
+			]
+			icon: "create:track"
+			id: "5A27C4B18E933006"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community project • several routes"
+			tasks: [
+				{
+					icon: "create:track"
+					id: "5A27C4B18E933100"
+					tags: [
+						"winterbound_northern_railway"
+					]
+					title: "Shared progress (world ledger)"
+					type: "custom"
+				}
+			]
+			title: "&6Build the Northern Railway"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933002"
+			]
+			description: [
+				"Railway crews need hearty food. Railway Crew Rations combine bread, cooked meat, a baked potato and an iron tin."
+				"Cooks can support the railway without touching a single track. Make four rations."
+			]
+			icon: "winterbound:railway_ration"
+			id: "5A27C4B18E933007"
+			shape: "rsquare"
+			subtitle: "Feeding the line"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B18E933106"
+					item: "winterbound:railway_ration"
+					type: "item"
+				}
+			]
+			title: "Crew Rations"
+			x: 7.0d
+			y: -2.8d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933007"
+			]
+			description: [
+				"Observation, not operation: board any assembled Create train as a passenger or driver. This quest watches for you riding one."
+				"You do not need to build the train; ride a friend's."
+			]
+			icon: "create:controls"
+			id: "5A27C4B18E933008"
+			shape: "rsquare"
+			subtitle: "Ride a real train"
+			tasks: [
+				{
+					icon: "create:controls"
+					id: "5A27C4B18E933107"
+					tags: [
+						"winterbound_rode_train"
+					]
+					title: "Ride an assembled train"
+					type: "custom"
+				}
+			]
+			title: "All Aboard"
+			x: 10.5d
+			y: -2.8d
+		}
 	]
 	subtitle: [
 		"The Endless Winter: shared projects the whole settlement fills together. Every kind of help counts."

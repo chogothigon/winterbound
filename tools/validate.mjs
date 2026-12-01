@@ -91,6 +91,11 @@ try {
   // Questbook source: IDs, dependencies, cycles, items, layout and scope (tools/Build-Questbook.mjs --check).
   try { console.log(execFileSync(process.execPath, [path.join(root, 'tools/Build-Questbook.mjs'), '--check'], { cwd: root, encoding: 'utf8' }).trim()); }
   catch (e) { errors.push('Questbook source check failed: ' + String(e.stdout || e.message).trim()); }
+  // Generated skill trees and original item textures must match their source generators.
+  for (const tool of ['tools/Build-Skills.mjs', 'tools/Build-Textures.mjs']) {
+    try { console.log(execFileSync(process.execPath, [path.join(root, tool), '--check'], { cwd: root, encoding: 'utf8' }).trim()); }
+    catch (e) { errors.push(`${tool} --check failed: ` + String(e.stderr || e.stdout || e.message).trim()); }
+  }
   // Generated chapters must match the source (rebuild with node tools/Build-Questbook.mjs).
   for (const f of fs.readdirSync(path.join(root, 'questbook/chapters')).filter(f => f.endsWith('.json'))) check(fs.existsSync(path.join(root, 'config/ftbquests/quests/chapters', f.replace(/\.json$/, '.snbt'))), `Generated chapter missing for questbook/chapters/${f}`);
   console.log(`Source checks: ${inventory.mods.length} JAR records, ${overrides.files.length} release overrides, ${gitFiles.length} Git-eligible files.`);

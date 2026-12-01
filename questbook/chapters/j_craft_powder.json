@@ -8,27 +8,61 @@
   "icon": "tacz:gun_smith_table",
   "quests": [
     {
-      "id": "5A27C4B18E936001", "scope": "personal", "x": 0, "y": 0,
-      "title": "Workshop Parts", "subtitle": "Iron sheets", "icon": "create:iron_sheet",
+      "id": "5A27C4B18E936001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "title": "Workshop Parts",
+      "subtitle": "Iron sheets",
+      "icon": "create:iron_sheet",
       "description": [
         "&lWhy:&r every gun in WinterBound is built from Create parts, not just raw iron.",
         "&lDo:&r press eight iron sheets with a mechanical press (see &eEngineering&r) or trade for them with an engineer."
       ],
-      "tasks": [{ "id": "5A27C4B18E936101", "type": "item", "item": "create:iron_sheet", "count": 8 }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E936101",
+          "type": "item",
+          "item": "create:iron_sheet",
+          "count": 8
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E936002", "scope": "personal", "x": 3, "y": 0, "deps": ["5A27C4B18E936001"],
-      "title": "The Gunsmith's Bench", "subtitle": "Gun smith table", "icon": "tacz:gun_smith_table",
+      "id": "5A27C4B18E936002",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E936001"
+      ],
+      "title": "The Gunsmith's Bench",
+      "subtitle": "Gun smith table",
+      "icon": "tacz:gun_smith_table",
       "description": [
         "&lWhy:&r the table lists every firearm you can build and what it costs.",
         "&lDo:&r craft it from logs, iron sheets, an andesite casing and iron.",
         "&lExpected:&r frontier pistols and lever or bolt rifles need iron sheets; modern rifles need a precision mechanism; heavy weapons need sturdy sheets."
       ],
-      "tasks": [{ "id": "5A27C4B18E936102", "type": "item", "item": "tacz:gun_smith_table" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E936102",
+          "type": "item",
+          "item": "tacz:gun_smith_table"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E936003", "scope": "personal", "x": 6, "y": 0, "deps": ["5A27C4B18E936002"],
-      "title": "Frontier Arms", "subtitle": "A first firearm and ammunition", "icon": "tacz:modern_kinetic_gun",
+      "id": "5A27C4B18E936003",
+      "scope": "personal",
+      "x": 6,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E936002"
+      ],
+      "title": "Frontier Arms",
+      "subtitle": "A first firearm and ammunition",
+      "icon": "tacz:modern_kinetic_gun",
       "description": [
         "&lWhy:&r a reliable sidearm makes travel safer for players who prefer range.",
         "&lDo:&r build any firearm and 16 matching rounds at the gun smith table.",
@@ -36,20 +70,245 @@
         "&lCommon mistake:&r the wrong calibre. The table shows which ammunition each gun takes."
       ],
       "tasks": [
-        { "id": "5A27C4B18E936103", "type": "item", "item": "tacz:modern_kinetic_gun" },
-        { "id": "5A27C4B18E936104", "type": "item", "item": "tacz:ammo", "count": 16 }
+        {
+          "id": "5A27C4B18E936103",
+          "type": "item",
+          "item": "tacz:modern_kinetic_gun"
+        },
+        {
+          "id": "5A27C4B18E936104",
+          "type": "item",
+          "item": "tacz:ammo",
+          "count": 16
+        }
       ]
     },
     {
-      "id": "5A27C4B18E936004", "scope": "mastery", "size": 1.4, "x": 3, "y": 2.5, "deps": ["5A27C4B18E936003"],
-      "title": "&5Range Day", "subtitle": "Mastery: safe target practice", "icon": "tacz:target",
+      "id": "5A27C4B18E936004",
+      "scope": "mastery",
+      "size": 1.4,
+      "x": 3,
+      "y": 2.5,
+      "deps": [
+        "5A27C4B18E936003"
+      ],
+      "title": "&5Range Day",
+      "subtitle": "Mastery: safe target practice",
+      "icon": "tacz:target",
       "description": [
         "&5Optional mastery.&r Build a range away from homes (bullets no longer break blocks, but be polite) with a few tacz targets.",
         "&lDo:&r defeat five hostile mobs with firearms. Only firearm kills count.",
         "Completing it once adds a small one-time share to the community projects.",
         "&lNext:&r more advanced manufacturing unlocks modern and heavy weapons at the same table."
       ],
-      "tasks": [{ "id": "5A27C4B18E936105", "type": "custom", "tags": ["winterbound_gun_practice"], "title": "Firearm defeats (5)", "icon": "tacz:target" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E936105",
+          "type": "custom",
+          "tags": [
+            "winterbound_gun_practice"
+          ],
+          "title": "Firearm defeats (5)",
+          "icon": "tacz:target"
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E936005",
+      "scope": "personal",
+      "x": 0,
+      "y": 5,
+      "title": "The Ammunition Bench",
+      "subtitle": "TaCZ workbench",
+      "icon": "tacz:workbench_b",
+      "description": [
+        "TaCZ separates gun, ammunition and attachment benches. WinterBound recipes use Create sheets and mechanisms, so engineers supply gunsmiths.",
+        "Place the ammunition workbench."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E936100",
+          "type": "advancement",
+          "advancement": "tacz:ammo_workbench",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E936002"
+      ]
+    },
+    {
+      "id": "5A27C4B18E936006",
+      "scope": "personal",
+      "x": 3,
+      "y": 5,
+      "title": "Ammo Discipline",
+      "subtitle": "Ammo box",
+      "icon": "tacz:ammo_box",
+      "description": [
+        "An ammo box keeps rounds tidy and out of your hotbar.",
+        "Fill an ammo box past the reserve advancement threshold."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E936106",
+          "type": "advancement",
+          "advancement": "tacz:ammo_reserve",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E936005"
+      ]
+    },
+    {
+      "id": "5A27C4B18E936007",
+      "scope": "personal",
+      "x": 0,
+      "y": 7.5,
+      "title": "The Attachment Bench",
+      "subtitle": "Sights and grips",
+      "icon": "tacz:workbench_c",
+      "description": [
+        "Attachments change handling: scopes, grips, stocks and suppressors.",
+        "Place the attachment workbench."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E936107",
+          "type": "advancement",
+          "advancement": "tacz:attachment_workbench",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E936002"
+      ]
+    },
+    {
+      "id": "5A27C4B18E936008",
+      "scope": "personal",
+      "x": 3,
+      "y": 7.5,
+      "title": "First Attachment",
+      "subtitle": "Customise a weapon",
+      "icon": "tacz:attachment",
+      "description": [
+        "Craft an attachment and fit it in the gun refit screen.",
+        "Success is your first crafted attachment."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E936108",
+          "type": "advancement",
+          "advancement": "tacz:craft_first_attachment",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E936007"
+      ]
+    },
+    {
+      "id": "5A27C4B18E936009",
+      "scope": "personal",
+      "x": 6,
+      "y": 5,
+      "title": "On Target",
+      "subtitle": "The firing range",
+      "icon": "tacz:target",
+      "description": [
+        "Practice on targets, not neighbours. Hit a TaCZ target block.",
+        "Build a range away from homes and livestock."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E936109",
+          "type": "advancement",
+          "advancement": "tacz:target_hit",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E936003"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93600A",
+      "scope": "personal",
+      "x": 9,
+      "y": 5,
+      "title": "Range Time",
+      "subtitle": "Distance shooting",
+      "icon": "tacz:target_minecart",
+      "description": [
+        "Hit a target from long range. Recoil and bullet drop reward patience.",
+        "Complete TaCZ's range advancement."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93610A",
+          "type": "advancement",
+          "advancement": "tacz:range_time",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E936009"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93600B",
+      "scope": "optional",
+      "x": 6,
+      "y": 7.5,
+      "title": "The Gun Rack",
+      "subtitle": "Optional • display",
+      "icon": "tacz:gun_pegboard",
+      "description": [
+        "&7Optional.&r Hang a gun on a pegboard. A tidy armoury is part of the Winter Guard's future preparations.",
+        "Place a gun on a pegboard."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93610B",
+          "type": "advancement",
+          "advancement": "tacz:pegboard_place_gun",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E936008"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93600C",
+      "scope": "personal",
+      "x": 9,
+      "y": 7.5,
+      "title": "Brass-Tier Arms",
+      "subtitle": "Create manufacturing",
+      "icon": "create:brass_ingot",
+      "description": [
+        "Better guns need brass and precision mechanisms from Create. Partner with an engineer or build the line yourself.",
+        "Bring eight brass ingots and a precision mechanism."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93610C",
+          "type": "item",
+          "item": "create:brass_ingot",
+          "count": 8
+        },
+        {
+          "id": "5A27C4B18E93610D",
+          "type": "item",
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93600A"
+      ]
     }
   ]
 }

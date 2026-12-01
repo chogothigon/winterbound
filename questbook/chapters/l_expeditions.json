@@ -8,22 +8,144 @@
   "icon": "twilightforest:twilight_portal_miniature_structure",
   "quests": [
     {
-      "id": "5A27C4B18E93E001", "scope": "optional", "size": 0.85, "x": 0, "y": 0,
-      "title": "Into the Twilight", "subtitle": "Optional: the Twilight Forest", "icon": "twilightforest:twilight_portal_miniature_structure",
+      "id": "5A27C4B18E93E001",
+      "scope": "optional",
+      "size": 0.85,
+      "x": 0,
+      "y": 0,
+      "title": "Into the Twilight",
+      "subtitle": "Optional: the Twilight Forest",
+      "icon": "twilightforest:twilight_portal_miniature_structure",
       "description": [
         "&7Optional.&r Ring a pool of water with flowers, drop a diamond in and stand back.",
         "The Twilight Forest is a long, gentle adventure with its own progression. Bring food, light and a way home."
       ],
-      "tasks": [{ "id": "5A27C4B18E93E101", "type": "dimension", "dimension": "twilightforest:twilight_forest" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93E101",
+          "type": "dimension",
+          "dimension": "twilightforest:twilight_forest"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E93E002", "scope": "mastery", "size": 1.4, "x": 3, "y": 0, "deps": ["5A27C4B18E93E001"],
-      "title": "&5The Naga", "subtitle": "Mastery: the first guardian", "icon": "minecraft:scute",
+      "id": "5A27C4B18E93E002",
+      "scope": "mastery",
+      "size": 1.4,
+      "x": 3,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E93E001"
+      ],
+      "title": "&5The Naga",
+      "subtitle": "Mastery: the first guardian",
+      "icon": "minecraft:scute",
       "description": [
         "&5Optional mastery.&r The Naga guards a stone courtyard in the Twilight Forest. Melee, firearms and magic all work against it.",
         "Bring a shield: its charge hits hard."
       ],
-      "tasks": [{ "id": "5A27C4B18E93E102", "type": "kill", "entity": "twilightforest:naga", "value": 1 }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93E102",
+          "type": "kill",
+          "entity": "twilightforest:naga",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93E003",
+      "scope": "optional",
+      "x": 0,
+      "y": 2.5,
+      "title": "Waystones of the North",
+      "subtitle": "Fast travel",
+      "icon": "waystones:waystone",
+      "description": [
+        "&7Optional.&r Activate waystones found in villages, or craft your own, to travel between places you have visited.",
+        "Craft a waystone."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93E100",
+          "type": "item",
+          "item": "waystones:waystone"
+        }
+      ],
+      "deps": []
+    },
+    {
+      "id": "5A27C4B18E93E004",
+      "scope": "optional",
+      "x": 3,
+      "y": 2.5,
+      "title": "The Yeti's Lair",
+      "subtitle": "Twilight Forest snow",
+      "icon": "twilightforest:alpha_yeti_trophy",
+      "description": [
+        "&7Optional.&r In the Twilight Forest's snowy biome, the Alpha Yeti waits in an ice cave. Bring warm clothes and arrows.",
+        "Defeat the Alpha Yeti."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93E103",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_yeti",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93E002"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93E005",
+      "scope": "optional",
+      "x": 0,
+      "y": 5,
+      "title": "The Frosted Prison",
+      "subtitle": "Cataclysm structure",
+      "icon": "minecraft:packed_ice",
+      "description": [
+        "&7Optional.&r An icy prison hides in frozen lands, guarded by something that should stay asleep. Finding it is the quest; fighting is up to you.",
+        "Discover the Frosted Prison."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93E104",
+          "type": "advancement",
+          "advancement": "cataclysm:find_frosted_prison",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93E003"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93E006",
+      "scope": "mastery",
+      "x": 6,
+      "y": 0,
+      "size": 1.4,
+      "title": "&5The Lich Tower",
+      "subtitle": "Twilight Forest",
+      "icon": "twilightforest:lich_trophy",
+      "description": [
+        "&5Mastery.&r The Twilight Lich commands a tall tower. Break its shields, then fight.",
+        "Defeat the Twilight Lich."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93E105",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_lich",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93E002"
+      ]
     }
   ]
 }

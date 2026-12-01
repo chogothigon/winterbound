@@ -1,0 +1,13 @@
+{
+  "title": "Explorer",
+  "description": "Travel the frozen North. Experience comes from reaching new regions of the world (script, each region counts once).",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:compass"
+    }
+  },
+  "background": "textures/block/snow.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

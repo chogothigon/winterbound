@@ -4741,9 +4741,9 @@
       "versions": [
         "1.1"
       ],
-      "decision": "TEST",
+      "decision": "REMOVE",
       "category": "skills",
-      "reason": "Incomplete optional skill setup: default tree data has no installed Skills engine. Decide an explicit Skills batch or remove unused data/API after dependency review; no fake progression claim.",
+      "reason": "Replaced by WinterBound-authored Pufferfish Skills role trees (batch m4-skills-01); inherited combat/mining trees conflict with no-combat-XP-for-casual-roles rule.",
       "applied": true,
       "sha256": "6038a4843f19ad09972cf8b218ea311ed86188c9575c866c7903202660de5d4f",
       "source": {

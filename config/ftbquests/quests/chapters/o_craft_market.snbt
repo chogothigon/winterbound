@@ -134,7 +134,7 @@
 		}
 		{
 			dependencies: [
-				"5A27C4B200030001"
+				"5A27C4B200030003"
 			]
 			description: [
 				"Coins are a convenience. A builder can exchange a roof for a feast, a chef can gift a neighbour a hamper, and a mage can provide useful transport."

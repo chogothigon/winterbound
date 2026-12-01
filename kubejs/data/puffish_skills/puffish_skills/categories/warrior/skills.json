@@ -1,0 +1,43 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "roots",
+    "root": true
+  },
+  "a1": {
+    "x": -48,
+    "y": -48,
+    "definition": "armor"
+  },
+  "a2": {
+    "x": -96,
+    "y": -48,
+    "definition": "kb"
+  },
+  "a3": {
+    "x": -144,
+    "y": 0,
+    "definition": "toughness"
+  },
+  "t1": {
+    "x": 48,
+    "y": -48,
+    "definition": "melee1"
+  },
+  "t2": {
+    "x": 96,
+    "y": -48,
+    "definition": "heal"
+  },
+  "t3": {
+    "x": 144,
+    "y": 0,
+    "definition": "melee2"
+  },
+  "cap": {
+    "x": 0,
+    "y": 96,
+    "definition": "cap"
+  }
+}

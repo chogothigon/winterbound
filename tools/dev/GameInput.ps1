@@ -56,6 +56,8 @@ foreach ($step in $Steps.Split(';')) {
     'rmbdown' { Send-Button 0x8 0x204 }
     'rmbup' { Send-Button 0x10 0x205 }
     'click' { $q = $a.Split(':'); $l = [IntPtr](([int]$q[1] -shl 16) -bor [int]$q[0]); [WbInput]::PostMessage($h, 0x200, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 80; [WbInput]::PostMessage($h, 0x201, [IntPtr]1, $l) | Out-Null; Start-Sleep -Milliseconds 70; [WbInput]::PostMessage($h, 0x202, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 120 }
+    'rclick' { $q = $a.Split(':'); $l = [IntPtr](([int]$q[1] -shl 16) -bor [int]$q[0]); [WbInput]::PostMessage($h, 0x200, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 80; [WbInput]::PostMessage($h, 0x204, [IntPtr]2, $l) | Out-Null; Start-Sleep -Milliseconds 70; [WbInput]::PostMessage($h, 0x205, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 120 }
+    'sclick' { $q = $a.Split(':'); $l = [IntPtr](([int]$q[1] -shl 16) -bor [int]$q[0]); $k = Get-Vk 'SHIFT'; [WbInput]::PostMessage($h, 0x100, [IntPtr]$k, [WbInput]::KeyL($k, $false)) | Out-Null; Start-Sleep -Milliseconds 60; [WbInput]::PostMessage($h, 0x200, [IntPtr]4, $l) | Out-Null; Start-Sleep -Milliseconds 80; [WbInput]::PostMessage($h, 0x201, [IntPtr]5, $l) | Out-Null; Start-Sleep -Milliseconds 70; [WbInput]::PostMessage($h, 0x202, [IntPtr]4, $l) | Out-Null; Start-Sleep -Milliseconds 80; [WbInput]::PostMessage($h, 0x101, [IntPtr]$k, [WbInput]::KeyL($k, $true)) | Out-Null; Start-Sleep -Milliseconds 120 }
     'hover' { $q = $a.Split(':'); $l = [IntPtr](([int]$q[1] -shl 16) -bor [int]$q[0]); [WbInput]::PostMessage($h, 0x200, [IntPtr]0, $l) | Out-Null; Start-Sleep -Milliseconds 150 }
     'move' { $q = $a.Split(':'); [WbInput]::Mouse(0x1, [int]$q[0], [int]$q[1]) }
     'shot' {

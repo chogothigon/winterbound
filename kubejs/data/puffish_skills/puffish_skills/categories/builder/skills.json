@@ -1,0 +1,43 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "roots",
+    "root": true
+  },
+  "a1": {
+    "x": -48,
+    "y": -48,
+    "definition": "reach1"
+  },
+  "a2": {
+    "x": -96,
+    "y": -48,
+    "definition": "reach2"
+  },
+  "a3": {
+    "x": -144,
+    "y": 0,
+    "definition": "fall"
+  },
+  "t1": {
+    "x": 48,
+    "y": -48,
+    "definition": "axe"
+  },
+  "t2": {
+    "x": 96,
+    "y": -48,
+    "definition": "pick"
+  },
+  "t3": {
+    "x": 144,
+    "y": 0,
+    "definition": "shovel"
+  },
+  "cap": {
+    "x": 0,
+    "y": 96,
+    "definition": "cap"
+  }
+}

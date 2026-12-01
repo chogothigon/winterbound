@@ -1,0 +1,13 @@
+{
+  "title": "Engineer",
+  "description": "Build machines and factories. Experience comes from crafting Create components and machines.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "create:cogwheel"
+    }
+  },
+  "background": "textures/block/andesite.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

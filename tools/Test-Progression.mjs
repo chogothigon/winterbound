@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const handlers={};
 class FakePlayer {}
-const memory=()=>{const values=new Map();return {getString:k=>String(values.get(k)||''),putString:(k,v)=>values.set(k,String(v)),getBoolean:k=>values.get(k)===true,putBoolean:(k,v)=>values.set(k,v)};};
+const memory=()=>{const values=new Map();return {getString:k=>String(values.get(k)||''),putString:(k,v)=>values.set(k,String(v)),getBoolean:k=>values.get(k)===true,putBoolean:(k,v)=>values.set(k,v),getInt:k=>Number(values.get(k)||0),putInt:(k,v)=>values.set(k,Number(v))};};
 const stack=(id='minecraft:air',count=0,tags=[])=>({id,count,maxStackSize:id==='test:single'?1:64,isEmpty(){return this.count===0;},shrink(n){this.count-=n;},copy(){return stack(this.id,this.count,tags);},hasTag:t=>tags.includes(t)});
 const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('FakePlayer'))return FakePlayer;throw Error(n);}},
  ServerEvents:{tags(){},recipes(){},commandRegistry(){}},BlockEvents:{rightClicked(){}},PlayerEvents:{loggedIn:f=>handlers.login=f},
@@ -82,8 +82,32 @@ test('creative/editor completion cannot queue an accomplishment',()=>{
  const s=world(),p=player(s);p.creative=true;handlers.completed({getObject:()=>({getCodeString:()=>context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest}),getPlayer:()=>p});assert.equal(s.persistentData.getString('winterbound_campaign'),'');
 });
 test('quest resets and team changes never duplicate UUID accomplishment credit',()=>{
- const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest;
+ const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest;p.persistentData.putInt('winterbound_gift_proof',3);
  const event={getObject:()=>({getCodeString:()=>id}),getPlayer:()=>p};handlers.completed(event);const first=api.wbLoad(s).projects.last_hearth.total;p.team='another';handlers.completed(event);assert.equal(api.wbLoad(s).projects.last_hearth.total,first);
+});
+test('gift giver credit requires recorded gift proof',()=>{
+ const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest;
+ handlers.completed({getObject:()=>({getCodeString:()=>id}),getPlayer:()=>p});assert.equal(s.persistentData.getString('winterbound_campaign'),'');
+});
+test('daily contracts share a two-per-game-day budget; weekly contracts do not count',()=>{
+ const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;assert.equal(C.contractDailyLimit,2);
+ const fill=cid=>{const d=C.contracts[cid];p.slots[0]=stack(d.item,d.count);s.tickCount+=40;return api.wbFulfillContract(s,p,cid);};
+ assert(fill('daily_bread'));assert(fill('daily_produce'));assert.equal(fill('daily_building'),false);assert.equal(p.slots[0].count,C.contracts.daily_building.count);
+ assert(fill('weekly_festive'));s.day+=1;assert(fill('daily_building'));
+});
+test('northern railway opens only after market and bakery, accepts several routes and reaches its milestones',()=>{
+ const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();st.projects.winter_market={total:400,reached:{winter_market_raised:1}};api.wbSave(s,st);
+ const give=(id,n,tag)=>{p.slots[0]=stack(id,n,[tag]);s.tickCount+=40;return api.wbContribute(s,p,'northern_railway');};
+ assert.equal(give('create:track',10,'winterbound:contrib/railway_parts'),false);assert.equal(p.slots[0].count,10);
+ const st2=api.wbLoad(s);st2.projects.great_bakery={total:450,reached:{great_bakery_open:1}};api.wbSave(s,st2);
+ assert(give('create:track',80,'winterbound:contrib/railway_parts'));assert(give('minecraft:lantern',50,'winterbound:contrib/lighting'));
+ assert.equal(api.wbLoad(s).projects.northern_railway.total,260);assert(api.wbLoad(s).projects.northern_railway.reached.northern_railway_surveyed);
+ assert(give('winterbound:railway_ration',40,'winterbound:contrib/crew_food'));assert(give('ars_nouveau:source_gem',25,'winterbound:contrib/arcane'));
+ assert(give('lightmanscurrency:coin_copper',40,'winterbound:contrib/coins'));assert.equal(p.slots[0].count,10);assert.equal(api.wbLoad(s).projects.northern_railway.total,510);
+ assert(give('minecraft:stone_bricks',120,'winterbound:contrib/building'));
+ const r=api.wbLoad(s).projects.northern_railway;assert.equal(r.total,600);assert(r.reached.northern_railway_connected);assert.equal(p.slots[0].count,30);
+ assert.equal(give('create:track',8,'winterbound:contrib/railway_parts'),false);assert.equal(p.slots[0].count,8);
+ assert.deepEqual(Array.from(C.projects.northern_observatory.requires),['northern_railway_connected']);
 });
 test('weekly contracts survive reload, refuse early/rollback windows and reopen after seven game days',()=>{
  const s=world(),p=player(s),cid='weekly_festive';const def=context.global.WB_CAMPAIGN.contracts[cid];

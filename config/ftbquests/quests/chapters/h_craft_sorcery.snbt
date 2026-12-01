@@ -180,6 +180,302 @@
 			x: 12.0d
 			y: 1.2d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E934002"
+			]
+			description: [
+				"Ars spells combine a form (touch, projectile, self) with effects. Touch + Harvest reaps crops; Touch + Break mines a block."
+				"Learn the Touch and Harvest glyphs at a scribe's table and inscribe them into your book. Gentle magic first; combat spells are optional."
+			]
+			icon: "ars_nouveau:glyph_harvest"
+			id: "5A27C4B18E934007"
+			shape: "rsquare"
+			subtitle: "Spell construction"
+			tasks: [
+				{
+					id: "5A27C4B18E934100"
+					item: "ars_nouveau:glyph_touch"
+					type: "item"
+				}
+				{
+					id: "5A27C4B18E934109"
+					item: "ars_nouveau:glyph_harvest"
+					type: "item"
+				}
+			]
+			title: "Your First Spell"
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934003"
+			]
+			description: [
+				"The imbuement chamber infuses gems and essences with Source from nearby jars."
+				"Imbue something. A chamber next to an empty jar does nothing; fill the jar first."
+			]
+			icon: "ars_nouveau:imbuement_chamber"
+			id: "5A27C4B18E934008"
+			shape: "rsquare"
+			subtitle: "Source into materials"
+			tasks: [
+				{
+					advancement: "ars_nouveau:imbuement_chamber"
+					criterion: ""
+					id: "5A27C4B18E93410A"
+					type: "advancement"
+				}
+			]
+			title: "The Imbuement Chamber"
+			x: 3.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934008"
+			]
+			description: [
+				"The apparatus crafts with pedestals around an arcane core. WinterBound uses it for a magical precision mechanism, so mages can supply engineers."
+				"Craft anything with the apparatus."
+			]
+			icon: "ars_nouveau:enchanting_apparatus"
+			id: "5A27C4B18E934009"
+			shape: "rsquare"
+			subtitle: "Pedestals and Source"
+			tasks: [
+				{
+					advancement: "ars_nouveau:enchanting_apparatus"
+					criterion: ""
+					id: "5A27C4B18E93410B"
+					type: "advancement"
+				}
+			]
+			title: "The Enchanting Apparatus"
+			x: 6.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934007"
+				"5A27C4B18E934009"
+			]
+			description: [
+				"An apprentice book holds more glyphs and stronger augments."
+				"Upgrade your book."
+			]
+			icon: "ars_nouveau:apprentice_spell_book"
+			id: "5A27C4B18E93400A"
+			shape: "rsquare"
+			subtitle: "A bigger spellbook"
+			tasks: [
+				{
+					advancement: "ars_nouveau:apprentice_spell_book"
+					criterion: ""
+					id: "5A27C4B18E93410C"
+					type: "advancement"
+				}
+			]
+			title: "Apprentice"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934009"
+			]
+			description: [
+				"Starbuncles carry items between storage you bind them to: gentle, magical logistics."
+				"Obtain a starbuncle charm (ritual or wild-taming). Bind it to a take and a deposit container with the dominion wand."
+			]
+			icon: "ars_nouveau:starbuncle_charm"
+			id: "5A27C4B18E93400B"
+			shape: "rsquare"
+			subtitle: "Item transport familiar"
+			tasks: [
+				{
+					advancement: "ars_nouveau:starby_charm"
+					criterion: ""
+					id: "5A27C4B18E93410D"
+					type: "advancement"
+				}
+			]
+			title: "A Starbuncle Helper"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934009"
+			]
+			description: [
+				"A whirlisprig grows nearby plants and produces Source from a varied garden. A farmer's magical friend."
+				"Obtain a whirlisprig charm and place it near diverse plants."
+			]
+			icon: "ars_nouveau:whirlisprig_charm"
+			id: "5A27C4B18E93400C"
+			shape: "rsquare"
+			subtitle: "Whirlisprig"
+			tasks: [
+				{
+					advancement: "ars_nouveau:whirlisprig_charm"
+					criterion: ""
+					id: "5A27C4B18E93410E"
+					type: "advancement"
+				}
+			]
+			title: "A Garden Spirit"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93400B"
+			]
+			description: [
+				"Familiars follow you and grant small bonuses. They are company on the road, not combat pets."
+				"Summon any familiar with its binding script."
+			]
+			icon: "ars_nouveau:familiar_starbuncle"
+			id: "5A27C4B18E93400D"
+			shape: "rsquare"
+			subtitle: "Bound familiars"
+			tasks: [
+				{
+					advancement: "ars_nouveau:familiar"
+					criterion: ""
+					id: "5A27C4B18E93410F"
+					type: "advancement"
+				}
+			]
+			title: "A Familiar at Your Side"
+			x: 3.0d
+			y: 8.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934009"
+			]
+			description: [
+				"A warp scroll remembers a place. Mages can bring friends home after an expedition."
+				"Craft and use a warp scroll."
+			]
+			icon: "ars_nouveau:warp_scroll"
+			id: "5A27C4B18E93400E"
+			shape: "rsquare"
+			subtitle: "Magical transport"
+			tasks: [
+				{
+					advancement: "ars_nouveau:warp_scroll"
+					criterion: ""
+					id: "5A27C4B18E934110"
+					type: "advancement"
+				}
+			]
+			title: "The Warp Scroll"
+			x: 9.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93400E"
+			]
+			description: [
+				"A spell turret casts on redstone: harvest a field, break stone or place blocks without you."
+				"Craft and inscribe a turret."
+			]
+			icon: "ars_nouveau:basic_spell_turret"
+			id: "5A27C4B18E93400F"
+			shape: "rsquare"
+			subtitle: "Spell turret"
+			tasks: [
+				{
+					advancement: "ars_nouveau:basic_spell_turret"
+					criterion: ""
+					id: "5A27C4B18E934111"
+					type: "advancement"
+				}
+			]
+			title: "Spell Automation"
+			x: 12.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934001"
+			]
+			description: [
+				"Iron's Spells uses scrolls inscribed into spellbooks and a mana bar of its own. Use the spell wheel key to pick spells."
+				"Craft an inscription table."
+			]
+			icon: "irons_spellbooks:inscription_table"
+			id: "5A27C4B18E934010"
+			shape: "rsquare"
+			subtitle: "A second school of magic"
+			tasks: [
+				{
+					advancement: "irons_spellbooks:make_inscription_table"
+					criterion: ""
+					id: "5A27C4B18E934112"
+					type: "advancement"
+				}
+			]
+			title: "Iron's Inscription Table"
+			x: -3.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934010"
+			]
+			description: [
+				"Equip a spellbook in its curio slot and inscribe a scroll. Utility spells such as healing and teleport serve every role."
+				"Equip any Iron's spellbook."
+			]
+			icon: "irons_spellbooks:iron_spell_book"
+			id: "5A27C4B18E934011"
+			shape: "rsquare"
+			subtitle: "Equip an Iron's spellbook"
+			tasks: [
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/spell_book_equip"
+					criterion: ""
+					id: "5A27C4B18E934113"
+					type: "advancement"
+				}
+			]
+			title: "A Book in Hand"
+			x: -3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93400F"
+				"5A27C4B18E93400D"
+			]
+			description: [
+				"&5Mastery.&r The archmage book holds the most glyphs and the strongest augments: a long goal for dedicated mages."
+				"Upgrade through the apprentice book first, then obtain an archmage spell book."
+			]
+			icon: "ars_nouveau:archmage_spell_book"
+			id: "5A27C4B18E934012"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Ars archmage book"
+			tasks: [
+				{
+					advancement: "ars_nouveau:archmage_spell_book"
+					criterion: ""
+					id: "5A27C4B18E934114"
+					type: "advancement"
+				}
+			]
+			title: "&5Archmage of the North"
+			x: 12.0d
+			y: 6.0d
+		}
 	]
 	subtitle: [
 		"Gentle, useful magic: Source, spell books and rituals. Personal progress."

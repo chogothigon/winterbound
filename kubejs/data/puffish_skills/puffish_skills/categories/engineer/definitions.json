@@ -1,0 +1,174 @@
+{
+  "roots": {
+    "title": "Mechanic",
+    "description": "+5% pickaxe speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "create:wrench"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "reach1": {
+    "title": "Machine Reach",
+    "description": "+0.5 block reach.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "create:shaft"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "forge:block_reach",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "reach2": {
+    "title": "Gantry Reach",
+    "description": "+0.5 block reach.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "create:gantry_shaft"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "forge:block_reach",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "tough": {
+    "title": "Workshop Apron",
+    "description": "+1 armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_chestplate"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "kb": {
+    "title": "Planted Stance",
+    "description": "+5% knockback resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "create:andesite_casing"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "axe": {
+    "title": "Millwright",
+    "description": "+5% axe speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "create:water_wheel"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:axe_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "fall": {
+    "title": "Rail Hand",
+    "description": "+10% fall damage reduction.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "create:track"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "cap": {
+    "title": "Chief Engineer",
+    "description": "+5% mining speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "create:precision_mechanism"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  }
+}

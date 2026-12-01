@@ -5290,88 +5290,6 @@
       }
     },
     {
-      "filename": "default_skill_trees-1.1.jar",
-      "bytes": 11519,
-      "sha256": "6038a4843f19ad09972cf8b218ea311ed86188c9575c866c7903202660de5d4f",
-      "sha1": "564a1320a4d26de1ad476687ce1920ccd12c142c",
-      "metadataSha1": "564a1320a4d26de1ad476687ce1920ccd12c142c",
-      "metadataHashMatches": true,
-      "mods": [
-        {
-          "modId": "default_skill_trees",
-          "displayName": "Default Skill Trees",
-          "declaredVersion": "1.1",
-          "resolvedVersion": "1.1"
-        }
-      ],
-      "additionalSource": null,
-      "curseforge": {
-        "projectId": 1074229,
-        "fileId": 5852412,
-        "name": "Default Skill Trees",
-        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/default-skill-trees",
-        "downloadUrl": "https://edge.forgecdn.net/files/5852/412/default_skill_trees-1.1.jar",
-        "versionLabels": [
-          "1.21",
-          "Client",
-          "1.19.3",
-          "1.20.2",
-          "1.19.4",
-          "Fabric",
-          "1.20.1",
-          "Forge",
-          "1.20",
-          "1.21.1",
-          "1.18.2",
-          "1.19.2",
-          "NeoForge",
-          "Server"
-        ],
-        "dependencies": [
-          {
-            "addonId": 835091,
-            "type": 3
-          },
-          {
-            "addonId": 991341,
-            "type": 3
-          }
-        ],
-        "manifestEntryPresent": true,
-        "distributionFlag": true
-      },
-      "embedded": {
-        "license": "Unlicense",
-        "modLoader": "lowcodefml",
-        "loaderVersion": "[40,)",
-        "modsToml": "modLoader=\"lowcodefml\"\nloaderVersion=\"[40,)\"\nlicense=\"Unlicense\"\n\n[[mods]]\nmodId=\"default_skill_trees\"\nversion=\"1.1\"\ndisplayName=\"Default Skill Trees\"\ndescription=\"Adds default skill trees for Pufferfish's Skills mod.\"\nauthors=\"Pufferfish\"\n",
-        "jarjarMetadata": null,
-        "languageProvider": false
-      },
-      "installSide": {
-        "client": true,
-        "server": true,
-        "remoteClientRequired": false,
-        "status": "reviewed-install-targets",
-        "upstreamSideVerified": true,
-        "evidence": [
-          "Exact SHA-1 matches official Modrinth version Y9zJqtr4",
-          "https://modrinth.com/project/4w7YR25f/version/Y9zJqtr4",
-          "Publisher environment: client=optional, server=required; dedicated-server test still required",
-          "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
-        ],
-        "serverBootEvidence": "docs/testing/server-01.json"
-      },
-      "review": {
-        "status": "inherited",
-        "decision": "TEST",
-        "redistribution": "unreviewed",
-        "runtimeTested": false,
-        "runtimeScope": "none",
-        "testEvidence": null
-      }
-    },
-    {
       "filename": "defaultoptions-forge-1.20.1-18.0.4.jar",
       "bytes": 94684,
       "sha256": "88b89d7734a4f5d99e9464fc368428a72e5052c3570865a954cf74ef98a2581b",
@@ -16036,6 +15954,93 @@
         "runtimeTested": false,
         "runtimeScope": "none",
         "testEvidence": null
+      }
+    },
+    {
+      "filename": "puffish_skills-0.19.2-1.20-forge.jar",
+      "bytes": 646512,
+      "sha256": "b5df0b2d3561486076bdfa9318cf143d05b3eab0ccb93a009b396eee1312ca8d",
+      "sha1": "7646e1a377506dcdd6d3b0806321ba429392155a",
+      "metadataSha1": "7646e1a377506dcdd6d3b0806321ba429392155a",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "puffish_skills",
+          "displayName": "Pufferfish's Skills",
+          "declaredVersion": "0.19.2",
+          "resolvedVersion": "0.19.2"
+        }
+      ],
+      "additionalSource": {
+        "filename": "puffish_skills-0.19.2-1.20-forge.jar",
+        "name": "Pufferfish's Skills",
+        "version": "0.19.2",
+        "projectId": 835091,
+        "fileId": 9101387,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/puffish-skills/files/9101387",
+        "downloadUrl": "https://cdn.modrinth.com/data/hqQqvaa4/versions/zfbPzmtb/puffish_skills-0.19.2-1.20-forge.jar",
+        "modrinthProjectId": "hqQqvaa4",
+        "modrinthVersionId": "zfbPzmtb",
+        "sha1": "7646e1a377506dcdd6d3b0806321ba429392155a",
+        "sha512": "5e9392f66663d197b1a2c938b64f19ba2c66e593ffe514838ffb64700bd2cffaf29935c3d2f07855b3b6a9f1cc7c939031f666164f029670daca421750cbe4a6",
+        "sha256": "b5df0b2d3561486076bdfa9318cf143d05b3eab0ccb93a009b396eee1312ca8d",
+        "hashEvidence": "Publisher Modrinth SHA1/SHA512 verified; CurseForge file 9101387 is the same filename/size (646512 bytes)",
+        "license": "LicenseRef-Custom (https://github.com/pufmat/skillsmod/wiki/License); JAR says All Rights Reserved - no redistribution assumed",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Publisher lists client_and_server; mods.toml requires Forge[46,) and Minecraft[1.20,1.21), satisfied by 1.20.1/47.4.6. Uses installed puffish_attributes 0.8.0 attributes. Dedicated runtime deferred (ADR-017)."
+          ]
+        },
+        "dependencies": [],
+        "decision": "TEST",
+        "reason": "Optional role skill trees authored by WinterBound (Farmer/Chef, Builder, Engineer, Explorer, Warrior, Gunsmith, Magician); replaces inert Default Skill Trees data. Integrated-client scope only.",
+        "batch": "m4-skills-01",
+        "clientTestEvidence": "docs/testing/skills-01.json"
+      },
+      "curseforge": {
+        "projectId": 835091,
+        "fileId": 9101387,
+        "name": "Pufferfish's Skills [Fabric & Forge & NeoForge]",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/puffish-skills",
+        "downloadUrl": "https://edge.forgecdn.net/files/9101/387/puffish_skills-0.19.2-1.20-forge.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "1.20",
+          "Server"
+        ],
+        "dependencies": [],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "All Rights Reserved",
+        "modLoader": "javafml",
+        "loaderVersion": "[46,)",
+        "modsToml": "modLoader=\"javafml\"\nloaderVersion=\"[46,)\"\nlicense=\"All Rights Reserved\"\n\n[[mods]]\nmodId=\"puffish_skills\"\nversion=\"0.19.2\"\ndisplayName=\"Pufferfish's Skills\"\nauthors=\"Pufferfish\"\ndescription=\"Adds a fully configurable skill system to the game.\"\n\n[[dependencies.puffish_skills]]\nmodId=\"forge\"\nmandatory=true\nversionRange=\"[46,)\"\nordering=\"NONE\"\nside=\"BOTH\"\n\n[[dependencies.puffish_skills]]\nmodId=\"minecraft\"\nmandatory=true\nversionRange=\"[1.20,1.21)\"\nordering=\"NONE\"\nside=\"BOTH\"\n",
+        "jarjarMetadata": null,
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher lists client_and_server; mods.toml requires Forge[46,) and Minecraft[1.20,1.21), satisfied by 1.20.1/47.4.6. Uses installed puffish_attributes 0.8.0 attributes. Dedicated runtime deferred (ADR-017)."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "TEST",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/skills-01.json"
       }
     },
     {

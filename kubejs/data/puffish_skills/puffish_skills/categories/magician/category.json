@@ -1,0 +1,13 @@
+{
+  "title": "Magician",
+  "description": "Study Ars Nouveau and Iron's Spells. Experience comes from casting spells (script, rate-limited).",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "ars_nouveau:novice_spell_book"
+    }
+  },
+  "background": "textures/block/amethyst_block.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

@@ -1,0 +1,43 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "roots",
+    "root": true
+  },
+  "a1": {
+    "x": -48,
+    "y": -48,
+    "definition": "sprint"
+  },
+  "a2": {
+    "x": -96,
+    "y": -48,
+    "definition": "jump"
+  },
+  "a3": {
+    "x": -144,
+    "y": 0,
+    "definition": "fall"
+  },
+  "t1": {
+    "x": 48,
+    "y": -48,
+    "definition": "cold1"
+  },
+  "t2": {
+    "x": 96,
+    "y": -48,
+    "definition": "cold2"
+  },
+  "t3": {
+    "x": 144,
+    "y": 0,
+    "definition": "kb"
+  },
+  "cap": {
+    "x": 0,
+    "y": 96,
+    "definition": "cap"
+  }
+}

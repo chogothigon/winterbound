@@ -101,6 +101,50 @@
 			x: 0.0d
 			y: 2.5d
 		}
+		{
+			description: [
+				"Press K to open seven optional skill trees: Farmer and Chef, Builder, Engineer, Explorer, Warrior, Gunsmith and Magician."
+				"Each tree gains experience only from its own activity (harvesting mature crops, crafting building materials, crafting Create parts, reaching new regions, defeating hostiles, firearms, casting). Placing and breaking blocks never gives experience."
+				"Perks are small and never required. Respec any time for free: /winterbound skills reset <tree> confirm."
+			]
+			icon: "minecraft:experience_bottle"
+			id: "5A27C4B18E93D005"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional role perks"
+			tasks: [
+				{
+					id: "5A27C4B18E93D100"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Skill Trees"
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			description: [
+				"Toys come from the Toy Workshop (Christmas Spirit). Wrap a toy with paper and ribbon. Hand-wrapped gifts remember their wrapper."
+				"A gift counts as given when someone else unwraps it, or when you hand it to a villager (one per villager per game day). Sneak and use to unwrap your own."
+				"Wrapped gifts and toys also count for the Winter Market's festive route."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B18E93D006"
+			optional: true
+			shape: "circle"
+			subtitle: "How giving works"
+			tasks: [
+				{
+					id: "5A27C4B18E93D105"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Toys and Gifts"
+			x: 5.0d
+			y: 2.5d
+		}
 	]
 	subtitle: [
 		"Where to look when something is unfamiliar. Read whenever you need it."

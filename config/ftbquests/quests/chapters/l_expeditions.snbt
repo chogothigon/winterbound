@@ -56,6 +56,103 @@
 			x: 3.0d
 			y: 0.0d
 		}
+		{
+			description: [
+				"&7Optional.&r Activate waystones found in villages, or craft your own, to travel between places you have visited."
+				"Craft a waystone."
+			]
+			icon: "waystones:waystone"
+			id: "5A27C4B18E93E003"
+			optional: true
+			shape: "circle"
+			subtitle: "Fast travel"
+			tasks: [
+				{
+					id: "5A27C4B18E93E100"
+					item: "waystones:waystone"
+					type: "item"
+				}
+			]
+			title: "Waystones of the North"
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E002"
+			]
+			description: [
+				"&7Optional.&r In the Twilight Forest's snowy biome, the Alpha Yeti waits in an ice cave. Bring warm clothes and arrows."
+				"Defeat the Alpha Yeti."
+			]
+			icon: "twilightforest:alpha_yeti_trophy"
+			id: "5A27C4B18E93E004"
+			optional: true
+			shape: "circle"
+			subtitle: "Twilight Forest snow"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_yeti"
+					criterion: ""
+					id: "5A27C4B18E93E103"
+					type: "advancement"
+				}
+			]
+			title: "The Yeti's Lair"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E003"
+			]
+			description: [
+				"&7Optional.&r An icy prison hides in frozen lands, guarded by something that should stay asleep. Finding it is the quest; fighting is up to you."
+				"Discover the Frosted Prison."
+			]
+			icon: "minecraft:packed_ice"
+			id: "5A27C4B18E93E005"
+			optional: true
+			shape: "circle"
+			subtitle: "Cataclysm structure"
+			tasks: [
+				{
+					advancement: "cataclysm:find_frosted_prison"
+					criterion: ""
+					id: "5A27C4B18E93E104"
+					type: "advancement"
+				}
+			]
+			title: "The Frosted Prison"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E002"
+			]
+			description: [
+				"&5Mastery.&r The Twilight Lich commands a tall tower. Break its shields, then fight."
+				"Defeat the Twilight Lich."
+			]
+			icon: "twilightforest:lich_trophy"
+			id: "5A27C4B18E93E006"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Twilight Forest"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_lich"
+					criterion: ""
+					id: "5A27C4B18E93E105"
+					type: "advancement"
+				}
+			]
+			title: "&5The Lich Tower"
+			x: 6.0d
+			y: 0.0d
+		}
 	]
 	subtitle: [
 		"Optional adventures beyond the settlement. Never required for the community story."

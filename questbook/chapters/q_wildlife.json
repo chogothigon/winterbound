@@ -1,0 +1,274 @@
+{
+  "id": "5A27C4B200020000",
+  "range": "wildlife",
+  "group": "your_craft",
+  "order": 7,
+  "title": "&2Your Craft: Wildlife and Companions",
+  "subtitle": "Animals, pets and the creatures of the North. Gentle, optional and good company for any other craft.",
+  "icon": "minecraft:bone",
+  "quests": [
+    {
+      "id": "5A27C4B200020001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "title": "A Loyal Friend",
+      "subtitle": "Introduction • tame an animal",
+      "icon": "minecraft:bone",
+      "description": [
+        "Wolves, cats, parrots and many modded creatures can be tamed. A companion makes long winters less lonely.",
+        "Tame any animal. Most accept a favourite food; JEI's information tab often says which."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021000",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/tame_an_animal",
+          "criterion": ""
+        }
+      ],
+      "deps": []
+    },
+    {
+      "id": "5A27C4B200020002",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "title": "Two by Two",
+      "subtitle": "Breeding",
+      "icon": "minecraft:wheat",
+      "description": [
+        "Breeding keeps a farm stocked without hunting the wild herds empty.",
+        "Breed any two animals."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021001",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/breed_an_animal",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200020001"
+      ]
+    },
+    {
+      "id": "5A27C4B200020003",
+      "scope": "personal",
+      "x": 6,
+      "y": -1.2,
+      "title": "Snuffle Fluff",
+      "subtitle": "Shear a Snuffle",
+      "icon": "snuffles:snuffle_fluff",
+      "description": [
+        "Snuffles roam snowy biomes. Brush or shear them for fluff; they are harmless and do not need to be hurt.",
+        "Collect snuffle fluff."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021002",
+          "type": "item",
+          "item": "snuffles:snuffle_fluff"
+        }
+      ],
+      "deps": [
+        "5A27C4B200020002"
+      ]
+    },
+    {
+      "id": "5A27C4B200020004",
+      "scope": "personal",
+      "x": 6,
+      "y": 1.2,
+      "title": "Penguin Pairs",
+      "subtitle": "Ecologics penguins",
+      "icon": "minecraft:cod",
+      "description": [
+        "Penguins waddle along icy shores and love fish. Breed a pair.",
+        "Feed two penguins raw fish."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021003",
+          "type": "advancement",
+          "advancement": "ecologics:husbandry/breed_penguin",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200020002"
+      ]
+    },
+    {
+      "id": "5A27C4B200020005",
+      "scope": "personal",
+      "x": 9,
+      "y": 0,
+      "title": "A Bear with a Sweet Tooth",
+      "subtitle": "Naturalist bears",
+      "icon": "minecraft:honeycomb",
+      "description": [
+        "Naturalist bears are calm when fed. Offer a honeycomb to make a friend instead of an enemy.",
+        "Feed a bear a honeycomb."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021004",
+          "type": "advancement",
+          "advancement": "naturalist:husbandry/feed_bear_honeycomb",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200020004"
+      ]
+    },
+    {
+      "id": "5A27C4B200020006",
+      "scope": "personal",
+      "x": 3,
+      "y": 2.5,
+      "title": "Honey Without Stings",
+      "subtitle": "Beekeeping",
+      "icon": "minecraft:honey_bottle",
+      "description": [
+        "A campfire beneath a hive calms the bees while you collect honey for bakers and bears.",
+        "Harvest honey safely."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021005",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/safely_harvest_honey",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200020002"
+      ]
+    },
+    {
+      "id": "5A27C4B200020007",
+      "scope": "personal",
+      "x": 0,
+      "y": 2.5,
+      "title": "A Koi Pond",
+      "subtitle": "Critters and Companions",
+      "icon": "crittersandcompanions:koi_fish_bucket",
+      "description": [
+        "Koi make a peaceful pond for a village square or garden.",
+        "Catch a koi in a bucket."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021006",
+          "type": "item",
+          "item": "crittersandcompanions:koi_fish_bucket"
+        }
+      ],
+      "deps": [
+        "5A27C4B200020001"
+      ]
+    },
+    {
+      "id": "5A27C4B200020008",
+      "scope": "personal",
+      "x": 0,
+      "y": 5,
+      "title": "Ice Fishing",
+      "subtitle": "Food from frozen water",
+      "icon": "minecraft:fishing_rod",
+      "description": [
+        "Cut a hole in the ice and fish. Aquaculture adds many catches, some for cooking, some for curiosity.",
+        "Catch ten fish."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021007",
+          "type": "stat",
+          "stat": "minecraft:fish_caught",
+          "value": 10
+        }
+      ],
+      "deps": [
+        "5A27C4B200020007"
+      ]
+    },
+    {
+      "id": "5A27C4B200020009",
+      "scope": "personal",
+      "x": 6,
+      "y": 3.5,
+      "title": "A Snowman Friend",
+      "subtitle": "Snowmancy",
+      "icon": "minecraft:carved_pumpkin",
+      "description": [
+        "Snowmancy snowmen can become companions that follow and help you.",
+        "Make a snowman companion."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021008",
+          "type": "advancement",
+          "advancement": "snowmancy:snowman_companion",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200020004"
+      ]
+    },
+    {
+      "id": "5A27C4B20002000A",
+      "scope": "personal",
+      "x": 9,
+      "y": 2.5,
+      "title": "A Hummingbird Feeder",
+      "subtitle": "Alex's Mobs",
+      "icon": "alexsmobs:hummingbird_feeder",
+      "description": [
+        "Hummingbirds pollinate flowers and crops near a feeder filled with sugar water.",
+        "Place and fill a hummingbird feeder."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200021009",
+          "type": "advancement",
+          "advancement": "alexsmobs:alexsmobs/hummingbird_feeder",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200020006"
+      ]
+    },
+    {
+      "id": "5A27C4B20002000B",
+      "scope": "mastery",
+      "x": 6,
+      "y": 6,
+      "size": 1.4,
+      "title": "&5Shepherd of the North",
+      "subtitle": "A thriving farm",
+      "icon": "minecraft:white_wool",
+      "description": [
+        "&5Mastery.&r Raise a real herd: breed 25 animals over time.",
+        "Counts actual breeding from your statistics."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20002100A",
+          "type": "stat",
+          "stat": "minecraft:animals_bred",
+          "value": 25
+        }
+      ],
+      "deps": [
+        "5A27C4B200020009",
+        "5A27C4B20002000A",
+        "5A27C4B200020008"
+      ]
+    }
+  ]
+}

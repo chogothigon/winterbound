@@ -1,0 +1,13 @@
+{
+  "title": "Gunsmith",
+  "description": "Range discipline. Experience comes from hostile creatures defeated with firearms (script, capped). TaCZ exposes no reload or recoil attributes, so perks are general.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:crossbow"
+    }
+  },
+  "background": "textures/block/smithing_table_top.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

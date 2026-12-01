@@ -127,6 +127,78 @@
 			x: 6.0d
 			y: 2.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E93B003"
+			]
+			description: [
+				"Sew insulation into armour you already wear. Fur, wool and hoglin hide each change how quickly the cold reaches you."
+				"Success is any insulated piece; the advancement fires when the sewing table finishes. A common mistake is insulating only boots: spread it out."
+			]
+			icon: "cold_sweat:sewing_table"
+			id: "5A27C4B18E93B006"
+			shape: "rsquare"
+			subtitle: "Sewing table insulation"
+			tasks: [
+				{
+					advancement: "cold_sweat:insulate_armor"
+					criterion: ""
+					id: "5A27C4B18E93B100"
+					type: "advancement"
+				}
+			]
+			title: "Lined for the Long Night"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B004"
+			]
+			description: [
+				"A Cold Sweat hearth warms a whole sealed room using fuel, which matters more than any single coat once friends move in."
+				"Seal windows and doors; heat leaks through gaps. Next: a smokestack keeps the air clean."
+			]
+			icon: "cold_sweat:hearth"
+			id: "5A27C4B18E93B007"
+			shape: "rsquare"
+			subtitle: "Cold Sweat hearth"
+			tasks: [
+				{
+					advancement: "cold_sweat:use_hearth"
+					criterion: ""
+					id: "5A27C4B18E93B106"
+					type: "advancement"
+				}
+			]
+			title: "A Hearth That Heats"
+			x: 3.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B005"
+			]
+			description: [
+				"Powder snow swallows the unprepared. Leather (or wool) boots let you walk across it instead of sinking."
+				"Walk across powder snow wearing leather boots. If you start sinking, you are wearing the wrong boots."
+			]
+			icon: "minecraft:powder_snow_bucket"
+			id: "5A27C4B18E93B008"
+			shape: "rsquare"
+			subtitle: "Leather boots on powder snow"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/walk_on_powder_snow_with_leather_boots"
+					criterion: ""
+					id: "5A27C4B18E93B107"
+					type: "advancement"
+				}
+			]
+			title: "Light on Powder Snow"
+			x: 9.0d
+			y: 2.5d
+		}
 	]
 	subtitle: [
 		"Tools that make the cold manageable. Useful, never required."

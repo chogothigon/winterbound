@@ -1,0 +1,174 @@
+{
+  "roots": {
+    "title": "Apprentice",
+    "description": "+10 Iron's Spells max mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "ars_nouveau:source_gem"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 10,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "mana2": {
+    "title": "Deep Reserves",
+    "description": "+10 Iron's Spells max mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 10,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "regen": {
+    "title": "Steady Breath",
+    "description": "+5% Iron's Spells mana regeneration.",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "regeneration"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "cd": {
+    "title": "Quick Recall",
+    "description": "+3% cooldown reduction.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ars1": {
+    "title": "Source Attunement",
+    "description": "+15 Ars Nouveau max mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "ars_nouveau:source_jar"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
+          "value": 15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ars2": {
+    "title": "Source Flow",
+    "description": "+1 Ars Nouveau mana regeneration.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "ars_nouveau:magebloom"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "res": {
+    "title": "Warding",
+    "description": "+4% magic damage resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_book"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "cap": {
+    "title": "Archmage of the North",
+    "description": "+3% spell power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  }
+}

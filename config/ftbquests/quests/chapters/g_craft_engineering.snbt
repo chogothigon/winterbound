@@ -195,6 +195,371 @@
 			x: 3.0d
 			y: 5.0d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E938003"
+			]
+			description: [
+				"A pair of crushing wheels turns one ore into crushed ore plus extras, roughly doubling your metal."
+				"Build a working pair; they must spin toward each other. Stress matters: check it with goggles."
+			]
+			icon: "create:crushing_wheel"
+			id: "5A27C4B18E938008"
+			shape: "rsquare"
+			subtitle: "Ore doubling"
+			tasks: [
+				{
+					advancement: "create:crushing_wheel"
+					criterion: ""
+					id: "5A27C4B18E938100"
+					type: "advancement"
+				}
+			]
+			title: "Crushing Wheels"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938008"
+			]
+			description: [
+				"Brass needs a heated mixer: copper and zinc (from crushing) over a Blaze Burner. It unlocks Create's precise machines."
+				"Make your first brass ingot. A burner without fuel will not heat the basin."
+			]
+			icon: "create:brass_ingot"
+			id: "5A27C4B18E938009"
+			shape: "rsquare"
+			subtitle: "Copper and zinc, heated"
+			tasks: [
+				{
+					advancement: "create:brass"
+					criterion: ""
+					id: "5A27C4B18E938108"
+					type: "advancement"
+				}
+			]
+			title: "Brass"
+			x: 9.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938009"
+			]
+			description: [
+				"Brass casing houses smart machines: brass tunnels, mechanical crafters, arms and sequenced gearshifts."
+				"Apply brass to stripped wood."
+			]
+			icon: "create:brass_casing"
+			id: "5A27C4B18E93800A"
+			shape: "rsquare"
+			subtitle: "The precise tier"
+			tasks: [
+				{
+					advancement: "create:brass_casing"
+					criterion: ""
+					id: "5A27C4B18E938109"
+					type: "advancement"
+				}
+			]
+			title: "Brass Casing"
+			x: 12.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938009"
+			]
+			description: [
+				"A deployer uses items on blocks or other items, which is how sequenced assembly and many festive recipes are automated."
+				"Place and power a deployer."
+			]
+			icon: "create:deployer"
+			id: "5A27C4B18E93800B"
+			shape: "rsquare"
+			subtitle: "Deployer"
+			tasks: [
+				{
+					advancement: "create:deployer"
+					criterion: ""
+					id: "5A27C4B18E93810A"
+					type: "advancement"
+				}
+			]
+			title: "A Helping Hand"
+			x: 9.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93800A"
+			]
+			description: [
+				"Mechanical crafters build recipes too large for a table, and automate ordinary ones. The Toy Workshop wraps two gifts per pattern this way."
+				"Craft with a mechanical crafter grid. All crafters face the same direction and connect with a wrench."
+			]
+			icon: "create:mechanical_crafter"
+			id: "5A27C4B18E93800C"
+			shape: "rsquare"
+			subtitle: "Large recipes by machine"
+			tasks: [
+				{
+					advancement: "create:mechanical_crafter"
+					criterion: ""
+					id: "5A27C4B18E93810B"
+					type: "advancement"
+				}
+			]
+			title: "Mechanical Crafting"
+			x: 12.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93800A"
+			]
+			description: [
+				"A fluid tank boiler with burners and a steam engine produces serious stress for factories and trains."
+				"Run a steam engine. Water supply and heat both scale the boiler level shown with goggles."
+			]
+			icon: "create:steam_engine"
+			id: "5A27C4B18E93800D"
+			shape: "rsquare"
+			subtitle: "Boiler and engine"
+			tasks: [
+				{
+					advancement: "create:steam_engine"
+					criterion: ""
+					id: "5A27C4B18E93810C"
+					type: "advancement"
+				}
+			]
+			title: "Steam Power"
+			x: 15.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938004"
+			]
+			description: [
+				"Belts carry items between machines. Funnels put items on and take them off."
+				"Connect two shafts with a belt."
+			]
+			icon: "create:belt_connector"
+			id: "5A27C4B18E93800E"
+			shape: "rsquare"
+			subtitle: "Moving items"
+			tasks: [
+				{
+					advancement: "create:belt"
+					criterion: ""
+					id: "5A27C4B18E93810D"
+					type: "advancement"
+				}
+			]
+			title: "Belted"
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93800E"
+			]
+			description: [
+				"A mechanical arm moves items between up to many targets without belts. It is the tidy way to feed machines."
+				"Place an arm and give it input and output targets while holding it."
+			]
+			icon: "create:mechanical_arm"
+			id: "5A27C4B18E93800F"
+			shape: "rsquare"
+			subtitle: "Precise item movement"
+			tasks: [
+				{
+					advancement: "create:mechanical_arm"
+					criterion: ""
+					id: "5A27C4B18E93810E"
+					type: "advancement"
+				}
+			]
+			title: "The Mechanical Arm"
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938007"
+			]
+			description: [
+				"Spouts fill and coat items on belts: chocolate glaze, honey and potions. Festive confectionery leans on them."
+				"Use a spout on an item."
+			]
+			icon: "create:spout"
+			id: "5A27C4B18E938010"
+			shape: "rsquare"
+			subtitle: "Spouts and festive treats"
+			tasks: [
+				{
+					advancement: "create:spout"
+					criterion: ""
+					id: "5A27C4B18E93810F"
+					type: "advancement"
+				}
+			]
+			title: "A Glazing Line"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93800F"
+			]
+			description: [
+				"Packagers box items into addressed packages that travel by belt, chain conveyor, frogport or train."
+				"Package something. The Storage and Logistics chapter covers routing."
+			]
+			icon: "create:packager"
+			id: "5A27C4B18E938011"
+			shape: "rsquare"
+			subtitle: "Create logistics"
+			tasks: [
+				{
+					advancement: "create:packager"
+					criterion: ""
+					id: "5A27C4B18E938110"
+					type: "advancement"
+				}
+			]
+			title: "Packages"
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938011"
+			]
+			description: [
+				"A stock ticker shows and requests items from linked storage, so a workshop can order parts instead of searching chests."
+				"Place and use a stock ticker linked to a stock link."
+			]
+			icon: "create:stock_ticker"
+			id: "5A27C4B18E938012"
+			shape: "rsquare"
+			subtitle: "Stock ticker"
+			tasks: [
+				{
+					advancement: "create:stock_ticker"
+					criterion: ""
+					id: "5A27C4B18E938111"
+					type: "advancement"
+				}
+			]
+			title: "Stock Keeping"
+			x: 12.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938012"
+				"5A27C4B18E93800C"
+			]
+			description: [
+				"&5Mastery.&r Factory gauges request ingredients and keep stock topped up. Build a small factory that restocks a festive product without you."
+				"The Create advancement fires when a gauge is in use."
+			]
+			icon: "create:factory_gauge"
+			id: "5A27C4B18E938013"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Factory gauges"
+			tasks: [
+				{
+					advancement: "create:factory_gauge"
+					criterion: ""
+					id: "5A27C4B18E938112"
+					type: "advancement"
+				}
+			]
+			title: "&5A Factory That Plans"
+			x: 15.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938001"
+			]
+			description: [
+				"Train track is made from andesite alloy and wood. The Northern Railway project accepts track and train parts from everyone."
+				"Place your first track."
+			]
+			icon: "create:track"
+			id: "5A27C4B18E938014"
+			shape: "rsquare"
+			subtitle: "Railway beginnings"
+			tasks: [
+				{
+					advancement: "create:track_0"
+					criterion: ""
+					id: "5A27C4B18E938113"
+					type: "advancement"
+				}
+			]
+			title: "Laying Track"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938014"
+			]
+			description: [
+				"Bogeys, a casing, controls and a station assemble a train. Its stress comes from its own engine; no power cables needed."
+				"Assemble a train at a station. If it refuses, check that bogeys sit on the track."
+			]
+			icon: "create:controls"
+			id: "5A27C4B18E938015"
+			shape: "rsquare"
+			subtitle: "Assemble at a station"
+			tasks: [
+				{
+					advancement: "create:train"
+					criterion: ""
+					id: "5A27C4B18E938114"
+					type: "advancement"
+				}
+			]
+			title: "A Train of Your Own"
+			x: -3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938015"
+			]
+			description: [
+				"&5Mastery.&r Run a scheduled train over a long route with signals, so several trains can share a line."
+				"Complete the Create long travel advancement."
+			]
+			icon: "create:track_signal"
+			id: "5A27C4B18E938016"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "A real line"
+			tasks: [
+				{
+					advancement: "create:long_travel"
+					criterion: ""
+					id: "5A27C4B18E938115"
+					type: "advancement"
+				}
+			]
+			title: "&5Long Haul"
+			x: -3.0d
+			y: 5.0d
+		}
 	]
 	subtitle: [
 		"Create machinery with a purpose: a small sweet factory. Quests complete when the machines actually run."

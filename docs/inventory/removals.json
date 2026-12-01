@@ -211,6 +211,22 @@
       "baseline": "existing-original-archive; no fresh full snapshot",
       "decision": "REMOVE",
       "runtimeResult": "passed-alpha5-client-load: docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "default_skill_trees-1.1.jar",
+      "modIds": [
+        "default_skill_trees"
+      ],
+      "versions": [
+        "1.1"
+      ],
+      "sha256": "6038a4843f19ad09972cf8b218ea311ed86188c9575c866c7903202660de5d4f",
+      "originalPath": "mods/default_skill_trees-1.1.jar",
+      "quarantinePath": ".winterbound/quarantine/m4-skills-01/mods/default_skill_trees-1.1.jar",
+      "reason": "Inherited combat/mining trees reward combat XP and damage multipliers; replaced by WinterBound-authored role trees in kubejs/data/puffish_skills when the engine was installed. Nothing depends on it.",
+      "baseline": "existing-original-archive; no fresh full snapshot",
+      "decision": "REMOVE",
+      "runtimeResult": "see docs/testing/skills-01.json"
     }
   ]
 }
