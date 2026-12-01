@@ -1,6 +1,6 @@
 {
   "prefix": "5A27C4B18E93",
-  "note": "Central ID allocation. Each chapter owns one range digit: IDs are prefix + digit + three hex digits (e.g. 5A27C4B18E934001). Quests use x001-x0FF, tasks x100-x1FF, rewards x200-x2FF, chapter id x000. Never reuse a retired ID.",
+  "note": "Existing 12-hex prefix and one-digit ranges are immutable legacy allocations. New chapters use explicit non-overlapping prefixes in allocations, with four suffix digits and separate quest/task/reward intervals. All existing IDs stay unchanged; retired IDs/prefixes cannot be reused.",
   "ranges": {
     "groups": "1",
     "presentation_retired": "2",
@@ -16,5 +16,119 @@
     "architecture": "C",
     "fieldguide": "D",
     "expeditions": "E"
-  }
+  },
+  "schemaVersion": 2,
+  "allocations": {
+    "storage": {
+      "prefix": "5A27C4B20001",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "wildlife": {
+      "prefix": "5A27C4B20002",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "market": {
+      "prefix": "5A27C4B20003",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "skills": {
+      "prefix": "5A27C4B20004",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "north": {
+      "prefix": "5A27C4B20005",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    }
+  },
+  "retiredPrefixes": [
+    "5A27C4B18E930",
+    "5A27C4B18E932"
+  ],
+  "retiredIds": [
+    "5A27C4B18E930001",
+    "5A27C4B18E930002",
+    "5A27C4B18E930003",
+    "5A27C4B18E932000",
+    "5A27C4B18E932001",
+    "5A27C4B18E932002",
+    "5A27C4B18E932003",
+    "5A27C4B18E932004",
+    "5A27C4B18E932005",
+    "5A27C4B18E932006",
+    "5A27C4B18E932007",
+    "5A27C4B18E932008",
+    "5A27C4B18E932101",
+    "5A27C4B18E932102",
+    "5A27C4B18E932103",
+    "5A27C4B18E932104",
+    "5A27C4B18E932105",
+    "5A27C4B18E932106",
+    "5A27C4B18E932107",
+    "5A27C4B18E932108"
+  ]
 }

@@ -1,0 +1,88 @@
+// Exercises the actual KubeJS ledger and event handlers with a small inventory/world adapter.
+// This verifies deterministic logic and failure paths, not Forge or multiplayer correctness.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const handlers={};
+class FakePlayer {}
+const memory=()=>{const values=new Map();return {getString:k=>String(values.get(k)||''),putString:(k,v)=>values.set(k,String(v)),getBoolean:k=>values.get(k)===true,putBoolean:(k,v)=>values.set(k,v)};};
+const stack=(id='minecraft:air',count=0,tags=[])=>({id,count,maxStackSize:id==='test:single'?1:64,isEmpty(){return this.count===0;},shrink(n){this.count-=n;},copy(){return stack(this.id,this.count,tags);},hasTag:t=>tags.includes(t)});
+const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('FakePlayer'))return FakePlayer;throw Error(n);}},
+ ServerEvents:{tags(){},recipes(){},commandRegistry(){}},BlockEvents:{rightClicked(){}},PlayerEvents:{loggedIn:f=>handlers.login=f},
+ FTBQuestsEvents:{customTask(){},completed:f=>handlers.completed=f},Item:{exists:()=>true,of:(id,n=1)=>stack(id,n)},
+ Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x},console:{info(){},error(){}}});
+for(const file of ['25_campaign_definitions.js','30_progression_ledger.js'])vm.runInContext(fs.readFileSync('kubejs/server_scripts/'+file,'utf8'),context,{filename:file});
+const api=vm.runInContext('({wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish})',context);
+const results=[];
+function test(name,fn){fn();results.push(name);}
+const world=()=>({tickCount:20,day:0,persistentData:memory(),scoreboard:{getObjective:()=>null},overworld(){return {time:this.day*24000};},players:[]});
+let identity=0;
+const player=server=>{
+ const slots=Array.from({length:36},()=>stack());
+ const p={uuid:'test-'+(++identity),username:'test',server,persistentData:memory(),creative:false,spectator:false,
+  isPlayer:()=>true,isCreative(){return this.creative;},isSpectator(){return this.spectator;},
+  messages:[],tell(m){this.messages.push(String(m));},inventory:{getItem:i=>slots[i],getContainerSize:()=>36,setItem:(i,s)=>slots[i]=s},slots};
+ Object.defineProperty(p,'mainHandItem',{get:()=>slots[0]});server.players.push(p);return p;
+};
+const clone=x=>JSON.parse(JSON.stringify(x));
+test('existing ledger regression suite remains green',()=>{const r=api.wbSelfTest();assert.equal(r.length,33);assert.deepEqual(Array.from(r.filter(x=>x.startsWith('FAIL'))),[]);});
+test('all new states use schema 3 and refuse future schemas',()=>{assert.equal(api.wbNewState().schema,3);assert.throws(()=>api.wbMigrate({schema:99}));});
+test('legacy uncertain accomplishments wait for review, not credit',()=>{const s=api.wbMigrate({schema:2,accomplished:{a:{one:{s:'waiting'}}}});assert.equal(s.accomplished.a.one.s,'review');});
+test('creative, spectator, fake and developer actors are ineligible',()=>{
+ const s=world(),p=player(s);assert.equal(api.wbPlayerEligibility(s,p),null);
+ p.creative=true;assert.match(api.wbPlayerEligibility(s,p),/Survival/);p.creative=false;p.spectator=true;assert.match(api.wbPlayerEligibility(s,p),/Survival/);p.spectator=false;
+ const fake=Object.assign(new FakePlayer(),p);assert.match(api.wbPlayerEligibility(s,fake),/Automated/);
+ s.scoreboard.getObjective=()=>({});assert.match(api.wbPlayerEligibility(s,p),/Developer/);
+});
+const unlocked=()=>{const s=api.wbNewState();s.projects.last_hearth={total:300,reached:{last_hearth_lit:1}};return s;};
+test('ambiguous goods require project selection without consumption',()=>{
+ const s=world(),p=player(s);p.slots[0]=stack('minecraft:cookie',32,['winterbound:contrib/festive','winterbound:contrib/bakery']);api.wbSave(s,unlocked());
+ assert.equal(api.wbContribute(s,p),false);assert.equal(p.slots[0].count,32);assert(p.messages.some(m=>m.includes('Choose the intended project')));
+});
+test('a capped first route does not hide the only other eligible project',()=>{
+ const s=world(),p=player(s),ledger=unlocked();ledger.routeDay[`${p.uuid}|winter_market|festive`]={w:0,n:150};
+ const offer=api.wbOfferPlan(context.global.WB_CAMPAIGN,ledger,p.uuid,()=>true,16,0,null);
+ // Restrict acceptance to the overlapping food routes, not unrelated alternative routes.
+ const actual=api.wbOfferPlan(context.global.WB_CAMPAIGN,ledger,p.uuid,t=>['winterbound:contrib/festive','winterbound:contrib/bakery'].includes(t),16,0,null);
+ assert.equal(actual.target.pid,'great_bakery');
+ p.slots[0]=stack('minecraft:cookie',16,['winterbound:contrib/festive','winterbound:contrib/bakery']);api.wbSave(s,ledger);assert(api.wbContribute(s,p));assert.equal(api.wbLoad(s).projects.great_bakery.total,32);assert(p.messages.some(m=>m.includes('daily route cap')));
+});
+test('explicit capped selection never redirects or takes goods',()=>{
+ const s=world(),p=player(s),ledger=unlocked();ledger.routeDay[`${p.uuid}|winter_market|festive`]={w:0,n:150};api.wbSave(s,ledger);p.slots[0]=stack('minecraft:cookie',16,['winterbound:contrib/festive','winterbound:contrib/bakery']);
+ assert.equal(api.wbContribute(s,p,'winter_market'),false);assert.equal(p.slots[0].count,16);assert(!api.wbLoad(s).projects.great_bakery);
+});
+test('unknown explicit project and unreadable ledger preserve inventory',()=>{
+ const s=world(),p=player(s);p.slots[0]=stack('minecraft:bread',16,['winterbound:contrib/bakery']);assert.equal(api.wbContribute(s,p,'typo'),false);assert.equal(p.slots[0].count,16);
+ s.tickCount+=20;s.persistentData.putString('winterbound_campaign','broken');assert.equal(api.wbContribute(s,p),false);assert.equal(p.slots[0].count,16);assert.equal(s.persistentData.getString('winterbound_campaign'),'broken');
+});
+test('full-inventory contract consumes once and queues a reward without dropping it',()=>{
+ const s=world(),p=player(s);p.slots.fill(null);for(let i=0;i<36;i++)p.slots[i]=stack('minecraft:stone',64);p.slots[0]=stack('minecraft:bread',64);
+ assert(api.wbFulfillContract(s,p,'daily_bread'));assert.equal(p.slots[0].count,48);const ledger=api.wbLoad(s);assert.equal(ledger.ent[p.uuid]['contract:daily_bread:0:1'].s,'pending');
+ s.tickCount+=20;assert.equal(api.wbFulfillContract(s,p,'daily_bread'),false);assert.equal(p.slots[0].count,48);
+ p.slots[5]=stack();assert.equal(api.wbDeliver(s,p,ledger),1);assert.equal(p.slots[5].id,'minecraft:cookie');assert.equal(p.slots[5].count,8);assert.equal(api.wbDeliver(s,p,ledger),0);
+});
+test('reward snapshots survive config changes while pending',()=>{
+ const s=api.wbNewState(),C=clone(context.global.WB_CAMPAIGN);assert(api.wbContract(C,s,'A','daily_bread',0));C.contracts.daily_bread.reward.count=60;assert.equal(s.ent.A['contract:daily_bread:0:1'].reward.count,8);
+});
+test('contract windows are monotonic and reconnect-safe',()=>{
+ const C=context.global.WB_CAMPAIGN,s=api.wbNewState();assert(api.wbContract(C,s,'A','daily_bread',7));assert.equal(api.wbContract(C,s,'A','daily_bread',6),false);const again=api.wbMigrate(clone(s));assert.equal(api.wbContract(C,again,'A','daily_bread',7),false);assert(api.wbContract(C,again,'A','daily_bread',8));
+});
+test('multiple-stack rewards wait for all required inventory space',()=>{
+ const s=world(),p=player(s),ledger=api.wbNewState();ledger.ent[p.uuid]={gift:{s:'pending',reward:{item:'test:single',count:2}}};
+ for(let i=0;i<36;i++)p.slots[i]=stack('minecraft:stone',64);p.slots[0]=stack();assert.equal(api.wbDeliver(s,p,ledger),0);p.slots[1]=stack();assert.equal(api.wbDeliver(s,p,ledger),1);assert.equal(p.slots[0].id,'test:single');assert.equal(p.slots[1].id,'test:single');
+});
+test('interrupted insertion holds entitlement and never automatically reissues',()=>{
+ const s=world(),p=player(s),ledger=api.wbNewState();ledger.ent[p.uuid]={gift:{s:'pending',reward:{item:'test:single',count:2}}};const set=p.inventory.setItem;let n=0;p.inventory.setItem=(i,item)=>{if(++n===2)throw Error('simulated interruption');set(i,item);};
+ assert.equal(api.wbDeliver(s,p,ledger),0);assert.equal(ledger.ent[p.uuid].gift.s,'review');const restored=api.wbLoad(s);assert.equal(api.wbDeliver(s,p,restored),0);assert.equal(p.slots.filter(x=>x.id==='test:single').length,1);
+});
+test('creative claims leave pending entitlements untouched',()=>{
+ const s=world(),p=player(s),ledger=api.wbNewState();p.creative=true;ledger.ent[p.uuid]={gift:{s:'pending',reward:{item:'minecraft:cookie',count:8}}};assert.equal(api.wbDeliver(s,p,ledger),0);assert.equal(ledger.ent[p.uuid].gift.s,'pending');
+});
+test('creative/editor completion cannot queue an accomplishment',()=>{
+ const s=world(),p=player(s);p.creative=true;handlers.completed({getObject:()=>({getCodeString:()=>context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest}),getPlayer:()=>p});assert.equal(s.persistentData.getString('winterbound_campaign'),'');
+});
+test('quest resets and team changes never duplicate UUID accomplishment credit',()=>{
+ const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest;
+ const event={getObject:()=>({getCodeString:()=>id}),getPlayer:()=>p};handlers.completed(event);const first=api.wbLoad(s).projects.last_hearth.total;p.team='another';handlers.completed(event);assert.equal(api.wbLoad(s).projects.last_hearth.total,first);
+});
+console.log(`PASS: ${results.length} progression scenarios plus 33 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);

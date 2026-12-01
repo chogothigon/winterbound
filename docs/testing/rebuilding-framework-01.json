@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.4.0-dev",
+  "batch": "m4-framework-01",
+  "result": "passed-limited-client-regression-open-issues",
+  "observer": "agent",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17,
+    "launch": "Offline development client using this same instance; not CurseForge UI",
+    "mode": "integrated singleplayer",
+    "world": "WB-Dev-M4-Hardening",
+    "jarCount": 310
+  },
+  "artifactPins": [
+    {
+      "filename": "ftb-quests-forge-2001.4.17.jar",
+      "sha256": "0c9e8a8a0cbeb2f77f9f50a412758e66fb01d638c8b43feef7262d8c2cedd60d"
+    },
+    {
+      "filename": "ftb-xmod-compat-forge-2.1.3.jar",
+      "sha256": "16a8eb9de88d5c33d29cb076cc39dfb337b2c54348e1ef1efe9dd60cf85e5f72"
+    },
+    {
+      "filename": "kubejs-forge-2001.6.5-build.26.jar",
+      "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb"
+    },
+    {
+      "filename": "rhino-forge-2001.2.3-build.10.jar",
+      "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6"
+    }
+  ],
+  "tests": [
+    {
+      "id": "script-load",
+      "result": "passed",
+      "observed": "8/8 KubeJS server scripts, zero load errors/warnings; recipes retain inherited parse warnings."
+    },
+    {
+      "id": "full-inventory-contract",
+      "result": "passed",
+      "observed": "64 bread ->48; cookie8 entitlement held while full. Repeated contract refused. One free slot: delivered1, subsequent claim delivered0. Cookie8 persisted through save/reopen."
+    },
+    {
+      "id": "routing",
+      "result": "passed",
+      "observed": "Bread60/planks64/andesite39 -> Last Hearth300. Cookie64 ambiguous between Market/Bakery refused with explanation. Explicit Market took50 for150 points; automatic remaining14 -> Bakery28 after Market cap. Persistent Market selection refused next cookie16 without redirect/consumption."
+    },
+    {
+      "id": "creative-accomplishment",
+      "result": "passed-limited",
+      "observed": "Forced personal gift quest completion in Creative produced no accomplishment/campaign credit. Actual FTB event invocation is not separately instrumented; automated handler tests also cover this guard."
+    },
+    {
+      "id": "normal-save-reopen-pending",
+      "result": "passed",
+      "observed": "Totals300/150/28, capped daily contract record and delivered cookie8 survived reopening. Lantern4 entitlement remained pending; freeing a slot delivered4 once, replay delivered0. Sanitized assertions compare private snapshots."
+    },
+    {
+      "id": "embedded-rhino-selftests",
+      "result": "passed",
+      "observed": "33/33 assertions in actual integrated client."
+    },
+    {
+      "id": "node-adapter-tests",
+      "result": "passed",
+      "observed": "16 ledger scenarios plus33 embedded assertions;20 quest/campaign validator fixtures. Not Forge API/multiplayer certification."
+    },
+    {
+      "id": "registry-inspection",
+      "result": "passed-limited",
+      "observed": "Actual registries:29871 items,1171 entity types,140 custom stats,175 biomes,8 dimensions,17384 advancements. Used authored references verified. Item tags syntax-only; Java17 stream enumeration inaccessible from Rhino."
+    },
+    {
+      "id": "own-brazier-mastery",
+      "result": "unrun",
+      "observed": "New event-based placement/activation proof needs live interaction; observation is distinct and grants no new campaign credit."
+    },
+    {
+      "id": "physical-save-interruption",
+      "result": "unrun",
+      "observed": "Adapter insertion-failure/review holds tested; no new physical crash-window guarantee."
+    }
+  ],
+  "dedicatedServer": "deferred",
+  "multiplayer": "deferred",
+  "linux": "deferred",
+  "limits": [
+    "One offline identity in an integrated client; no two-client or dedicated compatibility claim.",
+    "Private raw logs/world/player snapshots cannot be reconstructed from the source repository.",
+    "No currency mod installed yet; rewards are valueless cookies/lanterns.",
+    "Test fixture uses long cold grace and creative cleanup; not winter or encounter balance evidence.",
+    "First diagnostic snapshot attempt failed before JS String conversion; later snapshots succeeded. Initial persistence fixture correctly refused marked developer operations; corrected fixture removed the inherited load-tag marker before production simulation."
+  ],
+  "privateEvidence": [
+    {
+      "path": "local/winterbound/probes/m4_reloaded.json",
+      "sha256": "d7de05bd7f9d62d00cf1ac134e6261dac8545d4b7f69ae21962e11fd8a4ff170",
+      "publication": "local-only; contains player identifiers, intentionally not included"
+    },
+    {
+      "path": "local/winterbound/probes/m4_pending_delivered_after_reload.json",
+      "sha256": "00227d8d21a813bc9c00cf38bbdefc2e8b9cabd327fab0ac99ec3a5211d48711",
+      "publication": "local-only; contains player identifiers, intentionally not included"
+    },
+    {
+      "path": "local/winterbound/probes/m4_pending_replay_after_reload.json",
+      "sha256": "00227d8d21a813bc9c00cf38bbdefc2e8b9cabd327fab0ac99ec3a5211d48711",
+      "publication": "local-only; contains player identifiers, intentionally not included"
+    }
+  ],
+  "references": [
+    "tools/Test-Progression.mjs",
+    "tools/Test-Questbook.mjs",
+    "tools/demos/m4_framework.mcfunction",
+    "tools/demos/m4_persistence.mcfunction",
+    "questbook/registry-evidence.json"
+  ]
+}

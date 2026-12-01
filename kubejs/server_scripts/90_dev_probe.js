@@ -51,6 +51,43 @@ EntityEvents.death(event => {
 // Writes local/winterbound/registry-items.json (ignored runtime folder). Not shipped in release overrides.
 ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
+  const Strings = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
+  event.register(Commands.literal('wbdev').requires(s => s.hasPermission(2))
+    .then(Commands.literal('dumpstate').then(Commands.argument('label', Strings.word()).executes(ctx => {
+      let label = String(Strings.getString(ctx, 'label'))
+      console.info('[WB-PROBE] state requested: ' + label)
+      if (!/^[a-z0-9_-]+$/.test(label)) return 0
+      let player = ctx.source.player
+      if (!player) return 0
+      let inventory = []
+      for (let i = 0; i < player.inventory.getContainerSize(); i++) { let stack = player.inventory.getItem(i); inventory.push({ slot: i, item: String(stack.id), count: Number(stack.count) }) }
+      let raw = ctx.source.server.persistentData.getString('winterbound_campaign')
+      JsonIO.write('local/winterbound/probes/' + label + '.json', { ledger: raw ? JSON.parse(raw) : null, inventory: inventory })
+      console.info('[WB-PROBE] private state written: ' + label)
+      return 1
+    })))
+    .then(Commands.literal('dumpregistries').executes(ctx => {
+      let values = {}
+      let BuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+      let Keys = Java.loadClass('net.minecraft.core.registries.Registries')
+      let dump = (name, collection, convert) => { let out = []; collection.forEach(value => out.push(convert(value))); values[name] = out.sort() }
+      try { dump('item', BuiltIn.ITEM.keySet(), v => String(v)) } catch (e) { console.error('[WB-PROBE] item registry: ' + e) }
+      // Item-tag enumeration returns an inaccessible Java 17 stream in this Rhino build.
+      // Tags retain syntax checks; item/advancement/entity/dimension/stat references use real registries.
+      try { dump('entity', BuiltIn.ENTITY_TYPE.keySet(), v => String(v)) } catch (e) { console.error('[WB-PROBE] entity registry: ' + e) }
+      try { dump('stat', BuiltIn.CUSTOM_STAT.keySet(), v => String(v)) } catch (e) { console.error('[WB-PROBE] stat registry: ' + e) }
+      try { dump('biome', ctx.source.server.overworld().registryAccess().registryOrThrow(Keys.BIOME).keySet(), v => String(v)) } catch (e) { console.error('[WB-PROBE] biome registry: ' + e) }
+      try { dump('dimension', ctx.source.server.levelKeys(), v => String(v.location())) } catch (e) { console.error('[WB-PROBE] dimension registry: ' + e) }
+      try { dump('advancement', ctx.source.server.advancements.getAllAdvancements(), v => String(v.id)) } catch (e) { console.error('[WB-PROBE] advancement registry: ' + e) }
+      JsonIO.write('local/winterbound/registry-references.json', { source: 'Actual integrated-client registry dump; no player data', registries: values })
+      Object.keys(values).forEach(k => console.info('[WB-PROBE] registry ' + k + '=' + values[k].length))
+      ctx.source.sendSuccess(Text.of('[WB-PROBE] registry reference dump written; inspect log for unsupported kinds.'), false)
+      return 1
+    })))
+})
+
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands } = event
   event.register(Commands.literal('wbdev').requires(s => s.hasPermission(2))
     .then(Commands.literal('dumpitems').executes(ctx => {
       let ids = []

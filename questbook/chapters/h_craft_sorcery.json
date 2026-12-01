@@ -8,19 +8,45 @@
   "icon": "ars_nouveau:novice_spell_book",
   "quests": [
     {
-      "id": "5A27C4B18E934001", "scope": "personal", "x": 0, "y": 0,
-      "title": "A Spark of Source", "subtitle": "Your first Source Gem", "icon": "ars_nouveau:source_gem",
+      "id": "5A27C4B18E934001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "title": "A Spark of Source",
+      "subtitle": "Your first Source Gem",
+      "icon": "ars_nouveau:source_gem",
       "description": [
         "&lWhy:&r Source powers rituals that grow crops, carry items and light the settlement.",
         "&lDo:&r read the Worn Notebook you started with, build an Imbuement Chamber and imbue lapis into a Source Gem.",
         "&lAlternative:&r an engineer can make Source Gems by heated Create mixing of lapis and amethyst."
       ],
-      "tasks": [{ "id": "5A27C4B18E934101", "type": "item", "item": "ars_nouveau:source_gem" }],
-      "rewards": [{ "id": "5A27C4B18E934201", "type": "item", "item": "minecraft:lapis_lazuli", "count": 4 }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E934101",
+          "type": "item",
+          "item": "ars_nouveau:source_gem"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B18E934201",
+          "type": "item",
+          "item": "minecraft:lapis_lazuli",
+          "count": 4
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E934002", "scope": "personal", "x": 3, "y": -1.2, "deps": ["5A27C4B18E934001"],
-      "title": "Words of Light", "subtitle": "A first spell book", "icon": "ars_nouveau:novice_spell_book",
+      "id": "5A27C4B18E934002",
+      "scope": "personal",
+      "x": 3,
+      "y": -1.2,
+      "deps": [
+        "5A27C4B18E934001"
+      ],
+      "title": "Words of Light",
+      "subtitle": "A first spell book",
+      "icon": "ars_nouveau:novice_spell_book",
       "description": [
         "&lWhy:&r a spell book holds small, practical spells: light, harvest, break, move.",
         "&lDo:&r craft a Novice Spell Book, open it (Alt+K, or sneak-use the book) and write a Projectile + Light spell.",
@@ -28,44 +54,130 @@
         "&lCommon mistake:&r forgetting the form glyph. Every spell starts with Projectile, Touch or Self.",
         "&7The book cannot check which spells you wrote; this completes when you own the spell book."
       ],
-      "tasks": [{ "id": "5A27C4B18E934102", "type": "item", "item": "ars_nouveau:novice_spell_book" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E934102",
+          "type": "item",
+          "item": "ars_nouveau:novice_spell_book"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E934003", "scope": "personal", "x": 3, "y": 1.2, "deps": ["5A27C4B18E934001"],
-      "title": "A Jar for the Garden", "subtitle": "Store and generate Source", "icon": "ars_nouveau:source_jar",
+      "id": "5A27C4B18E934003",
+      "scope": "personal",
+      "x": 3,
+      "y": 1.2,
+      "deps": [
+        "5A27C4B18E934001"
+      ],
+      "title": "A Jar for the Garden",
+      "subtitle": "Store and generate Source",
+      "icon": "ars_nouveau:source_jar",
       "description": [
         "&lWhy:&r Source has to live somewhere. Jars store it; sourcelinks fill them from nearby activity.",
         "&lDo:&r craft a Source Jar and an Agronomic Sourcelink, and place them beside a growing farm.",
         "&lExpected:&r the jar slowly fills as crops grow next to the sourcelink."
       ],
       "tasks": [
-        { "id": "5A27C4B18E934103", "type": "item", "item": "ars_nouveau:source_jar" },
-        { "id": "5A27C4B18E934104", "type": "item", "item": "ars_nouveau:agronomic_sourcelink" }
+        {
+          "id": "5A27C4B18E934103",
+          "type": "item",
+          "item": "ars_nouveau:source_jar"
+        },
+        {
+          "id": "5A27C4B18E934104",
+          "type": "item",
+          "item": "ars_nouveau:agronomic_sourcelink"
+        }
       ]
     },
     {
-      "id": "5A27C4B18E934004", "scope": "personal", "x": 6, "y": 1.2, "deps": ["5A27C4B18E934003"],
-      "title": "A Brazier of Your Own", "subtitle": "Craft a ritual brazier", "icon": "ars_nouveau:ritual_brazier",
+      "id": "5A27C4B18E934004",
+      "scope": "personal",
+      "x": 6,
+      "y": 1.2,
+      "deps": [
+        "5A27C4B18E934003"
+      ],
+      "title": "A Brazier of Your Own",
+      "subtitle": "Craft a ritual brazier",
+      "icon": "ars_nouveau:ritual_brazier",
       "description": [
         "&lWhy:&r the ritual brazier turns stored Source into effects for a whole area.",
         "&lDo:&r craft a Ritual Brazier and a Ritual of Overgrowth tablet.",
         "&lNext:&r actually run the ritual."
       ],
       "tasks": [
-        { "id": "5A27C4B18E934105", "type": "item", "item": "ars_nouveau:ritual_brazier" },
-        { "id": "5A27C4B18E934106", "type": "item", "item": "ars_nouveau:ritual_overgrowth" }
+        {
+          "id": "5A27C4B18E934105",
+          "type": "item",
+          "item": "ars_nouveau:ritual_brazier"
+        },
+        {
+          "id": "5A27C4B18E934106",
+          "type": "item",
+          "item": "ars_nouveau:ritual_overgrowth"
+        }
       ]
     },
     {
-      "id": "5A27C4B18E934005", "scope": "mastery", "size": 1.4, "x": 9, "y": 1.2, "deps": ["5A27C4B18E934004"],
-      "title": "&5Keeper of the Brazier", "subtitle": "Mastery: run a ritual", "icon": "ars_nouveau:ritual_overgrowth",
-      "description": [
-        "&5Optional mastery.&r Place the brazier within reach of a Source Jar, use the tablet on it, then use the brazier with an empty hand.",
-        "&lExpected:&r completes while you stand near a brazier that is actively running a ritual.",
-        "&lTip:&r keep stone, not grass, around a garden: Overgrowth also sprouts wild grass.",
-        "Completing it once adds a small one-time share to the community projects."
+      "id": "5A27C4B18E934005",
+      "scope": "personal",
+      "size": 1,
+      "x": 9,
+      "y": 1.2,
+      "deps": [
+        "5A27C4B18E934004"
       ],
-      "tasks": [{ "id": "5A27C4B18E934107", "type": "custom", "tags": ["winterbound_ritual_running"], "title": "Stand beside a running ritual", "icon": "ars_nouveau:ritual_brazier" }]
+      "title": "Around a Living Ritual",
+      "subtitle": "Observe: inspect a running brazier",
+      "icon": "ars_nouveau:ritual_overgrowth",
+      "description": [
+        "A neighbour can demonstrate useful magic before you build your own setup. Use an already-running Ritual Brazier to inspect it.",
+        "This proves that you observed a working ritual, not that you built or powered it. It gives no campaign credit.",
+        "Overgrowth also sprouts tall grass: keep stone around a garden when that would be inconvenient."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E934107",
+          "type": "custom",
+          "tags": [
+            "winterbound_ritual_running"
+          ],
+          "title": "Inspect an already-running ritual",
+          "icon": "ars_nouveau:ritual_brazier"
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E934006",
+      "scope": "mastery",
+      "size": 1.4,
+      "x": 12,
+      "y": 1.2,
+      "deps": [
+        "5A27C4B18E934005"
+      ],
+      "title": "&5Keeper of Your Own Brazier",
+      "subtitle": "Mastery: activate the brazier you placed",
+      "icon": "ars_nouveau:ritual_brazier",
+      "description": [
+        "Place your own Ritual Brazier near a supplied Source Jar, insert a tablet and activate it by hand.",
+        "This checks a stopped-to-running transition after your interaction with the most recently placed brazier. Merely watching a neighbour or using the quest editor does not count.",
+        "Survival or Adventure only; developer fixtures, creative and automated players do not earn this production accomplishment.",
+        "A genuine activation supports the community once per player."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E934108",
+          "type": "custom",
+          "tags": [
+            "winterbound_ritual_operated"
+          ],
+          "title": "Activate a ritual in your own placed brazier",
+          "icon": "ars_nouveau:ritual_brazier"
+        }
+      ]
     }
   ]
 }

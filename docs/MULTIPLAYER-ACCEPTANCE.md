@@ -30,3 +30,7 @@ Status: **deferred** under ADR-017. None of these checks have run, so none is pa
 - [ ] FTB Chunks claims, graves and Simple Voice Chat in both directions.
 - [ ] It Takes a Pillage stays without sieges and golem replacement; village golems stay friendly.
 - [ ] 5–10 player soak: tick times, chunk generation and memory.
+
+## 0.4.0 framework acceptance additions — 2026-12-01 (deferred)
+
+After feature completion, exercise schema3 on Java17 dedicated/LXC with two real clients: simultaneous explicit/automatic/capped offers; several eligible projects without silent consumption; Creative/spectator and Forge FakePlayer subclasses; cross-team quest resets/late joins and waiting accomplishments; full inventories, multi-stack/unstackable rewards, pending reward snapshot retention and daily/weekly contract rollover including time rollback. Inject physical crashes between consumption, world save, intent save, native inventory insertion and delivery confirmation. Inspect held delivering/review entitlements against actual inventory before operator reconciliation; do not automatically retry uncertain payouts. Singleplayer/adapter tests in rebuilding-framework-01 do not satisfy these tests. Verify actual own-brazier activation versus observation and cross-player placement; no ongoing radius scans. New economy/skills/shop sync acceptance follows the isolated client pilots.

@@ -743,7 +743,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "b9b6cd11af5af8bf8d2ebda247d204939cab6784b2835f23999300172fe5c1c0",
+      "sha256": "190ce6031665c62a10431318762575904a53b36eb8ff859e9039ff9aefbe7bd4",
       "targets": [
         "client",
         "server"
@@ -753,7 +753,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "0ddd9a496ab0495afe0d9e27ae208578416f6a3c649dca2655ee78aa88f8cfce",
+      "sha256": "74c4a4beaa54098eff85637642e80a28b55838c7cfdc1107a487e4b8a715003e",
       "targets": [
         "client",
         "server"
@@ -833,7 +833,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
-      "sha256": "896a104f90270147e03aa858c077d72dc2a541af6bdcebe0a7daa0b0c2445ac9",
+      "sha256": "054b289e61542e58f86c3c6feb8791f2f6c3cfc88c44df3ab53930176fc83f11",
       "targets": [
         "client",
         "server"
@@ -883,7 +883,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "aec0dba5eef669d3dca809153494cdda62674bf61c4a10deb61b2809a4c943e2",
+      "sha256": "361065d9a67ec9fbfa9d8038130e4b11f366795f883a9717c9178f50a6171c90",
       "targets": [
         "client",
         "server"

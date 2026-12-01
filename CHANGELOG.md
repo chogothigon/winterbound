@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0-dev — Rebuilding the North (in progress, 2026-12-01)
+
+First batch: scalable quest IDs preserving all existing IDs, explicit ownership/retirement, campaign-driven mirror/graph/registry validation and obsolete-output checks. Schema 3 routes ambiguous/capped contributions explicitly and unifies contract/milestone pending rewards with eligibility, snapshots, replay guards and interrupted-delivery review holds. Ritual observation and own-brazier mastery now have distinct criteria; 65 quests in 12 chapters. Added progression/validator fixtures and reusable disposable client probes; CI no longer routinely rebuilds server packages. Actual integrated-client contract/routing/normal save-reopen evidence passes within its recorded scope; mastery detector and physical crash windows remain unrun. Economy, skills and substantial content expansion are still outstanding. No JAR changes in this batch; no dedicated or multiplayer runtime tests.
+
 ## 0.3.0-dev — 2026-12-01 — The Last Hearth (in progress)
 
 - Hardened the community ledger and split campaign content into `25_campaign_definitions.js`, covering six acts, the Great Bakery, future project definitions, personal accomplishments and community activities (ADR-024). 33/33 self-tests; partial acceptance, creative refusal and full-inventory pending rewards verified in game.

@@ -54,20 +54,20 @@ global.WB_CAMPAIGN = {
       questTask: '5A27C4B18E933105'
     },
     // Design definitions only: listed so later milestones keep stable IDs. Not open to contributions.
-    northern_railway: { title: 'Build the Northern Railway', act: 'rebuilding_north', status: 'future', requires: ['winter_market_raised'], goal: 600, routes: {}, milestones: [], story: 'Tracks between homesteads; engineers lead, builders and cooks keep crews going.' },
-    northern_observatory: { title: 'Establish the Northern Observatory', act: 'echoes_of_star', status: 'future', requires: ['great_bakery_open'], goal: 600, routes: {}, milestones: [], story: 'Watch the sky for the shards of the Northern Star.' },
-    winter_guard: { title: 'Prepare the Winter Guard', act: 'echoes_of_star', status: 'future', requires: ['northern_observatory_built'], goal: 500, routes: {}, milestones: [], story: 'Arms, armour, potions and food for those who defend the roads.' },
-    star_fragments: { title: 'Recover the Star Fragments', act: 'echoes_of_star', status: 'future', requires: ['northern_observatory_built'], goal: 12, routes: {}, milestones: [], story: 'Expedition and boss activities return fragments; no single role is required.' },
-    santas_workshop: { title: "Restore Santa's Workshop", act: 'christmas_reborn', status: 'future', requires: ['star_fragments_found'], goal: 800, routes: {}, milestones: [], story: 'Toys, wrapping and machinery for the festival.' },
-    christmas_festival: { title: 'Prepare the Christmas Festival', act: 'christmas_reborn', status: 'future', requires: ['santas_workshop_restored'], goal: 800, routes: {}, milestones: [], story: 'Decorations, food and music for everyone.' },
-    northern_star: { title: 'Restore the Northern Star', act: 'christmas_reborn', status: 'future', requires: ['christmas_festival_ready'], goal: 1, routes: {}, milestones: [], story: 'The final shared act.' }
+    northern_railway: { title: 'Build the Northern Railway', act: 'rebuilding_north', status: 'future', requires: ['winter_market_raised'], goal: 600, routes: {}, milestones: [{ id: 'northern_railway_connected', at: 600 }], story: 'Tracks between homesteads; engineers lead, builders and cooks keep crews going.' },
+    northern_observatory: { title: 'Establish the Northern Observatory', act: 'echoes_of_star', status: 'future', requires: ['great_bakery_open'], goal: 600, routes: {}, milestones: [{ id: 'northern_observatory_built', at: 600 }], story: 'Watch the sky for the shards of the Northern Star.' },
+    winter_guard: { title: 'Prepare the Winter Guard', act: 'echoes_of_star', status: 'future', requires: ['northern_observatory_built'], goal: 500, routes: {}, milestones: [{ id: 'winter_guard_ready', at: 500 }], story: 'Arms, armour, potions and food for those who defend the roads.' },
+    star_fragments: { title: 'Recover the Star Fragments', act: 'echoes_of_star', status: 'future', requires: ['northern_observatory_built'], goal: 12, routes: {}, milestones: [{ id: 'star_fragments_found', at: 12 }], story: 'Expedition and boss activities return fragments; no single role is required.' },
+    santas_workshop: { title: "Restore Santa's Workshop", act: 'christmas_reborn', status: 'future', requires: ['star_fragments_found'], goal: 800, routes: {}, milestones: [{ id: 'santas_workshop_restored', at: 800 }], story: 'Toys, wrapping and machinery for the festival.' },
+    christmas_festival: { title: 'Prepare the Christmas Festival', act: 'christmas_reborn', status: 'future', requires: ['santas_workshop_restored'], goal: 800, routes: {}, milestones: [{ id: 'christmas_festival_ready', at: 800 }], story: 'Decorations, food and music for everyone.' },
+    northern_star: { title: 'Restore the Northern Star', act: 'christmas_reborn', status: 'future', requires: ['christmas_festival_ready'], goal: 1, routes: {}, milestones: [{ id: 'northern_star_restored', at: 1 }], story: 'The final shared act.' }
   },
   projectOrder: ['last_hearth', 'winter_market', 'great_bakery'],
 
   // Personal accomplishments: a major specialisation milestone gives one-time shared credit per player.
   // Credit goes to the first open project in `projects`; if none is open it waits and applies when one opens.
   accomplishments: {
-    sorcery_brazier: { quest: '5A27C4B18E934005', label: 'Keeper of the Brazier', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
+    sorcery_brazier: { quest: '5A27C4B18E934006', proofKey: 'winterbound_ritual_operations', label: 'Keeper of the Brazier', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
     engineering_mixer: { quest: '5A27C4B18E938006', label: 'A Sweet Production Line', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
     hearth_feast: { quest: '5A27C4B18E937006', label: 'A Feast for the Settlement', points: 25, projects: ['great_bakery', 'winter_market', 'last_hearth'] },
     steel_ready: { quest: '5A27C4B18E935004', label: 'Ready for the Road', points: 20, projects: ['winter_market', 'great_bakery', 'last_hearth'] },

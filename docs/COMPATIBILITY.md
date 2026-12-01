@@ -106,3 +106,7 @@ Evidence: [alpha5-01](testing/alpha5-01.json). Multiplayer synchronization, clai
 | FTB XMod Compat | `FTBQuestsEvents.completed` passes the quest object and player; custom tasks bind on quest-file load | Used for accomplishments and mirrors |
 | Ars Nouveau 4.12.7 | Ritual brazier block entity: `ritualID` plus `context.started=1b` while running | Used by the running-ritual task |
 | KubeJS | `JsonIO.write` needs an existing folder; creative detection via `isCreative()` works | Dev dump creates `local/winterbound/` first |
+
+## 0.4.0 framework compatibility update — 2026-12-01
+
+[Evidence](testing/rebuilding-framework-01.json): ledger schema3 contract/full-inventory delivery, contribution routing and normal save/reopen pass in the offline integrated client using Java17/Forge47.4.6 and current310 JARs. Actual item/advancement/entity/dimension/biome/stat registries feed quest validation. Item tags are syntax-only (Rhino cannot access the concrete Java17 stream). Own-brazier placement/activation detection remains unrun; no general compatibility or crash-atomicity claim. Existing inherited warnings/FTB map/JER missing-POI issue remain. All dedicated/Linux/two-client tests deferred. No mod changed in this batch; economy/skills artifacts are staged candidates only.

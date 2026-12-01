@@ -14,7 +14,7 @@
 //    in the same server tick. Ledger and inventories are saved by the same world save; see residual risks.
 
 const WB_LEDGER_KEY = 'winterbound_campaign'
-const WB_SCHEMA = 2
+const WB_SCHEMA = 3
 const WB_DAY_TICKS = 24000
 const WB_LOG_LIMIT = 200
 const WB_SUBMIT_COOLDOWN = 10
@@ -25,6 +25,7 @@ const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}
 
 const wbMigrate = state => {
   if (!state || typeof state !== 'object') return wbNewState()
+  if (state.schema > WB_SCHEMA) throw new Error('Ledger schema is newer than this build')
   ;['projects', 'contrib', 'ent', 'contracts', 'routeDay', 'accomplished', 'activities'].forEach(k => { if (!state[k] || typeof state[k] !== 'object') state[k] = {} })
   if (!Array.isArray(state.log)) state.log = []
   if (!state.ops) state.ops = 0
@@ -32,6 +33,15 @@ const wbMigrate = state => {
     // v1 -> v2: adds accomplishments, activities and the audit log; existing totals and entitlements unchanged.
     state.log.push({ k: 'migrate', from: state.schema || 1, to: 2, op: state.ops })
     state.schema = 2
+  }
+  if (state.schema < 3) {
+    // Old waiting accomplishments did not record production eligibility. Preserve them for review,
+    // rather than turning an old creative/editor completion into new community credit.
+    Object.keys(state.accomplished).forEach(u => Object.keys(state.accomplished[u]).forEach(a => {
+      if (state.accomplished[u][a].s === 'waiting') state.accomplished[u][a].s = 'review'
+    }))
+    state.schema = 3
+    wbLog(state, { k: 'migrate', to: 3 })
   }
   return state
 }
@@ -65,7 +75,7 @@ const wbPlan = (C, state, uuid, pid, route, count, window) => {
   const def = C.projects[pid]
   const r = def.routes[route]
   const rec = state.routeDay[`${uuid}|${pid}|${route}`]
-  const usedToday = rec && rec.w === window ? rec.n : 0
+  const usedToday = rec && rec.w >= window ? rec.n : 0
   const capLeft = Math.max(0, r.capPerDay - usedToday)
   const goalLeft = Math.max(0, def.goal - wbProject(state, pid).total)
   const byCap = Math.floor(capLeft / r.points)
@@ -118,6 +128,26 @@ const wbTarget = (C, state, accepts) => {
   return found
 }
 
+// Never silently redirect an explicit selection. Automatic offers may choose only one eligible
+// project; multiple matches require a named selection. Capped routes do not hide other choices.
+const wbOfferPlan = (C, state, uuid, accepts, count, window, selected) => {
+  const choices = []
+  C.projectOrder.forEach(pid => {
+    if (selected && selected !== pid) return
+    const def = C.projects[pid]
+    Object.keys(def.routes).forEach(route => {
+      if (!accepts(def.routes[route].tag)) return
+      const open = wbIsOpen(C, state, pid)
+      const plan = wbPlan(C, state, uuid, pid, route, count, window)
+      choices.push({ pid: pid, route: route, plan: plan, reason: !open ? 'locked or complete' : plan.used <= 0 ? 'daily route cap reached' : 'accepts your items' })
+    })
+  })
+  const eligible = choices.filter(x => x.reason === 'accepts your items')
+  const projects = []
+  eligible.forEach(x => { if (projects.indexOf(x.pid) < 0) projects.push(x.pid) })
+  return { target: projects.length === 1 ? eligible[0] : null, choices: choices, ambiguous: projects.length > 1 }
+}
+
 // Personal accomplishment: once per player per accomplishment, ever. Credits the first open listed project;
 // if none is open the record waits and is applied by wbReconcile when a listed project opens.
 const wbAccomplish = (C, state, uuid, accId, window) => {
@@ -128,7 +158,7 @@ const wbAccomplish = (C, state, uuid, accId, window) => {
   if (rec && rec.s === 'applied') return 'duplicate'
   let target = null
   def.projects.forEach(pid => { if (!target && wbIsOpen(C, state, pid)) target = pid })
-  if (!target) { state.accomplished[uuid][accId] = { s: 'waiting' }; return 'waiting' }
+  if (!target) { state.accomplished[uuid][accId] = { s: 'waiting', eligible: true }; return 'waiting' }
   const added = wbAddPoints(C, state, uuid, target, def.points, window, { k: 'accomplish', u: uuid, a: accId, p: target, w: window })
   state.accomplished[uuid][accId] = { s: 'applied', p: target, n: added }
   return 'applied'
@@ -136,6 +166,8 @@ const wbAccomplish = (C, state, uuid, accId, window) => {
 
 // Community activity (festival, expedition, boss event): once per activity ID for the whole server.
 const wbRecordActivity = (C, state, activityId, pid, points, window) => {
+  const def = C.activities && C.activities[activityId]
+  if (!def || def.project !== pid || def.points !== points) return 'unknown'
   if (state.activities[activityId]) return 'duplicate'
   if (!wbIsOpen(C, state, pid)) return 'closed'
   const added = wbAddPoints(C, state, null, pid, points, window, { k: 'activity', a: activityId, p: pid, w: window })
@@ -147,15 +179,26 @@ const wbRecordActivity = (C, state, activityId, pid, points, window) => {
 const wbReconcile = (C, state, uuid, window) => {
   if (!state.ent[uuid]) state.ent[uuid] = {}
   let added = 0
-  Object.keys(C.projects).forEach(pid => (C.projects[pid].milestones || []).forEach(m => {
-    if (wbReached(state, m.id) && !state.ent[uuid][m.id]) { state.ent[uuid][m.id] = 'pending'; added++ }
-  }))
   const mine = state.accomplished[uuid] || {}
-  Object.keys(mine).forEach(a => { if (mine[a].s === 'waiting') wbAccomplish(C, state, uuid, a, window) })
+  Object.keys(mine).forEach(a => { if (mine[a].s === 'waiting' && mine[a].eligible === true) wbAccomplish(C, state, uuid, a, window) })
+  Object.keys(C.projects).forEach(pid => (C.projects[pid].milestones || []).forEach(m => {
+    if (m.reward && wbReached(state, m.id) && !state.ent[uuid][m.id]) { state.ent[uuid][m.id] = { s: 'pending', reward: { item: m.reward.item, count: m.reward.count }, source: 'milestone' }; added++ }
+  }))
+  Object.keys(state.ent[uuid]).forEach(id => {
+    const rec = state.ent[uuid][id]
+    if (rec && rec.source === 'contract' && rec.s === 'delivered' && rec.w < window - 28) delete state.ent[uuid][id]
+  })
   return added
 }
 
-const wbRewardFor = (C, milestoneId) => {
+const wbEntStatus = rec => typeof rec === 'string' ? rec : rec && rec.s
+const wbSetEntStatus = (mine, id, status) => {
+  if (typeof mine[id] === 'string') mine[id] = status
+  else mine[id].s = status
+}
+
+const wbRewardFor = (C, milestoneId, record) => {
+  if (record && record.reward) return record.reward
   let reward = null
   Object.keys(C.projects).forEach(pid => (C.projects[pid].milestones || []).forEach(m => { if (m.id === milestoneId) reward = m.reward }))
   return reward
@@ -166,11 +209,11 @@ const wbTakePending = (C, state, uuid, freeSlots) => {
   const out = []
   const mine = state.ent[uuid] || {}
   Object.keys(mine).forEach(id => {
-    if (mine[id] !== 'pending' || out.length >= freeSlots) return
-    const reward = wbRewardFor(C, id)
+    if (wbEntStatus(mine[id]) !== 'pending' || out.length >= freeSlots) return
+    const reward = wbRewardFor(C, id, mine[id])
     if (!reward) return
     out.push(reward)
-    mine[id] = 'delivered'
+    wbSetEntStatus(mine, id, 'delivered')
     state.ops += 1
     wbLog(state, { k: 'deliver', u: uuid, m: id })
   })
@@ -179,11 +222,18 @@ const wbTakePending = (C, state, uuid, freeSlots) => {
 
 const wbContract = (C, state, uuid, cid, window) => {
   const def = C.contracts[cid]
+  if (!def) return false
   if (!state.contracts[uuid]) state.contracts[uuid] = {}
-  const rec = state.contracts[uuid][cid] && state.contracts[uuid][cid].w === window ? state.contracts[uuid][cid] : { w: window, n: 0 }
+  if (state.contracts[uuid][cid] && state.contracts[uuid][cid].w > window) return false
+  const old = state.contracts[uuid][cid]
+  const rec = { w: window, n: old && old.w === window ? old.n : 0 }
   if (rec.n >= def.perWindow) return false
   rec.n += 1
+  if (!state.ent[uuid]) state.ent[uuid] = {}
+  const eid = `contract:${cid}:${window}:${rec.n}`
+  if (state.ent[uuid][eid]) return false
   state.contracts[uuid][cid] = rec
+  state.ent[uuid][eid] = { s: 'pending', source: 'contract', w: window * (def.windowDays || 1), reward: { item: def.reward.item, count: def.reward.count } }
   state.ops += 1
   wbLog(state, { k: 'contract', u: uuid, c: cid, w: window })
   return true
@@ -216,16 +266,52 @@ const wbFreeSlots = player => {
 }
 
 const wbDeliver = (server, player, state) => {
+  if (wbPlayerEligibility(server, player)) return 0
   const C = wbC()
   const uuid = String(player.uuid)
   wbReconcile(C, state, uuid, wbWindow(server))
-  const rewards = wbTakePending(C, state, uuid, wbFreeSlots(player))
+  const mine = state.ent[uuid] || {}
+  let delivered = 0
+  Object.keys(mine).forEach(id => {
+    if (wbEntStatus(mine[id]) !== 'pending') return
+    const reward = wbRewardFor(C, id, mine[id])
+    if (!reward || !Item.exists(reward.item) || !(reward.count > 0)) return
+    const sample = Item.of(reward.item)
+    const stackLimit = Number(sample.maxStackSize)
+    if (!(stackLimit > 0)) return
+    const slots = []
+    for (let i = 0; i < 36; i++) if (player.inventory.getItem(i).isEmpty()) slots.push(i)
+    const needed = Math.ceil(reward.count / stackLimit)
+    if (slots.length < needed) return
+    // An interrupted intent is held for review, never automatically issued a second time.
+    const previous = mine[id]
+    mine[id] = { s: 'delivering', reward: { item: reward.item, count: reward.count }, source: previous.source || 'milestone', w: previous.w }
+    wbSave(server, state)
+    try {
+      let left = reward.count
+      for (let i = 0; i < needed; i++) {
+        let count = Math.min(left, stackLimit)
+        player.inventory.setItem(slots[i], Item.of(reward.item, count))
+        left -= count
+      }
+      mine[id].s = 'delivered'
+      delivered++
+      state.ops++
+      wbLog(state, { k: 'deliver', u: uuid, m: id })
+    } catch (e) {
+      mine[id].s = 'review'
+      wbLog(state, { k: 'delivery-review', u: uuid, m: id })
+      console.error(`[WinterBound ledger] interrupted reward insertion: ${e}`)
+    }
+    wbSave(server, state)
+  })
   wbSave(server, state)
-  rewards.forEach(r => player.give(Item.of(r.item, r.count)))
   let waiting = 0
-  Object.keys(state.ent[uuid] || {}).forEach(id => { if (state.ent[uuid][id] === 'pending') waiting++ })
-  if (waiting > 0) player.tell(Text.yellow(`[WinterBound] ${waiting} community reward(s) are waiting. Make space in your inventory and use /winterbound claim.`))
-  return rewards.length
+  let review = 0
+  Object.keys(mine).forEach(id => { if (wbEntStatus(mine[id]) === 'pending') waiting++; if (['delivering', 'review'].indexOf(wbEntStatus(mine[id])) >= 0) review++ })
+  if (waiting > 0) player.tell(Text.yellow(`[WinterBound] ${waiting} reward(s) are waiting. Make space in your inventory and use /winterbound claim.`))
+  if (review > 0) player.tell(Text.yellow(`[WinterBound] ${review} interrupted reward(s) need operator review; they will not be automatically issued twice.`))
+  return delivered
 }
 
 const wbCountItem = (player, id) => {
@@ -236,27 +322,40 @@ const wbCountItem = (player, id) => {
 }
 const wbRemoveItem = (player, id, amount) => {
   const inv = player.inventory
+  if (wbCountItem(player, id) < amount) return 0
+  const previous = []
   let left = amount
   for (let i = 0; i < inv.getContainerSize() && left > 0; i++) {
     let st = inv.getItem(i)
     if (st.isEmpty() || st.id != id) continue
+    previous.push({ slot: i, stack: st.copy() })
     let take = Math.min(left, st.count)
     st.shrink(take)
     left -= take
   }
+  if (left > 0) { previous.forEach(rec => inv.setItem(rec.slot, rec.stack)); return 0 }
   return amount - left
 }
 
 const wbLastSubmit = {}
-// Refuse creative/spectator players (free items), fake players (automation) and rapid repeats.
-const wbEligible = (server, player) => {
-  const cls = String(player.getClass().getName())
-  if (cls.indexOf('FakePlayer') >= 0) return 'Automated players cannot contribute.'
+// Shared by offerings, claims, accomplishments, activities and production task counters.
+const wbPlayerEligibility = (server, player) => {
+  if (!player || !player.isPlayer()) return 'A real player is required.'
+  try { if (player instanceof Java.loadClass('net.minecraftforge.common.util.FakePlayer')) return 'Automated players cannot earn production progress.' } catch (e) { return 'Player identity could not be verified.' }
   let creative = false
   let spectator = false
-  try { creative = !!player.isCreative() } catch (e) { try { creative = !!player.abilities.instabuild } catch (e2) { } }
-  try { spectator = !!player.isSpectator() } catch (e) { }
-  if (creative || spectator) return 'Contributions are only accepted in Survival or Adventure mode.'
+  try { creative = !!player.isCreative() } catch (e) { try { creative = !!player.abilities.instabuild } catch (e2) { return 'Game mode could not be verified.' } }
+  try { spectator = !!player.isSpectator() } catch (e) { return 'Game mode could not be verified.' }
+  if (creative || spectator) return 'Production progress and rewards require Survival or Adventure mode.'
+  try {
+    if (server.scoreboard.getObjective('wb_dev') != null || player.persistentData.getBoolean('winterbound_developer')) return 'Developer operations do not earn production progress or rewards.'
+  } catch (e) { return 'Production eligibility could not be verified.' }
+  return null
+}
+global.wbProductionEligibility = wbPlayerEligibility
+const wbEligible = (server, player) => {
+  const refusal = wbPlayerEligibility(server, player)
+  if (refusal) return refusal
   const now = Number(server.tickCount)
   const uuid = String(player.uuid)
   if (wbLastSubmit[uuid] !== undefined && now - wbLastSubmit[uuid] < WB_SUBMIT_COOLDOWN) return 'One offering at a time.'
@@ -267,13 +366,13 @@ const wbEligible = (server, player) => {
 const wbStatusLine = (C, state, pid) => {
   const def = C.projects[pid]
   const p = wbProject(state, pid)
-  const status = Object.keys(p.reached).length ? ' (done!)' : (wbIsOpen(C, state, pid) ? '' : ' (not yet open)')
-  return `${def.title}: ${Math.min(p.total, def.goal)}/${def.goal}${status}`
+  const status = p.total >= def.goal ? ' (done!)' : (wbIsOpen(C, state, pid) ? '' : ' (not yet open)')
+  return `[${pid}] ${def.title}: ${Math.min(p.total, def.goal)}/${def.goal}${status}`
 }
 
 // Shared by the command and the Hearth Offering Box. Boxes are interchangeable anywhere in the world: every
 // box feeds the same server-wide ledger, so a homestead far from spawn can still help.
-const wbContribute = (server, player) => {
+const wbContribute = (server, player, explicit) => {
   const C = wbC()
   const refusal = wbEligible(server, player)
   if (refusal) { player.tell(refusal); return false }
@@ -281,12 +380,20 @@ const wbContribute = (server, player) => {
   if (!stack || stack.isEmpty()) { player.tell('Hold something to contribute.'); return false }
   const state = wbLoad(server)
   if (!state) return false
-  const target = wbTarget(C, state, tag => stack.hasTag(tag))
-  if (!target) { player.tell('No open community project needs that right now. Try /winterbound project to see what is wanted.'); return false }
   const window = wbWindow(server)
   const uuid = String(player.uuid)
-  const plan = wbPlan(C, state, uuid, target.pid, target.route, stack.count, window)
+  const selected = explicit || String(player.persistentData.getString('winterbound_offer_target'))
+  if (selected && C.projectOrder.indexOf(selected) < 0) { player.tell('Unknown project. Use /winterbound project for stable project names.'); return false }
+  const offer = wbOfferPlan(C, state, uuid, tag => stack.hasTag(tag), stack.count, window, selected)
+  const target = offer.target
+  if (!target) {
+    offer.choices.forEach(x => player.tell(`${C.projects[x.pid].title} (${x.pid}), ${x.route}: ${x.reason}.`))
+    player.tell(offer.ambiguous ? 'Choose the intended project: /winterbound select <project_id>, then offer again. Nothing was taken.' : 'No eligible route for this offer. Nothing was taken; inspect /winterbound project or choose another project.')
+    return false
+  }
+  const plan = target.plan
   const def = C.projects[target.pid]
+  offer.choices.filter(x => x.reason !== 'accepts your items').forEach(x => player.tell(`${C.projects[x.pid].title}: ${x.reason}; offering to ${def.title}.`))
   if (plan.used <= 0) { player.tell(`You have given all the ${target.route} help ${def.title} can use today.`); return false }
   const credited = wbApply(C, state, uuid, target.pid, target.route, plan, window)
   stack.shrink(plan.used)
@@ -294,6 +401,23 @@ const wbContribute = (server, player) => {
   console.info(`[WinterBound ledger] ${player.username} gave ${plan.used} via ${target.route} to ${target.pid} for ${credited} points`)
   player.tell(Text.green(`Thank you! +${credited} points (${target.route}). ${wbStatusLine(C, state, target.pid)}`))
   if (wbProject(state, target.pid).total >= def.goal) server.players.forEach(p => wbDeliver(server, p, wbLoad(server)))
+  return true
+}
+
+const wbFulfillContract = (server, player, cid) => {
+  const refusal = wbEligible(server, player)
+  if (refusal) { player.tell(refusal); return false }
+  const def = wbC().contracts[cid]
+  if (!def) { player.tell('Unknown contract. Use /winterbound contracts.'); return false }
+  if (wbCountItem(player, def.item) < def.count) { player.tell(`${cid} needs ${def.count} ${def.item}. Nothing was taken.`); return false }
+  const state = wbLoad(server)
+  if (!state) return false
+  const window = Math.floor(wbWindow(server) / (def.windowDays || 1))
+  if (!wbContract(wbC(), state, String(player.uuid), cid, window)) { player.tell('That contract is already complete for this game-time window. Nothing was taken.'); return false }
+  if (wbRemoveItem(player, def.item, def.count) !== def.count) { player.tell('Inventory changed; contract was not recorded and any partial removal was restored.'); return false }
+  wbSave(server, state)
+  wbDeliver(server, player, state)
+  player.tell(Text.green('Contract filled. Its reward is delivered or queued until inventory space is available. Missed windows carry no penalty.'))
   return true
 }
 
@@ -324,7 +448,7 @@ try {
     const id = String(task.getCodeString ? task.getCodeString() : '')
     const tags = String(task.getTags ? task.getTags() : '')
     let pid = null
-    Object.keys(C.projects).forEach(k => { if (!pid && (C.projects[k].questTask === id || tags.indexOf('winterbound_' + k) >= 0)) pid = k })
+    Object.keys(C.projects).forEach(k => { if (!pid && C.projects[k].status === 'implemented' && C.projects[k].questTask === id && tags.indexOf('winterbound_' + k) >= 0) pid = k })
     if (!pid) return
     const goal = C.projects[pid].goal
     console.info(`[WinterBound ledger] questbook mirror bound to ${pid}`)
@@ -353,6 +477,8 @@ try {
     const player = event.getPlayer ? event.getPlayer() : event.player
     if (!player) return
     const server = player.server
+    if (wbPlayerEligibility(server, player)) return
+    if (C.accomplishments[accId].proofKey && player.persistentData.getInt(C.accomplishments[accId].proofKey) <= 0) return
     const state = wbLoad(server)
     if (!state) return
     const result = wbAccomplish(C, state, String(player.uuid), accId, wbWindow(server))
@@ -382,6 +508,7 @@ const wbSelfTest = () => {
       c: { status: 'future', requires: [], goal: 10, routes: {}, milestones: [] }
     },
     accomplishments: { acc: { quest: 'Q', label: 'L', points: 25, projects: ['b'] } },
+    activities: { festival_1: { project: 'b', points: 30 }, boss_1: { project: 'b', points: 999 }, late: { project: 'b', points: 5 } },
     contracts: { daily: { item: 'z', count: 1, perWindow: 1, reward: { item: 'r', count: 1 } } }
   }
   const give = (s, u, pid, route, count, w) => wbApply(C, s, u, pid, route, wbPlan(C, s, u, pid, route, count, w), w)
@@ -405,7 +532,7 @@ const wbSelfTest = () => {
   s2.routeDay['D|a|part'] = { w: 0, n: 119 }
   check('cap smaller than one item consumes nothing', wbPlan(C, s2, 'D', 'a', 'part', 5, 0).used === 0 && wbPlan(C, s2, 'D', 'a', 'part', 5, 1).used === 5)
   check('entitlement created once', wbReconcile(C, s, 'A', 2) === 1 && wbReconcile(C, s, 'A', 2) === 0)
-  check('no free slot keeps reward pending', wbTakePending(C, s, 'A', 0).length === 0 && s.ent.A.a_done === 'pending')
+  check('no free slot keeps reward pending', wbTakePending(C, s, 'A', 0).length === 0 && wbEntStatus(s.ent.A.a_done) === 'pending')
   check('reward delivered once with space', wbTakePending(C, s, 'A', 5).length === 1 && wbTakePending(C, s, 'A', 5).length === 0)
   check('late joiner gets one catch-up', wbReconcile(C, s, 'LATE', 2) === 1 && wbTakePending(C, s, 'LATE', 9).length === 1 && wbReconcile(C, s, 'LATE', 2) === 0)
   let s3 = wbNewState()
@@ -420,10 +547,10 @@ const wbSelfTest = () => {
   check('contract cap per window', wbContract(C, s, 'A', 'daily', 5) && !wbContract(C, s, 'A', 'daily', 5))
   check('contract reopens next window only', wbContract(C, s, 'A', 'daily', 6) && !wbContract(C, s, 'A', 'daily', 6))
   const round = wbMigrate(JSON.parse(JSON.stringify(s)))
-  check('serialize round trip', round.projects.a.total === s.projects.a.total && round.ent.A.a_done === 'delivered')
+  check('serialize round trip', round.projects.a.total === s.projects.a.total && wbEntStatus(round.ent.A.a_done) === 'delivered')
   const v1 = wbMigrate({ schema: 1, ops: 7, projects: { a: { total: 5, reached: {} } }, ent: { A: { a_done: 'pending' } } })
-  check('migrate v1 to v2 keeps data', v1.schema === 2 && v1.projects.a.total === 5 && v1.ent.A.a_done === 'pending' && !!v1.accomplished && !!v1.activities && v1.log[0].k === 'migrate')
-  check('migrate missing schema', wbMigrate({ projects: {} }).schema === 2)
+  check('migrate v1 to v3 keeps data', v1.schema === 3 && v1.projects.a.total === 5 && v1.ent.A.a_done === 'pending' && !!v1.accomplished && !!v1.activities && v1.log[0].k === 'migrate')
+  check('migrate missing schema', wbMigrate({ projects: {} }).schema === 3)
   let big = wbNewState()
   for (let i = 0; i < WB_LOG_LIMIT + 50; i++) give(big, 'U' + i, 'a', 'wood', 1, 0)
   check('audit log bounded', big.log.length === WB_LOG_LIMIT)
@@ -437,6 +564,7 @@ const wbSelfTest = () => {
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
+  const Strings = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
   event.register(Commands.literal('winterbound')
     .then(Commands.literal('project').executes(ctx => {
       const state = wbLoad(ctx.source.server)
@@ -447,27 +575,27 @@ ServerEvents.commandRegistry(event => {
     .then(Commands.literal('contribute').executes(ctx => {
       const player = ctx.source.player
       return player && wbContribute(ctx.source.server, player) ? 1 : 0
-    }))
-    .then(Commands.literal('contract').executes(ctx => {
+    }).then(Commands.argument('project', Strings.word()).executes(ctx => ctx.source.player && wbContribute(ctx.source.server, ctx.source.player, Strings.getString(ctx, 'project')) ? 1 : 0)))
+    .then(Commands.literal('select').then(Commands.argument('project', Strings.word()).executes(ctx => {
       const player = ctx.source.player
-      const server = ctx.source.server
       if (!player) return 0
-      const refusal = wbEligible(server, player)
-      if (refusal) { player.tell(refusal); return 0 }
-      const def = wbC().contracts.daily_bread
-      if (wbCountItem(player, def.item) < def.count) { player.tell(`The daily bread contract needs ${def.count} bread.`); return 0 }
-      const state = wbLoad(server)
-      if (!state) return 0
-      if (!wbContract(wbC(), state, String(player.uuid), 'daily_bread', wbWindow(server))) { player.tell('You already filled today\'s bread contract.'); return 0 }
-      wbRemoveItem(player, def.item, def.count)
-      wbSave(server, state)
-      player.give(Item.of(def.reward.item, def.reward.count))
-      player.tell(Text.green('Contract filled. Come back tomorrow.'))
+      const pid = Strings.getString(ctx, 'project')
+      if (pid !== 'auto' && wbC().projectOrder.indexOf(pid) < 0) { player.tell('Unknown project. See /winterbound project.'); return 0 }
+      player.persistentData.putString('winterbound_offer_target', pid === 'auto' ? '' : pid)
+      player.tell(pid === 'auto' ? 'Automatic offers will ask before choosing between multiple eligible projects.' : `Offering boxes now target ${pid}; capped offers will not be redirected.`)
+      return 1
+    })))
+    .then(Commands.literal('contracts').executes(ctx => {
+      Object.keys(wbC().contracts).forEach(id => { const d = wbC().contracts[id]; ctx.source.sendSuccess(Text.of(`${id}: ${d.count} ${d.item}; reward ${d.reward.count} ${d.reward.item}; ${d.perWindow} per ${d.windowDays || 1} game day(s).`), false) })
       return 1
     }))
+    .then(Commands.literal('contract').executes(ctx => ctx.source.player && wbFulfillContract(ctx.source.server, ctx.source.player, 'daily_bread') ? 1 : 0)
+      .then(Commands.argument('contract', Strings.word()).executes(ctx => ctx.source.player && wbFulfillContract(ctx.source.server, ctx.source.player, Strings.getString(ctx, 'contract')) ? 1 : 0)))
     .then(Commands.literal('claim').executes(ctx => {
       const player = ctx.source.player
       if (!player) return 0
+      const refusal = wbPlayerEligibility(ctx.source.server, player)
+      if (refusal) { player.tell(refusal); return 0 }
       const state = wbLoad(ctx.source.server)
       if (!state) return 0
       player.tell(`Delivered ${wbDeliver(ctx.source.server, player, state)} reward(s).`)
@@ -488,6 +616,7 @@ ServerEvents.commandRegistry(event => {
     }))
     .then(Commands.literal('resetledger').requires(s => s.hasPermission(4)).then(Commands.literal('confirm').executes(ctx => {
       // Developer recovery for disposable worlds only; a real server restores its world backup instead.
+      if (ctx.source.server.scoreboard.getObjective('wb_dev') == null) { ctx.source.sendFailure(Text.red('Ledger reset is restricted to marked developer worlds.')); return 0 }
       wbSave(ctx.source.server, wbNewState())
       ctx.source.sendSuccess(Text.red('[WinterBound] Campaign ledger reset.'), false)
       return 1

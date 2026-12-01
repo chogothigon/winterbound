@@ -22,10 +22,15 @@ jobs:
           node --check kubejs/server_scripts/00_workshop_recipes.js
           node --check kubejs/server_scripts/01_workshop_loot.js
           node --check kubejs/server_scripts/10_winter_world.js
+          node --check kubejs/server_scripts/25_campaign_definitions.js
+          node --check kubejs/server_scripts/30_progression_ledger.js
+          node --check kubejs/server_scripts/35_quest_tasks.js
           node --check server/Build-Experimental.mjs
       - name: Check experimental installer syntax
         run: python3 -m py_compile server/install-experimental.py
-      - name: Verify reproducible experimental download plan
+      - name: Check progression and quest validation
         run: |
-          node server/Build-Experimental.mjs
-          git diff --exit-code -- server/experimental-manifest.json
+          node tools/Test-Progression.mjs
+          node tools/Test-Questbook.mjs
+          node tools/Build-Questbook.mjs
+          git diff --exit-code -- config/ftbquests/quests

@@ -126,17 +126,14 @@
 				"5A27C4B18E934004"
 			]
 			description: [
-				"&5Optional mastery.&r Place the brazier within reach of a Source Jar, use the tablet on it, then use the brazier with an empty hand."
-				"&lExpected:&r completes while you stand near a brazier that is actively running a ritual."
-				"&lTip:&r keep stone, not grass, around a garden: Overgrowth also sprouts wild grass."
-				"Completing it once adds a small one-time share to the community projects."
+				"A neighbour can demonstrate useful magic before you build your own setup. Use an already-running Ritual Brazier to inspect it."
+				"This proves that you observed a working ritual, not that you built or powered it. It gives no campaign credit."
+				"Overgrowth also sprouts tall grass: keep stone around a garden when that would be inconvenient."
 			]
 			icon: "ars_nouveau:ritual_overgrowth"
 			id: "5A27C4B18E934005"
-			optional: true
-			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Mastery: run a ritual"
+			shape: "rsquare"
+			subtitle: "Observe: inspect a running brazier"
 			tasks: [
 				{
 					icon: "ars_nouveau:ritual_brazier"
@@ -144,12 +141,43 @@
 					tags: [
 						"winterbound_ritual_running"
 					]
-					title: "Stand beside a running ritual"
+					title: "Inspect an already-running ritual"
 					type: "custom"
 				}
 			]
-			title: "&5Keeper of the Brazier"
+			title: "Around a Living Ritual"
 			x: 9.0d
+			y: 1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934005"
+			]
+			description: [
+				"Place your own Ritual Brazier near a supplied Source Jar, insert a tablet and activate it by hand."
+				"This checks a stopped-to-running transition after your interaction with the most recently placed brazier. Merely watching a neighbour or using the quest editor does not count."
+				"Survival or Adventure only; developer fixtures, creative and automated players do not earn this production accomplishment."
+				"A genuine activation supports the community once per player."
+			]
+			icon: "ars_nouveau:ritual_brazier"
+			id: "5A27C4B18E934006"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: activate the brazier you placed"
+			tasks: [
+				{
+					icon: "ars_nouveau:ritual_brazier"
+					id: "5A27C4B18E934108"
+					tags: [
+						"winterbound_ritual_operated"
+					]
+					title: "Activate a ritual in your own placed brazier"
+					type: "custom"
+				}
+			]
+			title: "&5Keeper of Your Own Brazier"
+			x: 12.0d
 			y: 1.2d
 		}
 	]

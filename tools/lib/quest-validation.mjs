@@ -1,0 +1,113 @@
+// Original shared quest/campaign validation, independent of FTB serialization and the live client.
+const HEX=/^[0-9A-F]{16}$/;
+const RESOURCE=/^[a-z0-9_.-]+:[a-z0-9_/.-]+$/;
+export const QUEST_SHAPES={personal:'rsquare',optional:'circle',community:'diamond',mastery:'hexagon'};
+export const obsoleteChapters=(chapters,files)=>{
+ const expected=new Set(chapters.map(c=>c.file.replace(/\.json$/,'.snbt')));
+ return files.filter(f=>f.endsWith('.snbt')&&!expected.has(f));
+};
+export function allocationFor(ids,key){
+ if(ids.allocations?.[key])return ids.allocations[key];
+ const digit=ids.ranges?.[key];
+ if(!digit)return null;
+ return {prefix:ids.prefix+digit,suffixDigits:3,chapter:0,quest:[1,255],task:[256,511],reward:[512,767],group:[1,255]};
+}
+export function validateQuestbook({ids,history,groups,chapters,campaign,registries={}}){
+ const errors=[],warnings=[],seen=new Map(),allQuests=new Map(),milestones=new Map();
+ const err=m=>errors.push(m);
+ const resource=(value,kind,where)=>{
+  if(!RESOURCE.test(value||'')){err(`${where}: invalid ${kind} reference ${value}`);return;}
+  const registry=registries[kind];
+  if(registry&&!registry.has(value))err(`${where}: unavailable ${kind} ${value}`);
+ };
+ const claim=(id,kind,key,where,owner=kind+':'+key)=>{
+  if(!HEX.test(id||'')){err(`${where}: invalid 16-digit ID ${id}`);return;}
+  if(seen.has(id))err(`${where}: duplicate ID ${id}`);
+  seen.set(id,owner);
+  if((ids.retiredIds||[]).includes(id)||(ids.retiredPrefixes||[]).some(p=>id.startsWith(p)))err(`${where}: retired ID ${id}`);
+  if(history?.owners?.[id]!==owner)err(`${where}: ID ownership must be registered as ${owner} (${id})`);
+  const a=allocationFor(ids,key);
+  if(!a||!id.startsWith(a.prefix)||a.prefix.length+a.suffixDigits!==16){err(`${where}: outside ${key} allocation`);return;}
+  const suffix=parseInt(id.slice(a.prefix.length),16),interval=a[kind];
+  if(kind==='chapter'?suffix!==a.chapter:!interval||suffix<interval[0]||suffix>interval[1])err(`${where}: ${kind} ID is outside its reserved subrange`);
+ };
+ const allocations=Object.keys({...ids.ranges,...ids.allocations}).filter(k=>!k.endsWith('_retired')).map(k=>({key:k,...allocationFor(ids,k)}));
+ for(let i=0;i<allocations.length;i++){
+  const a=allocations[i];
+  if(!/^[0-9A-F]+$/.test(a.prefix)||a.prefix.length+a.suffixDigits!==16)err(`Invalid allocation ${a.key}`);
+  for(let j=i+1;j<allocations.length;j++){const b=allocations[j];if(a.prefix.startsWith(b.prefix)||b.prefix.startsWith(a.prefix))err(`Overlapping allocations ${a.key}/${b.key}`);}
+  const ranges=['quest','task','reward'].filter(k=>a[k]);
+  for(const k of ranges){const r=a[k];if(r.length!==2||!r.every(Number.isInteger)||r[0]<1||r[0]>r[1]||r[1]>=16**a.suffixDigits)err(`Invalid ${k} interval in ${a.key}`);}
+  for(let x=0;x<ranges.length;x++)for(let y=x+1;y<ranges.length;y++){const r=a[ranges[x]],s=a[ranges[y]];if(r[0]<=s[1]&&s[0]<=r[1])err(`Overlapping ID kinds in ${a.key}`);}
+ }
+ const groupKeys=new Set();
+ for(const g of groups.groups){if(groupKeys.has(g.key))err(`Duplicate group key ${g.key}`);groupKeys.add(g.key);claim(g.id,'group','groups',`group ${g.key}`,'group:'+g.key);}
+ const projects=campaign.projects||{};
+ const acts=new Set();for(const act of campaign.acts||[]){if(acts.has(act.id))err(`Duplicate act ${act.id}`);acts.add(act.id);for(const pid of act.projects||[])if(!projects[pid])err(`${act.id}: unknown project ${pid}`);}
+ for(const [pid,p] of Object.entries(projects)){
+  if(!/^[a-z][a-z0-9_]*$/.test(pid))err(`Invalid project ID ${pid}`);
+  if(!acts.has(p.act))err(`${pid}: unknown act ${p.act}`);
+  if(!(p.goal>0))err(`${pid}: invalid goal`);
+  const thresholds=new Set();
+  for(const m of p.milestones||[]){if(milestones.has(m.id))err(`Duplicate milestone ID ${m.id}`);if(!/^[a-z][a-z0-9_]*$/.test(m.id))err(`Invalid milestone ID ${m.id}`);milestones.set(m.id,pid);if(m.at<=0||m.at>p.goal||thresholds.has(m.at))err(`${pid}: invalid milestone threshold ${m.id}`);thresholds.add(m.at);if(m.reward)resource(m.reward.item,'item',`milestone ${m.id}`);}
+  for(const [route,r] of Object.entries(p.routes||{})){resource(r.tag,'itemTag',`${pid}/${route}`);if(!(r.points>0&&r.capPerDay>=r.points))err(`${pid}/${route}: invalid exchange/cap`);}
+  if(p.status==='implemented'&&(!p.questTask||!(p.milestones||[]).length||!Object.keys(p.routes||{}).length))err(`${pid}: incomplete implemented project`);
+ }
+ for(const [pid,p] of Object.entries(projects))for(const dep of p.requires||[])if(!milestones.has(dep))err(`${pid}: unknown milestone prerequisite ${dep}`);
+ const cycles=(nodes,dependencies,label)=>{
+  const visited=new Map();const visit=(id,trail)=>{if(visited.get(id)===2)return;if(visited.get(id)===1){err(`${label} cycle: ${[...trail,id].join(' -> ')}`);return;}visited.set(id,1);for(const d of dependencies(id))if(nodes.has(d))visit(d,[...trail,id]);visited.set(id,2);};for(const id of nodes)visit(id,[]);
+ };
+ cycles(new Set(Object.keys(projects)),id=>(projects[id].requires||[]).map(m=>milestones.get(m)).filter(Boolean),'campaign');
+ const ordered=new Set();for(const id of campaign.projectOrder||[]){if(ordered.has(id)||projects[id]?.status!=='implemented')err(`Invalid active project order: ${id}`);ordered.add(id);}
+ for(const [id,p] of Object.entries(projects))if(p.status==='implemented'&&!ordered.has(id))err(`${id}: implemented project missing from active order`);
+ for(const [id,c] of Object.entries(campaign.contracts||{})){resource(c.item,'item',`contract ${id}`);resource(c.reward?.item,'item',`contract ${id} reward`);if(!/^[a-z][a-z0-9_]*$/.test(id)||![c.count,c.perWindow,c.reward?.count,c.windowDays||1].every(n=>Number.isInteger(n)&&n>0)||c.reward.count>64)err(`Invalid bounded contract ${id}`);}
+ for(const [id,a] of Object.entries(campaign.activities||{}))if(!/^[a-z][a-z0-9_]*$/.test(id)||!projects[a.project]||!(a.points>0))err(`Invalid activity ${id}`);
+ const taskOwners=new Map(),mirrorCounts=new Map();
+ for(const ch of chapters){
+  const where=`chapter ${ch.file}`;claim(ch.id,'chapter',ch.range,where);if(!groupKeys.has(ch.group))err(`${where}: unknown group`);if(ch.icon)resource(ch.icon,'item',where);
+  for(const q of ch.quests||[]){
+   const qw=`${ch.file} quest ${q.id} "${q.title}"`;claim(q.id,'quest',ch.range,qw);allQuests.set(q.id,{...q,chapter:ch.file});
+   if(!QUEST_SHAPES[q.scope]||(q.shape&&q.shape!==QUEST_SHAPES[q.scope]))err(`${qw}: invalid scope/shape`);
+   if(!q.description?.length||!q.tasks?.length)err(`${qw}: descriptions/tasks required`);
+   if(!Number.isFinite(q.x)||!Number.isFinite(q.y)||q.size!==undefined&&!(q.size>0))err(`${qw}: invalid layout`);
+   if(q.icon)resource(q.icon,'item',qw);
+   let mirrors=0;
+   for(const t of q.tasks||[]){
+    claim(t.id,'task',ch.range,qw+' task');taskOwners.set(t.id,{quest:q,task:t});
+    if(!['item','checkmark','custom','advancement','kill','dimension','biome','stat','location','observation','xp'].includes(t.type))err(`${qw}: unsupported task type ${t.type}`);
+    if(t.type==='item')resource(t.item,'item',qw);
+    if(t.type==='advancement')resource(t.advancement,'advancement',qw);
+    if(t.type==='kill')resource(t.entity,'entity',qw);
+    if(t.type==='dimension')resource(t.dimension,'dimension',qw);
+    if(t.type==='biome')resource(t.biome,'biome',qw);
+    if(t.type==='stat'){resource(t.stat,'stat',qw);if(!(t.value>0))err(`${qw}: stat target must be positive`);}
+    if(t.type==='checkmark'&&!t.title)err(`${qw}: self-confirmation needs an honest title`);
+    if(t.type==='custom'){
+     const matches=Object.entries(projects).filter(([pid,p])=>p.questTask===t.id||(t.tags||[]).includes('winterbound_'+pid));
+     if(matches.length>1)err(`${qw}: ambiguous campaign custom task`);
+     if(matches.length){const [pid,p]=matches[0];mirrors++;mirrorCounts.set(pid,(mirrorCounts.get(pid)||0)+1);if(q.scope!=='community'||p.status!=='implemented'||t.id!==p.questTask||!(t.tags||[]).includes('winterbound_'+pid))err(`${qw}: incorrect ledger mirror for ${pid}`);}
+     else for(const tag of t.tags||[])if(tag.startsWith('winterbound_')&&!registries.customTasks?.has(tag))err(`${qw}: unknown custom-task tag ${tag}`);
+    }
+   }
+   if(q.scope==='community'&&(mirrors!==1||q.tasks.length!==1||(q.rewards||[]).length))err(`${qw}: community quest must contain one ledger mirror and no quest rewards`);
+   for(const r of q.rewards||[]){claim(r.id,'reward',ch.range,qw+' reward');if(r.type==='item')resource(r.item,'item',qw);else err(`${qw}: unsupported reward ${r.type}`);if(!(r.count>0&&r.count<=64))err(`${qw}: reward count must be 1..64`);}
+  }
+  for(let i=0;i<ch.quests.length;i++)for(let j=i+1;j<ch.quests.length;j++){const a=ch.quests[i],b=ch.quests[j];if(Math.hypot(a.x-b.x,a.y-b.y)<((a.size||1)+(b.size||1))/2*0.9)err(`${ch.file}: overlapping nodes ${a.id}/${b.id}`);}
+ }
+ for(const [id,q] of allQuests)for(const dep of q.deps||[]){if(!allQuests.has(dep))err(`${q.chapter}: missing dependency ${dep}`);else if(q.scope==='community'&&allQuests.get(dep).scope!=='community')err(`${q.chapter}: community progress cannot depend on personal quests`);}
+ cycles(new Set(allQuests.keys()),id=>allQuests.get(id).deps||[],'quest');
+ for(const [pid,p] of Object.entries(projects))if(p.status==='implemented'){
+  if(mirrorCounts.get(pid)!==1)err(`${pid}: implemented project needs exactly one community mirror`);
+  const own=taskOwners.get(p.questTask);if(!own)err(`${pid}: campaign task ID is absent`);
+  else for(const milestone of p.requires||[]){const parent=milestones.get(milestone),task=projects[parent]?.questTask;const parentQuest=taskOwners.get(task)?.quest.id;if(parentQuest&&!(own.quest.deps||[]).includes(parentQuest))err(`${pid}: quest graph omits campaign prerequisite ${parent}`);}
+ }
+ const accomplishmentQuests=new Set();
+ for(const [key,a] of Object.entries(campaign.accomplishments||{})){
+  if(accomplishmentQuests.has(a.quest))err(`${key}: duplicate accomplishment credit from one quest`);accomplishmentQuests.add(a.quest);
+  if(!allQuests.has(a.quest))err(`${key}: accomplishment quest absent`);
+  for(const pid of a.projects||[])if(!projects[pid])err(`${key}: unknown accomplishment project ${pid}`);
+ }
+ for(const [id,owner] of Object.entries(history?.owners||{}))if(!seen.has(id)&&!(ids.retiredIds||[]).includes(id)&&!(ids.retiredPrefixes||[]).some(p=>id.startsWith(p)))err(`Previously allocated ${owner} ID disappeared without retirement: ${id}`);
+ for(const kind of ['item','advancement','entity','dimension','biome','stat'])if(!registries[kind])warnings.push(`${kind} registry unavailable; only reference syntax validated.`);
+ return {errors,warnings,seen,allQuests};
+}
