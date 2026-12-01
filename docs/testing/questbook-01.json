@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "packVersion": "0.3.0-dev",
+  "observer": "agent via offline dev launch (ADR-022) with background screenshots",
+  "result": "passed-limited-client-questbook",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "ftb-quests": "2001.4.17",
+    "ftb-xmod-compat": "2.1.3",
+    "world": "disposable WB-Dev-Alpha5"
+  },
+  "implementation": [
+    "questbook/",
+    "tools/Build-Questbook.mjs",
+    "kubejs/server_scripts/35_quest_tasks.js",
+    "kubejs/assets/ftbquests/ftb_quests_theme.txt",
+    "config/ftbquests/quests/data.snbt"
+  ],
+  "passed": [
+    "Build-Questbook --check: 12 chapters, 64 quests, 161 IDs; every item ID found in a 29,871-item registry dump from the same instance",
+    "In game: all five navigation groups and twelve chapters listed in order with chapter subtitles as tooltips; Welcome chapter layout renders without overlaps",
+    "Original theme (pine background, parchment text, brass/cranberry lines) applied after a resource reload; unlisted properties kept FTB defaults",
+    "Custom task winterbound_ritual_running completed beside a brazier whose block entity showed ritualID and context.started=1b; the Keeper of the Brazier accomplishment then credited the Great Bakery once (+25, 25/450)",
+    "Custom task winterbound_first_offering and the offering-box item task completed Your First Offering once its dependency was complete",
+    "FTB Quests reloaded the generated files without parse errors"
+  ],
+  "findings": [
+    "FTB Quests stops task progress on quests whose dependencies are incomplete, in both linear and flexible modes. Community bars therefore must not depend on personal quests (now enforced by the builder); personal tutorials keep light dependency chains",
+    "The chapter list opens on hover at the left edge in this version",
+    "FTB Quests theme overrides through kubejs/assets merge with the defaults"
+  ],
+  "notRun": [
+    "Firearm practice task (needs a focused window to fire)",
+    "Advancement, stat and kill tasks completing from real play (FTB-native task types; spot checks pending)",
+    "Every quest description read in game"
+  ],
+  "limits": "Singleplayer, one identity, partial visual review."
+}

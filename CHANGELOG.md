@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0-dev — 2026-12-01 — The Last Hearth (in progress)
+
+- Hardened the community ledger and split campaign content into `25_campaign_definitions.js`, covering six acts, the Great Bakery, future project definitions, personal accomplishments and community activities (ADR-024). 33/33 self-tests; partial acceptance, creative refusal and full-inventory pending rewards verified in game.
+- Original questbook: 64 quests in 12 chapters across the five navigation groups, generated from `questbook/` by `tools/Build-Questbook.mjs`. Validation is part of `tools/validate.mjs`. Added event-backed tasks (first offering, running ritual, firearm practice), an original theme and flexible progression (ADR-025). Retired the presentation test and workshop sample chapters.
+- Economy (Hearth Coins with Lightman's Currency) and optional skills (Pufferfish's Skills) are documented as plans. Added a deferred multiplayer acceptance list.
+
 ## Unreleased — progression slice (toward 0.3.0)
 
 - Added the KubeJS community ledger prototype: Last Hearth project with three contribution routes and daily caps, one-time milestone entitlements with late-join catch-up, a capped daily contract, `/winterbound` commands and 15 self-tests. Passed in singleplayer including save/restart ([progression-01](docs/testing/progression-01.json)).

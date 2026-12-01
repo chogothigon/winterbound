@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current: **milestone 2 in progress, 0.2.0-alpha.5 "Steel and Sorcery" client candidate** (combat, firearms and magic foundation) on the accepted alpha.4 Winter World foundation. [Status](PROJECT_STATUS.md) is authoritative. Update it with this roadmap, CHANGELOG.md and DECISIONS.md at meaningful milestones; commit logical verified batches and push reviewed source under AGENTS.md.
+Current: **0.3.0 "The Last Hearth" in progress** (questbook, community campaign, specialisations), building on the accepted 0.2.0-alpha.5 "Steel and Sorcery" (combat, firearms and magic foundation) on the accepted alpha.4 Winter World foundation. [Status](PROJECT_STATUS.md) is authoritative. Update it with this roadmap, CHANGELOG.md and DECISIONS.md at meaningful milestones; commit logical verified batches and push reviewed source under AGENTS.md.
 
 **Standing workflow (ADR-017, 2026-11-30):** build the complete modpack first. Gameplay is tested in the local CurseForge client and disposable singleplayer worlds. Dedicated-server, Linux/LXC and multi-client tests are **deferred** to stage 6, recorded as deferred rather than failed, and never block earlier milestones. Server tooling in `server/` and alpha.4 headless evidence are preserved but not rebuilt per batch.
 
@@ -28,3 +28,8 @@ Next milestone (0.3.0 progression slice): ledger prototype passing in singleplay
 Deferred to stage 6: Ubuntu LXC staging, two-client joins, claims/graves/voice, multiplayer sync of firearms/spells, raid balancing. Previously deferred Slice & Dice, train, Confectionery and AE2 demonstrations remain future tutorial material and do not block alpha.5.
 
 All current worlds are disposable. Chronicles is a scaffold; no legacy migration or routine fresh full backup gate. One approved artifact lock and an explicit authored override allowlist will generate client and server outputs; client exports reference hosted files by project/file ID and server installation resolves permitted files and verifies hashes. Native Linux systemd deployment is the target; no Docker layer.
+
+## 0.3.0 The Last Hearth (state 2026-12-01)
+
+Done: hardened ledger and data-driven campaign; 64 original quests (Start Here 10, Winter Survival 5, The Endless Winter 5, Christmas Spirit 8, Hearth 6, Architecture 5, Engineering 7, Sorcery 5, Steel 4, Powder 4, Field Guide 3, First Expeditions 2); authoring tool; theme; economy and skills plans; deferred multiplayer list.
+Open: live boss baselines (need a human or a focused window), demonstrations for Confectionery, Slice & Dice, trains and AE2, the economy pilot, the skills prototype, and a full in-game read-through of every quest.

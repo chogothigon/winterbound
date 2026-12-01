@@ -96,3 +96,13 @@ Evidence: [alpha5-01](testing/alpha5-01.json). Multiplayer synchronization, clai
 | KubeJS runtime | `Level#getGameTime` is not callable from scripts; `level.time` works | Used by the ledger |
 | Wither | The armored phase only rejects arrow entities, so bullets hit even when tagged as projectiles | Bullets stay effective against the Wither |
 | Singleplayer identities | The host always loads the level.dat inventory regardless of username | Late-join tests in singleplayer prove ledger keys, not inventories |
+
+## 0.3.0 findings (2026-12-01)
+
+| Area | Observation | Disposition |
+|---|---|---|
+| FTB Quests 2001.4.17 | Tasks do not progress while dependencies are incomplete, even in flexible mode | Community bars never depend on personal quests (builder check); tutorials keep short chains |
+| FTB Quests theme | `kubejs/assets/ftbquests/ftb_quests_theme.txt` overrides merge with defaults after a resource reload | Original theme shipped |
+| FTB XMod Compat | `FTBQuestsEvents.completed` passes the quest object and player; custom tasks bind on quest-file load | Used for accomplishments and mirrors |
+| Ars Nouveau 4.12.7 | Ritual brazier block entity: `ritualID` plus `context.started=1b` while running | Used by the running-ritual task |
+| KubeJS | `JsonIO.write` needs an existing folder; creative detection via `isCreative()` works | Dev dump creates `local/winterbound/` first |

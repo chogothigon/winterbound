@@ -16,6 +16,8 @@ PowerShell scripts require PowerShell 7. Node validator requires Node 22+ and Gi
 | dev/Launch-DevClient.mjs | Offline development launch of this instance into a named disposable save (`--world`, `--console`); no launcher credentials |
 | dev/GameInput.ps1 | Background key/click/chat-command input and window captures for the dev client (Windows PowerShell 5.1) |
 | dev/Install-DemoFunctions.mjs | Copy a world to WB-Dev-<name> and install tools/demos functions; optional one-time autorun |
+| Build-Questbook.mjs | Generate FTB Quests SNBT from questbook/*.json and validate IDs, dependencies, items, layout and scope (`--check` validates only) |
+| Update-Overrides.mjs | Refresh release-overrides.json hashes (normalizing text) and add entries with `--add <path>` |
 | validate.mjs | Source/Git hygiene checks; add --instance for launcher, hashes and original-file preservation |
 
 The framework installer downloads only the four recorded artifacts; no tool publishes content, modifies other instances or generates the full questbook. Review inventory diffs before committing. See docs/RECOVERY.md for restoration. The baseline script excludes authored development directories; preserve those through Git, and use the private archive for original runtime content. This batch still requires the manual tests in docs/M2-FRAMEWORK-CHECKPOINT.md.

@@ -1,6 +1,6 @@
 # WinterBound project status
 
-Updated **2026-12-01**. **Paused for handoff: see [HANDOFF.md](HANDOFF.md).** Version **0.2.0-alpha.5 "Steel and Sorcery"**. Phase: **combat, firearms and magic foundation installed; limited client runtime tests passed; progression ledger slice passing in singleplayer; dedicated-server work deferred by standing instruction**. Milestone 2 continues. The repository is authoritative; start with [instructions](../AGENTS.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [changelog](../CHANGELOG.md).
+Updated **2026-12-01**. **Paused for handoff: see [HANDOFF.md](HANDOFF.md).** Version **0.3.0-dev "The Last Hearth"** (on accepted 0.2.0-alpha.5 "Steel and Sorcery"). Branch `claude/project-thread-nhqvuo`; `main` intentionally stays at alpha.4. Phase: **combat, firearms and magic foundation installed; limited client runtime tests passed; progression ledger slice passing in singleplayer; dedicated-server work deferred by standing instruction**. Milestone 2 continues. The repository is authoritative; start with [instructions](../AGENTS.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [changelog](../CHANGELOG.md).
 
 ## Workflow (standing, ADR-017)
 
@@ -29,6 +29,12 @@ Winter foundation (accepted as provisional): Snowy permanent Overworld winter, C
 - **Integration** ([script](../kubejs/server_scripts/20_alpha5_integration.js)): gunsmith table and 70 gun recipes tiered on Create parts; Ars apparatus can make a precision mechanism; Create heated mixing can make Source Gems; duplicate festive foods share `winterbound:`/`forge:` tags.
 - **Questbook**: original navigation groups (Start Here, Our Winter, Your Craft, Field Guide, Optional Expeditions) and an 8-node [presentation test chapter](../config/ftbquests/quests/chapters/winterbound_presentation_test.snbt). Not the production questbook.
 - **Progression prototype (ADR-023)**: the [ledger script](../kubejs/server_scripts/30_progression_ledger.js) implements the Last Hearth community project with three contribution routes, daily caps, one-time milestone entitlements with late-join catch-up and a capped daily contract. [Evidence](testing/progression-01.json): 15/15 logic tests, live contributions, milestone, contract, save/restart persistence and a second identity's catch-up. A Hearth Offering Box block takes contributions by right-click, and FTB Quests community quests mirror the shared totals (tested to completion). A second project (Winter Market) opens after the hearth, every operation goes to a bounded audit log, a force-kill test showed ledger and inventory revert together, and the first personal chapter (Your Craft: Sorcery) stays per-player. Multiplayer tests remain deferred.
+
+## 0.3.0 progress (2026-12-01)
+
+- **Ledger (ADR-024):** campaign data in [25_campaign_definitions.js](../kubejs/server_scripts/25_campaign_definitions.js) covers six acts. Last Hearth, Winter Market and Great Bakery are implemented; Northern Railway, Observatory, Winter Guard, Star Fragments, Santa's Workshop, Christmas Festival and Northern Star are future definitions. Rules are in [PROGRESSION-PROTOTYPE.md](PROGRESSION-PROTOTYPE.md). Evidence: [progression-02](testing/progression-02.json).
+- **Questbook (ADR-025):** 64 original quests in 12 chapters, generated from [questbook/](../questbook/README.md), with an original theme and flexible progression. Six mastery quests give one-time community credit per player. Evidence: [questbook-01](testing/questbook-01.json).
+- **Plans:** [economy](ECONOMY-PLAN.md), [skills](SKILLS-PLAN.md), [deferred multiplayer acceptance](MULTIPLAYER-ACCEPTANCE.md).
 
 ## Testing results
 
