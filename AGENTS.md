@@ -7,6 +7,15 @@ Hardcore players get more depth, not more importance. Christmas is a gameplay pi
 
 The Christmas Chronicles is a starting scaffold, not a design constraint. The user explicitly authorizes reworking or replacing the inherited mod selection, configurations, quests, progression and world design when that improves WinterBound. Retain content for its gameplay value, not because it was inherited. As confirmed 2026-11-30, all current worlds are disposable and none contains important progress. Do not make legacy-save compatibility or repeated full-instance backups a routine development gate.
 
+## Client-first development phase (standing instruction, 2026-12-01)
+Complete the modpack before dedicated-server testing. Until gameplay, progression, quests, community systems and presentation are substantially complete:
+- Defer all dedicated-server runtime testing. Do not deploy to Proxmox, ask the user to establish a staging server, or rebuild experimental server packages for each batch.
+- Test through the local CurseForge client and disposable singleplayer worlds, using commands, fixtures and Computer Use where available.
+- Keep tracking exact versions, dependencies, installation sides and dedicated-server concerns. Do not knowingly add mods that cannot support the eventual multiplayer target.
+- Preserve the server packaging tools (server/) and earlier server evidence for the later phase.
+- Record dedicated-server and multiplayer tests as **deferred**, never as passed or failed, and do not block milestones on them. Where behaviour fundamentally needs several players, implement it and record the multiplayer acceptance test for the server phase. Singleplayer evidence never proves multiplayer correctness.
+- A dedicated multiplayer compatibility and stabilization phase follows feature completion. See ADR-013.
+
 ## Project status, documentation and commits
 - Maintain docs/PROJECT_STATUS.md throughout development. Update it at the end of every meaningful development milestone, including documentation or architecture milestones. Keep it self-contained so another ChatGPT conversation with repository access can review progress, give design feedback, research alternatives and prepare implementation instructions without the full Codex conversation history.
 - Every milestone status update must include the current development phase and version; completed work; current mod selection and significant changes; architectural and gameplay decisions; known compatibility issues and bugs; client and server testing results; outstanding tasks and blockers; recommended next steps; and references to relevant implementation files.
@@ -24,14 +33,14 @@ The Christmas Chronicles is a starting scaffold, not a design constraint. The us
 ## Platform, provenance and releases
 - Baseline: Minecraft 1.20.1, Forge 47.4.6, Java 17. Explain compatibility reasoning in an ADR before changing these. Do not install every candidate automatically.
 - mods.observed.json preserves the original 301-JAR inventory. mods.current.json describes current candidate bytes, augmented by docs/inventory/additions.json. Neither is an approved lockfile. Preserve exact filenames, hashes, source project/file IDs, embedded dependencies, unresolved versions, side evidence and licenses. Dependencies' side fields are not proof of a mod's installation side. Do not infer incompatibility from filenames alone.
-- Research exact Create addon compatibility against the chosen Create release. Add mods in logical batches; test an actual Java 17 dedicated server and two clients before claiming multiplayer compatibility.
+- Research exact Create addon compatibility against the chosen Create release. Add mods in logical batches. Never claim multiplayer compatibility without an actual Java 17 dedicated server and two-client test; those tests belong to the deferred server phase.
 - Do not redistribute third-party JARs, music, textures, quests or scripts without permission. Public repositories do not imply reusable licensing. Prefer source references and manifest-based downloads.
 - Review generated diffs. Keep inventories deterministic. Pin versions; never build from floating latest downloads. Linux paths are case-sensitive.
 - Run node tools/validate.mjs for source checks, and node tools/validate.mjs --instance for local byte/launcher checks. See docs/TESTING.md; static checks are not a game launch.
 
 ## Configurations and quests
 - Only authored/reviewed runtime content enters Git and release-overrides.json. Explicitly add .gitignore exceptions for authored configs outside config/winterbound/. Existing inherited configs remain local and in the private baseline pending review.
-- Separate KubeJS startup registration, server gameplay/recipes, client presentation, and assets/data. Earlier framework/storage features passed scoped user client tests. Alpha.4 has isolated Java 17 dedicated bootstrap/generation evidence in docs/testing/server-01.json; Limited winter client recovery/crop/persistence evidence is in docs/testing/winter-01.json; extended climate and Linux/two-client behavior require separate tests. The sample is not a currency or campaign entitlement.
+- Separate KubeJS startup registration, server gameplay/recipes, client presentation, and assets/data. Earlier framework/storage features passed scoped user client tests. Alpha.4 has isolated Java 17 dedicated bootstrap/generation evidence in docs/testing/server-01.json; Limited winter client recovery/crop/persistence evidence is in docs/testing/winter-01.json; extended climate remains open and Linux/two-client behavior is deferred to the server phase. The sample is not a currency or campaign entitlement.
 - All 301 inherited JARs have initial decisions in docs/inventory/curation.json; KEEP/DEPENDENCY describe design intent, not release approval. Publisher side labels are metadata candidates. docs/inventory/removals.json records exact quarantined bytes and recovery paths; validate dependencies, paths and recorded hashes before applying removals. Update the historical-preservation validator for intentional redesigns rather than treating inherited bytes as mandatory product content.
 - Namespace authored content winterbound. Retain stable quest/task/reward IDs; document migrations and never regenerate IDs during routine edits.
 - Research established packs before major systems; record source, license boundary, observed pattern and adopted original implementation in docs/RESEARCH.md.

@@ -1,18 +1,28 @@
 # Development roadmap
 
-Current: **milestone 2 in progress, 0.2.0-alpha.4 Winter World candidate**. Dedicated bootstrap and generated-world sampling passed; limited client warmth/crop/persistence tests also passed; extended climate and Linux/two-client acceptance remain open. [Status](PROJECT_STATUS.md) is authoritative. Update it with this roadmap, CHANGELOG.md and DECISIONS.md at meaningful milestones; commit logical verified batches and push reviewed source under AGENTS.md.
+Current: **milestone 2 in progress, working toward 0.2.0-alpha.5 "Steel and Sorcery"** (combat, firearms and magic foundation) from the accepted alpha.4 Winter World foundation. [Status](PROJECT_STATUS.md) is authoritative. Update it with this roadmap, CHANGELOG.md and DECISIONS.md at meaningful milestones; commit logical verified batches and push reviewed source under AGENTS.md.
+
+**Standing workflow (ADR-013, 2026-12-01):** build the complete modpack first. Gameplay is tested in the local CurseForge client and disposable singleplayer worlds. Dedicated-server, Linux/LXC and multi-client tests are **deferred** to stage 6, recorded as deferred rather than failed, and never block earlier milestones. Server tooling in `server/` and alpha.4 headless evidence are preserved but not rebuilt per batch.
 
 | Stage | Deliverables | Exit criteria / current state |
 |---|---|---|
 | 1. Foundation | Recoverable original inventory, repository, design and validation | Complete; existing recovery archives retained |
-| 2. Curated gameplay foundation | Scripting/claims, engineering/storage, winter/worldgen/dimensions, later combat/magic; experimental packaging | Framework/storage user passes retained. Winter implemented and headless tested. Limited client comfort passed; extended play, Linux/two clients, remaining content batches and final approved lock still open |
-| 3. Progression vertical slice | Independent personal/world state, introductory branch, multi-role project, capped reward | Persistence, duplicate prevention, late joins, alternate roles and rollback pass before scaling quests or minting economy |
-| 4. Integrated gameplay batches | Balanced food/building, engineering, melee/firearms/magic and expeditions | Exact pins, practical demos, scoped client/server tests and measured performance per batch |
+| 2. Curated gameplay foundation | Scripting/claims, engineering/storage, winter/worldgen/dimensions, combat/firearms/magic | Framework/storage user passes retained. Winter accepted as provisional foundation (remaining comfort/food/sled/boiler/natural-speed farming checks open, non-blocking). Alpha.5 adds TaCZ, melee, Ars Nouveau and an Iron's Spells candidate with client evidence |
+| 3. Progression vertical slice | Independent personal/world state, introductory branch, multi-role project, capped reward | Source validation, automated logic tests and integrated singleplayer tests pass for persistence, duplicate prevention, late joins (simulated), alternate roles and rollback. Multi-player acceptance recorded for stage 6 |
+| 4. Integrated gameplay batches | Balanced food/building, engineering, combat/magic tiers, expeditions, skills/economy candidates | Exact pins, practical demos, scoped client tests per batch |
 | 5. Original campaign/questbook | Six-act shared campaign, optional specializations, meaningful ~350 quests, economy/calendar | Stable IDs, tested reward scope, equal noncombat contribution and readable visual language |
-| 6. Presentation/release | Original menus/art, tested visual presets, native systemd deployment, exports/upgrades | Clean installs, rights review, Linux recovery rehearsal and 5–10-player soak |
+| 6. Multiplayer compatibility and stabilization | Approved lock, server package, native Ubuntu LXC/systemd deployment, two-client and 5–10-player tests | Deferred until stages 2–5 are substantially complete. Runs every deferred server/multiplayer test recorded in PROJECT_STATUS.md |
+| 7. Presentation/release | Original menus/art, tested visual presets, client export, upgrades | Clean installs, rights review, Linux recovery rehearsal and soak |
 
-Next: finish the remaining short [winter demo checks](M2-WINTER-CHECKPOINT.md) and deploy the [experimental server](../server/README.md) in user-operated LXC. Investigate the captured FTB map null-state path and JER null-trader path without blocking all development on nonfatal warnings. Final selection has 301 active JARs; 60 included server candidates still lack verified publisher side labels despite successful collective bootstrap.
+## Alpha.5 batches and exit criteria
 
-After winter acceptance, use the [combat/magic plan](NEXT-GAMEPLAY-BATCH.md): TaCZ replacement evaluation, melee baseline, Ars utility, then optional Iron's. Skills/economy depend on the independent progression prototype. Produce working Create/AE2 demonstrations before requesting complex user tests; slicing/trains do not gate unrelated work. Review the [questbook proposal](QUESTBOOK-STYLE.md) before authoring a small original tutorial slice, not hundreds of generated nodes.
+1. **Firearms**: quarantine Just Enough Guns with a full reference audit; install pinned TaCZ base content only. Exit: client crafting, ammo, reload, aim, attachments, keybinds and shader rendering observed in a disposable world.
+2. **Melee**: Better Combat baseline, then Simply Swords and Epic Knights, Combat Roll only if justified. Exit: swords/axes, shields, two-handers, reach, animations, armor and firearm coexistence observed.
+3. **Magic**: Ars Nouveau with a working noncombat demonstration; Iron's Spells candidate after Ars passes. Exit: spell creation, source, farming/transport utility and support spell observed.
+4. **Balance and integration**: preliminary boss tier table, representative encounter tests, a small set of original cross-mod recipes and shared tags.
+5. **Presentation and planning**: 5–8 node original questbook visual test chapter inspected in game; progression prototype API plan.
+6. **Stability**: keybinding conflict resolution; narrow FTB Chunks / JER fixes where proven.
 
-All current worlds are disposable. Chronicles is a scaffold; no legacy migration or routine fresh full backup gate. Final client CurseForge export, approved lock, asset rights, visual presets and production multiplayer certification remain future deliverables.
+Deferred to stage 6: Ubuntu LXC staging, two-client joins, claims/graves/voice, multiplayer sync of firearms/spells, raid balancing. Previously deferred Slice & Dice, train, Confectionery and AE2 demonstrations remain future tutorial material and do not block alpha.5.
+
+All current worlds are disposable. Chronicles is a scaffold; no legacy migration or routine fresh full backup gate. One approved artifact lock and an explicit authored override allowlist will generate client and server outputs; client exports reference hosted files by project/file ID and server installation resolves permitted files and verifies hashes. Native Linux systemd deployment is the target; no Docker layer.
