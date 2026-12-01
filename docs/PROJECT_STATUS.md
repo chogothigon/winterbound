@@ -1,6 +1,6 @@
 # WinterBound project status
 
-Updated **2026-11-30**. Version **0.2.0-alpha.5 "Steel and Sorcery"**. Phase: **combat, firearms and magic foundation installed; limited client runtime tests passed; dedicated-server work deferred by standing instruction**. Milestone 2 continues. The repository is authoritative; start with [instructions](../AGENTS.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [changelog](../CHANGELOG.md).
+Updated **2026-11-30**. Version **0.2.0-alpha.5 "Steel and Sorcery"**. Phase: **combat, firearms and magic foundation installed; limited client runtime tests passed; progression ledger slice passing in singleplayer; dedicated-server work deferred by standing instruction**. Milestone 2 continues. The repository is authoritative; start with [instructions](../AGENTS.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [changelog](../CHANGELOG.md).
 
 ## Workflow (standing, ADR-017)
 
@@ -23,24 +23,24 @@ Winter foundation (accepted as provisional): Snowy permanent Overworld winter, C
 
 ## Gameplay decisions this milestone
 
-- **Controls** ([keymap](../config/winterbound/keymap.json), ADR-021): guns R/G/H/Z, Iron's V cast and X wheel, Ars C book and Y radial; voice menu Alt+V; Cataclysm abilities, quiver and Alex's Caves ability on Alt; Iris reload, Curios and dev tools unbound. Remaining overlap: Z (TaCZ attachments vs Just Zoom).
+- **Controls** ([keymap](../config/winterbound/keymap.json), ADR-021/023): guns R/G/H/Z, Iron's V cast and X wheel, Ars Alt+K book (or sneak-use) and Y radial, Just Zoom C; voice menu Alt+V; Cataclysm abilities, quiver and Alex's Caves ability on Alt; Iris reload, Curios and dev tools unbound. No in-world overlaps remain.
 - **Settlement safety**: guns and explosive ammunition do not destroy or ignite blocks; It Takes a Pillage no longer turns village iron golems into hostile Clay Golems and has no night sieges (a Clay Golem killed our test mobs and player); Iron's ice spider patrols off.
 - **Balance**: TaCZ damage multiplier 0.6 for new worlds (provisional). [Combat tiers](COMBAT-TIERS.md) list styles, tiers and found interactions (bullets ignore projectile immunities; Ignis rejects bullets/arrows).
 - **Integration** ([script](../kubejs/server_scripts/20_alpha5_integration.js)): gunsmith table and 70 gun recipes tiered on Create parts; Ars apparatus can make a precision mechanism; Create heated mixing can make Source Gems; duplicate festive foods share `winterbound:`/`forge:` tags.
 - **Questbook**: original navigation groups (Start Here, Our Winter, Your Craft, Field Guide, Optional Expeditions) and an 8-node [presentation test chapter](../config/ftbquests/quests/chapters/winterbound_presentation_test.snbt). Not the production questbook.
-- **Progression prototype**: [API research and plan](PROGRESSION-PROTOTYPE.md): solo FTB teams for personal progress, a KubeJS persistent ledger for shared projects, XMod Compat custom tasks to display it, pending/delivered entitlements and day-window contract caps. No helper mod needed unless the probe disproves persistence.
+- **Progression prototype (ADR-023)**: the [ledger script](../kubejs/server_scripts/30_progression_ledger.js) implements the Last Hearth community project with three contribution routes, daily caps, one-time milestone entitlements with late-join catch-up and a capped daily contract. [Evidence](testing/progression-01.json): 15/15 logic tests, live contributions, milestone, contract, save/restart persistence and a second identity's catch-up. Questbook display, a protected contribution block and multiplayer tests remain.
 
 ## Testing results
 
 **Agent client pass, limited scope** ([alpha5-01](testing/alpha5-01.json)), integrated singleplayer through an offline dev launch of the same instance (ADR-022): five launches without crashes; TaCZ firing, aiming, auto fire and reload with shaders; measured bullet, melee and spell damage; Better Combat animations; Simply Swords and Epic Knights two-handers; Iron's firebolt/fireball/heal; Ars ritual activation; integration recipes present; questbook chapter rendered with all four node shapes; keymap applied; nine bosses took melee and fire magic, and bullet damage types except Ignis (and Wroughtnaut from the front).
 
-**Not run:** attachment refit screen, shield blocking against a live attacker, Ars spell crafting and Starbuncle transport, Iron's spell wheel, live boss fights, natural-speed ritual growth. **Deferred:** all dedicated-server and multiplayer tests. **Static:** `node tools/validate.mjs` and `--instance` pass.
+**Follow-up client checks:** the attachment screen opened with Z and fitted an extended magazine; a shield raised against a live zombie (blocking damage not measurable by automation); TaCZ bullet types are tagged as projectiles and a powered Wither still takes them. **Not run:** Ars spell crafting and Starbuncle transport (binding not achievable by automation), Iron's spell wheel, live boss fights, natural-speed ritual growth. **Deferred:** all dedicated-server and multiplayer tests. **Static:** `node tools/validate.mjs` and `--instance` pass.
 
 ## Known issues
 
-- Z overlap (TaCZ attachments / Just Zoom). Epic Knights tin, silver and bronze shields may lack metal sources (unverified).
+- Epic Knights tin, silver and bronze shields may lack metal sources (unverified).
 - Ritual of Overgrowth spreads tall grass on grass blocks near gardens.
-- FTB Chunks height-scanner NPE and JER/Supplementaries null-trader errors: unchanged and still seen in logs (`VillagerWrapper` broken recipe). Not investigated further this milestone; JourneyMap remains the navigation map.
+- FTB Chunks map-task NPE (`HeightUtils.skipBlock` reading a null block state on its background thread) is caught and logged by FTB Chunks itself, appears around joins, and the latest 2001.3.8 has identical map classes, so no upstream fix exists; accepted as log noise. JER's villager error is `VillagersHelper.getPoiBlocks` calling `Optional.get` on a modded profession without a registered job-site POI (likely MCA); JEI skips two entries and continues. The earlier Supplementaries attribution is superseded. JourneyMap remains the map.
 - Inherited nonfatal warnings unchanged: exclusive_weapons smithing templates, loot-table parse errors in naturalist/maidensmerrymaking/christmas_culinary/adorable_eggs, EMF model notices, Mowzie's grottol models.
 - Mods rewrite authored text configs with CRLF on each launch; the validator now compares normalized text.
 
@@ -48,7 +48,7 @@ Winter foundation (accepted as provisional): Snowy permanent Overworld winter, C
 
 1. Ryan: optional quick play of the [alpha.5 demos](ALPHA5-DEMOS.md) for feel (guns vs melee vs magic). Not blocking.
 2. Live boss fights per tier and style; decide whether bullets should respect projectile immunities.
-3. Progression prototype: API probe script, then the singleplayer vertical slice.
+3. Progression: show the ledger in an FTB Quests community quest, add a protected contribution block, run crash and concurrency tests.
 4. Remaining integrations (equipment upgrades from exploration resources), Slice & Dice / train / Confectionery / AE2 tutorials, and the FTB Chunks / JER fixes.
 
 ## Implementation references

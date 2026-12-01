@@ -4,8 +4,8 @@
 scoreboard objectives add wb_dev dummy
 kill @e[type=!minecraft:player,x=-40,y=99,z=20,dx=20,dy=12,dz=20]
 fill -40 100 20 -20 110 40 minecraft:air
-fill -40 99 20 -20 99 40 minecraft:grass_block
-# Garden: 7 x 7 covered farmland around a ritual brazier.
+fill -40 99 20 -20 99 40 minecraft:stone_bricks
+# Garden: 7 x 7 covered farmland around a ritual brazier. Stone floor keeps Overgrowth from sprouting grass outside the beds.
 fill -34 99 24 -28 99 30 minecraft:farmland[moisture=7]
 setblock -31 99 27 minecraft:water
 fill -34 100 24 -28 100 30 minecraft:wheat[age=0]

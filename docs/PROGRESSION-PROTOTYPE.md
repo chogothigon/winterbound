@@ -1,6 +1,6 @@
 # Independent progression prototype
 
-Status: acceptance design, not implemented. Build this vertical slice after exact API/dependency selection and before writing the production questbook.
+Status: **singleplayer slice implemented and passing** ([evidence](testing/progression-01.json), ADR-023); multiplayer acceptance deferred (ADR-017). Build this vertical slice after exact API/dependency selection and before writing the production questbook.
 
 ## Architecture to evaluate
 
@@ -58,3 +58,7 @@ Simplest reliable design, no helper mod yet:
 A narrowly scoped helper mod becomes justified only if the probe shows KubeJS cannot mark persistent data dirty reliably on every write, or if the crash window above proves unacceptable in testing.
 
 Singleplayer plan: probe script, then the vertical slice with automated logic checks (replay, cap, window rollover, schema migration) and integrated tests of save/reload. Two-player independence, simultaneous final contributions, party join/leave and protection tests are recorded for the deferred server phase (ADR-017).
+
+## Slice as built (2026-11-30)
+
+`kubejs/server_scripts/30_progression_ledger.js`: project **Light the Last Hearth** (goal 300) accepts bakery goods (2 points), building materials (1) and workshop parts (3) through `/winterbound contribute`, each capped at 120 points per player per game day. Reaching the goal fires one milestone; every player, including later joiners, receives one entitlement of 4 lanterns, delivered at once or on next login. `/winterbound contract` takes 16 bread once per game day for 8 cookies. `/winterbound project`, `/winterbound claim`, operator `/winterbound selftest` (15 logic tests) and `/winterbound resetledger confirm` complete the prototype. Values are placeholders. Next: show the total in an FTB Quests community quest through an XMod Compat custom task, replace the command with a protected contribution block, then run the remaining crash and concurrency tests.

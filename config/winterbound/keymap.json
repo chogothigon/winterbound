@@ -3,10 +3,11 @@
   "purpose": "WinterBound default control scheme (alpha.5). Applied to config/defaultoptions/keybindings.txt by tools/Apply-Keymap.mjs; Default Options uses it for fresh installs only and never overrides a player's saved controls.",
   "principles": [
     "Firearms keep TaCZ's standard R/G/H/Z, active only while a gun is held.",
-    "Iron's Spells casts on V and opens its wheel on X; Ars Nouveau opens its book on C and its spell radial on Y.",
+    "Iron's Spells casts on V and opens its wheel on X; Ars Nouveau opens its book on Alt+K (or by sneak-using the book) and its spell radial on Y.",
     "Optional armor abilities, voice-chat menus and developer tools move to Alt combinations or are unbound rather than sharing a combat key.",
     "Context-only overlaps that cannot fire together (JEI and GuideMe keys inside screens) are allowed.",
-    "Create keeps Left Alt for the toolbelt; Iron's spell-bar scroll modifier is unbound (use the X wheel instead)."
+    "Create keeps Left Alt for the toolbelt; Iron's spell-bar scroll modifier is unbound (use the X wheel instead).",
+    "Just Zoom uses C (the familiar zoom key), so Z belongs only to TaCZ attachments; Sophisticated Backpacks inventory interaction moves to Ctrl+C."
   ],
   "remove": [
     "key_key.jeg.",
@@ -28,7 +29,7 @@
     "key_key.irons_spellbooks.spellbook_cast": "key.keyboard.v:NONE",
     "key_key.irons_spellbooks.spell_wheel": "key.keyboard.x:NONE",
     "key_key.irons_spellbooks.spell_bar_modifier": "key.keyboard.unknown:NONE",
-    "key_key.ars_nouveau.open_book": "key.keyboard.c:NONE",
+    "key_key.ars_nouveau.open_book": "key.keyboard.k:ALT",
     "key_key.ars_nouveau.selection_hud": "key.keyboard.y:NONE",
     "key_key.ars_nouveau.next_slot": "key.keyboard.unknown:NONE",
     "key_key.ars_nouveau.previous_slot": "key.keyboard.unknown:NONE",
@@ -50,11 +51,11 @@
     "key_key.mca.skin_library": "key.keyboard.unknown:NONE",
     "key_key.weaponmaster_ydm.opengui": "key.keyboard.u:ALT",
     "key_key.journeymap.toggle_waypoints": "key.keyboard.unknown:NONE",
-    "key_key.special_ability": "key.keyboard.g:ALT"
+    "key_key.special_ability": "key.keyboard.g:ALT",
+    "key_justzoom.keybinds.keybind.zoom": "key.keyboard.c:NONE",
+    "key_keybind.sophisticatedbackpacks.inventory_interaction": "key.keyboard.c:CONTROL"
   },
   "knownOverlaps": [
-    "Z: TaCZ attachments (gun held) and Just Zoom. Holding a gun while zooming also opens the attachment screen; rebind one if this bothers a player.",
-    "C: Ars spell book and Sophisticated Backpacks inventory interaction (only while aiming at a container).",
     "G: TaCZ fire mode (gun held) and GuideMe (inside screens only). Alex's Caves special ability moved to Alt+G."
   ]
 }

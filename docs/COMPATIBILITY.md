@@ -86,3 +86,13 @@ Evidence: [alpha5-01](testing/alpha5-01.json). Multiplayer synchronization, clai
 | Rhino | Repeated `const` inside loops in KubeJS server scripts throws "redeclaration" | Use helpers/`let` outside loops |
 | Config rewrites | Cold Sweat, Serene Seasons, Snowy and others rewrite authored TOML with CRLF and an extra newline each launch | Validator compares normalized text |
 | Shaders | Guns, spell projectiles, ritual beams and boss bars rendered with the existing Oculus shader pack; no visual corruption observed in captures | No clean-render certification |
+
+## Follow-up (2026-11-30)
+
+| Area | Observation | Disposition |
+|---|---|---|
+| FTB Chunks 2001.3.6 | `HeightUtils.skipBlock` NPE on its map worker, caught and logged by `MapTask`; 6 to 42 times per session around joins. 2001.3.8 has identical map classes | No fix available; accepted log noise |
+| JER 1.4.0.247 | `VillagersHelper.getPoiBlocks` `Optional.get` on a modded profession without a job-site POI; JEI skips two villager entries | Nonfatal; no newer 1.20.1 JER |
+| KubeJS runtime | `Level#getGameTime` is not callable from scripts; `level.time` works | Used by the ledger |
+| Wither | The armored phase only rejects arrow entities, so bullets hit even when tagged as projectiles | Bullets stay effective against the Wither |
+| Singleplayer identities | The host always loads the level.dat inventory regardless of username | Late-join tests in singleplayer prove ledger keys, not inventories |

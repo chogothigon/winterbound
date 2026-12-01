@@ -674,7 +674,7 @@
     },
     {
       "path": "kubejs/server_scripts/20_alpha5_integration.js",
-      "sha256": "55e48346a9b7cfa140e8106b91f89fe05181a4457c48c0a74317158ef83fef95",
+      "sha256": "8e34084f81b6596af82d90279983aa017d3f8f3a9702fa95a77935057247bb2a",
       "targets": [
         "client",
         "server"
@@ -704,7 +704,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "a6949141e3a640788f54afe72a4167cd18f885315a2867be031501c36b21a845",
+      "sha256": "1e5ca36fae0b290408450cf0ffa86ce3ec65bca0606a57dd0f89bee6fa927718",
       "targets": [
         "client"
       ],
@@ -750,6 +750,16 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound questbook presentation test chapter (no rewards, not production)"
+    },
+    {
+      "path": "kubejs/server_scripts/30_progression_ledger.js",
+      "sha256": "56b32670f4ad3c06c84b6cc15f248003807e7fbcebde5d2031d22edd2405299a",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound progression prototype ledger (0.3.0 slice)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "packVersion": "0.3.0-dev (progression slice on 0.2.0-alpha.5)",
+  "observer": "agent via offline dev launch (ADR-022), chat command output and kubejs/latest logs",
+  "result": "passed-singleplayer-ledger-slice-multiplayer-deferred",
+  "environment": {
+    "os": "Windows 11",
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": "Temurin 17.0.21.1+2",
+    "kubejs": "2001.6.5-build.26",
+    "world": "disposable WB-Dev-Alpha5",
+    "identities": [
+      "WBTester (f6a4f9f4-103f-32a3-9c39-7ed6ddf5661c)",
+      "WBLate (5de9d315-df1b-3ae6-a352-59f87b373c80)"
+    ]
+  },
+  "implementation": "kubejs/server_scripts/30_progression_ledger.js",
+  "passed": [
+    "/winterbound selftest: 15/15 logic tests (route credit, shared total across routes, daily route cap and reset, per-player contribution, single milestone transition, one entitlement and one delivery, late-joiner catch-up once, contract cap per window, no reopening on rollback, JSON round trip, legacy migration)",
+    "Live: bread (bakery, 2 points each), stone bricks (building, 1 point) and andesite alloy (manufactured, 3 points) advanced one shared Last Hearth total; only the accepted items were consumed",
+    "Live: manufactured route capped at 120 points per player per day (40 of 64 alloy consumed); bakery cap applied across two submissions",
+    "Live: total reached 304/300, milestone fired once and 4 lanterns were delivered once; /winterbound claim then delivered 0",
+    "Live: daily bread contract accepted once, refused the second time",
+    "Save, quit and full relaunch: total 304 (lit) persisted, contract stayed filled for the same game-time window, claim delivered 0, lantern count unchanged",
+    "Second identity (WBLate) joining the same world later received exactly one catch-up entitlement on login with a chat notice"
+  ],
+  "findings": [
+    "Production KubeJS here cannot call Level#getGameTime (neither mojmap nor SRG); level.time returns the persistent game time and is used for contract windows",
+    "Rhino rejects const declared inside try blocks on repeat calls (\"redeclaration of var\"); use let",
+    "An unreadable ledger is refused rather than overwritten; a NaN window during development produced exactly that, proving the guard; operators reset disposable worlds with /winterbound resetledger confirm",
+    "In singleplayer the host always loads the level.dat player inventory, so the second identity inherited WBTester's items; its 8 lanterns are 4 inherited + 4 catch-up"
+  ],
+  "notRun": [
+    "FTB Quests custom-task display of the ledger (XMod Compat method names still unprobed)",
+    "Crash between item consumption and save; simultaneous final contributions; party/team changes; protected contribution block",
+    "Two players online at once and every multiplayer scenario in PROGRESSION-PROTOTYPE.md (deferred, ADR-017)"
+  ],
+  "limits": "Integrated singleplayer only; identities simulated with offline names. Does not prove multiplayer correctness."
+}

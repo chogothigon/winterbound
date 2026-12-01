@@ -1,5 +1,11 @@
 # Decision log
 
+## ADR-023 — KubeJS community ledger for the progression slice (accepted for testing, 2026-11-30)
+
+Personal progress stays in FTB Quests with solo player teams. Shared community state lives in one JSON ledger in KubeJS persistent data (`winterbound_campaign`), written only by server commands in `kubejs/server_scripts/30_progression_ledger.js`: projects with alternative contribution routes and per-player daily caps, per-UUID entitlements (`pending` to `delivered` in one tick, reconciled on login), and per-UUID contract windows from persistent game time. An unreadable ledger is never overwritten. No helper mod is needed so far. Remaining before quests rely on it: FTB Quests custom-task display, a protected contribution block instead of a command, crash-window and simultaneous-contribution tests, and the deferred multiplayer acceptance list.
+
+Keymap amendment: Just Zoom moves to C and Ars Nouveau's book to Alt+K (or sneak-use), so Z belongs only to TaCZ attachments; Sophisticated Backpacks inventory interaction moves to Ctrl+C. TaCZ bullet damage types are added to `minecraft:is_projectile` for consistency with vanilla ranged rules; the Wither's armored phase still accepts bullets because it only rejects arrow entities.
+
 ## ADR-022 — Offline development client and probe harness (accepted, 2026-11-30)
 
 No desktop Computer Use tool was available, so the agent launches the same instance offline with `tools/dev/Launch-DevClient.mjs` (Forge 47.4.6 from the local CurseForge Install folder, read-only, no launcher credentials) and drives it with background window messages and window captures (`tools/dev/GameInput.ps1`). `kubejs/server_scripts/90_dev_probe.js` logs `[WB-PROBE]` damage lines only in worlds with the `wb_dev` scoreboard objective created by the demo functions; it is excluded from release overrides. Limits: guns do not fire without window focus, timing can drop keystrokes, and the offline launch is not a CurseForge UI test. Evidence recorded this way is labelled as such.

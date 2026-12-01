@@ -27,6 +27,11 @@ EntityEvents.hurt(event => {
   const target = event.entity
   const source = event.source
   const attacker = source.actual
+  if (target.isPlayer()) {
+    const off = target.offHandItem
+    console.info(`[WB-PROBE] player-hurt hp=${target.health.toFixed(1)} amount=${event.damage.toFixed(2)} source=${source.type().msgId()} attacker=${attacker ? attacker.type : 'none'} blocking=${target.isBlocking()} offhand=${off ? off.id : 'none'}`)
+    return
+  }
   if (!attacker || !attacker.isPlayer()) return
   const held = attacker.mainHandItem
   let heldId = held ? held.id : 'none'

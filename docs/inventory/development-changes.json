@@ -82,7 +82,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "a6949141e3a640788f54afe72a4167cd18f885315a2867be031501c36b21a845",
+      "sha256": "1e5ca36fae0b290408450cf0ffa86ce3ec65bca0606a57dd0f89bee6fa927718",
       "reason": "Alpha.5 control scheme generated from config/winterbound/keymap.json by tools/Apply-Keymap.mjs (ADR-021)."
     }
   ],

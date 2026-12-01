@@ -21,4 +21,8 @@ Support magic: `/cast @s irons_spellbooks:heal 3` restores about 9 health. A spe
 
 ## Known demo limits
 
-The magic garden floor is grass, so Overgrowth also sprouts tall grass; clear it with `/fill -40 100 20 -20 102 40 air replace #minecraft:replaceable_by_trees`. The Starbuncle courier and spell crafting were set up but not completed by the agent. Bosses in the gallery have no AI, so this is a damage check, not a fight. These checks are singleplayer only; multiplayer behaviour is deferred (ADR-017).
+The Starbuncle courier and spell crafting were set up but not completed by the agent. Bosses in the gallery have no AI, so this is a damage check, not a fight. These checks are singleplayer only; multiplayer behaviour is deferred (ADR-017).
+
+## Community ledger prototype
+
+In any world: hold bread, stone bricks or Create andesite alloy and run `/winterbound contribute`; `/winterbound project` shows the shared total. At 300 points every player receives 4 lanterns once (late joiners on login). `/winterbound contract` takes 16 bread once per game day. Operators can run `/winterbound selftest` (expect 15/15).

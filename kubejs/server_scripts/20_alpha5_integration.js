@@ -90,3 +90,9 @@ ServerEvents.recipes(event => {
     for (const id of items) if (Item.exists(id)) event.replaceInput({ input: id }, id, `#winterbound:${tag}`)
   }
 })
+
+// Guns are ranged weapons: TaCZ bullet damage types join the vanilla projectile tag, so ranged immunities
+// (the Wither's armored phase, Endermen dodging) apply to bullets exactly as they do to arrows.
+ServerEvents.tags('damage_type', event => {
+  event.add('minecraft:is_projectile', ['tacz:bullet', 'tacz:bullet_ignore_armor', 'tacz:bullet_void', 'tacz:bullet_void_ignore_armor'])
+})

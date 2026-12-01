@@ -25,7 +25,7 @@ Hybrid adventure equipment (Twilight Forest, Cataclysm, Mowzie's, Blue Skies dro
 
 ## Progression-breaking interactions found or suspected
 
-1. **Guns ignore projectile immunities.** TaCZ bullet damage types are not tagged `minecraft:is_projectile`; the Wither's armored phase and similar rules will not stop them. Options: add the bullet types to the projectile tag (makes guns respect immunities) or accept guns as the "anti-immunity" style. Decision pending a live Wither test.
+1. **Guns and projectile immunities.** TaCZ bullet types are now tagged `minecraft:is_projectile` (ADR-023), so tag-based ranged rules apply. The Wither's armored phase checks for arrow entities instead, so a powered Wither still takes bullets (observed). Accepted for now: firearms are the costly answer to the Wither's ranged resistance.
 2. **Ignis rejects bullets and arrows.** Ranged-only players cannot finish Ignis. Acceptable as a late challenge if the questbook never makes Ignis mandatory.
 3. **Raw-iron guns were too early.** TaCZ default recipes made an AK from 38 iron. Alpha.5 re-tiers guns on Create parts (ADR-021).
 4. **DPS gap.** At the default multiplier an AK delivered ~90 damage per second against ~10 for an iron sword. The 0.6 multiplier narrows this; ammunition cost does the rest. Re-measure after live fights.

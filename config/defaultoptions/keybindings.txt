@@ -84,7 +84,7 @@ key_keybind.sophisticatedcore.restock_item:key.keyboard.backslash:NONE
 key_placebo.toggleTrails:key.keyboard.keypad.9:NONE
 key_placebo.toggleWings:key.keyboard.keypad.8:NONE
 key_keybind.sophisticatedbackpacks.open_backpack:key.keyboard.b:NONE
-key_keybind.sophisticatedbackpacks.inventory_interaction:key.keyboard.c:NONE
+key_keybind.sophisticatedbackpacks.inventory_interaction:key.keyboard.c:CONTROL
 key_keybind.sophisticatedbackpacks.tool_swap:key.keyboard.unknown:NONE
 key_keybind.sophisticatedbackpacks.toggle_upgrade_3:key.keyboard.unknown:NONE
 key_keybind.sophisticatedbackpacks.toggle_upgrade_4:key.keyboard.unknown:NONE
@@ -141,7 +141,7 @@ key_key.inventoryhud.openconfig:key.keyboard.o:NONE
 key_key.inventoryhud.togglepot:key.keyboard.unknown:NONE
 key_key.inventoryhud.togglearm:key.keyboard.unknown:NONE
 key_key.inventoryhud.toggleall:key.keyboard.unknown:NONE
-key_justzoom.keybinds.keybind.zoom:key.keyboard.z:NONE
+key_justzoom.keybinds.keybind.zoom:key.keyboard.c:NONE
 key_key.curiosities.chain_mining:key.keyboard.grave.accent:NONE
 key_key.pickup.item:key.keyboard.unknown:NONE
 key_key.tacz.reload.desc:key.keyboard.r:NONE
@@ -159,7 +159,7 @@ key_key.tacz.open_config.desc:key.keyboard.t:ALT
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.v:NONE
 key_key.irons_spellbooks.spell_wheel:key.keyboard.x:NONE
 key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.unknown:NONE
-key_key.ars_nouveau.open_book:key.keyboard.c:NONE
+key_key.ars_nouveau.open_book:key.keyboard.k:ALT
 key_key.ars_nouveau.selection_hud:key.keyboard.y:NONE
 key_key.ars_nouveau.next_slot:key.keyboard.unknown:NONE
 key_key.ars_nouveau.previous_slot:key.keyboard.unknown:NONE

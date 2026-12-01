@@ -23,7 +23,7 @@ Current: **milestone 2 in progress, 0.2.0-alpha.5 "Steel and Sorcery" client can
 5. **Presentation and planning (done)**: 5–8 node original questbook visual test chapter inspected in game; progression prototype API plan.
 6. **Stability**: keybinding scheme done; FTB Chunks / JER fixes still open.
 
-Next milestone (0.3.0 progression slice): API probe, singleplayer vertical slice of personal + shared progress, live boss tier tests, remaining tutorials. See [status](PROJECT_STATUS.md).
+Next milestone (0.3.0 progression slice): ledger prototype passing in singleplayer (ADR-023). Remaining: FTB Quests community-quest display, protected contribution block, crash and concurrency tests, live boss tier tests, remaining tutorials. See [status](PROJECT_STATUS.md).
 
 Deferred to stage 6: Ubuntu LXC staging, two-client joins, claims/graves/voice, multiplayer sync of firearms/spells, raid balancing. Previously deferred Slice & Dice, train, Confectionery and AE2 demonstrations remain future tutorial material and do not block alpha.5.
 
