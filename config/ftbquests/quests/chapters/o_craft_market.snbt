@@ -38,7 +38,7 @@
 				"Use /winterbound contracts to read the delivery list, then /winterbound contract <contract_id> while carrying the exact goods. Example: daily_bread takes 16 bread for 2 HC."
 				"Daily windows use one loaded game day; weekly contracts use seven. These are opportunities, not real-calendar chores. Missing a window loses nothing and leaves no debt."
 				"Bring a full requested batch. Insufficient goods and a completed window consume nothing. Rewards wait when inventory is full: make a free slot and /winterbound claim."
-				"Self-confirm after completing a delivery or inspecting these rules. A checkmark does not prove a payment; the world ledger records actual deliveries."
+				"Self-confirm after completing a delivery or inspecting these rules. A checkmark does not prove a payment; the settlement's record book tracks actual deliveries."
 			]
 			icon: "minecraft:bread"
 			id: "5A27C4B200030002"
@@ -89,7 +89,6 @@
 				"Craft a Lightman Oak Shelf from JEI, place it in your own stall and give it a readable name. This task checks owning the shelf item; it does not prove a finished building or stocked shop."
 				"Normal use opens the customer screen; sneak-use opens management for its owner. Configure a sale such as 2 bread for 1 HC, then add real bread to storage."
 				"A purchase offer buys goods from customers and needs an actual coin budget in the trader. A sale offer sells your stock. Read the arrow direction before publishing a price."
-				"The original disposable example is /function winterbound:m4_market, for operators in a test world only. It replaces test inventory/fixture blocks; never run setup functions in a valued world."
 			]
 			icon: "lightmanscurrency:shelf_oak"
 			id: "5A27C4B200030004"

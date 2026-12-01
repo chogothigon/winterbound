@@ -401,7 +401,7 @@
 				"5A27C4B200030002"
 			]
 			description: [
-				"Use /winterbound contract daily_bread with 16 bread. The world ledger records the delivery, and this quest reads that record."
+				"Use /winterbound contract daily_bread with 16 bread. The settlement's record book notes the delivery, and this quest checks that record."
 				"One delivery per game day; missing a day costs nothing. See the Winter Market chapter for how payment works."
 			]
 			icon: "minecraft:bread"

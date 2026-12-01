@@ -1,22 +1,24 @@
 # WinterBound handoff — 2026-12-01
 
-Read [AGENTS](../AGENTS.md), [status](PROJECT_STATUS.md), [0.4.0 brief](../design/REBUILDING-THE-NORTH-BRIEF.md), roadmap and decisions. **0.4.0-dev Rebuilding the North is in progress**. Framework hardening and the economy pilot are completed batches; the full milestone remains unfinished.
+Read [AGENTS](../AGENTS.md), [status](PROJECT_STATUS.md), [0.4.0 brief](../design/REBUILDING-THE-NORTH-BRIEF.md), [roadmap](ROADMAP.md) and [decisions](DECISIONS.md). **0.4.0-dev Rebuilding the North is substantially implemented**; demonstrations and some live checks remain (see status).
 
-- Branch `claude/project-thread-nhqvuo`; public authorized origin https://github.com/chogothigon/winterbound. Main stays alpha.4 (`599cb2e`); no merge/default-branch changes.
-- MC1.20.1/Forge47.4.6/Java17,311 JARs. Lightman's Currency1.20.1-2.3.0.6 (CF9048567) is installed/tested within economy-01 scope; Pufferfish Skills0.19.2 Forge (CF9101387) is privately staged, not installed. Skills replacing inert Default Skill Trees is next.
-- Ledger schema3 migrates earlier data. All161 prior active IDs preserved,2 added for own-brazier mastery (73 quests after economy additions). Maintain ownership history/expanded ranges; never rerun private one-off ID/ritual migration writers.
-- Progression tests:17 scenarios +33 embedded assertions; quest validator:21 fixtures. CI includes these, no routine server-package rebuild.
-- [Actual client evidence](testing/rebuilding-framework-01.json): contract, routing, normal save/reopen and pending delivery/replay pass. Own-brazier detection unrun. Fake/spectator/interruption coverage is adapters only. No crash-atomicity claim.
-- All dedicated/headless/Linux/LXC/multiplayer runtime deferred (ADR-017), never a current blocker. Preserve historical server tools/reports.
+- Branch `claude/project-thread-nhqvuo`; public origin https://github.com/chogothigon/winterbound. Main stays alpha.4 (`599cb2e`); no merge or default-branch change.
+- MC 1.20.1 / Forge 47.4.6 / Java 17, 311 JARs. Pufferfish's Skills 0.19.2 and Lightman's Currency installed; Default Skill Trees quarantined under `.winterbound/quarantine/m4-skills-01/`.
+- 183 quests / 15 chapters. Add quests with `node tools/Add-Quests.mjs <spec.mjs>` (spec format in the tool header; it allocates and registers IDs and skips titles that already exist), then `node tools/Build-Questbook.mjs`. Never renumber existing IDs; retire replaced task IDs in `questbook/ids.json` (Gift Giver's old checkmark `5A27C4B18E939108` is retired).
+- Skill trees: edit `tools/Build-Skills.mjs`, run it, commit the generated `kubejs/data/puffish_skills/`. Item textures: edit the character maps in `tools/Build-Textures.mjs`. Both have `--check` modes run by `tools/validate.mjs`.
+- New custom quest tasks must also be listed in `tools/lib/quest-inputs.mjs` (customTasks). Current: first offering, ritual running/operated, gun practice, gift given, rode train, shield block, `winterbound_contract_<id>`.
 
-Minecraft was saved and closed after hardening. Private disposable copy `saves/WB-Dev-M4-Hardening`, copied from WB-Dev-Alpha5. Source player was already dead from old cold exposure; agent respawned and applied long grace for ledger tests, not winter balancing evidence.
+## Client testing
 
-Existing offline launcher: `node tools/dev/Launch-DevClient.mjs --world WB-Dev-M4-Hardening --console`. It uses installed Java/Forge without launcher credentials, not a dedicated server. This session's Computer Use uses the installed skill's @oai/sky via Node REPL, not PowerShell UI helpers. Activate returned Minecraft window before capturing; inactive captures may show foreground apps. Never act on other apps/security dialogs.
+Launch: `node tools/dev/Launch-DevClient.mjs --world WB-Dev-M4-Hardening --console` (the launcher returns once Java starts; wait for `logged in with entity` in `logs/latest.log`). Drive with `tools/dev/GameInput.ps1 -Background -Steps "..."`. **Click coordinates are client-area coordinates: subtract about 8 px (x) and 31 px (y) from screenshot positions.** New steps: `rclick:x:y`, `sclick:x:y`.
 
-`m4_framework` replaces inventory/progress in a disposable world. First mark wb_dev, manually run permission-4 `/winterbound resetledger confirm`, then the function. Reset deliberately cannot parse at default permission2 inside functions. `m4_persistence` follows a normal save/reopen. Inherited private demo load tags re-add wb_dev on reload; production-simulation fixtures explicitly remove it. Probe commands/fixtures are excluded from overrides. Convert StringArgumentType labels explicitly with JS String(...) in Rhino. Full registry/player dumps remain ignored under local/winterbound, never public.
+- The world re-adds the `wb_dev` objective on load; remove it (`/scoreboard objectives remove wb_dev`) before testing anything that should earn progress, then use Survival.
+- Startup-script changes need a full client restart; server scripts reload with `/reload`; quests with `/ftbquests editing_mode true`, `/ftbquests reload`, then `editing_mode false`.
+- Typed commands occasionally drop characters or a stray key opens another screen (TaCZ config, pause menu); screenshot when output is missing.
+- Shield tests: the save holds a private datapack `wbtest` with `function wbtest:hit` (one zombie-sourced `/damage`); schedule it, then hold right-click.
+- Rhino: never `const` inside loops or `try` blocks; prefer `forEach` callbacks.
+- Mods rewrite authored configs with CRLF and extra newlines on launch; normalize (LF, single trailing newline) before committing and run `node tools/Update-Overrides.mjs`.
 
-Refresh authored-reference evidence with `node tools/Update-QuestRegistryEvidence.mjs` only after actual current-client `/wbdev dumpregistries`; item tags remain syntax-only due Rhino/Java17 stream access. Other supported kinds use actual registries. Re-dump after mod/content batches. Author quests in JSON and regenerate via builder; no production in-game editor.
+Refresh registry evidence after content changes: `/scoreboard objectives add wb_dev dummy` if absent, `/wbdev dumpregistries`, then `node tools/Update-QuestRegistryEvidence.mjs`. Full dumps stay in ignored `local/winterbound/`.
 
-Run Update-Overrides, source/instance validators and appropriate logic tests, review staged private/rights boundaries, commit/push logical batches. Node inventory updater is available; PowerShell7-specific tooling is not. No fresh full backups. Current acceptance backlog is in status/roadmap; old alpha.5 next-step prose is historical.
-
-Economy batch: [economy-01](testing/economy-01.json),73 quests/13 chapters (new market7 + Field Guide1). Native finite shop GUI buy/seller-side transfers/stock exhaustion, coin2 pending/duplicate delivery and normal reload pass. Loose coins must enter trader payment slots; native API fixtures now explicitly provide a coin container. Remaining stock0 bread/16 planks and12 copper are intentionally saved, not an unstocked setup failure. `m4_market` replaces its own shelf so setup can reset; operator test money is excluded from production rewards. Auction fee5%+1c and destruction configured after playtest, verify effective values next bootstrap. Public language override and new chapters need visual review. Minecraft saved and closed after economy persistence. Regenerate overrides and inventories after the skills batch; never rerun private one-off install/quest writers.
+All dedicated, headless, Linux/LXC and multiplayer runtime testing is deferred (ADR-017); record such checks in `docs/MULTIPLAYER-ACCEPTANCE.md`. No routine full backups. Minecraft was saved and closed at the end of this session.

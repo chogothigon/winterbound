@@ -16,17 +16,3 @@ wbSpellEvents.forEach(cls => {
     console.warn(`[WinterBound skills] spell event unavailable: ${cls}`)
   }
 })
-
-// Shield blocks for the Steel "Shield Discipline" quest (server_scripts/35_quest_tasks.js).
-try {
-  ForgeEvents.onEvent('net.minecraftforge.event.entity.living.ShieldBlockEvent', event => {
-    try {
-      let entity = event.getEntity()
-      if (!entity || entity.level.isClientSide() || !global.wbShieldBlocked) return
-      let source = event.getDamageSource()
-      global.wbShieldBlocked(entity, source ? source.getEntity() : null)
-    } catch (e) { /* never break combat */ }
-  })
-} catch (e) {
-  console.warn('[WinterBound] shield block event unavailable')
-}

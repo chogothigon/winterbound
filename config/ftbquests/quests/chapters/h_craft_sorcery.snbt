@@ -156,7 +156,7 @@
 			description: [
 				"Place your own Ritual Brazier near a supplied Source Jar, insert a tablet and activate it by hand."
 				"This checks a stopped-to-running transition after your interaction with the most recently placed brazier. Merely watching a neighbour or using the quest editor does not count."
-				"Survival or Adventure only; developer fixtures, creative and automated players do not earn this production accomplishment."
+				"Survival or Adventure only; creative play and automated players do not earn this accomplishment."
 				"A genuine activation supports the community once per player."
 			]
 			icon: "ars_nouveau:ritual_brazier"
@@ -335,7 +335,7 @@
 			]
 			description: [
 				"Familiars follow you and grant small bonuses. They are company on the road, not combat pets."
-				"Summon any familiar with its binding script."
+				"Summon any familiar with its familiar script."
 			]
 			icon: "ars_nouveau:familiar_starbuncle"
 			id: "5A27C4B18E93400D"

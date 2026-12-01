@@ -38,3 +38,12 @@ After feature completion, exercise schema3 on Java17 dedicated/LXC with two real
 ## Economy acceptance additions — deferred until server phase
 
 Run exact LC2.3.0.6 plus current authored settings with two real identities: customer/owner/spectator/outsider permissions, funded buy orders, empty stock/budget, overfull inventory, payment-slot/wallet/bank/autocollection transfers, ownership persistence/pickup/protection and concurrent clicks. Check mint/melt and all material/coin-pile/block exchanges, conditional recipes, loot injection, calendar reload and interest remain bounded/disabled. Exercise auction submission/final fee destruction and optional repair costs. Inject crashes around both native LC trades and schema3 contract payouts; single-identity normal persistence is insufficient. Retain the low-value experimental issuance until acceptance; no automatic retry of uncertain ledger payouts.
+
+## Skills, gifts and railway additions — deferred until server phase (2026-12-01)
+
+- [ ] Pufferfish's Skills sync for two players: experience from each activity, perks, respec and relog on a dedicated server; puffish_attributes values applied server-side.
+- [ ] A hand-wrapped gift unwrapped by another player credits the wrapper exactly once, including while the wrapper is offline; self-unwrapping never credits.
+- [ ] One gift per villager per game day holds across two players giving to the same villager.
+- [ ] Northern Railway contributions from several players across all six routes, including the coin sink, reach surveyed/connected once; milestone rewards reach late joiners once; weekly freight opens only after connection.
+- [ ] The "All Aboard" task completes for a passenger riding another player's train.
+- [ ] The two-per-game-day daily contract budget is per player and survives relog.

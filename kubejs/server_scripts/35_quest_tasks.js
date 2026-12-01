@@ -150,11 +150,17 @@ EntityEvents.death(event => {
   player.persistentData.putInt('winterbound_production_gun_kills', Math.min(1000, Number(player.persistentData.getInt('winterbound_production_gun_kills')) + 1))
 })
 
-// Shield blocks against hostile attackers (reported from startup_scripts/40_skill_events.js).
-global.wbShieldBlocked = (player, attacker) => {
-  if (!player || !player.isPlayer || !player.isPlayer() || !wbTaskEligible(player)) return
+// Shield blocks: an attack from a hostile creature while the player is actively blocking with a shield.
+// Attack events fire before vanilla resolves the block, so a hit that the shield absorbs still counts here.
+EntityEvents.hurt(event => {
+  const player = event.entity
+  if (!player || !player.isPlayer() || !wbTaskEligible(player)) return
+  let blocking = false
+  try { blocking = !!player.isBlocking() } catch (e) { blocking = false }
+  if (!blocking) return
+  const attacker = event.source.actual
   let hostile = false
-  try { hostile = !!attacker && !!attacker.isMonster() } catch (e) { hostile = false }
+  try { hostile = !!attacker && !attacker.isPlayer() && !!attacker.isMonster() } catch (e) { hostile = false }
   if (!hostile) return
   player.persistentData.putInt('winterbound_shield_blocks', Math.min(1000, Number(player.persistentData.getInt('winterbound_shield_blocks')) + 1))
-}
+})

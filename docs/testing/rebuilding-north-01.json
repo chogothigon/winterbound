@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.4.0-dev",
+  "batch": "rebuilding-north-content-01",
+  "result": "passed-limited-client-regression-open-issues",
+  "observer": "agent",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17,
+    "jarCount": 311,
+    "kubejs": "2001.6.5-build.26",
+    "mode": "offline integrated singleplayer, one identity, developer launcher plus background input harness; two client restarts",
+    "world": "WB-Dev-M4-Hardening (disposable); a private local datapack in that save scheduled one /damage call for the shield test"
+  },
+  "tests": [
+    { "id": "scripts-load", "result": "passed", "observed": "4/4 startup and 11/11 server scripts with 0 errors after fixing one Rhino loop redeclaration; /reload reported no KubeJS errors." },
+    { "id": "toy-textures-and-items", "result": "passed", "observed": "All ten original textures render in inventory, crafting grid and quest book; names and tooltips show." },
+    { "id": "gift-wrapping", "result": "passed", "observed": "Toy + wrapping paper + ribbon in the 2x2 grid produced a Wrapped Gift; using it as its wrapper showed the guard message (wrapper stored in NBT)." },
+    { "id": "villager-gift", "result": "passed", "observed": "Using a gift on an MCA villager consumed it, showed particles and the thank-you message without opening MCA's screen; a second gift to the same villager that day was refused and kept. Developer objective present -> refused, not recorded. Gift Giver proof key synced to 1." },
+    { "id": "create-toy-routes-jei", "result": "passed", "observed": "JEI lists the Toy Train crafting, mechanical crafting and a three-step sequenced assembly (deploy spring, deploy part, press). Machine execution of the Create routes was not run." },
+    { "id": "shield-block-task", "result": "passed", "observed": "A zombie-sourced mob_attack while blocking incremented the shield counter to 1 and dealt no damage; the same attack while not blocking dealt 2 damage and did not count. First implementation (Forge ShieldBlockEvent via startup script) never fired and was replaced by a server attack-event check." },
+    { "id": "epic-knights-tiers-hidden", "result": "passed-limited", "observed": "JEI search 'claymore' shows 14 results instead of the 17 expected with tin/bronze/silver present; recipe removal logged no errors." },
+    { "id": "questbook-render", "result": "passed-limited", "observed": "183 quests/15 chapters regenerated and reloaded; Storage & Logistics, Christmas Spirit and Engineering inspected. Found and fixed: '&' in two chapter titles (invalid formatting) and dependency lines running through other nodes; validator now checks both. Not every chapter was opened after the final layout fixes." },
+    { "id": "railway-status", "result": "passed-limited", "observed": "/winterbound project lists Build the Northern Railway 0/600 (not yet open) while Market and Bakery are incomplete. Full opening, routes, milestones and freight gating were verified by the Node scenario in tools/Test-Progression.mjs, not in game." },
+    { "id": "skills-persistence", "result": "passed", "observed": "See docs/testing/skills-01.json (perk tag, XP and reset state survived a client restart)." }
+  ],
+  "logicTests": "tools/Test-Progression.mjs: 20 scenarios + 33 embedded assertions (adds Northern Railway, daily contract budget, gift proof). tools/Test-Questbook.mjs: 21 fixtures.",
+  "notRun": [
+    "Player-to-player gift unwrapping credit (needs two players; deferred multiplayer acceptance)",
+    "All Aboard train-ride task, freight contract after a real connection, railway milestone rewards in game",
+    "Create machine execution of the toy routes (saw, press, mixer, mechanical crafter, sequenced assembly)",
+    "Most new quest tasks completing from real play (advancement/stat/item tasks are standard FTB types)",
+    "Wallet/bank/exchange/auction interfaces; dedicated server and two-client behaviour (deferred, ADR-017)"
+  ],
+  "limits": "Singleplayer integrated client only; not release approval."
+}

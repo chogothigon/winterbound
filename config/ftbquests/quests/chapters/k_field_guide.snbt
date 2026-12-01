@@ -82,7 +82,7 @@
 			description: [
 				"Normal-use a stocked player trader. Move coins from your inventory into its coin-input slots, then click the desired trade. Wallets/banks are optional alternatives; loose inventory coins alone are not a shop payment."
 				"A purchase order buys your goods; a sale offer sells the owner’s stock. Arrows and orange warnings explain missing payment, missing goods or exhausted stock. Sneak-use your own trader for management."
-				"The Winter Market craft chapter explains setup and optional contracts. Operators can prepare the original disposable /function winterbound:m4_market example; it replaces inventory/fixture blocks and belongs only in a test world."
+				"The Winter Market chapter explains how to set up your own stall and the optional contracts."
 			]
 			icon: "lightmanscurrency:shelf_oak"
 			id: "5A27C4B18E93D004"

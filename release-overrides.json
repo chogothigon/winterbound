@@ -783,7 +783,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
-      "sha256": "65d71ec07317eb7d55a6b076340c1c16350c5f5b7aca153c83db65581c53d349",
+      "sha256": "ca0bd15c15dd9dba3f51d7f60a2f95fe588df51e01dff191c379a61d3de852a0",
       "targets": [
         "client",
         "server"
@@ -803,7 +803,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
-      "sha256": "38e29a48ff6a5a18e1cc06cd2044bc3b8ed8c4e3ef472d92a52685d030c8a5b5",
+      "sha256": "5de24de2c3069f70d59c86cd4514a8141690c0dfdfd3c3218b58dcdb94ff7011",
       "targets": [
         "client",
         "server"
@@ -833,7 +833,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
-      "sha256": "397c23f4ef819bde6dfda13935c2b26a0a0a6e46ef849f529f1c2e7d6e6ccd59",
+      "sha256": "aaebf31cf90d38c4ce38d4926eb3e5e911dc03febadeeca94fb8acc7b83d22bb",
       "targets": [
         "client",
         "server"
@@ -863,7 +863,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
-      "sha256": "afa3a0a75483cc5005fc8b6b73799e0e7e32e967a11c8a697c8a9e6f3cffa92f",
+      "sha256": "f8fd3f79daff7e6c94482c59b8aefacaced7918189684e816d5cb64c1abedef2",
       "targets": [
         "client",
         "server"
@@ -883,7 +883,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "b059d17cd560e04bb98bc12a53016bb5ca2e3e2022150a110304c57c1f69b128",
+      "sha256": "4c233153cf75c216541e0d4c29c82b3257f2978d2a9933278fb22b6d790f6dc7",
       "targets": [
         "client",
         "server"
@@ -951,7 +951,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
-      "sha256": "04e6e96c8de8ff064d1e1515c9d419cc9a6c39bd7e8c7a89bfa036959cfd6e95",
+      "sha256": "7610bbf3618a86dc0096ade953627919b4a8d2f137a07508f82449c62e54b6ac",
       "targets": [
         "client",
         "server"
@@ -1001,7 +1001,7 @@
     },
     {
       "path": "kubejs/startup_scripts/40_skill_events.js",
-      "sha256": "329ea1a23da729d9fc477140393b36b3a436f40b094a72081c1a3068f34e6a1a",
+      "sha256": "906a6b375b2ffd1c7d18ab4bbf8e65070bb9f776a9550eb759208805962f2d84",
       "targets": [
         "client",
         "server"
