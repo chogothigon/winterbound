@@ -907,6 +907,49 @@
       "batch": "m5-magic-02",
       "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d",
       "clientTestEvidence": "docs/testing/alpha5-01.json"
+    },
+    {
+      "filename": "lightmanscurrency-1.20.1-2.3.0.6.jar",
+      "name": "Lightman's Currency",
+      "version": "1.20.1-2.3.0.6",
+      "projectId": 472521,
+      "fileId": 9048567,
+      "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/lightmans-currency/files/9048567",
+      "downloadUrl": "https://cdn.modrinth.com/data/wvMc8AJt/versions/CmqiNDe3/lightmanscurrency-1.20.1-2.3.0.6.jar",
+      "modrinthProjectId": "wvMc8AJt",
+      "modrinthVersionId": "CmqiNDe3",
+      "sha1": "203a6c9fedc2606095ac80cd561c513c952a3a10",
+      "sha512": "3c32ccea9b7533ae72b4758c8d4655e72ae6282c39dd53d297a394da6b27861d7560ac2ffdc297ed14dcca11e902539601a7e34af44ddce3a2ebfbf4bf6e39df",
+      "sha256": "cf232aedaa4ac553a9e5f2bd8571a10306bfcd39aff7e689d13cb1a0de636d1e",
+      "hashEvidence": "Publisher Modrinth SHA1/SHA512 verified; exact CurseForge mirror bytes identical",
+      "license": "Apache-2.0",
+      "delivery": "manifest-reference-or-authorized-download",
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher exact Forge1.20.1 release lists client and server required; owning JAR MATCH_VERSION. Embedded required dependencies only Minecraft[1.20.1,1.20.2) and Forge[47,), satisfied by1.20.1/47.4.6. Optional LightmansDiscord not installed. Dedicated runtime deferred."
+        ]
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "nU0bVIaL",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "vvuO3ImH",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "decision": "TEST",
+      "reason": "Authorized bounded economy pilot; scoped integrated-client shop/transfers/pending coin payout/normal persistence passed. Dedicated and multiplayer deferred; not release approval.",
+      "batch": "m4-economy-01",
+      "clientTestEvidence": "docs/testing/economy-01.json"
     }
   ]
 }

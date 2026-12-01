@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.4.0-dev",
+  "batch": "m4-economy-01",
+  "result": "passed-limited-client-regression-open-issues",
+  "observer": "agent",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17,
+    "jarCount": 311,
+    "mode": "offline integrated singleplayer, one identity, same instance via developer launcher",
+    "world": "WB-Dev-M4-Hardening"
+  },
+  "artifactPins": [
+    {
+      "filename": "lightmanscurrency-1.20.1-2.3.0.6.jar",
+      "sha256": "cf232aedaa4ac553a9e5f2bd8571a10306bfcd39aff7e689d13cb1a0de636d1e"
+    }
+  ],
+  "tests": [
+    {
+      "id": "artifact-bootstrap",
+      "result": "passed",
+      "observed": "Exact Forge1.20.1 Currency2.3.0.6; only new mod, no mandatory dependencies beyond MC/Forge. Client and disposable world loaded;8/8 KubeJS scripts clean."
+    },
+    {
+      "id": "income-configuration",
+      "result": "passed-limited",
+      "observed": "Generated common config retained false mint/melt/craft-mint, piglin coins, coin-paying custom villagers, entity/chest coin loot, seasonal loot replacement and LC structures. Bank interest0 and claim/forceload purchases false. Exact embedded mint/melt recipes are conditional on these switches. No claim of exhaustive runtime loot generation testing."
+    },
+    {
+      "id": "shop-setup",
+      "result": "passed",
+      "observed": "Original stall initialized through native LC block API; player owner matches, creative=false, stock12 bread, buy-order budget8 copper. SALE2bread/1copper, PURCHASE8planks/1copper."
+    },
+    {
+      "id": "gui-purchase",
+      "result": "passed",
+      "observed": "Actual customer screen opened. Loose inventory coins were not spendable until moved into a coin-input slot. Clicking the sale took1 copper (18->17) and delivered2 bread."
+    },
+    {
+      "id": "native-buy-sell-stock",
+      "result": "passed",
+      "observed": "Native LC API bought16 planks from player for2 copper. Explicit coin container then bought remaining10 bread for5 copper (17->12); further sales returned FAIL_OUT_OF_STOCK, insufficient player goods refused without transfers. Final finite shop bread0/planks16. Initial fixture omitted the screen coin container and correctly refused purchases; fixture corrected, not a compatibility failure."
+    },
+    {
+      "id": "coin-contract-full-inventory",
+      "result": "passed",
+      "observed": "daily_produce consumed32 of64 carrots, coin2 pending while main inventory full. Repeat refused with32 carrots unchanged. Freeing a slot delivered2 copper once; replay delivered0."
+    },
+    {
+      "id": "normal-persistence",
+      "result": "passed",
+      "observed": "Save/title/reopen retained coin2, delivered entitlement/history and shop owner, noncreative state, bread0/planks16 and12-copper stored balance (1i2c)."
+    },
+    {
+      "id": "logic-regression",
+      "result": "passed",
+      "observed": "17 scenarios plus33 embedded assertions, including seven-game-day rollover/reload/time rollback.21 quest validator fixtures."
+    },
+    {
+      "id": "quest-expansion",
+      "result": "static-passed-runtime-pending",
+      "observed": "7 original market quests plus1 payment Field Guide entry,73 total/13 chapters, old IDs unchanged. Actual in-game chapter review awaits next client batch."
+    },
+    {
+      "id": "unrun-pilot-edges",
+      "result": "unrun",
+      "observed": "Wallet/bank interactions, denomination exchange, auction fees/repair sinks, exhaustive loot/recipe runtime audit and public lang override display. Auction fee5% +1c submission and fee destruction were configured after client test; next bootstrap must verify effective values."
+    }
+  ],
+  "dedicatedServer": "deferred",
+  "multiplayer": "deferred",
+  "linux": "deferred",
+  "limits": [
+    "Single identity self-shop proves finite native transfers, not separate-player ownership/theft/concurrency.",
+    "Inventory/world physical-save crash boundary remains; initial payout2–6 copper is intentionally low-value.",
+    "Seasonal LC calendar rewards disabled by authored Events[]; holiday chocolate items are absent from main coin chain. This does not implement the future advent calendar.",
+    "Raw logs, world and player snapshots are private; only assertions and hashes published."
+  ],
+  "privateEvidence": [
+    {
+      "path": "local/winterbound/probes/m4_money_full.json",
+      "sha256": "b8c71673e7a1011a67c157e5e83f6fe7a894f000d866aea64f3cdc7b3f163da2",
+      "publication": "local-only"
+    },
+    {
+      "path": "local/winterbound/probes/m4_money_duplicate.json",
+      "sha256": "b8c71673e7a1011a67c157e5e83f6fe7a894f000d866aea64f3cdc7b3f163da2",
+      "publication": "local-only"
+    },
+    {
+      "path": "local/winterbound/probes/m4_money_delivered.json",
+      "sha256": "be0df275c8ec31ce73334fd693f453c854d12ca7f13c1ddcc36c958938671723",
+      "publication": "local-only"
+    },
+    {
+      "path": "local/winterbound/probes/m4_money_replay.json",
+      "sha256": "be0df275c8ec31ce73334fd693f453c854d12ca7f13c1ddcc36c958938671723",
+      "publication": "local-only"
+    },
+    {
+      "path": "local/winterbound/probes/m4_money_reloaded.json",
+      "sha256": "be0df275c8ec31ce73334fd693f453c854d12ca7f13c1ddcc36c958938671723",
+      "publication": "local-only"
+    },
+    {
+      "path": "local/winterbound/probes/m4_market_before.json",
+      "sha256": "0b9375ba5d11047bd592f831e0c4787aa9883c10f5e42c8512537cc6552360ba",
+      "publication": "local-only"
+    },
+    {
+      "path": "local/winterbound/probes/m4_market_exhausted.json",
+      "sha256": "038bf4cb17fedd5503431e8ad31e0ce71fa57d320183436fca5679490207a204",
+      "publication": "local-only"
+    }
+  ],
+  "references": [
+    "docs/ECONOMY-PLAN.md",
+    "config/lightmanscurrency-common.txt",
+    "config/lightmanscurrency-server.txt",
+    "config/lightmanscurrency/SeasonalEvents.json",
+    "kubejs/server_scripts/25_campaign_definitions.js",
+    "questbook/chapters/o_craft_market.json",
+    "tools/demos/m4_market.mcfunction"
+  ]
+}

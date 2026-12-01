@@ -164,6 +164,23 @@
     "5A27C4B18E93E002": "quest:expeditions",
     "5A27C4B18E93E102": "task:expeditions",
     "5A27C4B18E934006": "quest:sorcery",
-    "5A27C4B18E934108": "task:sorcery"
+    "5A27C4B18E934108": "task:sorcery",
+    "5A27C4B200030000": "chapter:market",
+    "5A27C4B200030001": "quest:market",
+    "5A27C4B200031001": "task:market",
+    "5A27C4B200030002": "quest:market",
+    "5A27C4B200031002": "task:market",
+    "5A27C4B200030003": "quest:market",
+    "5A27C4B200031003": "task:market",
+    "5A27C4B200030004": "quest:market",
+    "5A27C4B200031004": "task:market",
+    "5A27C4B200030005": "quest:market",
+    "5A27C4B200031005": "task:market",
+    "5A27C4B200030006": "quest:market",
+    "5A27C4B200031006": "task:market",
+    "5A27C4B200030007": "quest:market",
+    "5A27C4B200031007": "task:market",
+    "5A27C4B18E93D004": "quest:fieldguide",
+    "5A27C4B18E93D104": "task:fieldguide"
   }
 }

@@ -82,3 +82,10 @@
 
 # 0.3.0 questbook (generated from questbook/ by tools/Build-Questbook.mjs) and theme.
 !/config/ftbquests/quests/chapters/[a-z]_*.snbt
+
+# Reviewed economy pilot configuration; wallet/player/trader data remains private.
+!/config/lightmanscurrency-common.txt
+!/config/lightmanscurrency-server.txt
+!/config/lightmanscurrency/
+/config/lightmanscurrency/*
+!/config/lightmanscurrency/SeasonalEvents.json

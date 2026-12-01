@@ -80,7 +80,15 @@ global.WB_CAMPAIGN = {
   activities: {},
 
   contracts: {
-    daily_bread: { item: 'minecraft:bread', count: 16, perWindow: 1, reward: { item: 'minecraft:cookie', count: 8 } }
+    // Windows are game days (20 minutes of loaded simulation), not real-world calendar deadlines.
+    // Low-value experimental issuance; ordinary crafting/community participation never requires coins.
+    daily_bread: { item: 'minecraft:bread', count: 16, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
+    daily_produce: { item: 'minecraft:carrot', count: 32, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
+    daily_building: { item: 'minecraft:stone_bricks', count: 32, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
+    daily_workshop: { item: 'create:iron_sheet', count: 8, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 3 } },
+    daily_source: { item: 'ars_nouveau:source_gem', count: 4, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 3 } },
+    weekly_festive: { item: 'create_confectionery:gingerbread_man', count: 8, perWindow: 1, windowDays: 7, reward: { item: 'lightmanscurrency:coin_copper', count: 6 } },
+    weekly_expedition: { item: 'minecraft:amethyst_shard', count: 16, perWindow: 1, windowDays: 7, reward: { item: 'lightmanscurrency:coin_copper', count: 4 } }
   }
 }
 

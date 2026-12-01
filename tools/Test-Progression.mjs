@@ -59,10 +59,10 @@ test('full-inventory contract consumes once and queues a reward without dropping
  const s=world(),p=player(s);p.slots.fill(null);for(let i=0;i<36;i++)p.slots[i]=stack('minecraft:stone',64);p.slots[0]=stack('minecraft:bread',64);
  assert(api.wbFulfillContract(s,p,'daily_bread'));assert.equal(p.slots[0].count,48);const ledger=api.wbLoad(s);assert.equal(ledger.ent[p.uuid]['contract:daily_bread:0:1'].s,'pending');
  s.tickCount+=20;assert.equal(api.wbFulfillContract(s,p,'daily_bread'),false);assert.equal(p.slots[0].count,48);
- p.slots[5]=stack();assert.equal(api.wbDeliver(s,p,ledger),1);assert.equal(p.slots[5].id,'minecraft:cookie');assert.equal(p.slots[5].count,8);assert.equal(api.wbDeliver(s,p,ledger),0);
+ p.slots[5]=stack();assert.equal(api.wbDeliver(s,p,ledger),1);assert.equal(p.slots[5].id,'lightmanscurrency:coin_copper');assert.equal(p.slots[5].count,2);assert.equal(api.wbDeliver(s,p,ledger),0);
 });
 test('reward snapshots survive config changes while pending',()=>{
- const s=api.wbNewState(),C=clone(context.global.WB_CAMPAIGN);assert(api.wbContract(C,s,'A','daily_bread',0));C.contracts.daily_bread.reward.count=60;assert.equal(s.ent.A['contract:daily_bread:0:1'].reward.count,8);
+ const s=api.wbNewState(),C=clone(context.global.WB_CAMPAIGN);assert(api.wbContract(C,s,'A','daily_bread',0));C.contracts.daily_bread.reward.count=60;assert.equal(s.ent.A['contract:daily_bread:0:1'].reward.count,2);
 });
 test('contract windows are monotonic and reconnect-safe',()=>{
  const C=context.global.WB_CAMPAIGN,s=api.wbNewState();assert(api.wbContract(C,s,'A','daily_bread',7));assert.equal(api.wbContract(C,s,'A','daily_bread',6),false);const again=api.wbMigrate(clone(s));assert.equal(api.wbContract(C,again,'A','daily_bread',7),false);assert(api.wbContract(C,again,'A','daily_bread',8));
@@ -84,5 +84,12 @@ test('creative/editor completion cannot queue an accomplishment',()=>{
 test('quest resets and team changes never duplicate UUID accomplishment credit',()=>{
  const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest;
  const event={getObject:()=>({getCodeString:()=>id}),getPlayer:()=>p};handlers.completed(event);const first=api.wbLoad(s).projects.last_hearth.total;p.team='another';handlers.completed(event);assert.equal(api.wbLoad(s).projects.last_hearth.total,first);
+});
+test('weekly contracts survive reload, refuse early/rollback windows and reopen after seven game days',()=>{
+ const s=world(),p=player(s),cid='weekly_festive';const def=context.global.WB_CAMPAIGN.contracts[cid];
+ p.slots[0]=stack(def.item,16);assert(api.wbFulfillContract(s,p,cid));
+ s.day=6;s.tickCount+=20;assert.equal(api.wbFulfillContract(s,p,cid),false);assert.equal(p.slots[0].count,8);
+ api.wbSave(s,api.wbMigrate(clone(api.wbLoad(s))));s.day=7;s.tickCount+=20;assert(api.wbFulfillContract(s,p,cid));
+ p.slots[0]=stack(def.item,8);s.day=0;s.tickCount+=20;assert.equal(api.wbFulfillContract(s,p,cid),false);assert.equal(p.slots[0].count,8);
 });
 console.log(`PASS: ${results.length} progression scenarios plus 33 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);

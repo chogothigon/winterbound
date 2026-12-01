@@ -11324,6 +11324,114 @@
       }
     },
     {
+      "filename": "lightmanscurrency-1.20.1-2.3.0.6.jar",
+      "bytes": 10445573,
+      "sha256": "cf232aedaa4ac553a9e5f2bd8571a10306bfcd39aff7e689d13cb1a0de636d1e",
+      "sha1": "203a6c9fedc2606095ac80cd561c513c952a3a10",
+      "metadataSha1": "203a6c9fedc2606095ac80cd561c513c952a3a10",
+      "metadataHashMatches": true,
+      "mods": [
+        {
+          "modId": "lightmanscurrency",
+          "displayName": "Lightman's Currency",
+          "declaredVersion": "1.20.1-2.3.0.6",
+          "resolvedVersion": "1.20.1-2.3.0.6"
+        }
+      ],
+      "additionalSource": {
+        "filename": "lightmanscurrency-1.20.1-2.3.0.6.jar",
+        "name": "Lightman's Currency",
+        "version": "1.20.1-2.3.0.6",
+        "projectId": 472521,
+        "fileId": 9048567,
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/lightmans-currency/files/9048567",
+        "downloadUrl": "https://cdn.modrinth.com/data/wvMc8AJt/versions/CmqiNDe3/lightmanscurrency-1.20.1-2.3.0.6.jar",
+        "modrinthProjectId": "wvMc8AJt",
+        "modrinthVersionId": "CmqiNDe3",
+        "sha1": "203a6c9fedc2606095ac80cd561c513c952a3a10",
+        "sha512": "3c32ccea9b7533ae72b4758c8d4655e72ae6282c39dd53d297a394da6b27861d7560ac2ffdc297ed14dcca11e902539601a7e34af44ddce3a2ebfbf4bf6e39df",
+        "sha256": "cf232aedaa4ac553a9e5f2bd8571a10306bfcd39aff7e689d13cb1a0de636d1e",
+        "hashEvidence": "Publisher Modrinth SHA1/SHA512 verified; exact CurseForge mirror bytes identical",
+        "license": "Apache-2.0",
+        "delivery": "manifest-reference-or-authorized-download",
+        "installSide": {
+          "client": true,
+          "server": true,
+          "status": "metadata-reviewed-client-smoke-passed",
+          "evidence": [
+            "Publisher exact Forge1.20.1 release lists client and server required; owning JAR MATCH_VERSION. Embedded required dependencies only Minecraft[1.20.1,1.20.2) and Forge[47,), satisfied by1.20.1/47.4.6. Optional LightmansDiscord not installed. Dedicated runtime deferred."
+          ]
+        },
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "nU0bVIaL",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "vvuO3ImH",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ],
+        "decision": "TEST",
+        "reason": "Authorized bounded economy pilot; scoped integrated-client shop/transfers/pending coin payout/normal persistence passed. Dedicated and multiplayer deferred; not release approval.",
+        "batch": "m4-economy-01",
+        "clientTestEvidence": "docs/testing/economy-01.json"
+      },
+      "curseforge": {
+        "projectId": 472521,
+        "fileId": 9048567,
+        "name": "Lightman's Currency",
+        "sourceUrl": "https://www.curseforge.com/minecraft/mc-mods/lightmans-currency",
+        "downloadUrl": "https://edge.forgecdn.net/files/9048/567/lightmanscurrency-1.20.1-2.3.0.6.jar",
+        "versionLabels": [
+          "Client",
+          "1.20.1",
+          "Forge",
+          "Server"
+        ],
+        "dependencies": [
+          {
+            "addonId": 309927,
+            "type": 2
+          },
+          {
+            "addonId": 306770,
+            "type": 2
+          }
+        ],
+        "manifestEntryPresent": false,
+        "distributionFlag": true
+      },
+      "embedded": {
+        "license": "Apache License 2.0",
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "modsToml": "modLoader=\"javafml\" #mandatory\nloaderVersion=\"[47,)\" #mandatory\n# The license for you mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.\n# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.\nlicense=\"Apache License 2.0\"\nissueTrackerURL=\"https://github.com/Lightman314/LightmansCurrency/issues\" #optional\n\n[[mods]]\nmodId=\"lightmanscurrency\" #mandatory\nversion=\"1.20.1-2.3.0.6\" #mandatory\ndisplayName=\"Lightman's Currency\" #mandatory\n#updateJSONURL=\"https://change.me.example.invalid/updates.json\" #optional\n#displayURL=\"https://change.me.to.your.mods.homepage.example.invalid/\"\nlogoFile=\"lightman_icon.png\"\n# A text field displayed in the mod UI\n#credits=\"Thanks for this example mod goes to Java\" #optional\nauthors=\"Lightman314\" #optional\ndescription='''Adds a heavily configurable item-based money & shop system to the game.'''\ndisplayTest=\"MATCH_VERSION\"\n\n[[dependencies.lightmanscurrency]]\n    modId=\"forge\" #mandatory\n    mandatory=true #mandatory\n    versionRange=\"[47,)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n[[dependencies.lightmanscurrency]]\n    modId=\"minecraft\"\n    mandatory=true\n# This version range declares a minimum of the current minecraft version up to but not including the next major version\n    versionRange=\"[1.20.1,1.20.2)\"\n    ordering=\"NONE\"\n    side=\"BOTH\"\n[[dependencies.lightmanscurrency]]\n    modId=\"lightmansdiscord\"\n    mandatory=false\n# This version range declares a minimum of the current minecraft version up to but not including the next major version\n    versionRange=\"[1.20-0.2.0.0,1.20-0.3.0.0)\"\n    ordering=\"NONE\"\n    side=\"SERVER\"",
+        "jarjarMetadata": "{\r\n  \"jars\": [\r\n    {\r\n      \"identifier\": {\r\n        \"group\": \"io.github.llamalad7\",\r\n        \"artifact\": \"mixinextras-forge\"\r\n      },\r\n      \"version\": {\r\n        \"range\": \"[0.4.1,)\",\r\n        \"artifactVersion\": \"0.4.1\"\r\n      },\r\n      \"path\": \"META-INF/jarjar/mixinextras-forge-0.4.1.jar\",\r\n      \"isObfuscated\": false\r\n    }\r\n  ]\r\n}\r\n",
+        "languageProvider": false
+      },
+      "installSide": {
+        "client": true,
+        "server": true,
+        "status": "metadata-reviewed-client-smoke-passed",
+        "evidence": [
+          "Publisher exact Forge1.20.1 release lists client and server required; owning JAR MATCH_VERSION. Embedded required dependencies only Minecraft[1.20.1,1.20.2) and Forge[47,), satisfied by1.20.1/47.4.6. Optional LightmansDiscord not installed. Dedicated runtime deferred."
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "decision": "TEST",
+        "redistribution": "reference-only",
+        "runtimeTested": true,
+        "runtimeScope": "integrated-client",
+        "testEvidence": "docs/testing/economy-01.json"
+      }
+    },
+    {
       "filename": "lionfishapi-2.4-Fix.jar",
       "bytes": 162767,
       "sha256": "7f54de417aae331bf39f2847d3029d0976b90b50f217f9b4cc856433d34aee6f",

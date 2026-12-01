@@ -2,9 +2,9 @@
 
 Community Christmas survival sandbox for 5–10 friends. Hardcore players gain depth, not greater importance.
 
-**0.4.0-dev: Rebuilding the North, in progress.** The approved winter, combat, magic and 0.3.0 campaign foundation now has scalable quest IDs and improved contribution/reward handling. Economy, optional skills, Christmas manufacturing and specialization expansion are next. [Current status](docs/PROJECT_STATUS.md) and [handoff](docs/HANDOFF.md) are authoritative. Active branch: `claude/project-thread-nhqvuo`; main intentionally stays alpha.4.
+**0.4.0-dev: Rebuilding the North, in progress.** The approved winter, combat, magic and 0.3.0 campaign foundation now has scalable quest IDs and improved contribution/reward handling. The economy pilot is implemented with scoped client evidence; optional skills, Christmas manufacturing and specialization expansion are in progress. [Current status](docs/PROJECT_STATUS.md) and [handoff](docs/HANDOFF.md) are authoritative. Active branch: `claude/project-thread-nhqvuo`; main intentionally stays alpha.4.
 
-Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. **310 active JARs**, including 22 pinned additions and 13 recorded original removals. [Current inventory](mods.current.json) is a candidate, not an approved release lock; [original inventory](mods.observed.json) preserves the original 301.
+Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. **311 active JARs**, including 23 pinned additions and 13 recorded original removals. [Current inventory](mods.current.json) is a candidate, not an approved release lock; [original inventory](mods.observed.json) preserves the original 301.
 
 - [Winter checkpoint and prepared demo](docs/M2-WINTER-CHECKPOINT.md), [server evidence](docs/testing/server-01.json), [generated-world samples](docs/testing/worldgen-01.json).
 - [Experimental Ubuntu LXC/server setup](server/README.md); exact download plan and authored overrides, no third-party JAR redistribution.

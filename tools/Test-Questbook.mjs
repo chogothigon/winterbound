@@ -25,6 +25,7 @@ check('personal prerequisites cannot gate shared progress',i=>{const q=i.chapter
 check('community mirror tags and task IDs must agree',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.scope==='community');q.tasks[0].tags=['winterbound_great_bakery'];},/ambiguous|incorrect ledger mirror/);
 check('community mirrors cannot pay duplicate quest rewards',i=>{const c=i.chapters.find(c=>c.range==='community'),q=c.quests.find(q=>q.scope==='community');q.rewards=[{id:'5A27C4B18E933201',type:'item',item:'minecraft:cookie',count:1}];i.history.owners[q.rewards[0].id]='reward:community';},/no quest rewards/);
 check('quest dependency cycles fail',i=>{const qs=i.chapters[0].quests;qs[0].deps=[qs[1].id];qs[1].deps=[qs[0].id];},/quest cycle/);
+check('generated dependency key cannot silently erase authored edges',i=>{i.chapters[0].quests[0].dependencies=['5A27C4B18E938001'];},/use deps in authored JSON/);
 for(const [type,field,kind] of [['advancement','advancement','advancement'],['kill','entity','entity'],['dimension','dimension','dimension'],['stat','stat','stat']]){
  check('unavailable '+kind+' registry reference fails',i=>{i.registries[kind]=new Set(['minecraft:valid']);const t=i.chapters[0].quests[0].tasks[0];t.type=type;t[field]='minecraft:misspelled';if(type==='stat')t.value=1;},new RegExp('unavailable '+kind));
 }

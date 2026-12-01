@@ -753,7 +753,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "74c4a4beaa54098eff85637642e80a28b55838c7cfdc1107a487e4b8a715003e",
+      "sha256": "9c28d4e68209fc91740898d3b217815aacc56e3eaeab9ca6e7bb9f1f5ba593f6",
       "targets": [
         "client",
         "server"
@@ -863,7 +863,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
-      "sha256": "3743a93304164815ac4934f32f6db40e4d4bcd5242edb2a47d1a7191ee80b913",
+      "sha256": "28abc7d59e6eaa27d06dc6480c37729c23492a813abfa8262f61aee17353f21f",
       "targets": [
         "client",
         "server"
@@ -909,6 +909,55 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "FTB Quests file settings with WinterBound values (flexible progression, no autoclaim)"
+    },
+    {
+      "path": "config/lightmanscurrency-common.txt",
+      "sha256": "7170080e74ae71ff0b55936ad54d815791bd2f61a167735ba2c6a38a870ec6b8",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Reviewed WinterBound functional configuration, including generated Lightmans Currency option documentation under its declared Apache License 2.0; exact publisher source and license boundary recorded in docs/RESEARCH.md."
+    },
+    {
+      "path": "config/lightmanscurrency-server.txt",
+      "sha256": "adbbd1bb2afe117bd46f9c1d41232c34d4299de2cac5cf08468501609ff77e53",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Reviewed WinterBound functional configuration, including generated Lightmans Currency option documentation under its declared Apache License 2.0; exact publisher source and license boundary recorded in docs/RESEARCH.md."
+    },
+    {
+      "path": "config/lightmanscurrency/SeasonalEvents.json",
+      "sha256": "8cc4e22e686bb0dff9f03c309d599b72b3d53fdb5bd47052fc5a143505039e3b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/assets/lightmanscurrency/lang/en_us.json",
+      "sha256": "4fde44c8eb8374c1554238422d81d856bc057abf4b2114328f9460cf9bea63ff",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
+      "sha256": "0965bd0636c761f3d9dcd46a0d1885771af93fd466b425402b7d7c6fb707e7d7",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

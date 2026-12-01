@@ -53,6 +53,42 @@ ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
   const Strings = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
   event.register(Commands.literal('wbdev').requires(s => s.hasPermission(2))
+    .then(Commands.literal('market').then(Commands.argument('action', Strings.word()).executes(ctx => {
+      if (!wbDevEnabled(ctx.source.server) || !ctx.source.player || !Item.exists('lightmanscurrency:coin_copper')) return 0
+      let action = String(Strings.getString(ctx, 'action'))
+      let Pos = Java.loadClass('net.minecraft.core.BlockPos')
+      let block = ctx.source.server.overworld().getBlockEntity(new Pos(13, 101, 0))
+      if (!block) return 0
+      let CoinValue = Java.loadClass('io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue')
+      let Direction = Java.loadClass('io.github.lightman314.lightmanscurrency.api.traders.trade.TradeDirection')
+      if (action === 'setup') {
+        block.initialize(ctx.source.player, Item.of('lightmanscurrency:shelf_oak'))
+        let trader = block.getTraderData()
+        trader.overrideTradeCount(2)
+        trader.setCustomName('WinterBound Bakery & Timber Exchange')
+        trader.setCreative(false)
+        trader.getTrade(0).setItem(Item.of('minecraft:bread', 2), 0)
+        trader.getTrade(0).setCost(CoinValue.fromNumber('main', 1))
+        trader.getTrade(1).setTradeType(Direction.PURCHASE)
+        trader.getTrade(1).setItem(Item.of('minecraft:oak_planks', 8), 0)
+        trader.getTrade(1).setCost(CoinValue.fromNumber('main', 1))
+        trader.getStorage().addItem(Item.of('minecraft:bread', 12))
+        trader.addStoredMoney(CoinValue.fromNumber('main', 8), false)
+        trader.markTradesDirty()
+        trader.markStorageDirty()
+      } else if (action === 'buy' || action === 'sell') {
+        let trader = block.getTraderData()
+        let Context = Java.loadClass('io.github.lightman314.lightmanscurrency.api.traders.TradeContext')
+        // The real screen supplies its coin-input container; fixtures explicitly use inventory as that container.
+        let result = trader.TryExecuteTrade(Context.create(trader, ctx.source.player).withCoinSlots(ctx.source.player.inventory).build(), action === 'buy' ? 0 : 1)
+        console.info('[WB-MARKET] ' + action + ' result=' + result)
+      }
+      let trader = block.getTraderData()
+      let snapshot = { creative: trader.isCreative(), ownerMatches: trader.getOwner().isMember(ctx.source.player), bread: trader.getStorage().getItemCount(Item.of('minecraft:bread')), planks: trader.getStorage().getItemCount(Item.of('minecraft:oak_planks')), money: String(trader.getStoredMoney().getStoredMoney().getString()) }
+      JsonIO.write('local/winterbound/probes/market-' + action + '.json', snapshot)
+      console.info('[WB-MARKET] ' + JSON.stringify(snapshot))
+      return 1
+    })))
     .then(Commands.literal('dumpstate').then(Commands.argument('label', Strings.word()).executes(ctx => {
       let label = String(Strings.getString(ctx, 'label'))
       console.info('[WB-PROBE] state requested: ' + label)

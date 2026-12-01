@@ -69,6 +69,7 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
    const qw=`${ch.file} quest ${q.id} "${q.title}"`;claim(q.id,'quest',ch.range,qw);allQuests.set(q.id,{...q,chapter:ch.file});
    if(!QUEST_SHAPES[q.scope]||(q.shape&&q.shape!==QUEST_SHAPES[q.scope]))err(`${qw}: invalid scope/shape`);
    if(!q.description?.length||!q.tasks?.length)err(`${qw}: descriptions/tasks required`);
+   if(q.dependencies!==undefined)err(`${qw}: use deps in authored JSON; dependencies is generated SNBT only`);
    if(!Number.isFinite(q.x)||!Number.isFinite(q.y)||q.size!==undefined&&!(q.size>0))err(`${qw}: invalid layout`);
    if(q.icon)resource(q.icon,'item',qw);
    let mirrors=0;

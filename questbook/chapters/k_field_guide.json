@@ -8,35 +8,93 @@
   "icon": "minecraft:book",
   "quests": [
     {
-      "id": "5A27C4B18E93D001", "scope": "optional", "size": 0.85, "x": 0, "y": 0,
-      "title": "Recipes and Uses", "subtitle": "JEI and Ponder", "icon": "minecraft:crafting_table",
+      "id": "5A27C4B18E93D001",
+      "scope": "optional",
+      "size": 0.85,
+      "x": 0,
+      "y": 0,
+      "title": "Recipes and Uses",
+      "subtitle": "JEI and Ponder",
+      "icon": "minecraft:crafting_table",
       "description": [
         "Hover any item and press &eR&r for its recipes or &eU&r for its uses (JEI).",
         "For Create machines, hold &eW&r over an item to watch a Ponder scene showing exactly how it works.",
         "Mods with their own guides: Ars Nouveau (Worn Notebook), AE2 (guide key G in its screens), Create (Ponder)."
       ],
-      "tasks": [{ "id": "5A27C4B18E93D101", "type": "checkmark", "title": "Got it" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93D101",
+          "type": "checkmark",
+          "title": "Got it"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E93D002", "scope": "optional", "size": 0.85, "x": 2.5, "y": 0,
-      "title": "WinterBound Controls", "subtitle": "Keys that differ from other packs", "icon": "minecraft:redstone_torch",
+      "id": "5A27C4B18E93D002",
+      "scope": "optional",
+      "size": 0.85,
+      "x": 2.5,
+      "y": 0,
+      "title": "WinterBound Controls",
+      "subtitle": "Keys that differ from other packs",
+      "icon": "minecraft:redstone_torch",
       "description": [
         "&lGuns:&r R reload, G fire mode, Z attachments, H inspect (only while holding a gun).",
         "&lMagic:&r V cast and X spell wheel (Iron's), Alt+K book and Y radial (Ars).",
         "&lOther:&r C zoom, Alt+V voice chat menu, Alt+X/C/Y/B Cataclysm armour abilities, Ctrl+C backpack interaction.",
         "Change anything in Options > Controls; your choices are never overwritten."
       ],
-      "tasks": [{ "id": "5A27C4B18E93D102", "type": "checkmark", "title": "Got it" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93D102",
+          "type": "checkmark",
+          "title": "Got it"
+        }
+      ]
     },
     {
-      "id": "5A27C4B18E93D003", "scope": "optional", "size": 0.85, "x": 5, "y": 0,
-      "title": "Community Rewards", "subtitle": "Where did my reward go?", "icon": "minecraft:bell",
+      "id": "5A27C4B18E93D003",
+      "scope": "optional",
+      "size": 0.85,
+      "x": 5,
+      "y": 0,
+      "title": "Community Rewards",
+      "subtitle": "Where did my reward go?",
+      "icon": "minecraft:bell",
       "description": [
         "When a community project finishes, every player receives its reward once. If your inventory was full it waits for you.",
         "Use &e/winterbound claim&r after making space, and &e/winterbound project&r to see every project's progress.",
         "Players who join later still receive rewards for projects finished before they arrived."
       ],
-      "tasks": [{ "id": "5A27C4B18E93D103", "type": "checkmark", "title": "Got it" }]
+      "tasks": [
+        {
+          "id": "5A27C4B18E93D103",
+          "type": "checkmark",
+          "title": "Got it"
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93D004",
+      "scope": "optional",
+      "size": 0.85,
+      "x": 0,
+      "y": 2.5,
+      "title": "Paying at a Winter Stall",
+      "subtitle": "A working shop example",
+      "icon": "lightmanscurrency:shelf_oak",
+      "description": [
+        "Normal-use a stocked player trader. Move coins from your inventory into its coin-input slots, then click the desired trade. Wallets/banks are optional alternatives; loose inventory coins alone are not a shop payment.",
+        "A purchase order buys your goods; a sale offer sells the owner’s stock. Arrows and orange warnings explain missing payment, missing goods or exhausted stock. Sneak-use your own trader for management.",
+        "The Winter Market craft chapter explains setup and optional contracts. Operators can prepare the original disposable /function winterbound:m4_market example; it replaces inventory/fixture blocks and belongs only in a test world."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93D104",
+          "type": "checkmark",
+          "title": "I know where the payment goes"
+        }
+      ]
     }
   ]
 }

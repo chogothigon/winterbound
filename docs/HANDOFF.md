@@ -1,11 +1,11 @@
 # WinterBound handoff — 2026-12-01
 
-Read [AGENTS](../AGENTS.md), [status](PROJECT_STATUS.md), [0.4.0 brief](../design/REBUILDING-THE-NORTH-BRIEF.md), roadmap and decisions. **0.4.0-dev Rebuilding the North is in progress**. Framework hardening is the first completed batch; the full milestone remains unfinished.
+Read [AGENTS](../AGENTS.md), [status](PROJECT_STATUS.md), [0.4.0 brief](../design/REBUILDING-THE-NORTH-BRIEF.md), roadmap and decisions. **0.4.0-dev Rebuilding the North is in progress**. Framework hardening and the economy pilot are completed batches; the full milestone remains unfinished.
 
 - Branch `claude/project-thread-nhqvuo`; public authorized origin https://github.com/chogothigon/winterbound. Main stays alpha.4 (`599cb2e`); no merge/default-branch changes.
-- MC1.20.1/Forge47.4.6/Java17,310 JARs. No mod changes in hardening. Lightman's Currency1.20.1-2.3.0.6 (CF9048567) and Pufferfish Skills0.19.2 Forge (CF9101387) are privately staged, not installed. Economy first, then skills replacing inert Default Skill Trees.
-- Ledger schema3 migrates earlier data. All161 prior active IDs preserved,2 added for own-brazier mastery (65 quests). Maintain ownership history/expanded ranges; never rerun private one-off ID/ritual migration writers.
-- Progression tests:16 scenarios +33 embedded assertions; quest validator:20 fixtures. CI includes these, no routine server-package rebuild.
+- MC1.20.1/Forge47.4.6/Java17,311 JARs. Lightman's Currency1.20.1-2.3.0.6 (CF9048567) is installed/tested within economy-01 scope; Pufferfish Skills0.19.2 Forge (CF9101387) is privately staged, not installed. Skills replacing inert Default Skill Trees is next.
+- Ledger schema3 migrates earlier data. All161 prior active IDs preserved,2 added for own-brazier mastery (73 quests after economy additions). Maintain ownership history/expanded ranges; never rerun private one-off ID/ritual migration writers.
+- Progression tests:17 scenarios +33 embedded assertions; quest validator:21 fixtures. CI includes these, no routine server-package rebuild.
 - [Actual client evidence](testing/rebuilding-framework-01.json): contract, routing, normal save/reopen and pending delivery/replay pass. Own-brazier detection unrun. Fake/spectator/interruption coverage is adapters only. No crash-atomicity claim.
 - All dedicated/headless/Linux/LXC/multiplayer runtime deferred (ADR-017), never a current blocker. Preserve historical server tools/reports.
 
@@ -18,3 +18,5 @@ Existing offline launcher: `node tools/dev/Launch-DevClient.mjs --world WB-Dev-M
 Refresh authored-reference evidence with `node tools/Update-QuestRegistryEvidence.mjs` only after actual current-client `/wbdev dumpregistries`; item tags remain syntax-only due Rhino/Java17 stream access. Other supported kinds use actual registries. Re-dump after mod/content batches. Author quests in JSON and regenerate via builder; no production in-game editor.
 
 Run Update-Overrides, source/instance validators and appropriate logic tests, review staged private/rights boundaries, commit/push logical batches. Node inventory updater is available; PowerShell7-specific tooling is not. No fresh full backups. Current acceptance backlog is in status/roadmap; old alpha.5 next-step prose is historical.
+
+Economy batch: [economy-01](testing/economy-01.json),73 quests/13 chapters (new market7 + Field Guide1). Native finite shop GUI buy/seller-side transfers/stock exhaustion, coin2 pending/duplicate delivery and normal reload pass. Loose coins must enter trader payment slots; native API fixtures now explicitly provide a coin container. Remaining stock0 bread/16 planks and12 copper are intentionally saved, not an unstocked setup failure. `m4_market` replaces its own shelf so setup can reset; operator test money is excluded from production rewards. Auction fee5%+1c and destruction configured after playtest, verify effective values next bootstrap. Public language override and new chapters need visual review. Minecraft saved and closed after economy persistence. Regenerate overrides and inventories after the skills batch; never rerun private one-off install/quest writers.

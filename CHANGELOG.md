@@ -4,6 +4,10 @@
 
 First batch: scalable quest IDs preserving all existing IDs, explicit ownership/retirement, campaign-driven mirror/graph/registry validation and obsolete-output checks. Schema 3 routes ambiguous/capped contributions explicitly and unifies contract/milestone pending rewards with eligibility, snapshots, replay guards and interrupted-delivery review holds. Ritual observation and own-brazier mastery now have distinct criteria; 65 quests in 12 chapters. Added progression/validator fixtures and reusable disposable client probes; CI no longer routinely rebuilds server packages. Actual integrated-client contract/routing/normal save-reopen evidence passes within its recorded scope; mastery detector and physical crash windows remain unrun. Economy, skills and substantial content expansion are still outstanding. No JAR changes in this batch; no dedicated or multiplayer runtime tests.
 
+### Economy pilot batch — 2026-12-01
+
+Pinned Lightman's Currency1.20.1-2.3.0.6 as the only added JAR (311 candidates). Restricted mint/melt/loot/villager/interest/calendar sources, original Hearth Coin names, seven capped daily/weekly game-time contracts and optional native currency sinks. Native finite-stock player-owned stall demonstrated through the actual GUI and API, with buying/selling/refusal and normal save/reopen evidence. Coin2 pending delivery/replay passed. Added7 original market quests plus1 payment tutorial (73 total/13 chapters), registry/ID validated; visual/lang/wallet/bank/exchange/auction/repair checks remain open. Dedicated/multiplayer runtime deferred. See economy-01 and ADR-027.
+
 ## 0.3.0-dev — 2026-12-01 — The Last Hearth (in progress)
 
 - Hardened the community ledger and split campaign content into `25_campaign_definitions.js`, covering six acts, the Great Bakery, future project definitions, personal accomplishments and community activities (ADR-024). 33/33 self-tests; partial acceptance, creative refusal and full-inventory pending rewards verified in game.
