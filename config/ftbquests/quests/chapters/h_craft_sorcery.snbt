@@ -476,6 +476,83 @@
 			x: 12.0d
 			y: 6.0d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E934006"
+			]
+			description: [
+				"&5Optional mastery.&r Start five rituals on braziers you placed yourself: overgrowth for the farms, warming, sunrise, whatever the settlement needs."
+				"Magical research feeds the Observatory's search. The first keeper on the server recovers a Star Fragment. Recognised with a Frost Token."
+			]
+			icon: "ars_nouveau:ritual_brazier"
+			id: "5A27C4B18E934013"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: five rituals of your own"
+			tasks: [
+				{
+					icon: "ars_nouveau:ritual_brazier"
+					id: "5A27C4B18E934115"
+					tags: [
+						"winterbound_rituals_5"
+					]
+					title: "Activate 5 rituals on your own braziers"
+					type: "custom"
+				}
+			]
+			title: "&5Keeper of the Rituals"
+			x: 15.0d
+			y: 1.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93400A"
+			]
+			description: [
+				"Brew a Greater Healing potion from Iron's Spells alchemy, or learn Heal and Healing Circle for your spellbook. Healers keep expeditions alive."
+				"Healing supplies are welcome in the Winter Guard. Success: hold a Greater Healing potion."
+			]
+			icon: "irons_spellbooks:greater_healing_potion"
+			id: "5A27C4B18E934014"
+			shape: "rsquare"
+			subtitle: "Support magic for the Winter Guard"
+			tasks: [
+				{
+					id: "5A27C4B18E934116"
+					item: "irons_spellbooks:greater_healing_potion"
+					type: "item"
+				}
+			]
+			title: "A Healer's Kit"
+			x: 0.0d
+			y: 8.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E934011"
+			]
+			description: [
+				"&7Optional.&r A Wayward Compass points toward catacombs where old spellbooks and inks lie with the dead. Enter the catacombs."
+				"Their master, the Dead King, waits in Legendary Hunts."
+			]
+			icon: "irons_spellbooks:wayward_compass"
+			id: "5A27C4B18E934015"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: follow the Wayward Compass"
+			tasks: [
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/enter_catacombs"
+					criterion: ""
+					id: "5A27C4B18E934117"
+					type: "advancement"
+				}
+			]
+			title: "Dungeon Delving"
+			x: -3.0d
+			y: 8.5d
+		}
 	]
 	subtitle: [
 		"Gentle, useful magic: Source, spell books and rituals. Personal progress."

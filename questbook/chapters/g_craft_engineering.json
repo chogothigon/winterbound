@@ -156,7 +156,7 @@
         "&lWhy automate:&r the Winter Market and Great Bakery always want treats, and a line keeps making them while you build.",
         "&lDo:&r collect 16 full chocolate bars. Follow Confectionery's recipes in JEI.",
         "Completing it once adds a small one-time share to the community projects.",
-        "&7Possession is counted, not the machine itself; the earlier quests prove the parts work."
+        "&7Bars are counted by possession; the activity evidence is the Mixing It Up quest before this one, which Create awards when a mixer you placed processes a recipe."
       ],
       "tasks": [
         {
@@ -553,6 +553,35 @@
       ],
       "deps": [
         "5A27C4B18E938015"
+      ]
+    },
+    {
+      "id": "5A27C4B18E938017",
+      "scope": "mastery",
+      "x": -3,
+      "y": 7.5,
+      "size": 1.4,
+      "title": "&5The Long Haul Express",
+      "subtitle": "Mastery: 600 blocks in one ride",
+      "icon": "create:controls",
+      "description": [
+        "&5Optional mastery.&r Build a line long enough to matter: at least 600 blocks between stations. Ride (or drive) a train the whole way without getting off.",
+        "Signals, a schedule and a second station turn it into a real service for the settlement's freight contract.",
+        "The first long-haul run on the server recovers a Star Fragment. Recognised with a Frost Token."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E938116",
+          "type": "custom",
+          "tags": [
+            "winterbound_rail_journey"
+          ],
+          "title": "Ride a train 600 blocks in one trip",
+          "icon": "create:track"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E938016"
       ]
     }
   ]

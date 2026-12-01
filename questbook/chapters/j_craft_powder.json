@@ -309,6 +309,34 @@
       "deps": [
         "5A27C4B18E93600A"
       ]
+    },
+    {
+      "id": "5A27C4B18E93600D",
+      "scope": "mastery",
+      "x": 12,
+      "y": 7.5,
+      "size": 1.4,
+      "title": "&5Marksman of the North",
+      "subtitle": "Mastery: 25 hostile creatures",
+      "icon": "tacz:ammo",
+      "description": [
+        "&5Optional mastery.&r Defeat 25 hostile creatures with firearms. Count your ammunition: every round was manufactured.",
+        "Firearms are always optional. Some foes resist them (Ignis), and the skylands weaken imported weapons."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93610E",
+          "type": "custom",
+          "tags": [
+            "winterbound_gun_kills_25"
+          ],
+          "title": "Defeat 25 hostiles with firearms",
+          "icon": "tacz:ammo"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93600C"
+      ]
     }
   ]
 }

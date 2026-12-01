@@ -4,12 +4,30 @@
 //   winterbound_gun_practice    personal: hostile mobs you defeated with TaCZ bullets (counts to 5)
 //   winterbound_ritual_operated personal: you activate a brazier you placed in eligible play
 //   winterbound_gift_given      personal: gifts you gave that someone else unwrapped or a villager received (counts to 3)
-//   winterbound_rode_train      personal: you rode an assembled Create train (observation)
+//   winterbound_rode_train      personal: you rode a Create train at least 48 blocks in one trip
+//   winterbound_rail_journey    personal: you rode a Create train at least 600 blocks in one trip (0.5.0)
+//   winterbound_boss_<key>      personal: you wounded that boss and were nearby when it died (WB_CAMPAIGN.bosses)
+//   winterbound_sky_survey_<n>  personal: night-sky surveys from n different regions (55_echoes.js)
+//   winterbound_gifts_<n>, winterbound_rituals_<n>, winterbound_shield_blocks_<n>, winterbound_gun_kills_<n>
+//                               personal: counted versions of the gift, own-ritual, shield and firearm evidence
+//   winterbound_contributed_<project>  personal: the ledger records an offering by you to that project
+//   winterbound_fragment_finder personal: the ledger names you as the finder of a Star Fragment
 //   winterbound_shield_block    personal: hostile attacks you blocked with a shield (counts to 5)
 //   winterbound_contract_<id>   personal: the world ledger records at least one delivery of that contract by you
 // Each check runs on the server for the viewing player only, so progress stays personal.
 
 const wbTaskTags = task => String(task.getTags ? task.getTags() : '')
+// Counted families: winterbound_<kind>_<n>. Values come from server-side records only.
+const wbCountedTag = tags => { let m = /winterbound_(sky_survey|gifts|rituals|shield_blocks|gun_kills)_([0-9]+)/.exec(tags); return m ? { kind: m[1], n: Math.max(1, Number(m[2])) } : null }
+const wbCountedValue = (player, kind) => {
+  if (kind === 'sky_survey') return Number(player.persistentData.getCompound('winterbound_surveys').size())
+  if (kind === 'gifts') return global.wbGiftsGiven ? Number(global.wbGiftsGiven(player.server, player.uuid)) : 0
+  if (kind === 'rituals') return Number(player.persistentData.getInt('winterbound_ritual_operations'))
+  if (kind === 'shield_blocks') return Number(player.persistentData.getInt('winterbound_shield_blocks'))
+  if (kind === 'gun_kills') return Number(player.persistentData.getInt('winterbound_production_gun_kills'))
+  return 0
+}
+const wbBossTag = tags => { let m = /winterbound_boss_([a-z_]+)/.exec(tags); return m && global.WB_CAMPAIGN.bosses[m[1]] ? m[1] : null }
 const wbContractTag = tags => { let m = /winterbound_contract_([a-z_]+)/.exec(tags); return m ? m[1] : null }
 const wbTaskEligible = player => !!global.wbProductionEligibility && !global.wbProductionEligibility(player.server, player)
 const wbBrazierRunning = block => {
@@ -97,13 +115,54 @@ try {
         if (n > 0) player.persistentData.putInt('winterbound_gift_proof', n)
         if (Number(data.getProgress()) < n) data.setProgress(n)
       })
-    } else if (tags.indexOf('winterbound_rode_train') >= 0) {
+    } else if (tags.indexOf('winterbound_rode_train') >= 0 || tags.indexOf('winterbound_rail_journey') >= 0) {
+      let need = tags.indexOf('winterbound_rail_journey') >= 0 ? 600 : 48
       event.setMaxProgress(1)
       event.setCheckTimer(20)
       event.setCheck((data, player) => {
+        if (Number(data.getProgress()) < 1 && Number(player.persistentData.getInt('winterbound_ride_best')) >= need) data.setProgress(1)
+      })
+    } else if (wbCountedTag(tags)) {
+      let c = wbCountedTag(tags)
+      event.setMaxProgress(c.n)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        let have = Math.min(c.n, wbCountedValue(player, c.kind))
+        if (have > 0 && c.kind === 'gifts') player.persistentData.putInt('winterbound_gift_proof', Math.max(have, Number(player.persistentData.getInt('winterbound_gift_proof'))))
+        if (Number(data.getProgress()) < have) data.setProgress(have)
+      })
+    } else if (wbBossTag(tags)) {
+      let key = wbBossTag(tags)
+      let def = global.WB_CAMPAIGN.bosses[key]
+      let need = def && def.count ? def.count : 1
+      event.setMaxProgress(need)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        let have = Math.min(need, Number(player.persistentData.getCompound('winterbound_bosses').getInt(key)))
+        if (Number(data.getProgress()) < have) data.setProgress(have)
+      })
+    } else if (/winterbound_contributed_([a-z_]+)/.test(tags)) {
+      let pid = /winterbound_contributed_([a-z_]+)/.exec(tags)[1]
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
         if (Number(data.getProgress()) >= 1) return
-        let vehicle = player.vehicle
-        if (vehicle && String(vehicle.type).indexOf('carriage_contraption') >= 0) data.setProgress(1)
+        let raw = player.server.persistentData.getString('winterbound_campaign')
+        if (!raw || !raw.length) return
+        let mine = JSON.parse(raw).contrib
+        mine = mine ? mine[String(player.uuid)] : null
+        if (mine && mine[pid] > 0) data.setProgress(1)
+      })
+    } else if (tags.indexOf('winterbound_fragment_finder') >= 0) {
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        if (Number(data.getProgress()) >= 1) return
+        let raw = player.server.persistentData.getString('winterbound_campaign')
+        if (!raw || !raw.length) return
+        let frags = JSON.parse(raw).fragments || {}
+        let me = String(player.uuid)
+        if (Object.keys(frags).some(k => frags[k].u === me)) data.setProgress(1)
       })
     } else if (tags.indexOf('winterbound_shield_block') >= 0) {
       event.setMaxProgress(5)
@@ -163,4 +222,73 @@ EntityEvents.hurt(event => {
   try { hostile = !!attacker && !attacker.isPlayer() && !!attacker.isMonster() } catch (e) { hostile = false }
   if (!hostile) return
   player.persistentData.putInt('winterbound_shield_blocks', Math.min(1000, Number(player.persistentData.getInt('winterbound_shield_blocks')) + 1))
+})
+
+// ---- Rail journeys (0.5.0) ---------------------------------------------------------------------------------
+// While an eligible player rides a Create carriage, the horizontal distance from where they boarded is checked once
+// a second; the best single-trip distance is kept. Sitting in a parked train never moves away from the start.
+PlayerEvents.tick(event => {
+  const player = event.player
+  if (player.age % 20 !== 0) return
+  const data = player.persistentData
+  let vehicle = player.vehicle
+  let riding = vehicle && String(vehicle.type).indexOf('carriage_contraption') >= 0
+  if (!riding) { if (data.contains('winterbound_ride_start')) data.remove('winterbound_ride_start'); return }
+  if (!wbTaskEligible(player)) return
+  let dim = String(player.level.dimension)
+  let start = data.getCompound('winterbound_ride_start')
+  if (!data.contains('winterbound_ride_start') || String(start.getString('d')) !== dim) {
+    let fresh = data.getCompound('winterbound_ride_fresh')
+    fresh.putDouble('x', player.x); fresh.putDouble('z', player.z); fresh.putString('d', dim)
+    data.put('winterbound_ride_start', fresh)
+    return
+  }
+  let dist = Math.floor(Math.hypot(player.x - Number(start.getDouble('x')), player.z - Number(start.getDouble('z'))))
+  if (dist > Number(data.getInt('winterbound_ride_best'))) data.putInt('winterbound_ride_best', Math.min(100000, dist))
+})
+
+// ---- Boss participation (0.5.0) ---------------------------------------------------------------------------
+// A listed boss remembers (in its own entity data) eligible players who attacked it. When it dies, each of those
+// players who is online, in the same dimension and within the boss radius (default 64) gains one record; the killer
+// always counts. Records are personal persistent data, capped at 100 per boss. No AI, health or loot is changed.
+const wbBossKey = entity => {
+  let type = String(entity.type)
+  let found = null
+  let bosses = global.WB_CAMPAIGN && global.WB_CAMPAIGN.bosses
+  if (!bosses) return null
+  Object.keys(bosses).forEach(k => { if (!found && bosses[k].entity === type) found = k })
+  return found
+}
+EntityEvents.hurt(event => {
+  const attacker = event.source.actual
+  if (!attacker || !attacker.isPlayer() || !wbTaskEligible(attacker)) return
+  if (!wbBossKey(event.entity)) return
+  let data = event.entity.persistentData
+  let list = String(data.getString('winterbound_attackers'))
+  let uuid = String(attacker.uuid)
+  if (list.indexOf(uuid) >= 0) return
+  let parts = list.length ? list.split(',') : []
+  if (parts.length >= 32) return
+  parts.push(uuid)
+  data.putString('winterbound_attackers', parts.join(','))
+})
+EntityEvents.death(event => {
+  const entity = event.entity
+  const key = wbBossKey(entity)
+  if (!key) return
+  const def = global.WB_CAMPAIGN.bosses[key]
+  const radius = def.radius || 64
+  let ids = String(entity.persistentData.getString('winterbound_attackers'))
+  let list = ids.length ? ids.split(',') : []
+  let killer = event.source.actual
+  if (killer && killer.isPlayer() && list.indexOf(String(killer.uuid)) < 0) list.push(String(killer.uuid))
+  let dim = String(entity.level.dimension)
+  entity.server.players.forEach(p => {
+    if (list.indexOf(String(p.uuid)) < 0 || String(p.level.dimension) !== dim || !wbTaskEligible(p)) return
+    if (Math.hypot(p.x - entity.x, p.y - entity.y, p.z - entity.z) > radius) return
+    let rec = p.persistentData.getCompound('winterbound_bosses')
+    rec.putInt(key, Math.min(100, Number(rec.getInt(key)) + 1))
+    p.persistentData.put('winterbound_bosses', rec)
+    console.info(`[WinterBound bosses] ${p.username} credited for ${key}`)
+  })
 })

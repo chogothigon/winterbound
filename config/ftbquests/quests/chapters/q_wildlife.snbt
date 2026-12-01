@@ -271,6 +271,56 @@
 			x: 6.0d
 			y: 6.0d
 		}
+		{
+			dependencies: [
+				"5A27C4B200020005"
+			]
+			description: [
+				"&7Optional.&r Tame a bald eagle with fish, then use a falconry glove and hood to send it scouting."
+				"A companion for explorers who map the North."
+			]
+			icon: "alexsmobs:falconry_glove"
+			id: "5A27C4B20002000C"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a bald eagle"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_bald_eagle"
+					criterion: ""
+					id: "5A27C4B20002100B"
+					type: "advancement"
+				}
+			]
+			title: "Falconry"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B20002000A"
+			]
+			description: [
+				"&7Optional.&r Grizzly bears can be befriended with patience and salmon. A great companion for a cold cabin."
+				"Success: tame a grizzly bear."
+			]
+			icon: "minecraft:salmon"
+			id: "5A27C4B20002000D"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a grizzly friend"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_grizzly_bear"
+					criterion: ""
+					id: "5A27C4B20002100C"
+					type: "advancement"
+				}
+			]
+			title: "A Bear of Your Own"
+			x: 12.0d
+			y: 2.5d
+		}
 	]
 	subtitle: [
 		"Animals, pets and the creatures of the North. Gentle, optional and good company for any other craft."

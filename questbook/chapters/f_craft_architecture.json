@@ -382,6 +382,29 @@
         "5A27C4B18E93C00B",
         "5A27C4B18E93C00D"
       ]
+    },
+    {
+      "id": "5A27C4B18E93C010",
+      "scope": "optional",
+      "x": 9,
+      "y": 10,
+      "title": "An Expedition Shelter",
+      "subtitle": "Optional: a refuge on the road",
+      "icon": "comforts:sleeping_bag_white",
+      "description": [
+        "&7Optional, self-guided.&r Build a small shelter on a long route: a bed or sleeping bag, a fire or heater, a chest of food and a waystone.",
+        "The book cannot check a building. Share it: shelters make expeditions possible for everyone."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C113",
+          "type": "checkmark",
+          "title": "I built a shelter others can use"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C00C"
+      ]
     }
   ]
 }

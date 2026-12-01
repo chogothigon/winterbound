@@ -35,8 +35,9 @@
 				"5A27C4B18E93E001"
 			]
 			description: [
-				"&5Optional mastery.&r The Naga guards a stone courtyard in the Twilight Forest. Melee, firearms and magic all work against it."
-				"Bring a shield: its charge hits hard."
+				"&5Optional mastery.&r The Naga coils in a stone courtyard of the Twilight Forest. It charges in straight lines: sidestep, then strike its head. Melee, firearms and magic all work."
+				"Credit goes to everyone who wounds it and is nearby when it falls. Its scales make armour (Twilight chapter)."
+				"The first victory on the server recovers a Star Fragment."
 			]
 			icon: "minecraft:scute"
 			id: "5A27C4B18E93E002"
@@ -46,10 +47,13 @@
 			subtitle: "Mastery: the first guardian"
 			tasks: [
 				{
-					entity: "twilightforest:naga"
-					id: "5A27C4B18E93E102"
-					type: "kill"
-					value: 1
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B18E93E11A"
+					tags: [
+						"winterbound_boss_naga"
+					]
+					title: "Help defeat the Naga"
+					type: "custom"
 				}
 			]
 			title: "&5The Naga"
@@ -82,8 +86,8 @@
 				"5A27C4B18E93E002"
 			]
 			description: [
-				"&7Optional.&r In the Twilight Forest's snowy biome, the Alpha Yeti waits in an ice cave. Bring warm clothes and arrows."
-				"Defeat the Alpha Yeti."
+				"&7Optional.&r In the snowy forest (open after the Lich) a cave holds the Alpha Yeti. It throws ice and roars: stay mobile and dress warmly."
+				"Checked: the Twilight progression (a friend's trophy also unlocks it) and your own part in a victory. It opens the glacier and the Snow Queen."
 			]
 			icon: "twilightforest:alpha_yeti_trophy"
 			id: "5A27C4B18E93E004"
@@ -96,6 +100,15 @@
 					criterion: ""
 					id: "5A27C4B18E93E103"
 					type: "advancement"
+				}
+				{
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B18E93E11C"
+					tags: [
+						"winterbound_boss_alpha_yeti"
+					]
+					title: "Help defeat the Alpha Yeti"
+					type: "custom"
 				}
 			]
 			title: "The Yeti's Lair"
@@ -132,8 +145,9 @@
 				"5A27C4B18E93E002"
 			]
 			description: [
-				"&5Mastery.&r The Twilight Lich commands a tall tower. Break its shields, then fight."
-				"Defeat the Twilight Lich."
+				"&5Optional mastery.&r The Lich Tower stands in the forest, a tall stone spire. Climb it, then fight the Lich: break its shields with any attack, dodge its bolts, and clear its minions."
+				"Two things are checked: the Twilight Forest progression (you can unlock it with a friend's trophy) and your own part in a victory. Defeating the Lich lifts the curses on the swamp, dark forest and snowy forest."
+				"Next: the Twilight chapter's three branches."
 			]
 			icon: "twilightforest:lich_trophy"
 			id: "5A27C4B18E93E006"
@@ -148,14 +162,375 @@
 					id: "5A27C4B18E93E105"
 					type: "advancement"
 				}
+				{
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B18E93E11B"
+					tags: [
+						"winterbound_boss_lich"
+					]
+					title: "Help defeat the Lich"
+					type: "custom"
+				}
 			]
 			title: "&5The Lich Tower"
 			x: 6.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E93E005"
+			]
+			description: [
+				"&7Optional.&r An Explorer's Compass points to the nearest structure you choose (villages, taverns, ruins, prisons); a Nature's Compass finds biomes."
+				"Pair one with waystones and a sled and the far North becomes reachable. Success: craft an Explorer's Compass."
+				"Next: map the far corners of the Overworld."
+			]
+			icon: "explorerscompass:explorerscompass"
+			id: "5A27C4B18E93E007"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: compasses that search"
+			tasks: [
+				{
+					id: "5A27C4B18E93E106"
+					item: "explorerscompass:explorerscompass"
+					type: "item"
+				}
+			]
+			title: "Finding the Way"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E007"
+			]
+			description: [
+				"&7Optional.&r Visit the ice spikes, frozen peaks, mushroom fields, badlands, a jungle and a cherry grove. Most are far from home in an always-winter world."
+				"A Nature's Compass, boats and waystones make it a journey rather than a slog. No fighting needed."
+				"The first complete survey on the server recovers a Star Fragment."
+			]
+			icon: "minecraft:filled_map"
+			id: "5A27C4B18E93E008"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: six distant landscapes"
+			tasks: [
+				{
+					biome: "minecraft:ice_spikes"
+					id: "5A27C4B18E93E107"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:frozen_peaks"
+					id: "5A27C4B18E93E108"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:mushroom_fields"
+					id: "5A27C4B18E93E109"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:badlands"
+					id: "5A27C4B18E93E10A"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:jungle"
+					id: "5A27C4B18E93E10B"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:cherry_grove"
+					id: "5A27C4B18E93E10C"
+					type: "biome"
+				}
+			]
+			title: "Cartographer of the North"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E008"
+			]
+			description: [
+				"&7Optional.&r Roadside taverns stand in many biomes, with beds, food and sometimes a job for travellers. Find one and step inside."
+				"A good place to set a waystone between settlements."
+			]
+			icon: "minecraft:barrel"
+			id: "5A27C4B18E93E009"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: rest on the road"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/find_tavern"
+					criterion: ""
+					id: "5A27C4B18E93E10D"
+					type: "advancement"
+				}
+			]
+			title: "A Warm Tavern"
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E008"
+			]
+			description: [
+				"&7Optional.&r Suspicious sand and gravel around ruins hide pottery sherds and relics. Craft a brush and sweep gently until something appears."
+				"Success: you brushed a sherd out of the ground."
+			]
+			icon: "minecraft:brush"
+			id: "5A27C4B18E93E00A"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: archaeology"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/salvage_sherd"
+					criterion: ""
+					id: "5A27C4B18E93E10E"
+					type: "advancement"
+				}
+			]
+			title: "Unearthed"
+			x: 3.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E008"
+			]
+			description: [
+				"&7Optional.&r Somewhere underground lies the Candy Cavity, a whole cave of sweets. In its heart stands a gingerbread town."
+				"A Cave Map from a cartographer's trade or an underground explorer helps. Watch for the gummy creatures."
+				"The first visitor on the server recovers a Star Fragment."
+			]
+			icon: "alexscaves:gingerbread_crumbs"
+			id: "5A27C4B18E93E00B"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a festive cave"
+			tasks: [
+				{
+					advancement: "alexscaves:alexscaves/gingerbread_town"
+					criterion: ""
+					id: "5A27C4B18E93E10F"
+					type: "advancement"
+				}
+			]
+			title: "The Gingerbread Town"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E00B"
+			]
+			description: [
+				"&7Optional.&r Beneath the snow are caves unlike any other: primordial jungles with dinosaurs, magnetic caverns and the sorrowful forlorn hollows."
+				"Success: stand in each of the three. Bring light, food and a way back up."
+			]
+			icon: "alexscaves:cave_map"
+			id: "5A27C4B18E93E00C"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: three hidden worlds"
+			tasks: [
+				{
+					biome: "alexscaves:primordial_caves"
+					id: "5A27C4B18E93E110"
+					type: "biome"
+				}
+				{
+					biome: "alexscaves:magnetic_caves"
+					id: "5A27C4B18E93E111"
+					type: "biome"
+				}
+				{
+					biome: "alexscaves:forlorn_hollows"
+					id: "5A27C4B18E93E112"
+					type: "biome"
+				}
+			]
+			title: "Delver of Strange Caves"
+			x: 9.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E00C"
+			]
+			description: [
+				"&7Optional.&r Deep beneath the mountains the sculk spreads. Sneak, wear wool boots and never wake the warden."
+				"A test of patience, not strength. The first visitor on the server recovers a Star Fragment."
+			]
+			icon: "minecraft:sculk_sensor"
+			id: "5A27C4B18E93E00D"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: the deep dark"
+			tasks: [
+				{
+					biome: "minecraft:deep_dark"
+					id: "5A27C4B18E93E113"
+					type: "biome"
+				}
+			]
+			title: "Silence Below"
+			x: 12.0d
+			y: 10.0d
+		}
+		{
+			description: [
+				"An obsidian frame lit with flint and steel opens the Nether. Bring fire resistance if you can, gold armour for piglins, and never sleep in a bed there."
+				"Success: arrive in the Nether. Mark your portal before exploring."
+			]
+			icon: "minecraft:obsidian"
+			id: "5A27C4B18E93E00E"
+			shape: "rsquare"
+			subtitle: "A warm and dangerous place"
+			tasks: [
+				{
+					dimension: "minecraft:the_nether"
+					id: "5A27C4B18E93E114"
+					type: "dimension"
+				}
+			]
+			title: "Into the Nether"
+			x: 0.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E00E"
+			]
+			description: [
+				"&7Optional.&r Nether fortresses hold blaze spawners (blaze rods for brewing and the End) and wither skeletons."
+				"Success: step inside a fortress."
+			]
+			icon: "minecraft:nether_bricks"
+			id: "5A27C4B18E93E00F"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: blazes and wither skeletons"
+			tasks: [
+				{
+					advancement: "minecraft:nether/find_fortress"
+					criterion: ""
+					id: "5A27C4B18E93E115"
+					type: "advancement"
+				}
+			]
+			title: "The Fortress"
+			x: 3.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E00F"
+			]
+			description: [
+				"&7Optional.&r Bastions are piglin strongholds full of gold. Wear gold armour, avoid the brutes and loot carefully."
+				"Success: step inside a bastion."
+			]
+			icon: "minecraft:gilded_blackstone"
+			id: "5A27C4B18E93E010"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: piglin treasure"
+			tasks: [
+				{
+					advancement: "minecraft:nether/find_bastion"
+					criterion: ""
+					id: "5A27C4B18E93E116"
+					type: "advancement"
+				}
+			]
+			title: "Remnants of a Bastion"
+			x: 6.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E010"
+			]
+			description: [
+				"&7Optional.&r Somewhere in the Nether stands a keep that has kept a patch of powder snow. Find it and step into the snow."
+				"Is the Endless Winter reaching even here? The first explorer on the server recovers a Star Fragment."
+			]
+			icon: "minecraft:powder_snow_bucket"
+			id: "5A27C4B18E93E011"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a frozen keep"
+			tasks: [
+				{
+					advancement: "nova_structures:nether/powder_snow_keep"
+					criterion: ""
+					id: "5A27C4B18E93E117"
+					type: "advancement"
+				}
+			]
+			title: "Snow in the Nether"
+			x: 9.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E00F"
+			]
+			description: [
+				"Eyes of Ender lead to a stronghold and its portal. The End is the dragon's island: arrive prepared, with blocks, a bow or spells and a way home (a bed does not work there)."
+				"Success: arrive in the End. The dragon fight is in Legendary Hunts."
+			]
+			icon: "minecraft:ender_eye"
+			id: "5A27C4B18E93E012"
+			shape: "rsquare"
+			subtitle: "Beyond the stronghold portal"
+			tasks: [
+				{
+					dimension: "minecraft:the_end"
+					id: "5A27C4B18E93E118"
+					type: "dimension"
+				}
+			]
+			title: "The End"
+			x: 0.0d
+			y: 15.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E012"
+			]
+			description: [
+				"&7Optional.&r Once someone has defeated the dragon, gateways lead to the outer islands and their purple cities. Throw an ender pearl into a gateway to cross."
+				"The first visitor on the server recovers a Star Fragment."
+			]
+			icon: "minecraft:purpur_block"
+			id: "5A27C4B18E93E013"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: an End city"
+			tasks: [
+				{
+					advancement: "minecraft:end/find_end_city"
+					criterion: ""
+					id: "5A27C4B18E93E119"
+					type: "advancement"
+				}
+			]
+			title: "The Outer Islands"
+			x: 3.0d
+			y: 15.5d
+		}
 	]
 	subtitle: [
-		"Optional adventures beyond the settlement. Never required for the community story."
+		"Optional adventures beyond the settlement: the first Twilight guardians, waystones, and journeys across the Overworld, caves, Nether and End. Never required for the community story."
 	]
 	title: "&7First Expeditions"
 }

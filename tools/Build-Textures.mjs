@@ -26,7 +26,9 @@ const PAL = {
   p: [244, 238, 228, 255],   // paper white
   u: [96, 150, 220, 255],    // blue
   U: [50, 86, 150, 255],     // dark blue
-  o: [255, 255, 255, 255]    // white highlight
+  o: [255, 255, 255, 255],   // white highlight
+  i: [176, 224, 250, 255],   // ice
+  I: [92, 166, 214, 255]     // deep ice
 }
 
 const ART = {
@@ -79,6 +81,32 @@ const ART = {
     '................', '................', '......kkkk......', '....kkwwwwkk....', '...kwwyyyywwk...', '..kwyyWyyWyywk..',
     '..kwyyyyyyyywk..', '..kSSSSSSSSSSk..', '..kssssssssssk..', '..kSkkkkkkkkSk..', '..kskrrrrrrksk..', '..kSkrrrrrrkSk..',
     '..kssssssssssk..', '..kSSSSSSSSSSk..', '...kkkkkkkkkk...', '................'
+  ],
+  // Echoes of the Star (0.5.0)
+  star_lens: [
+    '................', '.....kkkkkk.....', '....kyYYYYyk....', '...kYiiiiiiYk...', '..kYiooiiiiiYk..', '..kYoiiiiiiiYk..',
+    '..kYiiiIIiiiYk..', '..kYiiiIIiiiYk..', '..kYiiiiiiiiYk..', '..kYiiiiiiIiYk..', '...kYiiiiIIYk...', '....kyYYYYyk....',
+    '.....kkkkkk.....', '.......kk.......', '......kYYk......', '......kkkk......'
+  ],
+  star_chart: [
+    '................', '.kkkkkkkkkkkkkk.', 'kWwwwwwwwwwwwwWk', '.kUUUUUUUUUUUUk.', '.kUUoUUUUUyUUUk.', '.kUUUUUyUUUUUUk.',
+    '.kUyUUUUUUUUoUk.', '.kUUUUUUoUUUUUk.', '.kUUUoUUUUUyUUk.', '.kUUUUUUUUUUUUk.', '.kUUyUUUUoUUUUk.', '.kUUUUUUUUUUUUk.',
+    'kWwwwwwwwwwwwwWk', '.kkkkkkkkkkkkkk.', '................', '................'
+  ],
+  frost_token: [
+    '................', '.....kkkkkk.....', '....kiiiiiik....', '...kiIIIIIIik...', '..kiIIIoIIIIik..', '..kiIoIoIoIIik..',
+    '..kiIIoooIIIik..', '..kioooooooIik..', '..kiIIoooIIIik..', '..kiIoIoIoIIik..', '..kiIIIoIIIIik..', '...kiIIIIIIik...',
+    '....kiiiiiik....', '.....kkkkkk.....', '................', '................'
+  ],
+  star_shard: [
+    '................', '.........kk.....', '........kyok....', '.......kyoyk....', '.......kyyYk....', '......kyoyYk....',
+    '......kyyYk.....', '.....kyoyYk.....', '.....kyyYYk.....', '....kyoyYk......', '....kyyYYk......', '...kyyYYk.......',
+    '...kYYYk........', '..kYYkk.........', '..kkk...........', '................'
+  ],
+  frost_laurel: [
+    '................', '.....kk..kk.....', '....kik..kik....', '...kIk....kIk...', '..kik......kik..', '..kIk......kIk..',
+    '.kik........kik.', '.kIk........kIk.', '.kik........kik.', '..kIk......kIk..', '..kik......kik..', '...kIk....kIk...',
+    '....kik..kik....', '.....kkyykk.....', '......kyyk......', '.......kk.......'
   ]
 }
 

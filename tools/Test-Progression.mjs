@@ -10,7 +10,7 @@ const stack=(id='minecraft:air',count=0,tags=[])=>({id,count,maxStackSize:id==='
 const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('FakePlayer'))return FakePlayer;throw Error(n);}},
  ServerEvents:{tags(){},recipes(){},commandRegistry(){}},BlockEvents:{rightClicked(){}},PlayerEvents:{loggedIn:f=>handlers.login=f},
  FTBQuestsEvents:{customTask(){},completed:f=>handlers.completed=f},Item:{exists:()=>true,of:(id,n=1)=>stack(id,n)},
- Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x},console:{info(){},error(){}}});
+ Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x,aqua:x=>x},console:{info(){},error(){}}});
 for(const file of ['25_campaign_definitions.js','30_progression_ledger.js'])vm.runInContext(fs.readFileSync('kubejs/server_scripts/'+file,'utf8'),context,{filename:file});
 const api=vm.runInContext('({wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish})',context);
 const results=[];
@@ -25,7 +25,7 @@ const player=server=>{
  Object.defineProperty(p,'mainHandItem',{get:()=>slots[0]});server.players.push(p);return p;
 };
 const clone=x=>JSON.parse(JSON.stringify(x));
-test('existing ledger regression suite remains green',()=>{const r=api.wbSelfTest();assert.equal(r.length,33);assert.deepEqual(Array.from(r.filter(x=>x.startsWith('FAIL'))),[]);});
+test('existing ledger regression suite remains green',()=>{const r=api.wbSelfTest();assert.equal(r.length,47);assert.deepEqual(Array.from(r.filter(x=>x.startsWith('FAIL'))),[]);});
 test('all new states use schema 3 and refuse future schemas',()=>{assert.equal(api.wbNewState().schema,3);assert.throws(()=>api.wbMigrate({schema:99}));});
 test('legacy uncertain accomplishments wait for review, not credit',()=>{const s=api.wbMigrate({schema:2,accomplished:{a:{one:{s:'waiting'}}}});assert.equal(s.accomplished.a.one.s,'review');});
 test('creative, spectator, fake and developer actors are ineligible',()=>{
@@ -116,4 +116,41 @@ test('weekly contracts survive reload, refuse early/rollback windows and reopen 
  api.wbSave(s,api.wbMigrate(clone(api.wbLoad(s))));s.day=7;s.tickCount+=20;assert(api.wbFulfillContract(s,p,cid));
  p.slots[0]=stack(def.item,8);s.day=0;s.tickCount+=20;assert.equal(api.wbFulfillContract(s,p,cid),false);assert.equal(p.slots[0].count,8);
 });
-console.log(`PASS: ${results.length} progression scenarios plus 33 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);
+test('Act IV: observatory opens after the railway; guard and fragments after the observatory',()=>{
+ const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();
+ st.projects.winter_market={total:400,reached:{winter_market_raised:1}};st.projects.great_bakery={total:450,reached:{great_bakery_open:1}};api.wbSave(s,st);
+ const give=(pid,id,n,tag)=>{p.slots[0]=stack(id,n,[tag]);s.tickCount+=40;return api.wbContribute(s,p,pid);};
+ assert.equal(give('northern_observatory','minecraft:glass',10,'winterbound:contrib/glass'),false);assert.equal(p.slots[0].count,10);
+ const st2=api.wbLoad(s);st2.projects.northern_railway={total:600,reached:{northern_railway_surveyed:1,northern_railway_connected:2}};api.wbSave(s,st2);
+ assert.equal(give('winter_guard','minecraft:shield',5,'winterbound:contrib/arms'),false);
+ assert(give('northern_observatory','winterbound:star_lens',20,'winterbound:contrib/instruments'));assert.equal(api.wbLoad(s).projects.northern_observatory.total,120);assert.equal(p.slots[0].count,0);
+ assert(give('northern_observatory','minecraft:book',40,'winterbound:contrib/library'));assert(give('northern_observatory','minecraft:amethyst_shard',20,'winterbound:contrib/discoveries'));
+ assert(give('northern_observatory','ars_nouveau:source_gem',25,'winterbound:contrib/arcane'));assert(give('northern_observatory','minecraft:stone_bricks',120,'winterbound:contrib/masonry'));
+ assert(give('northern_observatory','minecraft:glass',100,'winterbound:contrib/glass'));
+ let o=api.wbLoad(s).projects.northern_observatory;assert(o.reached.northern_observatory_lens_ground!==undefined);assert.equal(o.total,600);assert(o.reached.northern_observatory_built!==undefined);
+ const L=api.wbLoad(s);assert.equal(L.fragments.frag_community_observatory.s,'applied');assert.equal(L.projects.star_fragments.total,1);
+ assert(give('winter_guard','minecraft:shield',20,'winterbound:contrib/arms'));assert.equal(api.wbLoad(s).projects.winter_guard.total,120);
+ assert.equal(Object.keys(C.projects.star_fragments.routes).length,0);
+});
+test('fragment quests credit the first eligible finder once; creative completions never count',()=>{
+ const s=world(),a=player(s),b=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();
+ st.projects.northern_observatory={total:600,reached:{northern_observatory_built:1}};api.wbSave(s,st);
+ const done=(pl,q)=>handlers.completed({getObject:()=>({getCodeString:()=>q}),getPlayer:()=>pl});
+ b.creative=true;done(b,C.fragmentSources.frag_tf_hydra.quest);assert(!api.wbLoad(s).fragments.frag_tf_hydra);b.creative=false;
+ done(a,C.fragmentSources.frag_tf_hydra.quest);let L=api.wbLoad(s);assert.equal(L.fragments.frag_tf_hydra.u,a.uuid);assert.equal(L.projects.star_fragments.total,1);
+ done(b,C.fragmentSources.frag_tf_hydra.quest);L=api.wbLoad(s);assert.equal(L.fragments.frag_tf_hydra.u,a.uuid);assert.equal(L.projects.star_fragments.total,1);
+ assert(L.ent[a.uuid]['frost:tf_hydra']);assert(L.ent[b.uuid]['frost:tf_hydra']);assert(!L.ent[b.uuid]['fragment:frag_tf_hydra']);
+ done(a,C.fragmentSources.frag_tf_hydra.quest);L=api.wbLoad(s);assert.equal(Object.keys(L.ent[a.uuid]).filter(k=>k.startsWith('frost:')).length,1);
+});
+test('echoes found before the Observatory wait and apply in discovery order when it opens',()=>{
+ const s=world(),a=player(s),C=context.global.WB_CAMPAIGN;api.wbSave(s,unlocked());
+ const done=q=>handlers.completed({getObject:()=>({getCodeString:()=>q}),getPlayer:()=>a});
+ done(C.fragmentSources.frag_bs_two_skies.quest);done(C.fragmentSources.frag_ow_deep_dark.quest);
+ let L=api.wbLoad(s);assert.equal(L.fragments.frag_bs_two_skies.s,'waiting');assert(!L.projects.star_fragments);
+ L.projects.winter_market={total:400,reached:{winter_market_raised:1}};L.projects.great_bakery={total:450,reached:{great_bakery_open:1}};L.projects.northern_railway={total:600,reached:{northern_railway_connected:1}};api.wbSave(s,L);
+ const p=player(s);p.slots[0]=stack('winterbound:star_lens',100,['winterbound:contrib/instruments']);
+ for(const [id,tag,n] of [['winterbound:star_lens','winterbound:contrib/instruments',20],['minecraft:book','winterbound:contrib/library',40],['minecraft:amethyst_shard','winterbound:contrib/discoveries',20],['ars_nouveau:source_gem','winterbound:contrib/arcane',25],['minecraft:stone_bricks','winterbound:contrib/masonry',120],['minecraft:glass','winterbound:contrib/glass',100]]){p.slots[0]=stack(id,n,[tag]);s.tickCount+=40;assert(api.wbContribute(s,p,'northern_observatory'));}
+ L=api.wbLoad(s);assert.equal(L.projects.star_fragments.total,3);assert.equal(L.fragments.frag_bs_two_skies.s,'applied');assert.equal(L.fragments.frag_ow_deep_dark.s,'applied');
+ assert(L.ent[a.uuid]['fragment:frag_bs_two_skies']);
+});
+console.log(`PASS: ${results.length} progression scenarios plus 47 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);

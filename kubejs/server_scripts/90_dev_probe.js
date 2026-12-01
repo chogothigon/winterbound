@@ -5,6 +5,11 @@
 const wbDevEnabled = server => {
   try { return server.scoreboard.getObjective('wb_dev') != null } catch (e) { return false }
 }
+// "wb_probe" enables the combat/magic log lines without blocking production progress (wb_dev blocks progress).
+// Used for live encounter measurements where boss participation and quests must behave as in normal play.
+const wbProbeEnabled = server => {
+  try { return server.scoreboard.getObjective('wb_dev') != null || server.scoreboard.getObjective('wb_probe') != null } catch (e) { return false }
+}
 
 const WB_PROBE_ITEMS = [
   'tacz:modern_kinetic_gun', 'tacz:ammo', 'tacz:attachment', 'tacz:gun_smith_table', 'tacz:workbench_a', 'tacz:workbench_c', 'tacz:target',
@@ -23,7 +28,7 @@ ServerEvents.loaded(event => {
 
 EntityEvents.hurt(event => {
   const server = event.server
-  if (!server || !wbDevEnabled(server)) return
+  if (!server || !wbProbeEnabled(server)) return
   const target = event.entity
   const source = event.source
   const attacker = source.actual
@@ -41,7 +46,7 @@ EntityEvents.hurt(event => {
 
 EntityEvents.death(event => {
   const server = event.server
-  if (!server || !wbDevEnabled(server)) return
+  if (!server || !wbProbeEnabled(server)) return
   const attacker = event.source.actual
   if (!attacker || !attacker.isPlayer()) return
   console.info(`[WB-PROBE] death target=${event.entity.type} source=${event.source.type().msgId()}`)
@@ -89,6 +94,24 @@ ServerEvents.commandRegistry(event => {
       console.info('[WB-MARKET] ' + JSON.stringify(snapshot))
       return 1
     })))
+    // Disposable-world fixture: mark Acts II and III complete so Act IV can be tested without replaying them.
+    // Refused unless the developer objective exists; production worlds never have it.
+    .then(Commands.literal('seedcampaign').executes(ctx => {
+      const server = ctx.source.server
+      if (!wbDevEnabled(server)) { ctx.source.sendFailure(Text.red('Developer worlds only.')); return 0 }
+      let raw = server.persistentData.getString('winterbound_campaign')
+      let st = raw && raw.length ? JSON.parse(raw) : { schema: 3, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, log: [] }
+      st.projects = st.projects || {}
+      st.projects.last_hearth = { total: 300, reached: { last_hearth_lit: 1 } }
+      st.projects.winter_market = { total: 400, reached: { winter_market_raised: 2 } }
+      st.projects.great_bakery = { total: 450, reached: { great_bakery_open: 3 } }
+      st.projects.northern_railway = { total: 600, reached: { northern_railway_surveyed: 4, northern_railway_connected: 5 } }
+      st.log = st.log || []
+      st.log.push({ k: 'dev-seed', op: st.ops || 0 })
+      server.persistentData.putString('winterbound_campaign', JSON.stringify(st))
+      ctx.source.sendSuccess(Text.yellow('[WB-DEV] Acts II-III marked complete in this disposable ledger.'), false)
+      return 1
+    }))
     .then(Commands.literal('dumpstate').then(Commands.argument('label', Strings.word()).executes(ctx => {
       let label = String(Strings.getString(ctx, 'label'))
       console.info('[WB-PROBE] state requested: ' + label)

@@ -51,7 +51,7 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   const thresholds=new Set();
   for(const m of p.milestones||[]){if(milestones.has(m.id))err(`Duplicate milestone ID ${m.id}`);if(!/^[a-z][a-z0-9_]*$/.test(m.id))err(`Invalid milestone ID ${m.id}`);milestones.set(m.id,pid);if(m.at<=0||m.at>p.goal||thresholds.has(m.at))err(`${pid}: invalid milestone threshold ${m.id}`);thresholds.add(m.at);if(m.reward)resource(m.reward.item,'item',`milestone ${m.id}`);}
   for(const [route,r] of Object.entries(p.routes||{})){resource(r.tag,'itemTag',`${pid}/${route}`);if(!(r.points>0&&r.capPerDay>=r.points))err(`${pid}/${route}: invalid exchange/cap`);}
-  if(p.status==='implemented'&&(!p.questTask||!(p.milestones||[]).length||!Object.keys(p.routes||{}).length))err(`${pid}: incomplete implemented project`);
+  if(p.status==='implemented'&&(!p.questTask||!(p.milestones||[]).length||(p.kind!=='fragments'&&!Object.keys(p.routes||{}).length)))err(`${pid}: incomplete implemented project`);
  }
  for(const [pid,p] of Object.entries(projects))for(const dep of p.requires||[])if(!milestones.has(dep))err(`${pid}: unknown milestone prerequisite ${dep}`);
  const cycles=(nodes,dependencies,label)=>{
@@ -78,12 +78,14 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
    let mirrors=0;
    for(const t of q.tasks||[]){
     claim(t.id,'task',ch.range,qw+' task');taskOwners.set(t.id,{quest:q,task:t});
-    if(!['item','checkmark','custom','advancement','kill','dimension','biome','stat','location','observation','xp'].includes(t.type))err(`${qw}: unsupported task type ${t.type}`);
+    if(!['item','checkmark','custom','advancement','kill','dimension','biome','stat','location','observation','xp','structure'].includes(t.type))err(`${qw}: unsupported task type ${t.type}`);
     if(t.type==='item')resource(t.item,'item',qw);
     if(t.type==='advancement')resource(t.advancement,'advancement',qw);
     if(t.type==='kill')resource(t.entity,'entity',qw);
     if(t.type==='dimension')resource(t.dimension,'dimension',qw);
     if(t.type==='biome')resource(t.biome,'biome',qw);
+    // Structures are not in the registry dump: syntax only (an ID or a #tag).
+    if(t.type==='structure'&&!RESOURCE.test(String(t.structure||'').replace(/^#/,'')))err(`${qw}: invalid structure ${t.structure}`);
     if(t.type==='stat'){resource(t.stat,'stat',qw);if(!(t.value>0))err(`${qw}: stat target must be positive`);}
     if(t.type==='checkmark'&&!t.title)err(`${qw}: self-confirmation needs an honest title`);
     if(t.type==='custom'){
@@ -113,6 +115,25 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   if(!allQuests.has(a.quest))err(`${key}: accomplishment quest absent`);
   for(const pid of a.projects||[])if(!projects[pid])err(`${key}: unknown accomplishment project ${pid}`);
  }
+ // Star Fragments and Frost Tokens may only come from server-observed evidence, never possession or self-confirmation.
+ const activity=new Set(campaign.activityAdvancements||[]);
+ const evidenceOnly=(label,questId)=>{const q=allQuests.get(questId);if(!q){err(`${label}: quest ${questId} absent`);return;}
+  for(const t of q.tasks||[]){if(['item','checkmark','observation','xp'].includes(t.type))err(`${label}: ${t.type} task in ${questId} is not activity evidence`);
+   if(t.type==='advancement'&&!activity.has(t.advancement))err(`${label}: advancement ${t.advancement} is not on the verified activity list`);}};
+ const fragIds=new Set();
+ for(const [id,f] of Object.entries(campaign.fragmentSources||{})){
+  if(!/^frag_[a-z0-9_]+$/.test(id))err(`Invalid fragment source ${id}`);
+  if(!!f.quest===!!f.milestone)err(`${id}: fragment source needs exactly one of quest or milestone`);
+  if(f.quest){if(fragIds.has(f.quest))err(`${id}: one quest may yield only one fragment`);fragIds.add(f.quest);evidenceOnly(id,f.quest);}
+  if(f.milestone&&!milestones.has(f.milestone))err(`${id}: unknown milestone ${f.milestone}`);
+  if(!['twilight','skies','overworld','research','engineering','festive','community'].includes(f.category)||typeof f.combat!=='boolean'||!f.label)err(`${id}: category, combat flag and label required`);
+ }
+ const fragProjects=Object.entries(projects).filter(([,p])=>p.kind==='fragments');
+ for(const [pid,p] of fragProjects){const n=Object.keys(campaign.fragmentSources||{}).length,calm=Object.values(campaign.fragmentSources||{}).filter(f=>!f.combat).length;
+  if(n<p.goal*2)err(`${pid}: needs at least twice as many sources as its goal`);if(calm<p.goal)err(`${pid}: noncombat sources alone must be able to reach the goal`);
+  if(Object.keys(p.routes||{}).length)err(`${pid}: fragment projects accept no material routes`);}
+ for(const [id,t] of Object.entries(campaign.frostTokens||{})){if(!/^[a-z][a-z0-9_]*$/.test(id)||!(t.count>=1&&t.count<=3))err(`Invalid frost token source ${id}`);evidenceOnly('token '+id,t.quest);}
+ for(const [key,b] of Object.entries(campaign.bosses||{})){if(!/^[a-z][a-z0-9_]*$/.test(key))err(`Invalid boss key ${key}`);resource(b.entity,'entity','boss '+key);}
  for(const [id,owner] of Object.entries(history?.owners||{}))if(!seen.has(id)&&!(ids.retiredIds||[]).includes(id)&&!(ids.retiredPrefixes||[]).some(p=>id.startsWith(p)))err(`Previously allocated ${owner} ID disappeared without retirement: ${id}`);
  for(const kind of ['item','advancement','entity','dimension','biome','stat'])if(!registries[kind])warnings.push(`${kind} registry unavailable; only reference syntax validated.`);
  return {errors,warnings,seen,allQuests};

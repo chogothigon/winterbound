@@ -89,3 +89,8 @@
 !/config/lightmanscurrency/
 /config/lightmanscurrency/*
 !/config/lightmanscurrency/SeasonalEvents.json
+
+# Authored Simply Swords loot pacing (0.5.0, ADR-033).
+!/config/simplyswords/
+/config/simplyswords/*
+!/config/simplyswords/loot.toml

@@ -293,6 +293,56 @@
 			x: 12.0d
 			y: 2.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B200010009"
+			]
+			description: [
+				"A Pattern Encoding Terminal writes crafting and processing patterns. Place them in a Pattern Provider next to your machines (or a molecular assembler) and the network can make the item on request."
+				"Start with something boring and frequent: iron sheets, bread, toy parts."
+			]
+			icon: "ae2:pattern_encoding_terminal"
+			id: "5A27C4B20001000C"
+			shape: "rsquare"
+			subtitle: "Encode what you make often"
+			tasks: [
+				{
+					advancement: "ae2:main/pattern_encoding_terminal"
+					criterion: ""
+					id: "5A27C4B200011010"
+					type: "advancement"
+				}
+			]
+			title: "Patterns for Everything"
+			x: 9.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B20001000B"
+			]
+			description: [
+				"&5Optional mastery.&r Request an item whose ingredients must themselves be crafted, and let the crafting CPU plan the whole chain."
+				"Ordinary community participation never needs digital storage; this is convenience for those who enjoy it."
+			]
+			icon: "ae2:crafting_unit"
+			id: "5A27C4B20001000D"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: multi-step autocrafting"
+			tasks: [
+				{
+					advancement: "ae2:main/recursive"
+					criterion: ""
+					id: "5A27C4B200011011"
+					type: "advancement"
+				}
+			]
+			title: "&5Crafting Chains"
+			x: 15.0d
+			y: 2.5d
+		}
 	]
 	subtitle: [
 		"From a tidy chest wall to automated deliveries. Digital storage is optional; every step has a non-digital route."

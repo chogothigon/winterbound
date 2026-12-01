@@ -1,6 +1,6 @@
 {
   "title": "Warrior",
-  "description": "Defend the roads. Experience comes from defeating hostile creatures, with per-area farming limits.",
+  "description": "Defend the roads. Experience comes from defeating hostile creatures without firearms, with per-area farming limits.",
   "icon": {
     "type": "item",
     "data": {

@@ -8,7 +8,7 @@ global.WB_CAMPAIGN = {
     { id: 'cold_beginning', title: 'A Cold Beginning', status: 'implemented', summary: 'Personal onboarding: shelter, warmth, food and a first look at the community.', projects: [] },
     { id: 'last_hearth', title: 'The Last Hearth', status: 'implemented', summary: 'The settlers light one shared fire against the endless winter.', projects: ['last_hearth'] },
     { id: 'rebuilding_north', title: 'Rebuilding the North', status: 'implemented', summary: 'Trade, bread and roads bring the settlement back to life.', projects: ['winter_market', 'great_bakery', 'northern_railway'] },
-    { id: 'echoes_of_star', title: 'Echoes of the Star', status: 'future', summary: 'Signs of the shattered Northern Star appear; the community studies and defends them.', projects: ['northern_observatory', 'winter_guard', 'star_fragments'] },
+    { id: 'echoes_of_star', title: 'Echoes of the Star', status: 'implemented', summary: 'Signs of the shattered Northern Star appear; the community studies and defends them.', projects: ['northern_observatory', 'winter_guard', 'star_fragments'] },
     { id: 'longest_night', title: 'The Longest Night', status: 'future', summary: 'A cooperative night event; every role has a station to hold.', projects: [] },
     { id: 'christmas_reborn', title: 'Christmas Reborn', status: 'future', summary: 'Workshop, festival and star restored together.', projects: ['santas_workshop', 'christmas_festival', 'northern_star'] }
   ],
@@ -74,24 +74,141 @@ global.WB_CAMPAIGN = {
       ],
       questTask: '5A27C4B18E933100'
     },
-    northern_observatory: { title: 'Establish the Northern Observatory', act: 'echoes_of_star', status: 'future', requires: ['northern_railway_connected'], goal: 600, routes: {}, milestones: [{ id: 'northern_observatory_built', at: 600 }], story: 'Watch the sky for the shards of the Northern Star.' },
-    winter_guard: { title: 'Prepare the Winter Guard', act: 'echoes_of_star', status: 'future', requires: ['northern_observatory_built'], goal: 500, routes: {}, milestones: [{ id: 'winter_guard_ready', at: 500 }], story: 'Arms, armour, potions and food for those who defend the roads.' },
-    star_fragments: { title: 'Recover the Star Fragments', act: 'echoes_of_star', status: 'future', requires: ['northern_observatory_built'], goal: 12, routes: {}, milestones: [{ id: 'star_fragments_found', at: 12 }], story: 'Expedition and boss activities return fragments; no single role is required.' },
+    // Act IV (0.5.0). Stable IDs: the three project IDs and northern_observatory_built, winter_guard_ready and
+    // star_fragments_found predate 0.5.0. Intermediate milestones are new.
+    northern_observatory: {
+      title: 'Establish the Northern Observatory',
+      story: 'Masons, glassmakers, scholars and mages raise a place to watch the sky and find where the Northern Star fell.',
+      act: 'echoes_of_star', status: 'implemented', requires: ['northern_railway_connected'], goal: 600,
+      routes: {
+        masonry: { tag: 'winterbound:contrib/masonry', points: 1, capPerDay: 120 },
+        glass: { tag: 'winterbound:contrib/glass', points: 1, capPerDay: 100 },
+        instruments: { tag: 'winterbound:contrib/instruments', points: 6, capPerDay: 120 },
+        library: { tag: 'winterbound:contrib/library', points: 3, capPerDay: 120 },
+        wards: { tag: 'winterbound:contrib/arcane', points: 4, capPerDay: 100 },
+        discoveries: { tag: 'winterbound:contrib/discoveries', points: 5, capPerDay: 100 },
+        patrons: { tag: 'winterbound:contrib/coins', points: 1, capPerDay: 30 }
+      },
+      milestones: [
+        { id: 'northern_observatory_lens_ground', at: 300, reward: { item: 'winterbound:star_chart', count: 4 } },
+        { id: 'northern_observatory_built', at: 600, reward: { item: 'winterbound:frost_token', count: 1 } }
+      ],
+      questTask: '5A27C4B18E933108'
+    },
+    winter_guard: {
+      title: 'Prepare the Winter Guard',
+      story: 'Arms, warm clothes, food and healing so the North is ready for the Longest Night. No settlement is attacked.',
+      act: 'echoes_of_star', status: 'implemented', requires: ['northern_observatory_built'], goal: 500,
+      routes: {
+        arms: { tag: 'winterbound:contrib/arms', points: 6, capPerDay: 120 },
+        munitions: { tag: 'winterbound:contrib/munitions', points: 1, capPerDay: 80 },
+        healing: { tag: 'winterbound:contrib/healing', points: 4, capPerDay: 100 },
+        provisions: { tag: 'winterbound:contrib/crew_food', points: 3, capPerDay: 120 },
+        warmth: { tag: 'winterbound:contrib/warmth', points: 2, capPerDay: 100 },
+        fortification: { tag: 'winterbound:contrib/fortification', points: 1, capPerDay: 120 },
+        patrons: { tag: 'winterbound:contrib/coins', points: 1, capPerDay: 30 }
+      },
+      milestones: [
+        { id: 'winter_guard_mustered', at: 250, reward: { item: 'minecraft:golden_carrot', count: 6 } },
+        { id: 'winter_guard_ready', at: 500, reward: { item: 'winterbound:frost_token', count: 1 } }
+      ],
+      questTask: '5A27C4B18E933109'
+    },
+    // Fragments are never offered: only fragmentSources below advance this project (one point per source, once per world).
+    star_fragments: {
+      title: 'Recover the Star Fragments', kind: 'fragments',
+      story: 'Expeditions, research, engineering and festive deeds each return a shard of the Northern Star. No single role is required.',
+      act: 'echoes_of_star', status: 'implemented', requires: ['northern_observatory_built'], goal: 12,
+      routes: {},
+      milestones: [
+        { id: 'star_fragments_half', at: 6, reward: { item: 'winterbound:frost_token', count: 1 } },
+        { id: 'star_fragments_found', at: 12, reward: { item: 'winterbound:star_shard', count: 1 } }
+      ],
+      questTask: '5A27C4B18E93310A'
+    },
     santas_workshop: { title: "Restore Santa's Workshop", act: 'christmas_reborn', status: 'future', requires: ['star_fragments_found'], goal: 800, routes: {}, milestones: [{ id: 'santas_workshop_restored', at: 800 }], story: 'Toys, wrapping and machinery for the festival.' },
     christmas_festival: { title: 'Prepare the Christmas Festival', act: 'christmas_reborn', status: 'future', requires: ['santas_workshop_restored'], goal: 800, routes: {}, milestones: [{ id: 'christmas_festival_ready', at: 800 }], story: 'Decorations, food and music for everyone.' },
     northern_star: { title: 'Restore the Northern Star', act: 'christmas_reborn', status: 'future', requires: ['christmas_festival_ready'], goal: 1, routes: {}, milestones: [{ id: 'northern_star_restored', at: 1 }], story: 'The final shared act.' }
   },
-  projectOrder: ['last_hearth', 'winter_market', 'great_bakery', 'northern_railway'],
+  projectOrder: ['last_hearth', 'winter_market', 'great_bakery', 'northern_railway', 'northern_observatory', 'winter_guard', 'star_fragments'],
+
+  // ---- Echoes of the Star (0.5.0) ----------------------------------------------------------------------------
+  // Boss participation (35_quest_tasks.js): a player who wounds the boss and is within radius when it dies, in an
+  // eligible game mode, is credited. count > 1 means that many separate kills (Knight Phantoms appear as six).
+  bosses: {
+    naga: { entity: 'twilightforest:naga' }, lich: { entity: 'twilightforest:lich' }, minoshroom: { entity: 'twilightforest:minoshroom' },
+    hydra: { entity: 'twilightforest:hydra', radius: 96 }, knight_phantom: { entity: 'twilightforest:knight_phantom', count: 6 },
+    ur_ghast: { entity: 'twilightforest:ur_ghast', radius: 96 }, alpha_yeti: { entity: 'twilightforest:alpha_yeti' }, snow_queen: { entity: 'twilightforest:snow_queen' },
+    summoner: { entity: 'blue_skies:summoner' }, alchemist: { entity: 'blue_skies:alchemist' }, starlit_crusher: { entity: 'blue_skies:starlit_crusher' }, arachnarch: { entity: 'blue_skies:arachnarch' },
+    frostmaw: { entity: 'mowziesmobs:frostmaw' }, wroughtnaut: { entity: 'mowziesmobs:ferrous_wroughtnaut' }, umvuthi: { entity: 'mowziesmobs:umvuthi' },
+    netherite_monstrosity: { entity: 'cataclysm:netherite_monstrosity' }, ignis: { entity: 'cataclysm:ignis' }, ender_guardian: { entity: 'cataclysm:ender_guardian' },
+    harbinger: { entity: 'cataclysm:the_harbinger' }, leviathan: { entity: 'cataclysm:the_leviathan', radius: 96 }, ancient_remnant: { entity: 'cataclysm:ancient_remnant' },
+    maledictus: { entity: 'cataclysm:maledictus' }, dead_king: { entity: 'irons_spellbooks:dead_king' }, tyros: { entity: 'irons_spellbooks:fire_boss' },
+    wither: { entity: 'minecraft:wither', radius: 96 }, ender_dragon: { entity: 'minecraft:ender_dragon', radius: 192 }, elder_guardian: { entity: 'minecraft:elder_guardian' }
+  },
+
+  // Advancements whose criteria were read from the installed jars and are activity evidence (location, kill,
+  // structure entry, custom triggers), not inventory possession. Only these may appear in fragment/token quests.
+  activityAdvancements: ['twilightforest:quest_ram', 'blue_skies:thinking_with_portals', 'blue_skies:everdawn/alchemy_gold',
+    'alexscaves:alexscaves/gingerbread_town', 'nova_structures:nether/powder_snow_keep', 'minecraft:end/find_end_city', 'mowziesmobs:kill_frostmaw'],
+
+  // Star Fragment sources: each recovers ONE fragment, ONCE per world, for the first eligible player whose quest
+  // completes (or when a community milestone is reached). Stable IDs. 28 sources for a goal of 12; 16 need no combat.
+  fragmentSources: {
+    frag_tf_quest_ram: { quest: '5A27C4B200060002', category: 'twilight', combat: false, label: "The Questing Ram's gift" },
+    frag_tf_cartographer: { quest: '5A27C4B200060003', category: 'twilight', combat: false, label: "A map of the Twilight" },
+    frag_tf_naga: { quest: '5A27C4B18E93E002', category: 'twilight', combat: true, label: "The Naga's courtyard" },
+    frag_tf_hydra: { quest: '5A27C4B200060009', category: 'twilight', combat: true, label: "The Hydra's lair" },
+    frag_tf_ur_ghast: { quest: '5A27C4B20006000E', category: 'twilight', combat: true, label: "The crying tower" },
+    frag_tf_snow_queen: { quest: '5A27C4B200060011', category: 'twilight', combat: true, label: "The Aurora Palace" },
+    frag_bs_two_skies: { quest: '5A27C4B200070004', category: 'skies', combat: false, label: "Two skies seen" },
+    frag_bs_wanderer: { quest: '5A27C4B20007000F', category: 'skies', combat: false, label: "The skyland roads" },
+    frag_bs_alchemy: { quest: '5A27C4B20007000E', category: 'skies', combat: false, label: "The alchemist's gold" },
+    frag_bs_summoner: { quest: '5A27C4B200070008', category: 'skies', combat: true, label: "The Summoner's tower" },
+    frag_bs_alchemist: { quest: '5A27C4B200070009', category: 'skies', combat: true, label: "The Alchemist's tower" },
+    frag_bs_crusher: { quest: '5A27C4B20007000B', category: 'skies', combat: true, label: "The heart of nature" },
+    frag_bs_arachnarch: { quest: '5A27C4B20007000D', category: 'skies', combat: true, label: "The spider's lair" },
+    frag_ow_cartographer: { quest: '5A27C4B18E93E008', category: 'overworld', combat: false, label: "Six far landscapes" },
+    frag_ow_gingerbread: { quest: '5A27C4B18E93E00B', category: 'overworld', combat: false, label: "The gingerbread town" },
+    frag_ow_deep_dark: { quest: '5A27C4B18E93E00D', category: 'overworld', combat: false, label: "Silence below" },
+    frag_nether_keep: { quest: '5A27C4B18E93E011', category: 'overworld', combat: false, label: "Snow in the Nether" },
+    frag_end_city: { quest: '5A27C4B18E93E013', category: 'overworld', combat: false, label: "The outer islands" },
+    frag_ow_frostmaw: { quest: '5A27C4B18E93500C', category: 'overworld', combat: true, label: "The Frostmaw's cave" },
+    frag_hunt_wither: { quest: '5A27C4B200080005', category: 'overworld', combat: true, label: "The Wither's end" },
+    frag_hunt_monstrosity: { quest: '5A27C4B200080006', category: 'overworld', combat: true, label: "The soul blacksmith" },
+    frag_hunt_dragon: { quest: '5A27C4B200080007', category: 'overworld', combat: true, label: "The dragon's island" },
+    frag_research_survey: { quest: '5A27C4B18E93300E', category: 'research', combat: false, label: "The survey network" },
+    frag_research_rituals: { quest: '5A27C4B18E934013', category: 'research', combat: false, label: "Five rituals kept" },
+    frag_engineering_express: { quest: '5A27C4B18E938017', category: 'engineering', combat: false, label: "The long haul express" },
+    frag_festive_gifts: { quest: '5A27C4B18E939014', category: 'festive', combat: false, label: "Gifts for the whole village" },
+    frag_community_observatory: { milestone: 'northern_observatory_built', category: 'community', combat: false, label: "The Observatory's first sighting" },
+    frag_community_guard: { milestone: 'winter_guard_ready', category: 'community', combat: false, label: "The Winter Guard stands ready" }
+  },
+  fragmentReward: { item: 'winterbound:star_shard', count: 1 },
+
+  // Frost Tokens: one ledger entitlement per player per source, ever (survives quest resets). Activity quests only.
+  // Never exchanged for Hearth Coins; spent on keepsakes in 55_echoes.js.
+  frostTokens: {
+    tf_minoshroom: { quest: '5A27C4B200060008', count: 1 }, tf_hydra: { quest: '5A27C4B200060009', count: 1 }, tf_knights: { quest: '5A27C4B20006000C', count: 1 },
+    tf_ur_ghast: { quest: '5A27C4B20006000E', count: 1 }, tf_snow_queen: { quest: '5A27C4B200060011', count: 2 },
+    bs_summoner: { quest: '5A27C4B200070008', count: 1 }, bs_alchemist: { quest: '5A27C4B200070009', count: 1 }, bs_crusher: { quest: '5A27C4B20007000B', count: 1 }, bs_arachnarch: { quest: '5A27C4B20007000D', count: 1 },
+    hunt_wither: { quest: '5A27C4B200080005', count: 1 }, hunt_monstrosity: { quest: '5A27C4B200080006', count: 1 }, hunt_dragon: { quest: '5A27C4B200080007', count: 2 },
+    hunt_maledictus: { quest: '5A27C4B200080008', count: 1 }, hunt_ignis: { quest: '5A27C4B200080009', count: 2 }, hunt_tyros: { quest: '5A27C4B20008000A', count: 1 },
+    hunt_harbinger: { quest: '5A27C4B20008000B', count: 2 }, hunt_ender_guardian: { quest: '5A27C4B20008000C', count: 2 }, hunt_leviathan: { quest: '5A27C4B20008000D', count: 2 }, hunt_remnant: { quest: '5A27C4B20008000E', count: 2 },
+    research_survey: { quest: '5A27C4B18E93300E', count: 1 }, research_rituals: { quest: '5A27C4B18E934013', count: 1 },
+    engineering_express: { quest: '5A27C4B18E938017', count: 1 }, festive_gifts: { quest: '5A27C4B18E939014', count: 1 }
+  },
+  frostTokenItem: 'winterbound:frost_token',
 
   // Personal accomplishments: a major specialisation milestone gives one-time shared credit per player.
   // Credit goes to the first open project in `projects`; if none is open it waits and applies when one opens.
   accomplishments: {
-    sorcery_brazier: { quest: '5A27C4B18E934006', proofKey: 'winterbound_ritual_operations', label: 'Keeper of the Brazier', points: 25, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth'] },
-    engineering_mixer: { quest: '5A27C4B18E938006', label: 'A Sweet Production Line', points: 25, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth'] },
-    hearth_feast: { quest: '5A27C4B18E937006', label: 'A Feast for the Settlement', points: 25, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth'] },
-    steel_ready: { quest: '5A27C4B18E935004', label: 'Ready for the Road', points: 20, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth'] },
-    powder_range: { quest: '5A27C4B18E936004', label: 'Range Day', points: 20, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth'] },
-    spirit_gifts: { quest: '5A27C4B18E939007', proofKey: 'winterbound_gift_proof', label: 'Gift Giver', points: 25, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth'] }
+    sorcery_brazier: { quest: '5A27C4B18E934006', proofKey: 'winterbound_ritual_operations', label: 'Keeper of the Brazier', points: 25, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth', 'northern_observatory', 'winter_guard'] },
+    engineering_mixer: { quest: '5A27C4B18E938006', label: 'A Sweet Production Line', points: 25, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth', 'northern_observatory', 'winter_guard'] },
+    hearth_feast: { quest: '5A27C4B18E937006', label: 'A Feast for the Settlement', points: 25, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth', 'northern_observatory', 'winter_guard'] },
+    steel_ready: { quest: '5A27C4B18E935004', proofKey: 'winterbound_shield_blocks', label: 'Ready for the Road', points: 20, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth', 'winter_guard', 'northern_observatory'] },
+    powder_range: { quest: '5A27C4B18E936004', label: 'Range Day', points: 20, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth', 'winter_guard', 'northern_observatory'] },
+    spirit_gifts: { quest: '5A27C4B18E939007', proofKey: 'winterbound_gift_proof', label: 'Gift Giver', points: 25, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth', 'winter_guard', 'northern_observatory'] }
   },
 
   // Community activities: one-time server-wide credit by stable activity ID (festivals, expeditions, boss events).
@@ -129,5 +246,20 @@ ServerEvents.tags('item', event => {
   event.add('winterbound:contrib/arcane', ['ars_nouveau:source_gem', 'ars_nouveau:magebloom_fiber', 'irons_spellbooks:arcane_essence'])
   // Coin sink: copper Hearth Coins offered to a project are destroyed (1 HC = 1 point, capped daily).
   event.add('winterbound:contrib/coins', ['lightmanscurrency:coin_copper'])
+  // Act IV routes (0.5.0)
+  event.add('winterbound:contrib/masonry', ['minecraft:stone_bricks', 'minecraft:polished_andesite', 'minecraft:polished_deepslate', 'minecraft:deepslate_bricks', 'minecraft:calcite', 'minecraft:copper_block', 'minecraft:cut_copper', 'minecraft:bricks', 'create:andesite_casing'])
+  event.add('winterbound:contrib/glass', ['minecraft:glass', 'minecraft:glass_pane', 'minecraft:tinted_glass', 'create:framed_glass'])
+  event.add('winterbound:contrib/instruments', ['winterbound:star_lens', 'minecraft:spyglass', 'minecraft:compass', 'minecraft:clock', 'minecraft:recovery_compass', 'create:precision_mechanism', 'create:electron_tube', 'supplementaries:globe', 'ars_nouveau:scryers_crystal'])
+  event.add('winterbound:contrib/library', ['minecraft:book', 'minecraft:writable_book', 'minecraft:map', 'minecraft:filled_map', 'winterbound:star_chart', 'irons_spellbooks:common_ink'])
+  event.add('winterbound:contrib/discoveries', ['twilightforest:raven_feather', 'twilightforest:torchberries', 'twilightforest:liveroot', 'twilightforest:naga_scale', 'twilightforest:arctic_fur', 'twilightforest:steeleaf_ingot', 'twilightforest:ironwood_ingot',
+    'blue_skies:moonstone_shard', 'blue_skies:pyrope_gem', 'blue_skies:aquite', 'blue_skies:diopside_gem', 'blue_skies:charoite', 'blue_skies:falsite_ingot', 'blue_skies:ventium_ingot', 'blue_skies:horizonite_ingot',
+    'minecraft:echo_shard', 'minecraft:nautilus_shell', 'minecraft:prismarine_crystals', 'minecraft:amethyst_shard'])
+  event.add('winterbound:contrib/arms', ['minecraft:shield', 'minecraft:crossbow', 'minecraft:bow', 'minecraft:iron_sword', 'minecraft:iron_helmet', 'minecraft:iron_chestplate', 'minecraft:iron_leggings', 'minecraft:iron_boots',
+    'magistuarmory:steel_ingot', 'magistuarmory:iron_heatershield', 'magistuarmory:steel_chainmail', 'magistuarmory:armet'])
+  event.add('winterbound:contrib/munitions', ['minecraft:arrow', 'minecraft:spectral_arrow', 'tacz:ammo'])
+  event.add('winterbound:contrib/healing', ['minecraft:golden_carrot', 'minecraft:glistering_melon_slice', 'minecraft:golden_apple', 'minecraft:honey_bottle', 'irons_spellbooks:greater_healing_potion', 'ars_nouveau:potion_flask'])
+  event.add('winterbound:contrib/warmth', ['#minecraft:wool', 'minecraft:leather', 'minecraft:rabbit_hide', 'cold_sweat:goat_fur', 'cold_sweat:hoglin_hide', 'cold_sweat:chameleon_molt',
+    'cold_sweat:goat_fur_helmet', 'cold_sweat:goat_fur_chestplate', 'cold_sweat:goat_fur_leggings', 'cold_sweat:goat_fur_boots', 'cold_sweat:filled_waterskin', 'farmersdelight:hot_cocoa', 'snowyspirit:eggnog'])
+  event.add('winterbound:contrib/fortification', ['minecraft:stone_bricks', 'minecraft:cobblestone_wall', 'minecraft:stone_brick_wall', 'minecraft:iron_bars', 'minecraft:deepslate_bricks', 'minecraft:polished_blackstone_bricks'])
   event.add('winterbound:contrib/kitchen', ['farmersdelight:cooking_pot', 'farmersdelight:skillet', 'farmersdelight:cutting_board', 'minecraft:smoker'])
 })

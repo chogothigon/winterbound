@@ -85,8 +85,8 @@
 			]
 			description: [
 				"&5Optional mastery.&r Steel arms and armour are the step before the Twilight Forest and other expeditions."
-				"&lDo:&r smelt eight steel ingots and defeat a stray, the frost-hardened skeleton of the northern wilds."
-				"Completing it once adds a small one-time share to the community projects."
+				"&lDo:&r smelt eight steel ingots, block a hostile attack with a raised shield, and defeat a stray, the frost-hardened skeleton of the northern wilds."
+				"Completing it once adds a small one-time share to the community projects. The shield block is recorded by the server, so traded ingots alone are not enough."
 			]
 			icon: "magistuarmory:steel_ingot"
 			id: "5A27C4B18E935004"
@@ -106,6 +106,15 @@
 					id: "5A27C4B18E935105"
 					type: "kill"
 					value: 1
+				}
+				{
+					icon: "minecraft:shield"
+					id: "5A27C4B18E93510F"
+					tags: [
+						"winterbound_shield_blocks_1"
+					]
+					title: "Block a hostile attack with a shield"
+					type: "custom"
 				}
 			]
 			title: "&5Ready for the Road"
@@ -308,6 +317,59 @@
 			title: "&5The Frostmaw"
 			x: 9.0d
 			y: 8.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E935009"
+			]
+			description: [
+				"&5Optional mastery.&r Block 25 hostile attacks with a raised shield. The Winter Guard will need people who can hold a line."
+				"Counted by the server only when a real hostile creature strikes your shield."
+			]
+			icon: "magistuarmory:iron_heatershield"
+			id: "5A27C4B18E93500D"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: 25 blocked attacks"
+			tasks: [
+				{
+					icon: "minecraft:shield"
+					id: "5A27C4B18E93510D"
+					tags: [
+						"winterbound_shield_blocks_25"
+					]
+					title: "Block 25 hostile attacks"
+					type: "custom"
+				}
+			]
+			title: "&5Shield Wall Veteran"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E935008"
+			]
+			description: [
+				"&7Optional.&r Armour shards from the Knight Stronghold in the Twilight Forest forge into knightmetal, heavy armour that rewards a defender."
+				"A smith's expedition upgrade. Possession shows the craft."
+			]
+			icon: "twilightforest:knightmetal_chestplate"
+			id: "5A27C4B18E93500E"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: armour from the stronghold"
+			tasks: [
+				{
+					id: "5A27C4B18E93510E"
+					item: "twilightforest:knightmetal_chestplate"
+					type: "item"
+				}
+			]
+			title: "Knightmetal"
+			x: 12.0d
+			y: 5.0d
 		}
 	]
 	subtitle: [

@@ -16,14 +16,8 @@ const attr = (attribute, value, operation = 'addition') => ({ type: 'puffish_ski
 const tag = t => ({ type: 'puffish_skills:tag', data: { tag: t } })
 const frame = f => ({ type: 'advancement', data: { frame: f } })
 
-// Experience helpers (data-driven sources).
-const tagged = (source, getter, itemTag, xp) => ({
-  type: `puffish_skills:${source}`,
-  data: {
-    variables: { matches: { operations: [{ type: getter }, { type: 'puffish_skills:test', data: { item: `#${itemTag}` } }] } },
-    experience: `matches * ${xp}`
-  }
-})
+// Experience is script-granted in kubejs/server_scripts/40_skills.js (0.5.0), so every source respects
+// production eligibility. Data-driven Pufferfish sources are not used.
 const curve = (base, step, cap) => ({ type: 'expression', data: { expression: `min(${base} + level * ${step}, ${cap})` } })
 
 // Trees: nodes are [key, gridX, gridY, definition, parentKey|null]. Grid unit = 48 px.
@@ -32,11 +26,9 @@ const ROLES = {
     title: 'Farmer & Chef', icon: item('minecraft:wheat'), background: 'textures/block/farmland_moist.png',
     description: 'Grow, harvest and cook for the settlement. Experience comes from harvesting mature crops (script), cooking and eating proper meals.',
     curve: curve(40, 25, 300),
-    sources: [
-      tagged('craft_item', 'get_crafted_item_stack', 'winterbound:skills/meals', 4),
-      tagged('smelt_item', 'get_smelted_item_stack', 'winterbound:skills/cooked', 1),
-      tagged('eat_food', 'get_eaten_item_stack', 'winterbound:skills/meals', 3)
-    ],
+    // 0.5.0: craft/smelt/eat experience is granted by kubejs/server_scripts/40_skills.js behind the production
+    // eligibility gate (no creative, spectator, fake-player or developer experience). Same values as before.
+    sources: [],
     defs: {
       roots: { title: 'Patient Hands', description: 'Mature harvests have a 5% chance to yield one extra crop.', icon: item('minecraft:wooden_hoe'), frame: frame('goal'), rewards: [tag('wb_perk_bountiful_1')] },
       bountiful: { title: 'Bountiful Rows', description: 'A further 5% chance of one extra crop (10% total).', icon: item('minecraft:carrot'), rewards: [tag('wb_perk_bountiful_2')] },
@@ -55,10 +47,7 @@ const ROLES = {
     title: 'Builder', icon: item('minecraft:bricks'), background: 'textures/block/spruce_planks.png',
     description: 'Shape homes and the settlement. Experience comes from crafting and firing building materials, never from placing or breaking blocks.',
     curve: curve(40, 25, 300),
-    sources: [
-      tagged('craft_item', 'get_crafted_item_stack', 'winterbound:skills/building', 1),
-      tagged('smelt_item', 'get_smelted_item_stack', 'winterbound:skills/building_fired', 1)
-    ],
+    sources: [],
     defs: {
       roots: { title: 'Steady Footing', description: '+10% fall damage reduction.', icon: item('minecraft:scaffolding'), frame: frame('goal'), rewards: [attr('puffish_attributes:fall_reduction', 0.1)] },
       reach1: { title: 'Long Arms', description: '+0.5 block reach.', icon: item('minecraft:ladder'), rewards: [attr('forge:block_reach', 0.5)] },
@@ -77,7 +66,7 @@ const ROLES = {
     title: 'Engineer', icon: item('create:cogwheel'), background: 'textures/block/andesite.png',
     description: 'Build machines and factories. Experience comes from crafting Create components and machines.',
     curve: curve(40, 25, 300),
-    sources: [tagged('craft_item', 'get_crafted_item_stack', 'winterbound:skills/engineering', 2)],
+    sources: [],
     defs: {
       roots: { title: 'Mechanic', description: '+5% pickaxe speed.', icon: item('create:wrench'), frame: frame('goal'), rewards: [attr('puffish_attributes:pickaxe_speed', 0.05, 'multiply_base')] },
       reach1: { title: 'Machine Reach', description: '+0.5 block reach.', icon: item('create:shaft'), rewards: [attr('forge:block_reach', 0.5)] },
@@ -113,19 +102,9 @@ const ROLES = {
   },
   warrior: {
     title: 'Warrior', icon: item('minecraft:iron_sword'), background: 'textures/block/stone_bricks.png',
-    description: 'Defend the roads. Experience comes from defeating hostile creatures, with per-area farming limits.',
+    description: 'Defend the roads. Experience comes from defeating hostile creatures without firearms, with per-area farming limits.',
     curve: curve(40, 25, 300),
-    sources: [{
-      type: 'puffish_skills:kill_entity',
-      data: {
-        variables: {
-          dropped_xp: { operations: [{ type: 'get_dropped_experience' }] },
-          max_health: { operations: [{ type: 'get_killed_living_entity' }, { type: 'get_max_health' }] }
-        },
-        experience: 'min(dropped_xp + max_health / 20, 25)',
-        anti_farming: { limit_per_chunk: 12, reset_after_seconds: 300 }
-      }
-    }],
+    sources: [],
     defs: {
       roots: { title: 'Guard Training', description: '+1 armor.', icon: item('minecraft:iron_chestplate'), frame: frame('goal'), rewards: [attr('minecraft:generic.armor', 1)] },
       armor: { title: 'Shield Wall', description: '+1 armor.', icon: item('minecraft:shield'), rewards: [attr('minecraft:generic.armor', 1)] },

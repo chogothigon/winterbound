@@ -6,10 +6,23 @@ export function loadQuestInputs(root){
  const chapterFiles=fs.readdirSync(path.join(root,'questbook/chapters')).filter(f=>f.endsWith('.json')).sort();
  const context=vm.createContext({global:{},ServerEvents:{tags(){}}});
  vm.runInContext(fs.readFileSync(path.join(root,'kubejs/server_scripts/25_campaign_definitions.js'),'utf8'),context,{timeout:1000});
- const registries={customTasks:new Set(['winterbound_first_offering','winterbound_ritual_running','winterbound_ritual_operated','winterbound_gun_practice','winterbound_gift_given','winterbound_rode_train','winterbound_shield_block','winterbound_contract_daily_bread'])};
+ const campaign=context.global.WB_CAMPAIGN;
+ // Event-backed custom tasks implemented in kubejs/server_scripts/35_quest_tasks.js. Counted families take a positive
+ // integer suffix; boss tags must name a boss in campaign.bosses, contribution tags an implemented project.
+ const fixed=new Set(['winterbound_first_offering','winterbound_ritual_running','winterbound_ritual_operated','winterbound_gun_practice','winterbound_gift_given','winterbound_rode_train','winterbound_shield_block','winterbound_rail_journey','winterbound_fragment_finder']);
+ const customTasks={has(tag){
+  if(fixed.has(tag))return true;
+  let m;
+  if((m=/^winterbound_(sky_survey|gifts|rituals|shield_blocks|gun_kills)_([1-9][0-9]{0,2})$/.exec(tag)))return true;
+  if((m=/^winterbound_boss_([a-z_]+)$/.exec(tag)))return !!campaign.bosses?.[m[1]];
+  if((m=/^winterbound_contributed_([a-z_]+)$/.exec(tag)))return campaign.projects?.[m[1]]?.status==='implemented';
+  if((m=/^winterbound_contract_([a-z_]+)$/.exec(tag)))return !!campaign.contracts?.[m[1]];
+  return false;
+ }};
+ const registries={customTasks};
  for(const candidate of ['questbook/registry-evidence.json','local/winterbound/registry-references.json'])if(fs.existsSync(path.join(root,candidate))){
   const data=read(candidate);for(const [kind,values] of Object.entries(data.registries||{}))registries[kind]=new Set(values);
  }
  if(!registries.item&&fs.existsSync(path.join(root,'local/winterbound/registry-items.json')))registries.item=new Set(read('local/winterbound/registry-items.json').items);
- return {ids:read('questbook/ids.json'),history:read('questbook/id-history.json'),groups:read('questbook/groups.json'),chapters:chapterFiles.map(file=>({file,...read('questbook/chapters/'+file)})),campaign:JSON.parse(JSON.stringify(context.global.WB_CAMPAIGN)),registries};
+ return {ids:read('questbook/ids.json'),history:read('questbook/id-history.json'),groups:read('questbook/groups.json'),chapters:chapterFiles.map(file=>({file,...read('questbook/chapters/'+file)})),campaign:JSON.parse(JSON.stringify(campaign)),registries};
 }

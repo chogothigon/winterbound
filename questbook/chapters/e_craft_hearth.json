@@ -470,6 +470,30 @@
         "5A27C4B18E93700C",
         "5A27C4B18E93700E"
       ]
+    },
+    {
+      "id": "5A27C4B18E937013",
+      "scope": "optional",
+      "x": 12,
+      "y": 10,
+      "title": "A Twilight Dinner",
+      "subtitle": "Optional: cook from another world",
+      "icon": "twilightforest:cooked_venison",
+      "description": [
+        "&7Optional.&r Venison, meef and the forest's strange experiments make hearty expedition food. Cook and eat a Twilight meal.",
+        "Next: supply the Winter Guard's provisions route."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E937113",
+          "type": "advancement",
+          "advancement": "twilightforest:twilight_dinner",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93700E"
+      ]
     }
   ]
 }

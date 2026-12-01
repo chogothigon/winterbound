@@ -56,14 +56,34 @@ BlockEvents.broken(event => {
   }
 })
 
-// Chef perks: proper meals restore a little more.
+// Chef: eating proper meals gives experience (3) and, with perks, one extra hunger point (Hearty Cooking) and
+// one extra saturation point (Harvest Festival). Saturation is set directly: FoodData.eat(0, x) would add nothing.
 ItemEvents.foodEaten(event => {
   const player = event.player
   if (!player || !event.item.hasTag('winterbound:skills/meals')) return
+  global.wbSkillXp(player, 'farmer', 3)
   const tags = player.tags
-  const hunger = tags.contains('wb_perk_hearty') ? 1 : 0
-  const sat = tags.contains('wb_perk_feast') ? 1 : 0
-  if (hunger || sat) player.foodData.eat(hunger, sat > 0 ? 0.5 : 0)
+  const food = player.foodData
+  if (tags.contains('wb_perk_hearty')) food.setFoodLevel(Math.min(20, Number(food.getFoodLevel()) + 1))
+  if (tags.contains('wb_perk_feast')) food.setSaturation(Math.min(Number(food.getFoodLevel()), Number(food.getSaturationLevel()) + 1))
+})
+
+// Crafting and smelting experience (0.5.0: previously Pufferfish data sources, which ignored eligibility).
+// One grant per craft or furnace collection, as before: shift-crafting a stack earns per craft, not per item.
+ItemEvents.crafted(event => {
+  const player = event.player
+  const item = event.item
+  if (!player || !item || item.isEmpty()) return
+  if (item.hasTag('winterbound:skills/meals')) global.wbSkillXp(player, 'farmer', 4)
+  if (item.hasTag('winterbound:skills/building')) global.wbSkillXp(player, 'builder', 1)
+  if (item.hasTag('winterbound:skills/engineering')) global.wbSkillXp(player, 'engineer', 2)
+})
+ItemEvents.smelted(event => {
+  const player = event.player
+  const item = event.item
+  if (!player || !item || item.isEmpty()) return
+  if (item.hasTag('winterbound:skills/cooked')) global.wbSkillXp(player, 'farmer', 1)
+  if (item.hasTag('winterbound:skills/building_fired')) global.wbSkillXp(player, 'builder', 1)
 })
 
 // Explorer: one experience grant per newly reached 128x128-block region per dimension (stored on the player, capped).
@@ -80,15 +100,32 @@ PlayerEvents.tick(event => {
 })
 
 // Gunsmith: hostile mobs defeated with TaCZ bullets (personal persistent counter lives in 35_quest_tasks.js).
+// Warrior: hostile mobs defeated any other way, min(1 + max health / 10, 25) experience, at most 12 kills per
+// player per 16x16 chunk per five minutes of game time (replaces Pufferfish's own anti-farming limit).
+const wbWarriorFarm = {}
 EntityEvents.death(event => {
   const source = event.source
   const player = source.actual
   if (!player || !player.isPlayer()) return
-  const direct = source.immediate
-  if (!direct || String(direct.type).indexOf('tacz:bullet') < 0) return
   let hostile = false
   try { hostile = !!event.entity.isMonster() } catch (e) { hostile = false }
-  if (hostile) global.wbSkillXp(player, 'gunsmith', 3)
+  if (!hostile) return
+  const direct = source.immediate
+  if (direct && String(direct.type).indexOf('tacz:bullet') >= 0) { global.wbSkillXp(player, 'gunsmith', 3); return }
+  const now = Number(event.level.time)
+  const key = String(player.uuid) + '|' + String(event.level.dimension) + '|' + Math.floor(event.entity.x / 16) + '|' + Math.floor(event.entity.z / 16)
+  let rec = wbWarriorFarm[key]
+  if (!rec || now < rec.t || now - rec.t > 6000) {
+    rec = { t: now, n: 0 }
+    wbWarriorFarm.size = (wbWarriorFarm.size || 0) + 1
+    if (wbWarriorFarm.size > 4096) Object.keys(wbWarriorFarm).forEach(k => { delete wbWarriorFarm[k] })
+  }
+  if (rec.n >= 12) return
+  rec.n += 1
+  wbWarriorFarm[key] = rec
+  let health = 20
+  try { health = Number(event.entity.maxHealth) } catch (e) { health = 20 }
+  global.wbSkillXp(player, 'warrior', Math.min(25, Math.max(1, Math.floor(1 + health / 10))))
 })
 
 // Magician: spell casts reported by startup_scripts/40_skill_events.js; at most one grant every 3 seconds.

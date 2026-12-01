@@ -103,6 +103,74 @@
         32768,
         49151
       ]
+    },
+    "twilight": {
+      "prefix": "5A27C4B20006",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "skies": {
+      "prefix": "5A27C4B20007",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "hunts": {
+      "prefix": "5A27C4B20008",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "collections": {
+      "prefix": "5A27C4B20009",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
     }
   },
   "retiredPrefixes": [
@@ -130,6 +198,7 @@
     "5A27C4B18E932106",
     "5A27C4B18E932107",
     "5A27C4B18E932108",
-    "5A27C4B18E939108"
+    "5A27C4B18E939108",
+    "5A27C4B18E93E102"
   ]
 }

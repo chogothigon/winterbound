@@ -2,7 +2,7 @@
 // Server-authoritative state lives in KubeJS persistent data, separate from FTB Quests team progress.
 // Personal progress stays in FTB Quests (one solo team per player). See docs/PROGRESSION-PROTOTYPE.md.
 //
-// Player commands:   /winterbound project | contribute | contract | claim
+// Player commands:   /winterbound project | contribute | contract | claim | fragments
 // Operator commands: /winterbound log | selftest (permission 2), resetledger confirm (permission 4)
 //
 // Design rules (documented in PROGRESSION-PROTOTYPE.md "Ledger rules"):
@@ -21,12 +21,12 @@ const WB_SUBMIT_COOLDOWN = 10
 const wbC = () => global.WB_CAMPAIGN
 
 // ---- Pure logic: plain objects in, plain objects out ------------------------------------------------------
-const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, log: [] })
+const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, log: [] })
 
 const wbMigrate = state => {
   if (!state || typeof state !== 'object') return wbNewState()
   if (state.schema > WB_SCHEMA) throw new Error('Ledger schema is newer than this build')
-  ;['projects', 'contrib', 'ent', 'contracts', 'routeDay', 'accomplished', 'activities'].forEach(k => { if (!state[k] || typeof state[k] !== 'object') state[k] = {} })
+  ;['projects', 'contrib', 'ent', 'contracts', 'routeDay', 'accomplished', 'activities', 'fragments'].forEach(k => { if (!state[k] || typeof state[k] !== 'object') state[k] = {} })
   if (!Array.isArray(state.log)) state.log = []
   if (!state.ops) state.ops = 0
   if (!state.schema || state.schema < 2) {
@@ -86,9 +86,62 @@ const wbPlan = (C, state, uuid, pid, route, count, window) => {
 
 const wbCheckMilestones = (C, state, pid, window) => {
   const project = wbProject(state, pid)
+  let reachedNow = []
   ;(C.projects[pid].milestones || []).forEach(m => {
-    if (project.total >= m.at && !project.reached[m.id]) { project.reached[m.id] = state.ops; wbLog(state, { k: 'milestone', p: pid, m: m.id, w: window }) }
+    if (project.total >= m.at && !project.reached[m.id]) { project.reached[m.id] = state.ops; wbLog(state, { k: 'milestone', p: pid, m: m.id, w: window }); reachedNow.push(m.id) }
   })
+  // A milestone may itself be a Star Fragment source, and may open the fragment project for waiting echoes.
+  reachedNow.forEach(mid => Object.keys(C.fragmentSources || {}).forEach(fid => { if (C.fragmentSources[fid].milestone === mid) wbRecordFragment(C, state, fid, null, '', window) }))
+  if (reachedNow.length) wbApplyFragments(C, state, window)
+}
+
+// ---- Star Fragments (0.5.0) -------------------------------------------------------------------------------
+// Each source yields one fragment once per world. A fragment found before the fragment project opens is an
+// "echo": recorded with its finder and applied, in discovery order, when the project opens. Never offered as items.
+const wbFragmentProject = C => { let found = null; Object.keys(C.projects).forEach(pid => { if (!found && C.projects[pid].kind === 'fragments') found = pid }); return found }
+const wbRecordFragment = (C, state, fid, uuid, name, window) => {
+  if (!C.fragmentSources || !C.fragmentSources[fid]) return 'unknown'
+  if (state.fragments[fid]) return 'duplicate'
+  state.ops += 1
+  state.fragments[fid] = { s: 'waiting', u: uuid || null, n: String(name || ''), op: state.ops }
+  wbLog(state, { k: 'fragment-found', f: fid, u: uuid || null, w: window })
+  wbApplyFragments(C, state, window)
+  return state.fragments[fid].s
+}
+const wbApplyFragments = (C, state, window) => {
+  const pid = wbFragmentProject(C)
+  if (!pid) return 0
+  let applied = 0
+  const waiting = Object.keys(state.fragments).filter(fid => state.fragments[fid].s === 'waiting').sort((a, b) => state.fragments[a].op - state.fragments[b].op || (a < b ? -1 : 1))
+  waiting.forEach(fid => {
+    if (!wbIsOpen(C, state, pid)) return
+    const rec = state.fragments[fid]
+    rec.s = 'applied'
+    rec.w = window
+    wbAddPoints(C, state, null, pid, 1, window, { k: 'fragment', f: fid, w: window })
+    if (rec.u && C.fragmentReward) {
+      if (!state.ent[rec.u]) state.ent[rec.u] = {}
+      let eid = 'fragment:' + fid
+      if (!state.ent[rec.u][eid]) state.ent[rec.u][eid] = { s: 'pending', source: 'fragment', reward: { item: C.fragmentReward.item, count: C.fragmentReward.count } }
+    }
+    applied++
+  })
+  return applied
+}
+
+// ---- Frost Tokens (0.5.0) ---------------------------------------------------------------------------------
+// One entitlement per player per token source, ever. Keyed by UUID in the world ledger, so FTB quest resets,
+// team changes or repeated completion events cannot issue a second token.
+const wbGrantToken = (C, state, uuid, tid) => {
+  const def = C.frostTokens && C.frostTokens[tid]
+  if (!def || !uuid) return 'unknown'
+  if (!state.ent[uuid]) state.ent[uuid] = {}
+  const eid = 'frost:' + tid
+  if (state.ent[uuid][eid]) return 'duplicate'
+  state.ent[uuid][eid] = { s: 'pending', source: 'token', reward: { item: C.frostTokenItem, count: def.count } }
+  state.ops += 1
+  wbLog(state, { k: 'token', u: uuid, t: tid })
+  return 'granted'
 }
 
 const wbAddPoints = (C, state, uuid, pid, points, window, logEntry) => {
@@ -179,6 +232,7 @@ const wbRecordActivity = (C, state, activityId, pid, points, window) => {
 const wbReconcile = (C, state, uuid, window) => {
   if (!state.ent[uuid]) state.ent[uuid] = {}
   let added = 0
+  wbApplyFragments(C, state, window)
   const mine = state.accomplished[uuid] || {}
   Object.keys(mine).forEach(a => { if (mine[a].s === 'waiting' && mine[a].eligible === true) wbAccomplish(C, state, uuid, a, window) })
   Object.keys(C.projects).forEach(pid => (C.projects[pid].milestones || []).forEach(m => {
@@ -480,11 +534,29 @@ try {
     const id = String(obj && obj.getCodeString ? obj.getCodeString() : '')
     let accId = null
     Object.keys(C.accomplishments).forEach(a => { if (C.accomplishments[a].quest === id) accId = a })
-    if (!accId) return
+    let fragId = null
+    Object.keys(C.fragmentSources || {}).forEach(k => { if (C.fragmentSources[k].quest === id) fragId = k })
+    let tokenIds = Object.keys(C.frostTokens || {}).filter(k => C.frostTokens[k].quest === id)
+    if (!accId && !fragId && !tokenIds.length) return
     const player = event.getPlayer ? event.getPlayer() : event.player
     if (!player) return
     const server = player.server
     if (wbPlayerEligibility(server, player)) return
+    if (fragId || tokenIds.length) {
+      let st = wbLoad(server)
+      if (!st) return
+      let uuid = String(player.uuid)
+      let win = wbWindow(server)
+      let fr = fragId ? wbRecordFragment(C, st, fragId, uuid, String(player.username), win) : null
+      let tk = tokenIds.map(t => wbGrantToken(C, st, uuid, t))
+      wbSave(server, st)
+      console.info(`[WinterBound ledger] quest ${id} for ${player.username}: fragment ${fragId}=${fr}, tokens ${tokenIds.join(',')}=${tk.join(',')}`)
+      if (fr === 'applied') server.players.forEach(p => p.tell(Text.gold(`[WinterBound] ${player.username} recovered a Star Fragment: ${C.fragmentSources[fragId].label}.`)))
+      else if (fr === 'waiting') server.players.forEach(p => p.tell(Text.aqua(`[WinterBound] ${player.username} heard an echo of the Northern Star: ${C.fragmentSources[fragId].label}. It will be recovered once the Observatory is established.`)))
+      if (tk.indexOf('granted') >= 0) player.tell(Text.aqua('[WinterBound] The North remembers this deed: Frost Token(s) are waiting for you (/winterbound claim).'))
+      wbDeliver(server, player, wbLoad(server))
+    }
+    if (!accId) return
     if (C.accomplishments[accId].proofKey && player.persistentData.getInt(C.accomplishments[accId].proofKey) <= 0) return
     const state = wbLoad(server)
     if (!state) return
@@ -561,9 +633,38 @@ const wbSelfTest = () => {
   let big = wbNewState()
   for (let i = 0; i < WB_LOG_LIMIT + 50; i++) give(big, 'U' + i, 'a', 'wood', 1, 0)
   check('audit log bounded', big.log.length === WB_LOG_LIMIT)
+  // Star Fragments and Frost Tokens
+  const F = {
+    projectOrder: ['obs', 'frag'],
+    projects: {
+      obs: { status: 'implemented', requires: [], goal: 10, routes: { glass: { tag: 'g', points: 1, capPerDay: 100 } }, milestones: [{ id: 'obs_built', at: 10, reward: { item: 'x', count: 1 } }] },
+      frag: { status: 'implemented', kind: 'fragments', requires: ['obs_built'], goal: 3, routes: {}, milestones: [{ id: 'frag_found', at: 3, reward: { item: 'y', count: 1 } }] }
+    },
+    fragmentSources: { frag_a: { quest: 'QA' }, frag_b: { quest: 'QB' }, frag_c: { quest: 'QC' }, frag_d: { quest: 'QD' }, frag_obs: { milestone: 'obs_built' } },
+    fragmentReward: { item: 'shard', count: 1 }, frostTokens: { t1: { quest: 'QA', count: 2 } }, frostTokenItem: 'token', accomplishments: {}, activities: {}
+  }
+  const fill = (st, n) => wbApply(F, st, 'P', 'obs', 'glass', wbPlan(F, st, 'P', 'obs', 'glass', n, 0), 0)
+  let f1 = wbNewState()
+  check('fragment before the project opens waits as an echo', wbRecordFragment(F, f1, 'frag_a', 'A', 'Ann', 0) === 'waiting' && !f1.projects.frag)
+  check('fragment source is once per world', wbRecordFragment(F, f1, 'frag_a', 'B', 'Bo', 0) === 'duplicate' && f1.fragments.frag_a.u === 'A')
+  check('unknown fragment source refused', wbRecordFragment(F, f1, 'frag_zz', 'A', 'Ann', 0) === 'unknown')
+  fill(f1, 10)
+  check('opening applies echoes plus the milestone fragment', f1.projects.obs.reached.obs_built !== undefined && f1.projects.frag.total === 2 && f1.fragments.frag_obs.s === 'applied' && f1.fragments.frag_a.s === 'applied')
+  check('finder receives one keepsake entitlement', wbEntStatus(f1.ent.A['fragment:frag_a']) === 'pending' && !f1.ent.B)
+  check('community milestone fragment has no personal keepsake', f1.fragments.frag_obs.u === null)
+  check('fragments never credit personal offerings', !f1.contrib.A)
+  check('fragment applies immediately once open', wbRecordFragment(F, f1, 'frag_b', 'B', 'Bo', 1) === 'applied' && f1.projects.frag.total === 3 && !!f1.projects.frag.reached.frag_found)
+  check('fragments beyond the goal are recorded but not counted', wbRecordFragment(F, f1, 'frag_c', 'C', 'Cy', 1) === 'waiting' && f1.projects.frag.total === 3)
+  check('frost token granted once per player', wbGrantToken(F, f1, 'A', 't1') === 'granted' && wbGrantToken(F, f1, 'A', 't1') === 'duplicate' && f1.ent.A['frost:t1'].reward.count === 2)
+  check('frost token per player, not per world', wbGrantToken(F, f1, 'B', 't1') === 'granted')
+  check('unknown token refused', wbGrantToken(F, f1, 'A', 'nope') === 'unknown')
+  const f2 = wbMigrate(JSON.parse(JSON.stringify(f1)))
+  check('fragments survive serialization', f2.fragments.frag_b.s === 'applied' && f2.projects.frag.total === 3)
+  check('older ledgers gain an empty fragment map', !!wbMigrate({ schema: 3, projects: {} }).fragments)
   const R = wbC()
   let ok = true
   R.projectOrder.forEach(pid => { const d = R.projects[pid]; if (!d || d.status !== 'implemented' || !d.questTask || !(d.milestones || []).length) ok = false; (d.milestones || []).forEach(m => { if (m.at > d.goal) ok = false }) })
+  Object.keys(R.fragmentSources || {}).forEach(fid => { const d = R.fragmentSources[fid]; if (d.milestone && !Object.keys(R.projects).some(pid => (R.projects[pid].milestones || []).some(m => m.id === d.milestone))) ok = false })
   Object.keys(R.accomplishments).forEach(a => R.accomplishments[a].projects.forEach(pid => { if (!R.projects[pid]) ok = false }))
   check('campaign definitions consistent', ok)
   return results
@@ -592,6 +693,22 @@ ServerEvents.commandRegistry(event => {
       player.tell(pid === 'auto' ? 'Automatic offers will ask before choosing between multiple eligible projects.' : `Offering boxes now target ${pid}; capped offers will not be redirected.`)
       return 1
     })))
+    .then(Commands.literal('fragments').executes(ctx => {
+      const state = wbLoad(ctx.source.server)
+      if (!state) return 0
+      const C = wbC()
+      const pid = wbFragmentProject(C)
+      const total = pid ? Math.min(wbProject(state, pid).total, C.projects[pid].goal) : 0
+      ctx.source.sendSuccess(Text.gold(`[WinterBound] Star Fragments recovered: ${total}/${pid ? C.projects[pid].goal : '?'}${pid && !wbIsUnlocked(C, state, pid) ? ' (the Observatory must be established first; echoes found so far are kept)' : ''}`), false)
+      Object.keys(C.fragmentSources).forEach(fid => {
+        const d = C.fragmentSources[fid]
+        const rec = state.fragments[fid]
+        const who = rec ? (rec.n ? ` (${rec.n})` : ' (the community)') : ''
+        const mark = !rec ? Text.gray(`  [ ] ${d.label} - ${d.category}${d.combat ? ', combat' : ''}`) : rec.s === 'applied' ? Text.green(`  [*] ${d.label}${who}`) : Text.aqua(`  [~] ${d.label}${who}, echo waiting`)
+        ctx.source.sendSuccess(mark, false)
+      })
+      return 1
+    }))
     .then(Commands.literal('contracts').executes(ctx => {
       Object.keys(wbC().contracts).forEach(id => { const d = wbC().contracts[id]; ctx.source.sendSuccess(Text.of(`${id}: ${d.count} ${d.item}; reward ${d.reward.count} ${d.reward.item}; ${d.perWindow} per ${d.windowDays || 1} game day(s).${d.requires ? ' Opens after ' + d.requires + '.' : ''}`), false) })
       return 1

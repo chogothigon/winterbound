@@ -1,0 +1,414 @@
+{
+  "id": "5A27C4B200070000",
+  "range": "skies",
+  "group": "expeditions",
+  "order": 2,
+  "title": "&bExpedition: Everbright and Everdawn",
+  "subtitle": "Two skylands with their own rules: gear from home is weaker there, so you build again from native wood, stone and gems.",
+  "icon": "blue_skies:zeal_lighter",
+  "quests": [
+    {
+      "id": "5A27C4B200070001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.2,
+      "title": "The Gatekeeper's House",
+      "subtitle": "Find the keeper of the skies",
+      "icon": "blue_skies:zeal_lighter",
+      "description": [
+        "A small stone house in the Overworld (plains, mountains or snow) belongs to the Gatekeeper. Inside are blocks of turquoise and lunar stonebrick, and the Gatekeeper sells a Zeal Lighter for emeralds.",
+        "An Explorer's Compass or simply travelling helps you find one. Success: stand inside a Gatekeeper's house.",
+        "Next: build a portal frame like his and light it."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071000",
+          "type": "structure",
+          "structure": "#blue_skies:gatekeeper_houses"
+        }
+      ],
+      "deps": []
+    },
+    {
+      "id": "5A27C4B200070002",
+      "scope": "personal",
+      "x": 3,
+      "y": -2.5,
+      "title": "Forever Bright",
+      "subtitle": "The frozen skyland",
+      "icon": "blue_skies:turquoise_stonebrick",
+      "description": [
+        "Build a frame of turquoise stonebrick (like a Nether portal) and light it with the Zeal Lighter. Everbright is cold, starry and snowy.",
+        "Bring food and a bed. Your weapons and tools from home are weaker here: plan to craft native ones from Everbright wood and stone.",
+        "Success: arrive in Everbright."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071001",
+          "type": "dimension",
+          "dimension": "blue_skies:everbright"
+        }
+      ],
+      "deps": [
+        "5A27C4B200070001"
+      ]
+    },
+    {
+      "id": "5A27C4B200070003",
+      "scope": "personal",
+      "x": 3,
+      "y": 2.5,
+      "title": "Forever Dawn",
+      "subtitle": "The warm skyland",
+      "icon": "blue_skies:lunar_stonebrick",
+      "description": [
+        "A lunar stonebrick frame lit with the Zeal Lighter leads to Everdawn: a warm land of crystal dunes, maple forests and poisonous insects.",
+        "The same rule applies: native gear is stronger here than anything you bring.",
+        "Success: arrive in Everdawn."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071002",
+          "type": "dimension",
+          "dimension": "blue_skies:everdawn"
+        }
+      ],
+      "deps": [
+        "5A27C4B200070001"
+      ]
+    },
+    {
+      "id": "5A27C4B200070004",
+      "scope": "optional",
+      "x": 6,
+      "y": 0,
+      "title": "Two Skies",
+      "subtitle": "Optional: visit both lands",
+      "icon": "blue_skies:astrolabe",
+      "description": [
+        "&7Optional.&r Enter both Everbright and Everdawn. Their gems, foods and dungeons complement each other, and each blinding dungeon needs the other land's materials eventually.",
+        "The first traveller to see both on the server recovers a Star Fragment."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071003",
+          "type": "advancement",
+          "advancement": "blue_skies:thinking_with_portals",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200070002",
+        "5A27C4B200070003"
+      ]
+    },
+    {
+      "id": "5A27C4B200070005",
+      "scope": "optional",
+      "x": 6,
+      "y": -5,
+      "title": "Native Tools",
+      "subtitle": "Optional: the Tool Box",
+      "icon": "blue_skies:tool_box",
+      "description": [
+        "&7Optional.&r Smelt Falsite or Ventium from Everbright caves and use a Tool Box to fit native heads and handles to your tools.",
+        "This is how Blue Skies keeps its own progression: imported swords, guns and spells are weakened, native gear is not.",
+        "Success: you used a Tool Box."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071004",
+          "type": "advancement",
+          "advancement": "blue_skies:everbright/use_tool_box",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200070002"
+      ]
+    },
+    {
+      "id": "5A27C4B200070006",
+      "scope": "optional",
+      "x": 6,
+      "y": 5,
+      "title": "The Horizonite Forge",
+      "subtitle": "Optional: Everdawn smithing",
+      "icon": "blue_skies:horizonite_forge",
+      "description": [
+        "&7Optional.&r Horizonite from Everdawn makes fiery native tools and a forge that cooks with heat from below.",
+        "Possession shows you crafted the forge."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071005",
+          "type": "advancement",
+          "advancement": "blue_skies:everdawn/craft_horizonite_forge",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200070003"
+      ]
+    },
+    {
+      "id": "5A27C4B200070007",
+      "scope": "personal",
+      "x": 9,
+      "y": 0,
+      "title": "A Wizard's Tower",
+      "subtitle": "Blinding dungeons and keystones",
+      "icon": "blue_skies:blinding_key",
+      "description": [
+        "Each land has a tall blinding dungeon. Inside, a keystone and locked doors: clicking a keystone tells the Gatekeeper which key you need, and he will trade it to you.",
+        "Ender pearls, chorus fruit and digging through walls do not work inside. Success: enter a blinding dungeon in either land.",
+        "Next: the Summoner (Everbright) or the Alchemist (Everdawn)."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071006",
+          "type": "advancement",
+          "advancement": "blue_skies:enter_blinding_dungeon",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200070004"
+      ]
+    },
+    {
+      "id": "5A27C4B200070008",
+      "scope": "mastery",
+      "x": 12,
+      "y": -2.5,
+      "size": 1.4,
+      "title": "&5The Summoner",
+      "subtitle": "Mastery: Everbright's blinding dungeon",
+      "icon": "blue_skies:summoner_trophy",
+      "description": [
+        "&5Optional mastery.&r The Summoner calls minions and teleports. Clear the minions first, then pressure it with native weapons; borrowed Overworld gear is weakened here.",
+        "Credit goes to everyone who wounds it and is nearby when it falls.",
+        "The first victory on the server recovers a Star Fragment. Recognised with a Frost Token."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071007",
+          "type": "custom",
+          "tags": [
+            "winterbound_boss_summoner"
+          ],
+          "title": "Help defeat the Summoner",
+          "icon": "minecraft:iron_sword"
+        }
+      ],
+      "deps": [
+        "5A27C4B200070007"
+      ]
+    },
+    {
+      "id": "5A27C4B200070009",
+      "scope": "mastery",
+      "x": 12,
+      "y": 2.5,
+      "size": 1.4,
+      "title": "&5The Alchemist",
+      "subtitle": "Mastery: Everdawn's blinding dungeon",
+      "icon": "blue_skies:alchemist_trophy",
+      "description": [
+        "&5Optional mastery.&r The Alchemist throws potions and changes the arena. Bring milk or healing, and keep moving between throws.",
+        "The first victory on the server recovers a Star Fragment. Recognised with a Frost Token."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071008",
+          "type": "custom",
+          "tags": [
+            "winterbound_boss_alchemist"
+          ],
+          "title": "Help defeat the Alchemist",
+          "icon": "minecraft:iron_sword"
+        }
+      ],
+      "deps": [
+        "5A27C4B200070007"
+      ]
+    },
+    {
+      "id": "5A27C4B20007000A",
+      "scope": "personal",
+      "x": 15,
+      "y": -2.5,
+      "title": "Heart of Nature",
+      "subtitle": "The nature dungeon",
+      "icon": "blue_skies:nature_key",
+      "description": [
+        "After the Summoner, the nature dungeon in Everbright opens with its own key. Vines and ents block the way.",
+        "Success: enter the nature dungeon."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200071009",
+          "type": "advancement",
+          "advancement": "blue_skies:everbright/enter_nature_dungeon",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200070008"
+      ]
+    },
+    {
+      "id": "5A27C4B20007000B",
+      "scope": "mastery",
+      "x": 18,
+      "y": -2.5,
+      "size": 1.4,
+      "title": "&5The Starlit Crusher",
+      "subtitle": "Mastery: the living forest",
+      "icon": "blue_skies:starlit_crusher_trophy",
+      "description": [
+        "&5Optional mastery.&r A giant made of starlit wood. It shakes the ground and grows roots; fight on the move and strike its exposed core.",
+        "The first victory on the server recovers a Star Fragment. Recognised with a Frost Token."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20007100A",
+          "type": "custom",
+          "tags": [
+            "winterbound_boss_starlit_crusher"
+          ],
+          "title": "Help defeat the Starlit Crusher",
+          "icon": "minecraft:iron_sword"
+        }
+      ],
+      "deps": [
+        "5A27C4B20007000A"
+      ]
+    },
+    {
+      "id": "5A27C4B20007000C",
+      "scope": "personal",
+      "x": 15,
+      "y": 2.5,
+      "title": "The Spider's Lair",
+      "subtitle": "The poison dungeon",
+      "icon": "blue_skies:poison_key",
+      "description": [
+        "After the Alchemist, the poison dungeon in Everdawn opens. Antidotes or milk are worth their weight here.",
+        "Success: enter the poison dungeon."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20007100B",
+          "type": "advancement",
+          "advancement": "blue_skies:everdawn/enter_poison_dungeon",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200070009"
+      ]
+    },
+    {
+      "id": "5A27C4B20007000D",
+      "scope": "mastery",
+      "x": 18,
+      "y": 2.5,
+      "size": 1.4,
+      "title": "&5The Arachnarch",
+      "subtitle": "Mastery: the spider queen",
+      "icon": "blue_skies:arachnarch_trophy",
+      "description": [
+        "&5Optional mastery.&r The Arachnarch climbs the ceiling and spits venom. Light the room, watch above you and strike when she lands.",
+        "The first victory on the server recovers a Star Fragment. Recognised with a Frost Token."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20007100C",
+          "type": "custom",
+          "tags": [
+            "winterbound_boss_arachnarch"
+          ],
+          "title": "Help defeat the Arachnarch",
+          "icon": "minecraft:iron_sword"
+        }
+      ],
+      "deps": [
+        "5A27C4B20007000C"
+      ]
+    },
+    {
+      "id": "5A27C4B20007000E",
+      "scope": "optional",
+      "x": 15,
+      "y": 5,
+      "title": "Alchemy",
+      "subtitle": "Optional: turn the common into gold",
+      "icon": "blue_skies:alchemy_table",
+      "description": [
+        "&7Optional.&r The Alchemy Table transforms items with an Alchemy Scroll. Find a working recipe and make gold.",
+        "A research path rather than a fight. The first alchemist to make gold on the server recovers a Star Fragment."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20007100D",
+          "type": "advancement",
+          "advancement": "blue_skies:everdawn/alchemy_gold",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B200070009"
+      ]
+    },
+    {
+      "id": "5A27C4B20007000F",
+      "scope": "optional",
+      "x": 9,
+      "y": 5,
+      "title": "Skyland Wanderer",
+      "subtitle": "Optional: six regions of the skies",
+      "icon": "blue_skies:moonstone_lantern",
+      "description": [
+        "&7Optional.&r Walk the brisk meadow, frostbitten forest and slushlands of Everbright, then the crystal dunes, sunset maple forest and shaded woodlands of Everdawn.",
+        "No fighting is required, only travel. The first full journey on the server recovers a Star Fragment."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20007100E",
+          "type": "biome",
+          "biome": "blue_skies:brisk_meadow"
+        },
+        {
+          "id": "5A27C4B20007100F",
+          "type": "biome",
+          "biome": "blue_skies:frostbitten_forest"
+        },
+        {
+          "id": "5A27C4B200071010",
+          "type": "biome",
+          "biome": "blue_skies:slushlands"
+        },
+        {
+          "id": "5A27C4B200071011",
+          "type": "biome",
+          "biome": "blue_skies:crystal_dunes"
+        },
+        {
+          "id": "5A27C4B200071012",
+          "type": "biome",
+          "biome": "blue_skies:sunset_maple_forest"
+        },
+        {
+          "id": "5A27C4B200071013",
+          "type": "biome",
+          "biome": "blue_skies:shaded_woodlands"
+        }
+      ],
+      "deps": [
+        "5A27C4B200070004"
+      ]
+    }
+  ]
+}

@@ -313,6 +313,35 @@
 			x: 9.0d
 			y: 7.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E93600C"
+			]
+			description: [
+				"&5Optional mastery.&r Defeat 25 hostile creatures with firearms. Count your ammunition: every round was manufactured."
+				"Firearms are always optional. Some foes resist them (Ignis), and the skylands weaken imported weapons."
+			]
+			icon: "tacz:ammo"
+			id: "5A27C4B18E93600D"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: 25 hostile creatures"
+			tasks: [
+				{
+					icon: "tacz:ammo"
+					id: "5A27C4B18E93610E"
+					tags: [
+						"winterbound_gun_kills_25"
+					]
+					title: "Defeat 25 hostiles with firearms"
+					type: "custom"
+				}
+			]
+			title: "&5Marksman of the North"
+			x: 12.0d
+			y: 7.5d
+		}
 	]
 	subtitle: [
 		"Gunsmithing built on Create manufacturing. Entirely optional; nothing else depends on it."

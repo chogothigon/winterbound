@@ -386,6 +386,30 @@
 			x: 4.5d
 			y: 12.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E93C00C"
+			]
+			description: [
+				"&7Optional, self-guided.&r Build a small shelter on a long route: a bed or sleeping bag, a fire or heater, a chest of food and a waystone."
+				"The book cannot check a building. Share it: shelters make expeditions possible for everyone."
+			]
+			icon: "comforts:sleeping_bag_white"
+			id: "5A27C4B18E93C010"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a refuge on the road"
+			tasks: [
+				{
+					id: "5A27C4B18E93C113"
+					title: "I built a shelter others can use"
+					type: "checkmark"
+				}
+			]
+			title: "An Expedition Shelter"
+			x: 9.0d
+			y: 10.0d
+		}
 	]
 	subtitle: [
 		"Cottages, furniture, lights and markets. Building challenges are self-guided: the book cannot see your build."

@@ -75,13 +75,17 @@ const wbGiftCredit = (server, uuid) => {
 }
 global.wbGiftsGiven = (server, uuid) => Number(server.persistentData.getCompound('winterbound_gift_credit').getInt(String(uuid)))
 
+// A gift holds exactly one listed toy. A gift with missing or unknown contents (spawned, edited or from a broken
+// recipe) unwraps to its wrapping paper only, never to a free toy. Unwrapping one gift from a stack needs a free
+// inventory slot; the last gift in a stack frees its own slot, so nothing is ever dropped on the ground.
+const wbHasRoom = player => { for (let i = 0; i < 36; i++) if (player.inventory.getItem(i).isEmpty()) return true; return false }
 const wbUnwrap = (player, stack) => {
   let nbt = stack.nbt
-  let toy = nbt && nbt.Toy ? String(nbt.Toy) : 'winterbound:toy_soldier'
-  if (WB_TOYS.indexOf(toy) < 0) toy = 'winterbound:toy_soldier'
+  let toy = nbt && nbt.Toy ? String(nbt.Toy) : ''
+  let valid = WB_TOYS.indexOf(toy) >= 0
   stack.shrink(1)
-  player.give(toy)
-  return toy
+  player.give(valid ? toy : 'winterbound:wrapping_paper')
+  return valid ? toy : null
 }
 
 ItemEvents.rightClicked('winterbound:wrapped_gift', event => {
@@ -95,7 +99,17 @@ ItemEvents.rightClicked('winterbound:wrapped_gift', event => {
     event.cancel()
     return
   }
+  if (stack.count > 1 && !wbHasRoom(player)) {
+    player.tell(Text.gray('Make room in your inventory before unwrapping.'))
+    event.cancel()
+    return
+  }
   const toy = wbUnwrap(player, stack)
+  if (!toy) {
+    player.tell(Text.gray('This gift was empty: only the wrapping paper is left.'))
+    event.cancel()
+    return
+  }
   if (wrapper && !mine) {
     let eligible = !global.wbProductionEligibility || !global.wbProductionEligibility(player.server, player)
     if (eligible) wbGiftCredit(player.server, wrapper)
@@ -110,6 +124,11 @@ ItemEvents.rightClicked('winterbound:wrapped_gift', event => {
 // startup_scripts/20_toy_workshop.js on EntityInteractSpecific so MCA villagers' own screens do not intercept it.
 global.wbGiftToVillager = (player, target, stack) => {
   if (!player || !target || !stack) return
+  const contents = stack.nbt && stack.nbt.Toy ? String(stack.nbt.Toy) : ''
+  if (WB_TOYS.indexOf(contents) < 0) {
+    player.tell(Text.gray('This gift seems to be empty. Wrap a toy to give it.'))
+    return
+  }
   const now = Number(player.level.time)
   const last = Number(target.persistentData.getLong('winterbound_gift_day'))
   if (last > 0 && now >= last && now - last < 24000) {

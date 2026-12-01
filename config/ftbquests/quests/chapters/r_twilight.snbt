@@ -1,0 +1,588 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "r_twilight"
+	group: "5A27C4B18E931005"
+	icon: "twilightforest:magic_map"
+	id: "5A27C4B200060000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B18E93E001"
+			]
+			description: [
+				"The Twilight Forest is always dusk. Its regions are locked by curses until you defeat the guardian that holds them: the swamp, dark forest and snowy forest wait for the Lich; the fire swamp for the Labyrinth; the glacier for the Alpha Yeti; the highlands for all three late guardians."
+				"A locked region shows a small icon on screen and punishes you (hunger, darkness, fire, frost or acid rain). Teleporting or flying past a curse does not lift it: only progress does."
+				"Next: survey the forest above, or follow the Naga and Lich in First Expeditions."
+			]
+			icon: "twilightforest:twilight_portal_miniature_structure"
+			id: "5A27C4B200060001"
+			shape: "rsquare"
+			size: 1.2d
+			subtitle: "How the forest decides where you may go"
+			tasks: [
+				{
+					id: "5A27C4B200061000"
+					title: "I understand how the regions are locked"
+					type: "checkmark"
+				}
+			]
+			title: "Rules of the Twilight"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060001"
+			]
+			description: [
+				"&7Optional.&r Somewhere in the forest a great ram waits in a quiet grove. Feed it one block of every colour of wool and it rewards you with treasure."
+				"No fighting needed: bring dyes and sheep, or trade for wool. Success is the ram's celebration and its gift."
+				"Completing this for the first time on the server recovers a Star Fragment."
+			]
+			icon: "twilightforest:quest_ram_trophy"
+			id: "5A27C4B200060002"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a gentle puzzle"
+			tasks: [
+				{
+					advancement: "twilightforest:quest_ram"
+					criterion: ""
+					id: "5A27C4B200061001"
+					type: "advancement"
+				}
+			]
+			title: "The Questing Ram"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060001"
+			]
+			description: [
+				"&7Optional.&r Explore the open heart of the forest: the oak forest, firefly forest, mushroom forest, oak savannah and spooky forest are all safe from the start."
+				"A Magic Map (below right) shows biomes and landmarks; a boat helps across the lakes. Success is standing in each region once."
+				"The first full survey on the server recovers a Star Fragment."
+			]
+			icon: "minecraft:filled_map"
+			id: "5A27C4B200060003"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: walk five unlocked regions"
+			tasks: [
+				{
+					biome: "twilightforest:forest"
+					id: "5A27C4B200061002"
+					type: "biome"
+				}
+				{
+					biome: "twilightforest:firefly_forest"
+					id: "5A27C4B200061003"
+					type: "biome"
+				}
+				{
+					biome: "twilightforest:mushroom_forest"
+					id: "5A27C4B200061004"
+					type: "biome"
+				}
+				{
+					biome: "twilightforest:oak_savannah"
+					id: "5A27C4B200061005"
+					type: "biome"
+				}
+				{
+					biome: "twilightforest:spooky_forest"
+					id: "5A27C4B200061006"
+					type: "biome"
+				}
+			]
+			title: "Twilight Cartographer"
+			x: 3.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060003"
+			]
+			description: [
+				"&7Optional.&r A Magic Map Focus (raven feather, torchberries and glowstone) turns paper into a Magic Map that marks biomes and every landmark nearby, including boss strongholds."
+				"Use it to plan routes to the Lich Tower or Labyrinth instead of wandering into locked regions."
+				"Success: a filled Magic Map in hand."
+			]
+			icon: "twilightforest:magic_map_focus"
+			id: "5A27C4B200060004"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: find landmarks from afar"
+			tasks: [
+				{
+					advancement: "twilightforest:magic_map"
+					criterion: ""
+					id: "5A27C4B200061007"
+					type: "advancement"
+				}
+			]
+			title: "Magic Maps"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060003"
+			]
+			description: [
+				"&7Optional.&r Grassy mounds with a dark doorway hide treasure, spawners and redcaps. Defeat a redcap inside a small hollow hill."
+				"Bring torches: break the spawners before looting. Larger hills hold sappers and wraiths, and better ore."
+				"Next: take what you find back to the settlement."
+			]
+			icon: "twilightforest:armor_shard"
+			id: "5A27C4B200060005"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a first dungeon"
+			tasks: [
+				{
+					advancement: "twilightforest:hill1"
+					criterion: ""
+					id: "5A27C4B200061008"
+					type: "advancement"
+				}
+			]
+			title: "Hollow Hills"
+			x: 3.0d
+			y: -5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E002"
+			]
+			description: [
+				"&7Optional.&r Naga scales make a sturdy chestplate and leggings, often the first real upgrade in the forest."
+				"The Naga guardian is in First Expeditions; scales can also be shared by friends. This quest teaches the recipe, it does not prove a victory."
+				"Next: armour up before the Lich Tower."
+			]
+			icon: "twilightforest:naga_chestplate"
+			id: "5A27C4B200060006"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: armour from the first guardian"
+			tasks: [
+				{
+					advancement: "twilightforest:naga_armors"
+					criterion: ""
+					id: "5A27C4B200061009"
+					type: "advancement"
+				}
+			]
+			title: "Naga Scale Armour"
+			x: -3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060001"
+				"5A27C4B18E93E006"
+			]
+			description: [
+				"With the Lich defeated, the swamp's hunger curse is lifted. Hidden beneath it is a stone Labyrinth full of minotaurs and maze slimes."
+				"Look for a low stone entrance in the swamp. Bring food, a pickaxe and plenty of torches. Success: stand inside the Labyrinth."
+				"Common mistake: digging through the walls. Mazestone is very slow to mine without the Mazebreaker."
+			]
+			icon: "twilightforest:mazestone"
+			id: "5A27C4B200060007"
+			shape: "rsquare"
+			subtitle: "Open after the Lich"
+			tasks: [
+				{
+					id: "5A27C4B20006100A"
+					structure: "twilightforest:labyrinth"
+					type: "structure"
+				}
+			]
+			title: "The Swamp Labyrinth"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060007"
+			]
+			description: [
+				"&5Optional mastery.&r Deep in the Labyrinth the Minoshroom guards its stroganoff. It charges and swings a huge axe: step aside and strike after a charge."
+				"Credit goes to everyone who wounds it and is nearby when it falls. Eating its Meef Stroganoff lifts the fire swamp's curse for you."
+				"Recognised with a Frost Token."
+			]
+			icon: "twilightforest:minoshroom_trophy"
+			id: "5A27C4B200060008"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: the Labyrinth's heart"
+			tasks: [
+				{
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B20006100B"
+					tags: [
+						"winterbound_boss_minoshroom"
+					]
+					title: "Help defeat the Minoshroom"
+					type: "custom"
+				}
+			]
+			title: "&5The Minoshroom"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060008"
+			]
+			description: [
+				"&5Optional mastery.&r The Hydra lairs in a cave in the fire swamp. Fire resistance and a ranged or reach weapon help: strike the heads, keep moving, and watch for mortar blasts."
+				"Its blood and scales make fiery equipment. A difficult group fight; the multiplayer balance is not yet tested."
+				"The first victory on the server recovers a Star Fragment. Recognised with a Frost Token."
+			]
+			icon: "twilightforest:hydra_trophy"
+			id: "5A27C4B200060009"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: a three-headed guardian"
+			tasks: [
+				{
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B20006100C"
+					tags: [
+						"winterbound_boss_hydra"
+					]
+					title: "Help defeat the Hydra"
+					type: "custom"
+				}
+			]
+			title: "&5The Hydra of the Fire Swamp"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060009"
+			]
+			description: [
+				"&7Optional.&r Fiery blood or tears combined with iron make Fiery Ingots for tools and armour that resist fire."
+				"A strong upgrade for the late branches, deliberately behind the Hydra. Possession only shows you have the metal."
+			]
+			icon: "twilightforest:fiery_ingot"
+			id: "5A27C4B20006000A"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: Hydra-forged ingots"
+			tasks: [
+				{
+					id: "5A27C4B20006100D"
+					item: "twilightforest:fiery_ingot"
+					type: "item"
+				}
+			]
+			title: "Fiery Steel"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060001"
+				"5A27C4B18E93E006"
+			]
+			description: [
+				"The Knight Stronghold lies under the dark forest, whose darkness lifts after the Lich. Inside, a trophy pedestal waits."
+				"Place any boss trophy on it to awaken the stronghold. The trophy can be a friend's: it opens the way, it does not prove a victory."
+				"Next: the Knight Phantoms will rise."
+			]
+			icon: "twilightforest:trophy_pedestal"
+			id: "5A27C4B20006000B"
+			shape: "rsquare"
+			subtitle: "Open after the Lich"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_trophy_pedestal"
+					criterion: ""
+					id: "5A27C4B20006100E"
+					type: "advancement"
+				}
+			]
+			title: "A Trophy on the Pedestal"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B20006000B"
+			]
+			description: [
+				"&5Optional mastery.&r Six phantom knights appear one after another with swords, axes and pickaxes. Fight in the open, keep a shield ready and heal between waves."
+				"You need to have wounded six of them and been nearby as each fell. Defeating them lifts the darkness from the forest centre."
+				"Recognised with a Frost Token."
+			]
+			icon: "twilightforest:knight_phantom_trophy"
+			id: "5A27C4B20006000C"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: six spectral knights"
+			tasks: [
+				{
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B20006100F"
+					tags: [
+						"winterbound_boss_knight_phantom"
+					]
+					title: "Help defeat 6 Knight Phantoms"
+					type: "custom"
+				}
+			]
+			title: "&5The Knight Phantoms"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B20006000C"
+			]
+			description: [
+				"&7Optional.&r The Dark Tower's ghastlings feed a Ghast Trap. Kill small ghasts near an inactive trap until it glows, then activate it with redstone."
+				"In the Ur-Ghast's room the traps pull it down within reach of your blade or spell."
+				"Success: you activated a trap."
+			]
+			icon: "twilightforest:ghast_trap"
+			id: "5A27C4B20006000D"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: bring the Ur-Ghast down"
+			tasks: [
+				{
+					advancement: "twilightforest:ghast_trap"
+					criterion: ""
+					id: "5A27C4B200061010"
+					type: "advancement"
+				}
+			]
+			title: "The Ghast Trap"
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B20006000D"
+			]
+			description: [
+				"&5Optional mastery.&r At the top of the Dark Tower the Ur-Ghast fires volleys and weeps fiery tears. Use the ghast traps, keep cover, and strike whenever it is pinned."
+				"Its Fiery Tears complete the second late branch."
+				"The first victory on the server recovers a Star Fragment. Recognised with a Frost Token."
+			]
+			icon: "twilightforest:ur_ghast_trophy"
+			id: "5A27C4B20006000E"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: the crying tower"
+			tasks: [
+				{
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B200061011"
+					tags: [
+						"winterbound_boss_ur_ghast"
+					]
+					title: "Help defeat the Ur-Ghast"
+					type: "custom"
+				}
+			]
+			title: "&5The Ur-Ghast"
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E006"
+			]
+			description: [
+				"&7Optional.&r Yetis in the snowy forest caves drop Arctic Fur, which makes warm dyeable armour."
+				"Good preparation for the glacier, and a fine Christmas jumper. Possession shows the craft, not the hunt."
+			]
+			icon: "twilightforest:arctic_chestplate"
+			id: "5A27C4B20006000F"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: dress like a yeti hunter"
+			tasks: [
+				{
+					id: "5A27C4B200061012"
+					item: "twilightforest:arctic_chestplate"
+					type: "item"
+				}
+			]
+			title: "Arctic Fur"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93E004"
+			]
+			description: [
+				"Beyond the snowy forest lies a glacier, frozen until the Alpha Yeti falls (Yeti's Lair, First Expeditions). Its frost curse slows and chills you."
+				"Warm clothing helps. In the middle stands the Aurora Palace, its walls glowing with shifting colour."
+				"Success: reach the Aurora Palace."
+			]
+			icon: "twilightforest:aurora_block"
+			id: "5A27C4B200060010"
+			shape: "rsquare"
+			subtitle: "Open after the Alpha Yeti"
+			tasks: [
+				{
+					id: "5A27C4B200061013"
+					structure: "twilightforest:aurora_palace"
+					type: "structure"
+				}
+			]
+			title: "The Glacier"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060010"
+			]
+			description: [
+				"&5Optional mastery.&r Whoever rules the Aurora Palace may know why the North froze. The Snow Queen summons ice cores, hurls blizzards and drops ice from above. Break her shields and strike when she descends."
+				"This is the most important adventure in the WinterBound story, but never required: the community can recover the Northern Star without it."
+				"The first victory on the server recovers a Star Fragment. Recognised with two Frost Tokens."
+			]
+			icon: "twilightforest:snow_queen_trophy"
+			id: "5A27C4B200060011"
+			optional: true
+			shape: "hexagon"
+			size: 1.6d
+			subtitle: "Mastery: the heart of the winter story"
+			tasks: [
+				{
+					icon: "minecraft:iron_sword"
+					id: "5A27C4B200061014"
+					tags: [
+						"winterbound_boss_snow_queen"
+					]
+					title: "Help defeat the Snow Queen"
+					type: "custom"
+				}
+			]
+			title: "&5The Snow Queen"
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060009"
+				"5A27C4B20006000E"
+				"5A27C4B200060011"
+			]
+			description: [
+				"Acid rain falls on the highlands until you have the Hydra, Ur-Ghast and Snow Queen victories (or their trophies). Twilight Forest checks all three."
+				"Success: the forest recognises your three branches. Next: the troll caves under the highlands."
+			]
+			icon: "twilightforest:uberous_soil"
+			id: "5A27C4B200060012"
+			shape: "rsquare"
+			subtitle: "Open after all three late guardians"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_merge"
+					criterion: ""
+					id: "5A27C4B200061015"
+					type: "advancement"
+				}
+			]
+			title: "The Highlands"
+			x: 15.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060012"
+			]
+			description: [
+				"&7Optional.&r Under the highlands, troll caves glitter with ore. Trolls hurl boulders: fight one inside a troll cave."
+				"Bring a good pickaxe and light. Success: a troll defeated in its cave."
+			]
+			icon: "twilightforest:trollsteinn"
+			id: "5A27C4B200060013"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: the deep caves"
+			tasks: [
+				{
+					advancement: "twilightforest:troll"
+					criterion: ""
+					id: "5A27C4B200061016"
+					type: "advancement"
+				}
+			]
+			title: "Troll Caves"
+			x: 18.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060013"
+			]
+			description: [
+				"&7Optional.&r A troll guards the Lamp of Cinders, which burns away the thorns on the way to the final plateau."
+				"Twilight Forest counts the lamp in your inventory, so a friend can lend it."
+			]
+			icon: "twilightforest:lamp_of_cinders"
+			id: "5A27C4B200060014"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: burn the thorns"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_troll"
+					criterion: ""
+					id: "5A27C4B200061017"
+					type: "advancement"
+				}
+			]
+			title: "The Lamp of Cinders"
+			x: 21.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200060014"
+			]
+			description: [
+				"The Final Castle on the plateau is unfinished in this version of the Twilight Forest: there is no final guardian to face."
+				"Explore it as a ruin if you like. The rest of the Endless Winter story continues back home, in the Observatory and the coming Longest Night."
+			]
+			icon: "twilightforest:thorn_rose"
+			id: "5A27C4B200060015"
+			shape: "rsquare"
+			subtitle: "Where the forest ends, for now"
+			tasks: [
+				{
+					id: "5A27C4B200061018"
+					title: "I know the castle has no ending yet"
+					type: "checkmark"
+				}
+			]
+			title: "Beyond the Thornlands"
+			x: 24.0d
+			y: 3.0d
+		}
+	]
+	subtitle: [
+		"An optional adventure with its own rules. Each guardian lifts a curse on the next region, and this chapter follows those locks."
+	]
+	title: "&2Expedition: The Twilight Forest"
+}

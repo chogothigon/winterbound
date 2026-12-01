@@ -473,6 +473,81 @@
         "5A27C4B18E93400F",
         "5A27C4B18E93400D"
       ]
+    },
+    {
+      "id": "5A27C4B18E934013",
+      "scope": "mastery",
+      "x": 15,
+      "y": 1.2,
+      "size": 1.4,
+      "title": "&5Keeper of the Rituals",
+      "subtitle": "Mastery: five rituals of your own",
+      "icon": "ars_nouveau:ritual_brazier",
+      "description": [
+        "&5Optional mastery.&r Start five rituals on braziers you placed yourself: overgrowth for the farms, warming, sunrise, whatever the settlement needs.",
+        "Magical research feeds the Observatory's search. The first keeper on the server recovers a Star Fragment. Recognised with a Frost Token."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E934115",
+          "type": "custom",
+          "tags": [
+            "winterbound_rituals_5"
+          ],
+          "title": "Activate 5 rituals on your own braziers",
+          "icon": "ars_nouveau:ritual_brazier"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E934006"
+      ]
+    },
+    {
+      "id": "5A27C4B18E934014",
+      "scope": "personal",
+      "x": 0,
+      "y": 8.5,
+      "title": "A Healer's Kit",
+      "subtitle": "Support magic for the Winter Guard",
+      "icon": "irons_spellbooks:greater_healing_potion",
+      "description": [
+        "Brew a Greater Healing potion from Iron's Spells alchemy, or learn Heal and Healing Circle for your spellbook. Healers keep expeditions alive.",
+        "Healing supplies are welcome in the Winter Guard. Success: hold a Greater Healing potion."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E934116",
+          "type": "item",
+          "item": "irons_spellbooks:greater_healing_potion"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93400A"
+      ]
+    },
+    {
+      "id": "5A27C4B18E934015",
+      "scope": "optional",
+      "x": -3,
+      "y": 8.5,
+      "title": "Dungeon Delving",
+      "subtitle": "Optional: follow the Wayward Compass",
+      "icon": "irons_spellbooks:wayward_compass",
+      "description": [
+        "&7Optional.&r A Wayward Compass points toward catacombs where old spellbooks and inks lie with the dead. Enter the catacombs.",
+        "Their master, the Dead King, waits in Legendary Hunts."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E934117",
+          "type": "advancement",
+          "advancement": "irons_spellbooks:irons_spellbooks/enter_catacombs",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E934011"
+      ]
     }
   ]
 }

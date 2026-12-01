@@ -494,6 +494,35 @@
 			x: 9.0d
 			y: 8.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E939007"
+			]
+			description: [
+				"&5Optional mastery.&r Give ten wrapped gifts: hand-wrapped gifts unwrapped by friends, or any gift handed to a villager (one per villager per day)."
+				"Automated factories may wrap; giving is still personal. The first generous soul on the server recovers a Star Fragment. Recognised with a Frost Token."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B18E939014"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: ten gifts given"
+			tasks: [
+				{
+					icon: "winterbound:wrapped_gift"
+					id: "5A27C4B18E939117"
+					tags: [
+						"winterbound_gifts_10"
+					]
+					title: "Give 10 gifts"
+					type: "custom"
+				}
+			]
+			title: "&5Gifts for the Whole Village"
+			x: 11.5d
+			y: 2.5d
+		}
 	]
 	subtitle: [
 		"Baking, decorating, sled races and gifts. Christmas is part of every day in the North."

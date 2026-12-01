@@ -196,8 +196,9 @@
 				"5A27C4B18E933007"
 			]
 			description: [
-				"Observation, not operation: board any assembled Create train as a passenger or driver. This quest watches for you riding one."
-				"You do not need to build the train; ride a friend's."
+				"Board any assembled Create train, as a passenger or the driver, and stay aboard while it travels at least 48 blocks in one trip."
+				"You do not need to build the train; ride a friend's. Sitting in a parked carriage does not count: the trip is measured from where you boarded."
+				"Longer journeys: the Long Haul Express in Engineering."
 			]
 			icon: "create:controls"
 			id: "5A27C4B18E933008"
@@ -210,13 +211,283 @@
 					tags: [
 						"winterbound_rode_train"
 					]
-					title: "Ride an assembled train"
+					title: "Ride a train 48 blocks in one trip"
 					type: "custom"
 				}
 			]
 			title: "All Aboard"
 			x: 10.5d
 			y: -2.8d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933006"
+			]
+			description: [
+				"&6Community project.&r With the railway joining the homesteads, the settlers can finally study the strange sky. Somewhere out there lie the shards of the Northern Star."
+				"Offer at any Hearth Offering Box: building stone, glass, hand-ground lenses and instruments, books and maps, arcane supplies, finds from other lands, or copper coins. Every route has a small daily limit, so many hands finish it faster than one."
+				"At 300 points everyone receives Star Charts; at 600 the Observatory is established and the search for the fragments begins."
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B18E933009"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: Act IV begins"
+			tasks: [
+				{
+					icon: "minecraft:spyglass"
+					id: "5A27C4B18E933108"
+					tags: [
+						"winterbound_northern_observatory"
+					]
+					title: "Shared progress (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Establish the Northern Observatory"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933009"
+			]
+			description: [
+				"&6Community project.&r The Observatory sees something coming with the Longest Night. The settlement prepares: arms and armour, arrows and ammunition, healing, provisions, warm clothing and wall stone."
+				"Nobody has to fight. A cook's rations and a tailor's furs count as much as a smith's blades. No raid will strike your homes: this is preparation."
+				"At 250 points the guard is mustered; at 500 it is ready."
+			]
+			icon: "minecraft:shield"
+			id: "5A27C4B18E93300A"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: ready for the Longest Night"
+			tasks: [
+				{
+					icon: "minecraft:shield"
+					id: "5A27C4B18E933109"
+					tags: [
+						"winterbound_winter_guard"
+					]
+					title: "Shared progress (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Prepare the Winter Guard"
+			x: 14.0d
+			y: -1.6d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933009"
+			]
+			description: [
+				"&6Community project.&r Each shard returns when someone on the server first completes one of many remarkable deeds: a Twilight guardian, a skyland discovery, a far journey, a sky survey, a long rail run, ten gifts given, or the Observatory and Winter Guard themselves."
+				"Fragments cannot be offered or crafted. Over half the deeds need no fighting at all, and no single land, boss or role is required."
+				"Use /winterbound fragments to see which shards are found, who found them, and which remain."
+			]
+			icon: "winterbound:star_shard"
+			id: "5A27C4B18E93300B"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: 12 shards of light"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B18E93310A"
+					tags: [
+						"winterbound_star_fragments"
+					]
+					title: "Fragments recovered (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Recover the Star Fragments"
+			x: 14.0d
+			y: 1.6d
+		}
+		{
+			description: [
+				"Surround an amethyst shard with four glass to grind a Star Lens by hand. Engineers can polish tinted glass with sandpaper instead; mages can imbue glass with source."
+				"Lenses are the richest Observatory offering (instruments route)."
+				"Next: chart the sky yourself."
+			]
+			icon: "winterbound:star_lens"
+			id: "5A27C4B18E93300C"
+			shape: "rsquare"
+			subtitle: "Optics for the Observatory"
+			tasks: [
+				{
+					id: "5A27C4B18E93310B"
+					item: "winterbound:star_lens"
+					type: "item"
+				}
+			]
+			title: "A Lens Ground by Hand"
+			x: 9.0d
+			y: 3.6d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300C"
+			]
+			description: [
+				"Make Star Charts from paper, ink and glowstone (or receive them from the Observatory). At night, outdoors in the Overworld with open sky above, use a chart to survey that part of the sky."
+				"Each region of about 512 by 512 blocks can be surveyed once per person; the chart is used up. Success: one survey."
+				"Common mistake: trying under a roof or during the day. The chart is not used if the sky is hidden."
+			]
+			icon: "winterbound:star_chart"
+			id: "5A27C4B18E93300D"
+			shape: "rsquare"
+			subtitle: "Your first sky survey"
+			tasks: [
+				{
+					icon: "winterbound:star_chart"
+					id: "5A27C4B18E93310C"
+					tags: [
+						"winterbound_sky_survey_1"
+					]
+					title: "Survey the night sky once"
+					type: "custom"
+				}
+			]
+			title: "Charting the Winter Sky"
+			x: 11.5d
+			y: 3.6d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300D"
+			]
+			description: [
+				"&5Optional mastery.&r Survey the night sky from five different regions of the world. A traveller, a sled and a waystone network make this a pleasant winter journey."
+				"The first surveyor on the server recovers a Star Fragment. Recognised with a Frost Token."
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B18E93300E"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mastery: five corners of the sky"
+			tasks: [
+				{
+					icon: "winterbound:star_chart"
+					id: "5A27C4B18E93310D"
+					tags: [
+						"winterbound_sky_survey_5"
+					]
+					title: "Survey five different regions"
+					type: "custom"
+				}
+			]
+			title: "&5The Survey Network"
+			x: 14.0d
+			y: 4.8d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933009"
+			]
+			description: [
+				"Offer anything the Observatory accepts at a Hearth Offering Box: a stack of stone bricks or glass is enough. Shift-use the box to see every project's progress."
+				"Success: the ledger records your offering to the Observatory."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B18E93300F"
+			shape: "rsquare"
+			subtitle: "Make one offering"
+			tasks: [
+				{
+					icon: "minecraft:spyglass"
+					id: "5A27C4B18E93310E"
+					tags: [
+						"winterbound_contributed_northern_observatory"
+					]
+					title: "Offer something to the Observatory"
+					type: "custom"
+				}
+			]
+			title: "Help Raise the Observatory"
+			x: 12.25d
+			y: -4.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300A"
+			]
+			description: [
+				"Offer anything the Winter Guard accepts: rations, golden carrots, wool, arrows, an iron sword or wall stone. Each route has its own daily limit."
+				"Success: the ledger records your offering to the Winter Guard."
+			]
+			icon: "minecraft:golden_carrot"
+			id: "5A27C4B18E933010"
+			shape: "rsquare"
+			subtitle: "Make one offering"
+			tasks: [
+				{
+					icon: "minecraft:shield"
+					id: "5A27C4B18E93310F"
+					tags: [
+						"winterbound_contributed_winter_guard"
+					]
+					title: "Offer something to the Winter Guard"
+					type: "custom"
+				}
+			]
+			title: "Supplies for the Guard"
+			x: 15.75d
+			y: -4.2d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300B"
+			]
+			description: [
+				"Be the first on the server to complete one of the fragment deeds. Your name is recorded beside the shard and you receive a Star Shard Keepsake."
+				"If friends already found the easy ones, look at /winterbound fragments: there are always more than the community needs."
+			]
+			icon: "winterbound:star_shard"
+			id: "5A27C4B18E933011"
+			shape: "rsquare"
+			subtitle: "Recover a fragment yourself"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B18E933110"
+					tags: [
+						"winterbound_fragment_finder"
+					]
+					title: "Recover a Star Fragment"
+					type: "custom"
+				}
+			]
+			title: "A Shard of Light"
+			x: 17.5d
+			y: 1.6d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933009"
+			]
+			description: [
+				"&7Optional, self-guided.&r Offerings fund the Observatory in the story; this is your chance to build one. A dome or tower on high ground, a telescope of copper and glass, a library of charts."
+				"The book cannot check a building, so this is honour-system and carries no reward beyond pride."
+			]
+			icon: "minecraft:copper_block"
+			id: "5A27C4B18E933012"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: a building challenge"
+			tasks: [
+				{
+					id: "5A27C4B18E933111"
+					title: "We built an observatory we are proud of"
+					type: "checkmark"
+				}
+			]
+			title: "An Observatory of Our Own"
+			x: 8.5d
+			y: -5.4d
 		}
 	]
 	subtitle: [

@@ -489,6 +489,34 @@
         "5A27C4B18E939012",
         "5A27C4B18E93900F"
       ]
+    },
+    {
+      "id": "5A27C4B18E939014",
+      "scope": "mastery",
+      "x": 11.5,
+      "y": 2.5,
+      "size": 1.4,
+      "title": "&5Gifts for the Whole Village",
+      "subtitle": "Mastery: ten gifts given",
+      "icon": "winterbound:wrapped_gift",
+      "description": [
+        "&5Optional mastery.&r Give ten wrapped gifts: hand-wrapped gifts unwrapped by friends, or any gift handed to a villager (one per villager per day).",
+        "Automated factories may wrap; giving is still personal. The first generous soul on the server recovers a Star Fragment. Recognised with a Frost Token."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E939117",
+          "type": "custom",
+          "tags": [
+            "winterbound_gifts_10"
+          ],
+          "title": "Give 10 gifts",
+          "icon": "winterbound:wrapped_gift"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E939007"
+      ]
     }
   ]
 }
