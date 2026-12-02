@@ -4,21 +4,20 @@
   "group": "expeditions",
   "order": 0,
   "title": "&aExploring the North",
-  "subtitle": "Optional adventures beyond the settlement: the first Twilight guardians, waystones, and journeys across the Overworld, caves, Nether and End. Never required for the community story.",
+  "subtitle": "Travel safely to the far corners of the North, the caves beneath it and the worlds beyond.",
   "icon": "twilightforest:twilight_portal_miniature_structure",
   "quests": [
     {
       "id": "5A27C4B18E93E001",
       "scope": "optional",
       "size": 0.85,
-      "x": 0,
-      "y": 0,
+      "x": 11.5,
+      "y": -2.5,
       "title": "Into the Twilight",
-      "subtitle": "Optional: the Twilight Forest",
+      "subtitle": "Flowers, water and a diamond",
       "icon": "twilightforest:twilight_portal_miniature_structure",
       "description": [
-        "&7Optional.&r Ring a pool of water with flowers, drop a diamond in and stand back.",
-        "The Twilight Forest is a long, gentle adventure with its own progression. Bring food, light and a way home."
+        "Ring a small pool of water with flowers, drop a diamond in and stand back. The portal leads to the Twilight Forest, a long adventure with its own story. Bring food, light and a way home."
       ],
       "tasks": [
         {
@@ -26,23 +25,26 @@
           "type": "dimension",
           "dimension": "twilightforest:twilight_forest"
         }
+      ],
+      "deps": [
+        "5A27C4B18E93E007"
       ]
     },
     {
       "id": "5A27C4B18E93E002",
       "scope": "mastery",
-      "size": 1.4,
-      "x": 3,
-      "y": 0,
+      "size": 1.2,
+      "x": 14.5,
+      "y": -2.5,
       "deps": [
         "5A27C4B18E93E001"
       ],
-      "title": "&5The Naga",
-      "subtitle": "Mastery: the first guardian",
+      "title": "The Naga",
+      "subtitle": "The first guardian",
       "icon": "minecraft:scute",
       "description": [
-        "&5Optional mastery.&r The Naga coils in a stone courtyard of the Twilight Forest. It charges in straight lines: sidestep, then strike its head. Melee, firearms and magic all work.",
-        "Credit goes to everyone who wounds it and is nearby when it falls. Its scales make armour (Twilight chapter).",
+        "The Naga coils in a stone courtyard in the Twilight Forest. It charges in straight lines: sidestep, then hit its head. Everyone who wounds it and is nearby when it falls gets the credit.",
+        "",
         "The first victory on the server recovers a Star Fragment."
       ],
       "tasks": [
@@ -59,15 +61,14 @@
     },
     {
       "id": "5A27C4B18E93E003",
-      "scope": "optional",
-      "x": 0,
-      "y": 2.5,
+      "scope": "personal",
+      "x": 2,
+      "y": 0,
       "title": "Waystones of the North",
-      "subtitle": "Fast travel",
+      "subtitle": "Introduction",
       "icon": "waystones:waystone",
       "description": [
-        "&7Optional.&r Activate waystones found in villages, or craft your own, to travel between places you have visited.",
-        "Craft a waystone."
+        "Craft a waystone and put it beside your home. Right-click any waystone you find in a village to remember it, then use one to travel to any other you've visited. Travel by waystone costs a little experience."
       ],
       "tasks": [
         {
@@ -76,19 +77,19 @@
           "item": "waystones:waystone"
         }
       ],
-      "deps": []
+      "size": 1.5,
+      "stage": "introduction"
     },
     {
       "id": "5A27C4B18E93E004",
       "scope": "optional",
-      "x": 3,
-      "y": 2.5,
+      "x": 20,
+      "y": -5,
       "title": "The Yeti's Lair",
-      "subtitle": "Twilight Forest snow",
+      "subtitle": "In the snowy forest",
       "icon": "twilightforest:alpha_yeti_trophy",
       "description": [
-        "&7Optional.&r In the snowy forest (open after the Lich) a cave holds the Alpha Yeti. It throws ice and roars: stay mobile and dress warmly.",
-        "Checked: the Twilight progression (a friend's trophy also unlocks it) and your own part in a victory. It opens the glacier and the Snow Queen."
+        "Once the Lich falls, a cave in the Twilight Forest's snowy forest opens to the Alpha Yeti. It throws ice and roars. Stay moving and dress warmly. Beating it opens the glacier and the Snow Queen."
       ],
       "tasks": [
         {
@@ -108,20 +109,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93E002"
+        "5A27C4B18E93E006"
       ]
     },
     {
       "id": "5A27C4B18E93E005",
       "scope": "optional",
-      "x": 0,
-      "y": 5,
+      "x": 6,
+      "y": -2.5,
       "title": "The Frosted Prison",
-      "subtitle": "Cataclysm structure",
+      "subtitle": "Something asleep in the ice",
       "icon": "minecraft:packed_ice",
       "description": [
-        "&7Optional.&r An icy prison hides in frozen lands, guarded by something that should stay asleep. Finding it is the quest; fighting is up to you.",
-        "Discover the Frosted Prison."
+        "An icy prison hides somewhere in the frozen lands, and whatever it holds should stay asleep. Finding it is the quest; fighting is up to you."
       ],
       "tasks": [
         {
@@ -138,16 +138,16 @@
     {
       "id": "5A27C4B18E93E006",
       "scope": "mastery",
-      "x": 6,
-      "y": 0,
-      "size": 1.4,
-      "title": "&5The Lich Tower",
-      "subtitle": "Twilight Forest",
+      "x": 17,
+      "y": -5,
+      "size": 1.2,
+      "title": "The Lich Tower",
+      "subtitle": "A tall stone spire",
       "icon": "twilightforest:lich_trophy",
       "description": [
-        "&5Optional mastery.&r The Lich Tower stands in the forest, a tall stone spire. Climb it, then fight the Lich: break its shields with any attack, dodge its bolts, and clear its minions.",
-        "Two things are checked: the Twilight Forest progression (you can unlock it with a friend's trophy) and your own part in a victory. Defeating the Lich lifts the curses on the swamp, dark forest and snowy forest.",
-        "Next: the Twilight chapter's three branches."
+        "Climb the Lich Tower and fight the Lich. Break its shields with any attack, dodge its bolts and clear its minions. Beating it lifts the curses on the swamp, the dark forest and the snowy forest.",
+        "",
+        "A friend's trophy unlocks the next areas for you too, but the quest also asks that you helped win the fight yourself."
       ],
       "tasks": [
         {
@@ -172,16 +172,16 @@
     },
     {
       "id": "5A27C4B18E93E007",
-      "scope": "optional",
-      "x": 0,
-      "y": 7.5,
+      "scope": "personal",
+      "x": 7.5,
+      "y": 0,
       "title": "Finding the Way",
-      "subtitle": "Optional: compasses that search",
+      "subtitle": "Apprentice",
       "icon": "explorerscompass:explorerscompass",
       "description": [
-        "&7Optional.&r An Explorer's Compass points to the nearest structure you choose (villages, taverns, ruins, prisons); a Nature's Compass finds biomes.",
-        "Pair one with waystones and a sled and the far North becomes reachable. Success: craft an Explorer's Compass.",
-        "Next: map the far corners of the Overworld."
+        "Craft an Explorer's Compass. Right-click it, pick a structure (a village, a tavern, a ruin) and it points the way. A Nature's Compass does the same for biomes.",
+        "",
+        "With compasses, waystones and a sled, the far North stops being a guess."
       ],
       "tasks": [
         {
@@ -191,21 +191,23 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93E005"
-      ]
+        "5A27C4B18E93E003"
+      ],
+      "size": 1.5,
+      "stage": "apprentice"
     },
     {
       "id": "5A27C4B18E93E008",
-      "scope": "optional",
-      "x": 3,
-      "y": 7.5,
+      "scope": "personal",
+      "x": 13,
+      "y": 0,
       "title": "Cartographer of the North",
-      "subtitle": "Optional: six distant landscapes",
+      "subtitle": "Specialist",
       "icon": "minecraft:filled_map",
       "description": [
-        "&7Optional.&r Visit the ice spikes, frozen peaks, mushroom fields, badlands, a jungle and a cherry grove. Most are far from home in an always-winter world.",
-        "A Nature's Compass, boats and waystones make it a journey rather than a slog. No fighting needed.",
-        "The first complete survey on the server recovers a Star Fragment."
+        "Visit six distant landscapes: ice spikes, frozen peaks, mushroom fields, badlands, a jungle and a cherry grove. Most are a long way from home in a world that's always winter, so plan the trip.",
+        "",
+        "No fighting needed. The first complete survey on the server recovers a Star Fragment."
       ],
       "tasks": [
         {
@@ -241,19 +243,20 @@
       ],
       "deps": [
         "5A27C4B18E93E007"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "specialist"
     },
     {
       "id": "5A27C4B18E93E009",
       "scope": "optional",
       "x": 6,
-      "y": 7.5,
+      "y": 2.5,
       "title": "A Warm Tavern",
-      "subtitle": "Optional: rest on the road",
+      "subtitle": "Rest on the road",
       "icon": "minecraft:barrel",
       "description": [
-        "&7Optional.&r Roadside taverns stand in many biomes, with beds, food and sometimes a job for travellers. Find one and step inside.",
-        "A good place to set a waystone between settlements."
+        "Roadside taverns stand in many biomes, with beds, food and sometimes work for travellers. Find one and step inside. It's a good spot for a waystone."
       ],
       "tasks": [
         {
@@ -264,20 +267,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93E008"
+        "5A27C4B18E93E003"
       ]
     },
     {
       "id": "5A27C4B18E93E00A",
       "scope": "optional",
-      "x": 3,
-      "y": 10,
+      "x": 9,
+      "y": 2.5,
       "title": "Unearthed",
-      "subtitle": "Optional: archaeology",
+      "subtitle": "A brush and patience",
       "icon": "minecraft:brush",
       "description": [
-        "&7Optional.&r Suspicious sand and gravel around ruins hide pottery sherds and relics. Craft a brush and sweep gently until something appears.",
-        "Success: you brushed a sherd out of the ground."
+        "Suspicious sand and gravel around ruins hide pottery sherds. Craft a brush and sweep slowly until something appears."
       ],
       "tasks": [
         {
@@ -288,20 +290,20 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93E008"
+        "5A27C4B18E93E007"
       ]
     },
     {
       "id": "5A27C4B18E93E00B",
       "scope": "optional",
-      "x": 6,
-      "y": 10,
+      "x": 17,
+      "y": -2.5,
       "title": "The Gingerbread Town",
-      "subtitle": "Optional: a festive cave",
+      "subtitle": "A cave full of sweets",
       "icon": "alexscaves:gingerbread_crumbs",
       "description": [
-        "&7Optional.&r Somewhere underground lies the Candy Cavity, a whole cave of sweets. In its heart stands a gingerbread town.",
-        "A Cave Map from a cartographer's trade or an underground explorer helps. Watch for the gummy creatures.",
+        "Somewhere underground lies the Candy Cavity, and at its heart a whole gingerbread town. A cave map from a cartographer helps. Watch out for the gummy creatures.",
+        "",
         "The first visitor on the server recovers a Star Fragment."
       ],
       "tasks": [
@@ -318,15 +320,16 @@
     },
     {
       "id": "5A27C4B18E93E00C",
-      "scope": "optional",
-      "x": 9,
-      "y": 10,
+      "scope": "personal",
+      "x": 18.5,
+      "y": 0,
       "title": "Delver of Strange Caves",
-      "subtitle": "Optional: three hidden worlds",
+      "subtitle": "Expert",
       "icon": "alexscaves:cave_map",
       "description": [
-        "&7Optional.&r Beneath the snow are caves unlike any other: primordial jungles with dinosaurs, magnetic caverns and the sorrowful forlorn hollows.",
-        "Success: stand in each of the three. Bring light, food and a way back up."
+        "Beneath the snow are caves unlike any other. Stand in all three: the primordial caves (with dinosaurs), the magnetic caves and the forlorn hollows.",
+        "",
+        "Bring light, food and a way back up. A cave map from a cartographer points the way to each."
       ],
       "tasks": [
         {
@@ -347,19 +350,22 @@
       ],
       "deps": [
         "5A27C4B18E93E00B"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "expert"
     },
     {
       "id": "5A27C4B18E93E00D",
       "scope": "optional",
-      "x": 12,
-      "y": 10,
+      "x": 20,
+      "y": -2.5,
       "title": "Silence Below",
-      "subtitle": "Optional: the deep dark",
+      "subtitle": "The deep dark",
       "icon": "minecraft:sculk_sensor",
       "description": [
-        "&7Optional.&r Deep beneath the mountains the sculk spreads. Sneak, wear wool boots and never wake the warden.",
-        "A test of patience, not strength. The first visitor on the server recovers a Star Fragment."
+        "Deep under the mountains, the sculk spreads. Sneak, wear wool and never wake the warden. It's a test of patience, not strength.",
+        "",
+        "The first visitor on the server recovers a Star Fragment."
       ],
       "tasks": [
         {
@@ -375,14 +381,13 @@
     {
       "id": "5A27C4B18E93E00E",
       "scope": "personal",
-      "x": 0,
-      "y": 13,
+      "x": 11.5,
+      "y": 2.5,
       "title": "Into the Nether",
-      "subtitle": "A warm and dangerous place",
+      "subtitle": "Warm and dangerous",
       "icon": "minecraft:obsidian",
       "description": [
-        "An obsidian frame lit with flint and steel opens the Nether. Bring fire resistance if you can, gold armour for piglins, and never sleep in a bed there.",
-        "Success: arrive in the Nether. Mark your portal before exploring."
+        "Build an obsidian frame and light it. Gold armour keeps piglins calm, fire resistance helps, and beds explode there. Mark your portal before you wander off."
       ],
       "tasks": [
         {
@@ -391,19 +396,20 @@
           "dimension": "minecraft:the_nether"
         }
       ],
-      "deps": []
+      "deps": [
+        "5A27C4B18E93E007"
+      ]
     },
     {
       "id": "5A27C4B18E93E00F",
       "scope": "optional",
-      "x": 3,
-      "y": 13,
+      "x": 14.5,
+      "y": 2.5,
       "title": "The Fortress",
-      "subtitle": "Optional: blazes and wither skeletons",
+      "subtitle": "Blazes and wither skeletons",
       "icon": "minecraft:nether_bricks",
       "description": [
-        "&7Optional.&r Nether fortresses hold blaze spawners (blaze rods for brewing and the End) and wither skeletons.",
-        "Success: step inside a fortress."
+        "Find a Nether fortress and step inside. Blazes there drop the rods you need for brewing and for reaching the End."
       ],
       "tasks": [
         {
@@ -420,14 +426,13 @@
     {
       "id": "5A27C4B18E93E010",
       "scope": "optional",
-      "x": 6,
-      "y": 13,
+      "x": 17,
+      "y": 2.5,
       "title": "Remnants of a Bastion",
-      "subtitle": "Optional: piglin treasure",
+      "subtitle": "Piglin gold",
       "icon": "minecraft:gilded_blackstone",
       "description": [
-        "&7Optional.&r Bastions are piglin strongholds full of gold. Wear gold armour, avoid the brutes and loot carefully.",
-        "Success: step inside a bastion."
+        "Bastions are piglin strongholds full of gold. Wear gold, avoid the brutes and step inside."
       ],
       "tasks": [
         {
@@ -444,14 +449,15 @@
     {
       "id": "5A27C4B18E93E011",
       "scope": "optional",
-      "x": 9,
-      "y": 13,
+      "x": 20,
+      "y": 5,
       "title": "Snow in the Nether",
-      "subtitle": "Optional: a frozen keep",
+      "subtitle": "A frozen keep",
       "icon": "minecraft:powder_snow_bucket",
       "description": [
-        "&7Optional.&r Somewhere in the Nether stands a keep that has kept a patch of powder snow. Find it and step into the snow.",
-        "Is the Endless Winter reaching even here? The first explorer on the server recovers a Star Fragment."
+        "Somewhere in the Nether stands a keep that has held on to a patch of powder snow. Find it and step into the snow. Is the winter reaching even here?",
+        "",
+        "The first explorer on the server recovers a Star Fragment."
       ],
       "tasks": [
         {
@@ -468,14 +474,13 @@
     {
       "id": "5A27C4B18E93E012",
       "scope": "personal",
-      "x": 0,
-      "y": 15.5,
+      "x": 22.5,
+      "y": 2.5,
       "title": "The End",
-      "subtitle": "Beyond the stronghold portal",
+      "subtitle": "Through the stronghold portal",
       "icon": "minecraft:ender_eye",
       "description": [
-        "Eyes of Ender lead to a stronghold and its portal. The End is the dragon's island: arrive prepared, with blocks, a bow or spells and a way home (a bed does not work there).",
-        "Success: arrive in the End. The dragon fight is in Legendary Hunts."
+        "Throw eyes of ender to find a stronghold, fill its portal frame and jump in. Bring blocks, a bow or spells, and a plan for getting home: beds explode there too. The dragon fight is in &aLegendary Hunts&r."
       ],
       "tasks": [
         {
@@ -485,19 +490,20 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93E00F"
+        "5A27C4B18E93E010"
       ]
     },
     {
       "id": "5A27C4B18E93E013",
-      "scope": "optional",
-      "x": 3,
-      "y": 15.5,
-      "title": "The Outer Islands",
-      "subtitle": "Optional: an End city",
+      "scope": "mastery",
+      "x": 24,
+      "y": 0,
+      "title": "&5The Outer Islands",
+      "subtitle": "Mastery",
       "icon": "minecraft:purpur_block",
       "description": [
-        "&7Optional.&r Once someone has defeated the dragon, gateways lead to the outer islands and their purple cities. Throw an ender pearl into a gateway to cross.",
+        "Once someone has beaten the dragon, gateways appear around the central island. Throw an ender pearl into one to cross to the outer islands, and find an End city.",
+        "",
         "The first visitor on the server recovers a Star Fragment."
       ],
       "tasks": [
@@ -510,7 +516,11 @@
       ],
       "deps": [
         "5A27C4B18E93E012"
-      ]
+      ],
+      "size": 1.7,
+      "stage": "mastery"
     }
-  ]
+  ],
+  "style": 2,
+  "stages": true
 }

@@ -843,7 +843,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/l_expeditions.snbt",
-      "sha256": "4c623530356de388e1dbae26172d13a85e3c7929b3dde8bb17d0c45c48ec04ae",
+      "sha256": "9a4fde9f757f0b4f1a5e87154c85edd0ab58cebc53507bc448e571b92064f86a",
       "targets": [
         "client",
         "server"
@@ -1480,7 +1480,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/r_twilight.snbt",
-      "sha256": "73b593c206e72abcf0fd9719f2445d1fbbce2b4d9fbf5c755f79ffa7b1220b24",
+      "sha256": "acc77a02f9181621307fa1d0db2a87c493a931f3b015a4228cb4070052b665d4",
       "targets": [
         "client",
         "server"
@@ -1490,7 +1490,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/s_skies.snbt",
-      "sha256": "c3c5e0f8090dec7fa69e8044c301e85270de5130e022abaa8bf1d63b5faa515b",
+      "sha256": "ae0afeedf1842d1f5642a6d225a3779ef9f0f094758cf047fb9e556e668f6ba6",
       "targets": [
         "client",
         "server"
@@ -1500,7 +1500,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/t_hunts.snbt",
-      "sha256": "6c46feb0b7626a4e9bfc51bb6b67a9dfb1dca94251288faff6132900c7da311a",
+      "sha256": "276a590426796813cf5ec6ec17978e197a5b97d9815173de21e55df875ba5f85",
       "targets": [
         "client",
         "server"
