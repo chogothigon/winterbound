@@ -1,5 +1,17 @@
 # Decision log
 
+## ADR-056 — Profession stages, five chapter groups and honest completion (accepted, 2026-12-02)
+
+The questbook is organised into five groups: the Northern Chronicle (story), Professions, Expeditions, Christmas and Field Guide. Group keys and every quest ID stay the same, a quest moved between chapters keeps its original ID range (the `range` field), and a checkmark whose wording changed keeps its task ID so progress already ticked survives. Each profession and Exploring the North run through five questbook stages: Introduction, Apprentice, Specialist, Expert and Mastery. Each stage has one large milestone whose subtitle is the stage name. Stages are signposts, never locks outside their chapter. A quest proves an activity with an advancement or an existing WinterBound check where one exists, and otherwise with a self-check that names the real requirement. Possession alone is never presented as proof of skill. Legendary Hunts no longer chain bosses, because an FTB Quests dependency blocked credit for a boss beaten out of order. See [QUESTBOOK-STYLE](QUESTBOOK-STYLE.md) and the [progression journey](../design/PROGRESSION-JOURNEY.md).
+
+## ADR-055 — Player-facing client defaults (accepted, 2026-12-02)
+
+New installs ship with the Sodium Extras FPS counter off (it covered the skills badge and clock), FTB Library's operator-only weather, time and gamemode sidebar buttons hidden, and GUI scale 3 instead of Auto, which picked 4 on a 1080p laptop and left room for only nine questbook nodes. These are first-launch defaults; players can change them, and the pack never overwrites their choices.
+
+## ADR-054 — Questbook style replaces the 0.3 template (accepted, 2026-12-02)
+
+Retire the Why/Do/Expected/Common mistake/Next template. Quests lead with what to do, match their length to the job, use lore only for places and turning points, and never mention internal checks. Banned phrases, label subtitles, group-prefixed chapter titles, node spacing, lines through nodes and duplicate or inherited dependencies are checked by `Build-Questbook.mjs --check` for chapters with `style: 2` (all 23 now). See [reference review](../design/REFERENCE-REVIEW.md).
+
 ## ADR-053 — Bullets share the Wither's arrow immunity (accepted, 2026-12-02)
 
 Reverse the 0.8.0 tradeoff (COMBAT-TIERS decision 1). While the Wither is armoured (below half health), bullet damage to it is cancelled, as arrow damage already is. The rule lives in `20_alpha5_integration.js`, touches only the Wither and only TaCZ bullet entities, and makes the existing comment ("ranged immunities apply to bullets exactly as they do to arrows") true. Firearms still work in the first phase. A live check is pending. See [engineering and firearms audit](balance/engineering-and-firearms.md).

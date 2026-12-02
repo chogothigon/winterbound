@@ -30,7 +30,7 @@ Every profession, and Exploring the North, runs through five stages:
 | **Expert** | a system that runs without you, or a hard place you can handle |
 | **Mastery** | long, optional goals for people who love this profession |
 
-- Each stage has one **milestone quest**: larger (size 1.5, or 1.7 for Mastery) and subtitled with the stage name. ✔ (every profession has exactly one milestone per stage)
+- Each stage has one **milestone quest**: larger (size 1.5, or 1.7 for Mastery) and subtitled with the stage name. ✔ (exactly one milestone per stage, and its subtitle is the stage name)
 - Stages run left to right. The milestone sits on the middle row, and its supporting quests sit above and below it, inside that stage's column.
 - Stages are questbook signposts, not locks. Nothing outside the chapter requires them.
 
@@ -78,6 +78,12 @@ Owning a machine doesn't prove you can use it. In order of preference:
 4. **An honest self-check** whose title states the real requirement: "My press stamps iron sheets from a belt without me".
 
 Never pretend that possession proves a skill, and never build a fragile detector just to avoid a self-check.
+
+## Keeping progress
+
+- Never delete a quest that has shipped; rewrite it, move it or retire it. A quest moved to another chapter keeps its ID and records its original range in `range`.
+- When a checkmark's wording changes, keep its task ID so players who ticked it stay ticked. Change the ID only when the task itself changes (a different item, advancement or check).
+- A dependency in FTB Quests blocks completion, not just visibility. Only add one when the earlier quest must really come first.
 
 ## Rewards
 

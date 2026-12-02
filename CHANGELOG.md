@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.1-dev — The Player Experience (in progress, 2026-12-02)
+
+Feature freeze continues. ADR-054 to ADR-056. 311 JARs; 368 quests in 23 chapters (12 new since 0.8.0, mostly early-game steps in the first two chapters).
+
+- **Static-validated:** every quest rewritten by hand in a plain, game-tutorial voice. The Why/Do/Expected template is gone. See [QUESTBOOK-STYLE](docs/QUESTBOOK-STYLE.md).
+- Chapters are grouped as the Northern Chronicle, Professions, Expeditions, Christmas and Field Guide, without "Your Craft:" or "Expedition:" prefixes.
+- The first hour follows arrival, tools, shelter and fire, food and clothes, a covered garden, then iron, storage and a heated homestead. The 20-minute playtime quest is gone; hot cocoa now follows the cooking pot.
+- Every profession and Exploring the North have five stages (Introduction to Mastery) with one large milestone each. Engineering teaches a belt-fed iron sheet press, a chocolate line, a scheduled train and factory gauges.
+- Quests that only proved you owned something now ask for the activity or an honest self-check. Advancement descriptions were checked against the mods (Field Trip is 5,000 blocks; Order Up needs a seated clerk).
+- Legendary Hunts are all open from the start: beating a boss out of order now counts.
+- Clearer client defaults: no FPS counter over the HUD, no operator buttons in the inventory sidebar, GUI scale 3, and the welcome book points to L, U/R, W and K.
+- New [progression journey review](design/PROGRESSION-JOURNEY.md) and [reference review](design/REFERENCE-REVIEW.md); before screenshots in `docs/testing/ui-091/before/`.
+- Not yet runtime-tested: the rebuilt export, the after screenshots and the fresh-world playtest are pending.
+
 ## 0.9.0-dev — Progression, Difficulty and Balance (in progress, 2026-12-02)
 
 Feature freeze continues. ADR-049 to ADR-053.
