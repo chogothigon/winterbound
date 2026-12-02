@@ -1992,6 +1992,78 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_0.png",
+      "sha256": "707017f2165cb7527cb0d9454979e694864f54ed20678334c06028065d9f9547",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_1.png",
+      "sha256": "da1a4483e2a5630a5bae3e27660e6f39990e4bd7571f8beb3e2ab03340afd9b2",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_2.png",
+      "sha256": "1f04d00146b5b2981607ecf0e2c03dac53f65ed759bd4ffc3e3d648e5459a02a",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_3.png",
+      "sha256": "70b470cd216f7013a60c84d6ea9fa5cb2e19317a267fd3ee76cf32c70c312a2b",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_4.png",
+      "sha256": "f5027704d07272a694d288cf4a7558c6772e4cdf1c3f8573ae364355f131bbab",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_5.png",
+      "sha256": "618f5a29161b387f50f886e3df33e2d231e44e0250221ebc8b02b059bda57dec",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
+    },
+    {
+      "path": "kubejs/assets/minecraft/texts/splashes.txt",
+      "sha256": "19f735500325a74126ae218a1479c9fc5fa60815b801b0b8ae6b5084635c282d",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound splash lines written for the pack: no song titles, lyrics, quotes or inherited splash text."
+    },
+    {
+      "path": "config/tips.json",
+      "sha256": "35379e495df740e4791824be425c4e1e94c6b362fc69d4ee590b9da8bfed24d1",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored Tips mod settings: hides the default tipsmod tips so only WinterBound tips show."
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

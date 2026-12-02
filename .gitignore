@@ -63,6 +63,7 @@
 !/config/coldsweat/world.toml
 !/config/coldsweat/item.toml
 !/config/christmas_festivity_common.toml
+!/config/tips.json
 
 # Authored alpha.5 combat/magic settings, controls and questbook presentation test.
 !/config/tacz-common.toml

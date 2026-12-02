@@ -8,6 +8,7 @@
 //   branding/winterbound_emblem_32.png, _128.png               star-and-pine emblem (icon, documentation)
 //   branding/winterbound_logo.png                              transparent wordmark for documentation
 //   branding/winterbound_menu_village.png                      menu/loading scene (same art as the background)
+//   kubejs/assets/minecraft/textures/gui/title/background/panorama_0..5.png   title-screen panorama (snowy valley at night)
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
@@ -141,6 +142,44 @@ const village = () => {
   return img
 }
 
+// ---- Title-screen panorama: a seamless snowy valley at night around the camera (vanilla cube faces 0-3
+// are the sides left to right, 4 is up, 5 is down). Drawn as a 512x128 strip with periodic terrain, then
+// scaled 2x and cut into four 256x256 side faces whose horizon sits at the face centre.
+const panorama = () => {
+  seed = 20261201
+  const W = 512, H = 128, img = new Img(W, H), TAU = Math.PI * 2
+  const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t))
+  const wave = (x, k, ph) => Math.sin(TAU * k * x / W + ph)
+  for (let y = 0; y < H; y++) { const t = y / 64; const c = t < 0.7 ? lerp(C.skyTop, C.skyMid, t / 0.7) : lerp(C.skyMid, C.skyLow, Math.min(1, (t - 0.7) / 0.3)); for (let x = 0; x < W; x++) img.set(x, y, c) }
+  for (let i = 0; i < 140; i++) img.set(rnd() * W, rnd() * 50, rnd() < 0.25 ? C.snow : C.snowShade)
+  star(img, 64, 22, 4, C.brass, C.parchment)
+  const ridge = (base, amp, k, ph, c) => { for (let x = 0; x < W; x++) { const h = base + wave(x, k, ph) * amp + wave(x, k * 3, ph * 2 + 1) * amp * 0.35; for (let y = Math.round(h); y < H; y++) img.set(x, y, c); img.set(x, Math.round(h), C.snowShade) } }
+  ridge(50, 6, 3, 0.4, [40, 50, 86])
+  ridge(57, 4, 5, 2.1, [30, 40, 70])
+  const wrapPine = (x, base, h, c) => [-W, 0, W].forEach(o => pine(img, x + o, base, h, c, true))
+  for (let i = 0; i < 70; i++) wrapPine(rnd() * W, 62 + rnd() * 3, 8 + rnd() * 8, C.pineDark)
+  for (let y = 64; y < H; y++) for (let x = 0; x < W; x++) img.set(x, y, y < 66 ? C.snowShade : ((x * 3 + y * 7) % 13 ? C.snow : C.snowShade))
+  const cottage = (x, w, h, base) => {
+    img.rect(x, base - h, w, h, C.wood); img.rect(x, base - 1, w, 1, C.woodDark)
+    for (let r = 0; r <= w / 2 + 1; r++) img.rect(x - 1 + r, base - h - r, w + 2 - 2 * r, 1, r < 2 ? C.snow : C.snowShade)
+    for (let wx = x + 2; wx + 3 < x + w - 1; wx += 6) { img.rect(wx, base - h + 3, 3, 3, C.window); img.rect(wx, base - h + 6, 3, 1, C.windowGlow) }
+    img.rect(x + (w >> 1) - 1, base - 5, 3, 5, C.woodDark)
+  }
+  ;[[20, 18, 10, 70], [52, 22, 12, 71], [150, 16, 9, 69], [300, 24, 12, 72], [336, 16, 9, 70], [420, 20, 11, 71]].forEach(c => cottage(...c))
+  pine(img, 98, 74, 26, C.pine, true); star(img, 98, 47, 2, C.brass)
+  for (let i = 0; i < 12; i++) img.set(93 + rnd() * 10, 54 + rnd() * 18, [C.cranberry, C.brass, C.pineLight, C.snow][i % 4])
+  for (let i = 0; i < 24; i++) wrapPine(rnd() * W, 84 + rnd() * 30, 10 + rnd() * 12, C.pine)
+  for (let i = 0; i < 220; i++) img.set(rnd() * W, rnd() * H, C.snow)
+  const big = img.scale(2), faces = []
+  for (let f = 0; f < 4; f++) { const o = new Img(256, 256); for (let y = 0; y < 256; y++) big.d.copy(o.d, y * 256 * 4, (y * big.w + f * 256) * 4, (y * big.w + f * 256 + 256) * 4); faces.push(o) }
+  const up = new Img(256, 256); up.rect(0, 0, 256, 256, C.skyTop)
+  for (let i = 0; i < 90; i++) { const x = rnd() * 128 | 0, y = rnd() * 128 | 0, c = rnd() < 0.3 ? C.snow : C.snowShade; up.rect(x * 2, y * 2, 2, 2, c) }
+  const down = new Img(256, 256)
+  for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) down.set(x, y, ((x >> 1) * 3 + (y >> 1) * 7) % 13 ? C.snow : C.snowShade)
+  return [...faces, up, down]
+}
+const pano = panorama()
+
 const outputs = {
   'kubejs/assets/minecraft/textures/gui/title/minecraft.png': logo(),
   'kubejs/assets/minecraft/textures/gui/title/edition.png': edition(),
@@ -148,7 +187,8 @@ const outputs = {
   'branding/winterbound_emblem_32.png': emblem(),
   'branding/winterbound_emblem_128.png': emblem().scale(4),
   'branding/winterbound_logo.png': logo().scale(2),
-  'branding/winterbound_menu_village.png': (seed = 20261225, village().scale(3))
+  'branding/winterbound_menu_village.png': (seed = 20261225, village().scale(3)),
+  ...Object.fromEntries(pano.map((img, i) => [`kubejs/assets/minecraft/textures/gui/title/background/panorama_${i}.png`, img]))
 }
 const check = process.argv.includes('--check')
 let drift = 0
