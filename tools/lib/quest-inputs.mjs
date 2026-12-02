@@ -9,7 +9,7 @@ export function loadQuestInputs(root){
  const campaign=context.global.WB_CAMPAIGN;
  // Event-backed custom tasks implemented in kubejs/server_scripts/35_quest_tasks.js. Counted families take a positive
  // integer suffix; boss tags must name a boss in campaign.bosses, contribution tags an implemented project.
- const fixed=new Set(['winterbound_first_offering','winterbound_ritual_running','winterbound_ritual_operated','winterbound_gun_practice','winterbound_gift_given','winterbound_rode_train','winterbound_shield_block','winterbound_rail_journey','winterbound_fragment_finder']);
+ const fixed=new Set(['winterbound_first_offering','winterbound_ritual_running','winterbound_ritual_operated','winterbound_gun_practice','winterbound_gift_given','winterbound_rode_train','winterbound_shield_block','winterbound_rail_journey','winterbound_fragment_finder','winterbound_advent_door','winterbound_advent_doors_12','winterbound_santa_delivered','winterbound_snowball_hits','winterbound_build_entry','winterbound_basket_small','winterbound_basket_bakery','winterbound_basket_feast','winterbound_festival_attended','winterbound_star_witness','winterbound_story_complete']);
  const customTasks={has(tag){
   if(fixed.has(tag))return true;
   let m;

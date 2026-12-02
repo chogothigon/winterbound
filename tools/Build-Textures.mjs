@@ -123,6 +123,42 @@ const ART = {
     '.......kk.......', '......kyok......', '...k..kyyk..k...', '...kk.kyyk.kk...', '....kkyyyykk....', '.....kiiiik.....',
     '......kiik......', '.......kk.......', '.......kk.......', '......kSSk......', '.....kSSSSk.....', '....kkkkkkkk....',
     '....kWwwwwWk....', '....kWwyywWk....', '....kkkkkkkk....', '................'
+  ],
+  wooden_rocking_horse: [
+    '................', '...kk...........', '..kwwk..........', '..kwkwkkkkk.....', '..kwwwwwwwwk....', '...kkwwwwwwwk...', '....kwwwwwwwk...', '....kwWkkWwk....', '....kwk..kwk....', '....kwk..kwk....', '..kkkkkkkkkkkk..', '.kWWWWWWWWWWWWk.', '..kkWWWWWWWWkk..', '....kkkkkkkk....', '................', '................'
+  ],
+  festive_ornament: [
+    '.......kk.......', '......kyyk......', '.......kk.......', '.....kkrrkk.....', '....krrrrorrk...', '...krrrrrrorrk..', '...kyyyyyyyyyk..', '...krrrrrrrrrk..', '...kgrgrgrgrgk..', '...krrrrrrrrrk..', '...kyyyyyyyyyk..', '....krrrrrrrk...', '.....kkrrrkk....', '.......kk.......', '................', '................'
+  ],
+  enchanted_ornament: [
+    '.......kk.......', '......kyyk......', '..o....kk....o..', '.....kkuukk.....', '....kuuuuouk....', '...kuuuuuuouk...', '...kiiiiiiiiik..', '...kuuuuuuuuuk..', '..okuiuiuiuiuko.', '...kuuuuuuuuuk..', '...kiiiiiiiiik..', '....kuuuuuuuk...', '.....kkuuukk....', '..o....kk....o..', '................', '................'
+  ],
+  gift_hamper: [
+    '................', '.....kkkkkk.....', '....kWk..kWk....', '...kWk....kWk...', '..kkkkrkkrkkkk..', '..kgryrkkryrgk..', '.kwwwwwwwwwwwwk.', '.kWwWwWwWwWwWwk.', '.kwWwWwWwWwWwWk.', '.kWwWwrrrWwWwWk.', '.kwWwWryrwWwWwk.', '.kWwWwrrrWwWwWk.', '.kwWwWwWwWwWwWk.', '..kkkkkkkkkkkk..', '................', '................'
+  ],
+  workshop_plaque: [
+    'kkkkkkkkkkkkkkkk', 'kYYYYYYYYYYYYYYk', 'kYwwwwwwwwwwwwYk', 'kYwWWWWWWWWWWwYk', 'kYwWyyyyyyyyWwYk', 'kYwWyrrrrrryWwYk', 'kYwWyrgggrryWwYk', 'kYwWyrgyyrryWwYk', 'kYwWyrgggrryWwYk', 'kYwWyrrrrrryWwYk', 'kYwWyyyyyyyyWwYk', 'kYwWWWWWWWWWWwYk', 'kYwwwwwwwwwwwwYk', 'kYYYYYYYYYYYYYYk', 'kYYkYYYYYYYYkYYk', 'kkkkkkkkkkkkkkkk'
+  ],
+  festival_star: [
+    'GGGGGGGGGGGGGGGG', 'GgggggggggggggGG', 'GgGGGGgyyGGGGGgG', 'GgGGGGyyyyGGGGgG', 'GgGyyyyooyyyyGgG', 'GgGGyyyooyyyGGgG', 'GgGGGyyyyyyGGGgG', 'GgGGyyyGGyyyGGgG', 'GgGyyGGGGGGyyGgG', 'GgGGGGGGGGGGGGgG', 'GgGrGGGrrGGGrGgG', 'GgGGGGGGGGGGGGgG', 'GgGGGrGGGGrGGGgG', 'GgGGGGGGGGGGGGgG', 'GggggggggggggggG', 'GGGGGGGGGGGGGGGG'
+  ],
+  advent_calendar: [
+    'kkkkkkkkkkkkkkkk', 'kRRRRRRRRRRRRRRk', 'kRpypRpypRpypRRk', 'kRpppRpppRpppRRk', 'kRRRRRRRRRRRRRRk', 'kRpypRgggRpypRRk', 'kRpppRgygRpppRRk', 'kRRRRRgggRRRRRRk', 'kRpypRRRRRpypRRk', 'kRpppRpypRpppRRk', 'kRRRRRpppRRRRRRk', 'kRpypRRRRRpypRRk', 'kRpppRpypRpppRRk', 'kRRRRRpppRRRRRRk', 'kRRRRRRRRRRRRRRk', 'kkkkkkkkkkkkkkkk'
+  ],
+  festival_ribbon: [
+    '......kkkk......', '.....krrrrk.....', '....krgggrrk....', '....krgyygrk....', '....krgyygrk....', '....krrgggrk....', '.....krrrrk.....', '.....kgkkgk.....', '....kggk.kggk...', '....kgk...kgk...', '...kggk...kggk..', '...kgk.....kgk..', '...kk.......kk..', '................', '................', '................'
+  ],
+  northern_star_keepsake: [
+    '.......kk.......', '.......ko.......', '......kook......', '......kook......', '.kkkkkkookkkkkk.', '.koooooiioooook.', '..kooiiiiiiook..', '...kooiiiiook...', '....kooiiook....', '...kooikkiook...', '...koikk.kkiok..', '..koik.....kiok.', '..kok.......kok.', '..kk.........kk.', '................', '................'
+  ],
+  northern_star_topper: [
+    'kkkkkkkkkkkkkkkk', 'kiiiiiiiiiiiiiik', 'kiiiiiioiiiiiiik', 'kiiiiiooiiiiiiik', 'kiiiiiooiiiiiiik', 'kioooooooooooiik', 'kiioooooooooiiik', 'kiiiooooooooiiik', 'kiiioooooooiiiik', 'kiiooiiiiiooiiik', 'kiooiiiiiiiooiik', 'kioiiiiiiiiiioik', 'kiiiiiiiiiiiiiik', 'kiiiiiiiiiiiiiik', 'kiiiiiiiiiiiiiik', 'kkkkkkkkkkkkkkkk'
+  ],
+  snowball_cup: [
+    '................', '..kkkkkkkkkkkk..', '.kyk.kyyyyk.kyk.', '.kyk.kyooyk.kyk.', '..kyykyyyyykyk..', '....kyyyyyyk....', '.....kyyyyk.....', '......kyyk......', '.......kk.......', '.......kk.......', '......kyyk......', '.....kkkkkk.....', '....kWWWWWWk....', '....kWwoowWk....', '....kkkkkkkk....', '................'
+  ],
+  builders_rosette: [
+    '.....kk..kk.....', '....kuuk.kuuk...', '...kuuuukuuuuk..', '..kuuookkoouuk..', '..kuokyyyykouk..', '.kkukyyYYyykukk.', '.kuuykyYYykyuuk.', '.kuuykyYYykyuuk.', '.kkukyyYYyykukk.', '..kuokyyyykouk..', '..kuuookkoouuk..', '...kuuuukuuuuk..', '....kuuk.kuuk...', '.....kk..kk.....', '................', '................'
   ]
 }
 

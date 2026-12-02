@@ -1,4 +1,8 @@
-# WinterBound handoff — 2026-12-01
+# WinterBound handoff — 2026-12-02
+
+**0.7.0-dev Christmas Reborn** is written and logic-tested but not yet seen in a client. Order of work for the next session: (1) never run two clients on one save; ask the user before closing a client you did not start; (2) after adding items, load any disposable world once: the local, gitignored `kubejs/server_scripts/92_registry_autodump.js` runs `/wbdev dumpregistries` 10 s after the first login, then run `node tools/Update-QuestRegistryEvidence.mjs` and `node tools/Build-Questbook.mjs`; (3) with Computer Use, finish The Longest Night acceptance below, then flip `actGates.christmas_reborn` to `'open'`; (4) play Act VI in a preview world (`/winterbound campaign preview christmas_reborn on`), the advent calendar (`/winterbound advent`), `/winterbound feast`, `/winterbound build`, `/winterbound festival` and `/winterbound star`. Run `node tools/Test-ChristmasReborn.mjs` with the other logic tests.
+
+## 0.6 notes (still current for Act V)
 
 Read [AGENTS](../AGENTS.md), [status](PROJECT_STATUS.md), [0.6 brief](../design/LONGEST-NIGHT-BRIEF.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [evidence](testing/longest-night-01.json). **0.6.0-dev is an experimental content candidate, not a completed Story milestone.**
 

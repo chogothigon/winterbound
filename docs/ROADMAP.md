@@ -1,6 +1,16 @@
 # Development roadmap
 
-Updated **2026-12-01**. Current **0.6.0-dev — The Longest Night**, experimental content candidate on `claude/project-thread-nhqvuo`; main stays alpha.4. [Status](PROJECT_STATUS.md), [brief](../design/LONGEST-NIGHT-BRIEF.md), [evidence](testing/longest-night-01.json).
+Updated **2026-12-02**. Current **0.7.0-dev — Christmas Reborn** (static candidate behind a preview gate); The Longest Night acceptance is still owed first. [Brief](../design/CHRISTMAS-REBORN-BRIEF.md), [status](PROJECT_STATUS.md).
+
+| 0.7 area | State / exit criterion |
+|---|---|
+| Act V acceptance | Open: resume night3, failure/retry, genuine Story run, safety and reward checks, then flip `actGates.christmas_reborn` to open in a runtime-tested commit. Needs Computer Use. |
+| Workshop, Festival, Star | Implemented and logic-tested. Exit: one preview-world playthrough through all three, with save/reload and duplicate checks. |
+| Holidays | Implemented and logic-tested. Exit: client claims of a few advent doors, a feast basket and a building submission; multiplayer parts deferred. |
+| Questbook | 356 / 23 written. Exit: registry dump, SNBT generated, visual pass of the three new chapters. |
+| Demonstrations | Carried over (Confectionery, slicer, two-station train, AE2, Ars, Iron's, toy assembly, Star Lens recipes). |
+| Presentation | Brief written; implementation is the next milestone. |
+
 
 | 0.6 area | State / exit criterion |
 |---|---|

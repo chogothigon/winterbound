@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "version": "0.7.0-dev",
+  "batch": "christmas-reborn-static-01",
+  "result": "passed-load-only-gameplay-unrun",
+  "observer": "agent",
+  "environment": {
+    "minecraft": "1.20.1", "forge": "47.4.6", "java": 17, "jarCount": 311,
+    "mode": "offline integrated singleplayer via developer launcher; no UI input (Computer Use unavailable); world loaded by launcher quick-play",
+    "world": "WB-Dev-M4-Hardening (disposable)"
+  },
+  "tests": [
+    { "id": "scripts-load", "result": "passed", "observed": "9/9 startup and 19/19 server scripts loaded with 0 errors and 0 warnings, including 60_christmas_reborn, 70_christmas_reborn, 72_holidays and 74_reborn_tasks." },
+    { "id": "longest-night-definitions", "result": "failed-then-fixed", "observed": "First load logged '[WinterBound night] invalid definitions: ... redeclaration of var whole' from 61_longest_night.js (a Rhino const inside try in the committed 0.6.0 code). Changed to let; second load logged no definition error. Live effect on the night controller still needs a client run." },
+    { "id": "registry", "result": "passed", "observed": "A local, gitignored load-time hook ran /wbdev dumpregistries; all twelve new items/blocks are present (38 winterbound items). Registry evidence refreshed; 356 quests / 23 chapters validated and generated." }
+  ],
+  "logicTests": "Test-ChristmasReborn 16 scenarios; Test-Progression 23 + 47; Test-LongestNight 23; Test-Questbook 28 fixtures; validate.mjs source and --instance pass.",
+  "notRun": [
+    "Every Act VI interaction (contributions, festival square, celebration, ceremony), advent claims, baskets, competitions and quest completion in a live client",
+    "Textures and quest chapters visually inspected in game",
+    "The Longest Night acceptance (Computer Use unavailable)",
+    "All multiplayer behaviour (deferred, ADR-017)"
+  ],
+  "limits": "Load and registry evidence only. Not a gameplay test and not release approval."
+}

@@ -10,7 +10,7 @@ global.WB_CAMPAIGN = {
     { id: 'rebuilding_north', title: 'Rebuilding the North', status: 'implemented', summary: 'Trade, bread and roads bring the settlement back to life.', projects: ['winter_market', 'great_bakery', 'northern_railway'] },
     { id: 'echoes_of_star', title: 'Echoes of the Star', status: 'implemented', summary: 'Signs of the shattered Northern Star appear; the community studies and defends them.', projects: ['northern_observatory', 'winter_guard', 'star_fragments'] },
     { id: 'longest_night', title: 'The Longest Night', status: 'implemented', summary: 'A cooperative night event; every role has a station to hold.', projects: ['longest_night'] },
-    { id: 'christmas_reborn', title: 'Christmas Reborn', status: 'future', summary: 'Workshop, festival and star restored together.', projects: ['santas_workshop', 'christmas_festival', 'northern_star'] }
+    { id: 'christmas_reborn', title: 'Christmas Reborn', status: 'implemented', summary: 'Workshop, festival and star restored together.', projects: ['santas_workshop', 'christmas_festival', 'festival_celebration', 'northern_star'] }
   ],
 
   // Projects. routes: accepted item categories (item tags), points per item and a per-player daily point cap.
@@ -136,11 +136,68 @@ global.WB_CAMPAIGN = {
       milestones: [{ id: 'longest_night_survived', at: 1, reward: { item: 'winterbound:lantern_of_the_longest_night', count: 1 } }],
       questTask: '5A27C4B2000A1004'
     },
-    santas_workshop: { title: "Restore Santa's Workshop", act: 'christmas_reborn', status: 'future', requires: ['longest_night_survived'], goal: 800, routes: {}, milestones: [{ id: 'santas_workshop_restored', at: 800 }], story: 'Toys, wrapping and machinery for the festival.' },
-    christmas_festival: { title: 'Prepare the Christmas Festival', act: 'christmas_reborn', status: 'future', requires: ['santas_workshop_restored'], goal: 800, routes: {}, milestones: [{ id: 'christmas_festival_ready', at: 800 }], story: 'Decorations, food and music for everyone.' },
-    northern_star: { title: 'Restore the Northern Star', act: 'christmas_reborn', status: 'future', requires: ['christmas_festival_ready'], goal: 1, routes: {}, milestones: [{ id: 'northern_star_restored', at: 1 }], story: 'The final shared act.' }
+    // ---- Act VI, Christmas Reborn (0.7.0). Behind actGates until Act V runtime acceptance; see 70_christmas_reborn.js.
+    santas_workshop: {
+      title: "Restore Santa's Workshop",
+      story: 'Toys, wrapping, machines, magic and treats bring the old workshop back to life. Every craft has a bench here.',
+      act: 'christmas_reborn', status: 'implemented', requires: ['longest_night_survived'], goal: 900,
+      routes: {
+        handmade_toys: { tag: 'winterbound:contrib/toys', points: 6, capPerDay: 150 },
+        workshop_parts: { tag: 'winterbound:contrib/workshop_parts', points: 1, capPerDay: 160 },
+        wrapping: { tag: 'winterbound:contrib/wrapping', points: 1, capPerDay: 100 },
+        gifts: { tag: 'winterbound:contrib/gifts', points: 8, capPerDay: 160 },
+        machinery: { tag: 'winterbound:contrib/workshop_machinery', points: 3, capPerDay: 120 },
+        ornaments: { tag: 'winterbound:contrib/ornaments', points: 3, capPerDay: 120 },
+        magic: { tag: 'winterbound:contrib/arcane', points: 4, capPerDay: 100 },
+        treats: { tag: 'winterbound:contrib/festive', points: 3, capPerDay: 120 },
+        construction: { tag: 'winterbound:contrib/workshop_building', points: 1, capPerDay: 120 }
+      },
+      milestones: [
+        { id: 'santas_workshop_tooled', at: 400, reward: { item: 'winterbound:wooden_rocking_horse', count: 1 } },
+        { id: 'santas_workshop_restored', at: 900, reward: { item: 'winterbound:workshop_plaque', count: 1 } }
+      ],
+      questTask: '5A27C4B2000B1000'
+    },
+    christmas_festival: {
+      title: 'Prepare the Christmas Festival',
+      story: 'Decorations, a feast, music and lights for the whole North. Supplies prepare the festival; the square is yours to build.',
+      act: 'christmas_reborn', status: 'implemented', requires: ['santas_workshop_restored'], goal: 900,
+      routes: {
+        decorations: { tag: 'winterbound:contrib/decorations', points: 2, capPerDay: 140 },
+        feast: { tag: 'winterbound:contrib/feast', points: 3, capPerDay: 150 },
+        toys_gifts: { tag: 'winterbound:contrib/gifts', points: 6, capPerDay: 150 },
+        lighting: { tag: 'winterbound:contrib/lighting', points: 2, capPerDay: 100 },
+        music: { tag: 'winterbound:contrib/music', points: 8, capPerDay: 80 },
+        building: { tag: 'winterbound:contrib/building', points: 1, capPerDay: 100 },
+        manufactured: { tag: 'winterbound:contrib/manufactured_decor', points: 2, capPerDay: 100 },
+        magical: { tag: 'winterbound:contrib/magic_ornaments', points: 6, capPerDay: 100 }
+      },
+      milestones: [{ id: 'christmas_festival_ready', at: 900, reward: { item: 'winterbound:festive_ornament', count: 4 } }],
+      questTask: '5A27C4B2000B1001'
+    },
+    // Event project: the host-started celebration at a confirmed festival square records the single point.
+    festival_celebration: {
+      title: 'Celebrate the Christmas Festival', kind: 'event',
+      story: 'Everyone gathers in the square: the tree is lit, music plays and the feast begins.',
+      act: 'christmas_reborn', status: 'implemented', requires: ['christmas_festival_ready'], goal: 1,
+      routes: {},
+      milestones: [{ id: 'christmas_festival_celebrated', at: 1, reward: { item: 'winterbound:festival_ribbon', count: 1 } }],
+      questTask: '5A27C4B2000B1002'
+    },
+    // Event project: the Northern Star ceremony at the Star Ward records the single point. Reads fragment state; consumes nothing.
+    northern_star: {
+      title: 'Restore the Northern Star', kind: 'event',
+      story: 'The fragments the settlement recovered are set back into the sky above the Star Ward.',
+      act: 'christmas_reborn', status: 'implemented', requires: ['christmas_festival_celebrated'], goal: 1, // implies the festival, the workshop, the Longest Night and all fragments
+      routes: {},
+      milestones: [{ id: 'northern_star_restored', at: 1, reward: { item: 'winterbound:northern_star_keepsake', count: 1 } }],
+      questTask: '5A27C4B2000B1003'
+    }
   },
-  projectOrder: ['last_hearth', 'winter_market', 'great_bakery', 'northern_railway', 'northern_observatory', 'winter_guard', 'star_fragments', 'longest_night'],
+  projectOrder: ['last_hearth', 'winter_market', 'great_bakery', 'northern_railway', 'northern_observatory', 'winter_guard', 'star_fragments', 'longest_night', 'santas_workshop', 'christmas_festival', 'festival_celebration', 'northern_star'],
+  // 'preview': the act's projects stay closed unless an operator opts a world in (/winterbound campaign preview <act> on).
+  // Christmas Reborn stays in preview until The Longest Night has passed full runtime acceptance; then set 'open'.
+  actGates: { christmas_reborn: 'preview' },
 
   // ---- Echoes of the Star (0.5.0) ----------------------------------------------------------------------------
   // Boss participation (35_quest_tasks.js): a player who wounds the boss and is within radius when it dies, in an
@@ -275,5 +332,19 @@ ServerEvents.tags('item', event => {
   event.add('winterbound:contrib/warmth', ['#minecraft:wool', 'minecraft:leather', 'minecraft:rabbit_hide', 'cold_sweat:goat_fur', 'cold_sweat:hoglin_hide', 'cold_sweat:chameleon_molt',
     'cold_sweat:goat_fur_helmet', 'cold_sweat:goat_fur_chestplate', 'cold_sweat:goat_fur_leggings', 'cold_sweat:goat_fur_boots', 'cold_sweat:filled_waterskin', 'farmersdelight:hot_cocoa', 'snowyspirit:eggnog'])
   event.add('winterbound:contrib/fortification', ['minecraft:stone_bricks', 'minecraft:cobblestone_wall', 'minecraft:stone_brick_wall', 'minecraft:iron_bars', 'minecraft:deepslate_bricks', 'minecraft:polished_blackstone_bricks'])
+  // Act VI routes (0.7.0)
+  event.add('winterbound:contrib/toys', ['#winterbound:toys'])
+  event.add('winterbound:contrib/workshop_parts', ['winterbound:toy_parts', 'winterbound:clockwork_spring'])
+  event.add('winterbound:contrib/wrapping', ['winterbound:wrapping_paper', 'winterbound:ribbon'])
+  event.add('winterbound:contrib/gifts', ['winterbound:wrapped_gift', 'winterbound:gift_hamper'])
+  event.add('winterbound:contrib/workshop_machinery', ['create:precision_mechanism', 'create:cogwheel', 'create:large_cogwheel', 'create:mechanical_crafter', 'create:deployer', 'create:belt_connector', 'create:brass_ingot', 'create:electron_tube', 'create:mechanical_press'])
+  event.add('winterbound:contrib/ornaments', ['winterbound:festive_ornament', 'winterbound:enchanted_ornament', 'snowyspirit:wreath', 'christmasfestivity:garland', '#winterbound:tree_balls'])
+  event.add('winterbound:tree_balls', ['christmasfestivity:christmas_ball_red', 'christmasfestivity:christmas_ball_green', 'christmasfestivity:christmas_ball_blue', 'christmasfestivity:christmas_ball_yellow', 'christmasfestivity:christmas_ball_white', 'christmasfestivity:christmas_ball_purple'])
+  event.add('winterbound:contrib/workshop_building', ['#minecraft:planks', 'minecraft:bricks', 'minecraft:stone_bricks', 'minecraft:glass', 'minecraft:lantern', '#winterbound:glow_lights'])
+  event.add('winterbound:contrib/decorations', ['winterbound:festive_ornament', 'snowyspirit:wreath', 'christmasfestivity:garland', 'christmasfestivity:christmas_tree', 'christmasfestivity:little_christmas_tree', '#winterbound:tree_balls', 'christmas_culinary_decorations:fairylights'])
+  event.add('winterbound:contrib/feast', ['winterbound:gift_hamper', '#farmersdelight:meals', '#winterbound:gingerbread_men', '#winterbound:candy_canes', 'minecraft:cake', 'minecraft:pumpkin_pie', 'christmasfestivity:christmas_pudding', 'christmasfestivity:panettone', 'christmasfestivity:yule_log'])
+  event.add('winterbound:contrib/music', ['minecraft:note_block', 'minecraft:jukebox', 'immersive_melodies:lute', 'immersive_melodies:flute', 'immersive_melodies:piano', 'immersive_melodies:triangle', 'immersive_melodies:trumpet', 'immersive_melodies:tiny_drum', 'immersive_melodies:vielle', 'immersive_melodies:bagpipe', 'christmasfestivity:christmas_bells'])
+  event.add('winterbound:contrib/manufactured_decor', ['christmasfestivity:light_bulb', 'christmasfestivity:wire', 'create:display_board', 'createdeco:blue_brass_lamp', 'minecraft:redstone_lamp', 'christmasfestivity:plastic'])
+  event.add('winterbound:contrib/magic_ornaments', ['winterbound:enchanted_ornament', 'ars_nouveau:source_gem', 'minecraft:glowstone_dust'])
   event.add('winterbound:contrib/kitchen', ['farmersdelight:cooking_pot', 'farmersdelight:skillet', 'farmersdelight:cutting_board', 'minecraft:smoker'])
 })

@@ -1,6 +1,20 @@
 # WinterBound project status
 
-Updated **2026-12-01**. Phase: **0.6.0-dev — The Longest Night, experimental content candidate with partial integrated-client evidence**. Full Story acceptance is outstanding; this is not a completed milestone or release. [Brief](../design/LONGEST-NIGHT-BRIEF.md), [handoff](HANDOFF.md), [evidence](testing/longest-night-01.json).
+Updated **2026-12-02**. Phase: **0.7.0-dev — Christmas Reborn, static-validated content candidate behind a preview gate**. The Longest Night (0.6.0) full Story acceptance is **still outstanding**; Computer Use was unavailable in the 0.7.0 session, so no new live playthrough was attempted and none is claimed.
+
+## 0.7.0 summary (2026-12-02)
+
+- **Accepted for client testing:** ADR-042 (Act VI structure), ADR-043 (preview gate), ADR-044 (holiday activities). [Brief](../design/CHRISTMAS-REBORN-BRIEF.md). Proposal only: [presentation brief](../design/PRESENTATION-BRIEF.md).
+- **Act VI:** Santa's Workshop (goal 900, nine routes, `santas_workshop_tooled` 400 and `santas_workshop_restored` 900), Christmas Festival preparation (goal 900, eight routes, `christmas_festival_ready`), event project `festival_celebration` (`christmas_festival_celebrated`, host-started at a confirmed festival square), event project `northern_star` (`northern_star_restored`, host-begun ceremony at the Star Ward that reads applied fragments and consumes nothing). Implementation: [definitions](../kubejs/server_scripts/25_campaign_definitions.js), [Act VI runtime](../kubejs/server_scripts/70_christmas_reborn.js), [items/blocks](../kubejs/startup_scripts/60_christmas_reborn.js), [tasks](../kubejs/server_scripts/74_reborn_tasks.js).
+- **Preview gate:** `actGates.christmas_reborn = 'preview'`; Act VI stays closed in ordinary worlds until Act V passes acceptance. Test worlds opt in with `/winterbound campaign preview christmas_reborn on`.
+- **Holidays:** [advent calendar, Secret Santa, snowball rounds, building contests, food baskets](../kubejs/server_scripts/72_holidays.js); advent config in [config/winterbound/advent.json](../config/winterbound/advent.json).
+- **Content:** twelve original items/blocks (textures from [tools/Build-Textures.mjs](../tools/Build-Textures.mjs)); 46 new quests in Christmas Reborn (24), Christmas Traditions (12) and Beyond the Star (10): **356 quests / 23 chapters** ([spec](../questbook/specs/070-christmas-reborn.mjs)). 311 JARs unchanged.
+- **Tests:** [Test-ChristmasReborn](../tools/Test-ChristmasReborn.mjs) 16 scenarios pass; Test-Progression 23 + 47, Test-LongestNight 23 and Test-Questbook pass. **Unrun:** every Act VI and holiday interaction in a live client; visual review of the new chapters and textures. **Deferred:** all multiplayer behaviour ([acceptance list](MULTIPLAYER-ACCEPTANCE.md)).
+- **Client load (2026-12-02):** [christmas-reborn-01](testing/christmas-reborn-01.json): all 9 startup and 19 server scripts load cleanly; registry dump confirms the twelve new items; quests generated. The first load also exposed a **runtime error in the committed 0.6.0 night definitions check** (a Rhino `const` inside `try` in `61_longest_night.js` made the definitions report as invalid); fixed and reloaded cleanly. Its effect on the earlier partial Act V evidence should be considered when the Story run resumes.
+- **Blockers:** (1) Computer Use not available, so the Longest Night Story run, failure/retry and safety checks remain open. (2) Resolved: the user closed the old client and the registry dump ran.
+- **Not done this session:** the carried-over machine and magic demonstrations, live balance checks and Frost Herald presentation changes (all depend on client access).
+
+The 0.6.0 status below remains accurate for Act V.
 
 ## Authority, platform and selection
 

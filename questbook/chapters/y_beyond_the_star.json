@@ -1,0 +1,278 @@
+{
+  "id": "5A27C4B2000D0000",
+  "range": "beyond",
+  "group": "our_winter",
+  "order": 6,
+  "title": "&bBeyond the Star",
+  "subtitle": "The story is told. These are long, optional goals for anyone who wants more; none of them is required.",
+  "icon": "winterbound:northern_star_topper",
+  "quests": [
+    {
+      "id": "5A27C4B2000D0001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.6,
+      "title": "&bThe North Restored",
+      "subtitle": "Storyline complete",
+      "icon": "winterbound:northern_star_keepsake",
+      "description": [
+        "The Northern Star shines. This mark shows the storyline is complete, separately from how much of the questbook you have done.",
+        "Everything here is optional mastery for players who want a longer road."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D1000",
+          "type": "custom",
+          "tags": [
+            "winterbound_story_complete"
+          ],
+          "title": "The Northern Star restored",
+          "icon": "winterbound:northern_star_keepsake"
+        }
+      ],
+      "deps": []
+    },
+    {
+      "id": "5A27C4B2000D0002",
+      "scope": "mastery",
+      "x": 3,
+      "y": -5,
+      "title": "&5Dawn on Hard",
+      "subtitle": "The Longest Night, Hard",
+      "icon": "winterbound:star_ward_trophy",
+      "description": [
+        "&5Mastery.&r Hold the Star Ward until dawn on Hard. Bring your best defenders, healers and engineers."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D1001",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_victory_hard"
+          ],
+          "title": "Survive on Hard",
+          "icon": "winterbound:star_ward_trophy"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D0003",
+      "scope": "mastery",
+      "x": 3,
+      "y": -2.5,
+      "title": "&5Full Steam",
+      "subtitle": "Advanced factories",
+      "icon": "create:steam_engine",
+      "description": [
+        "&5Mastery.&r Run a boiler at its maximum level."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D1002",
+          "type": "advancement",
+          "advancement": "create:steam_engine_maxed",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D0004",
+      "scope": "mastery",
+      "x": 3,
+      "y": 0,
+      "title": "&5A Balanced Diet",
+      "subtitle": "Every food there is",
+      "icon": "minecraft:golden_carrot",
+      "description": [
+        "&5Mastery.&r Eat every vanilla food at least once. Chefs, this one is yours."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D1003",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/balanced_diet",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D0005",
+      "scope": "mastery",
+      "x": 3,
+      "y": 2.5,
+      "title": "&5Two of Everything",
+      "subtitle": "Wildlife collection",
+      "icon": "minecraft:wheat",
+      "description": [
+        "&5Mastery.&r Breed every breedable vanilla animal."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D1004",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/bred_all_animals",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D0006",
+      "scope": "mastery",
+      "x": 3,
+      "y": 5,
+      "title": "&5The Complete Toy Box",
+      "subtitle": "Every toy, wrapped",
+      "icon": "winterbound:wrapped_gift",
+      "description": [
+        "&5Mastery.&r Two of every WinterBound toy and a snow globe, plus four wrapped gifts to share."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D1005",
+          "type": "item",
+          "item": "winterbound:toy_soldier",
+          "count": 2
+        },
+        {
+          "id": "5A27C4B2000D1006",
+          "type": "item",
+          "item": "winterbound:toy_train",
+          "count": 2
+        },
+        {
+          "id": "5A27C4B2000D1007",
+          "type": "item",
+          "item": "winterbound:plush_bear",
+          "count": 2
+        },
+        {
+          "id": "5A27C4B2000D1008",
+          "type": "item",
+          "item": "winterbound:wooden_rocking_horse",
+          "count": 2
+        },
+        {
+          "id": "5A27C4B2000D1009",
+          "type": "item",
+          "item": "snowyspirit:snow_globe"
+        },
+        {
+          "id": "5A27C4B2000D100A",
+          "type": "item",
+          "item": "winterbound:wrapped_gift",
+          "count": 4
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D0007",
+      "scope": "mastery",
+      "x": 6,
+      "y": -5,
+      "title": "&5Legendary Hunts",
+      "subtitle": "Every Cataclysm boss",
+      "icon": "minecraft:netherite_sword",
+      "description": [
+        "&5Mastery.&r Defeat every Cataclysm boss. The hardest road in the North, and entirely optional."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D100B",
+          "type": "advancement",
+          "advancement": "cataclysm:kill_all_bosses",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0002"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D0008",
+      "scope": "mastery",
+      "x": 6,
+      "y": -2.5,
+      "title": "&5Every Corner of the World",
+      "subtitle": "All Overworld biomes",
+      "icon": "minecraft:filled_map",
+      "description": [
+        "&5Mastery.&r Visit every Overworld biome. Explorers and railway builders welcome."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D100C",
+          "type": "advancement",
+          "advancement": "minecraft:adventure/adventuring_time",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0003"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D0009",
+      "scope": "mastery",
+      "x": 6,
+      "y": 0,
+      "title": "&5Master of Many Crafts",
+      "subtitle": "Cook, engineer, mage",
+      "icon": "minecraft:enchanted_book",
+      "description": [
+        "&5Mastery.&r Earn the Master Chef, Long Haul Express and Keeper of the Rituals masteries, then tick this to celebrate."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D100D",
+          "type": "checkmark",
+          "title": "I mastered three crafts"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0004",
+        "5A27C4B18E937012",
+        "5A27C4B18E938017",
+        "5A27C4B18E934013"
+      ]
+    },
+    {
+      "id": "5A27C4B2000D000A",
+      "scope": "mastery",
+      "x": 6,
+      "y": 2.5,
+      "title": "&5A Festival City",
+      "subtitle": "Self-guided build",
+      "icon": "winterbound:festival_star",
+      "description": [
+        "&5Mastery.&r Grow the festival square into a whole winter town: streets of lit cottages, a railway station, a market and a skating pond.",
+        "&7Self-guided: the book cannot see your build, so tick it honestly. No reward or community credit."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000D100E",
+          "type": "checkmark",
+          "title": "Our town is a festival city"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000D0005"
+      ]
+    }
+  ]
+}

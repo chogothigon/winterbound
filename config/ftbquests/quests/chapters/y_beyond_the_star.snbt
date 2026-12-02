@@ -1,0 +1,291 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "y_beyond_the_star"
+	group: "5A27C4B18E931002"
+	icon: "winterbound:northern_star_topper"
+	id: "5A27C4B2000D0000"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"The Northern Star shines. This mark shows the storyline is complete, separately from how much of the questbook you have done."
+				"Everything here is optional mastery for players who want a longer road."
+			]
+			icon: "winterbound:northern_star_keepsake"
+			id: "5A27C4B2000D0001"
+			shape: "rsquare"
+			size: 1.6d
+			subtitle: "Storyline complete"
+			tasks: [
+				{
+					icon: "winterbound:northern_star_keepsake"
+					id: "5A27C4B2000D1000"
+					tags: [
+						"winterbound_story_complete"
+					]
+					title: "The Northern Star restored"
+					type: "custom"
+				}
+			]
+			title: "&bThe North Restored"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0001"
+			]
+			description: [
+				"&5Mastery.&r Hold the Star Ward until dawn on Hard. Bring your best defenders, healers and engineers."
+			]
+			icon: "winterbound:star_ward_trophy"
+			id: "5A27C4B2000D0002"
+			optional: true
+			shape: "hexagon"
+			subtitle: "The Longest Night, Hard"
+			tasks: [
+				{
+					icon: "winterbound:star_ward_trophy"
+					id: "5A27C4B2000D1001"
+					tags: [
+						"winterbound_night_victory_hard"
+					]
+					title: "Survive on Hard"
+					type: "custom"
+				}
+			]
+			title: "&5Dawn on Hard"
+			x: 3.0d
+			y: -5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0001"
+			]
+			description: [
+				"&5Mastery.&r Run a boiler at its maximum level."
+			]
+			icon: "create:steam_engine"
+			id: "5A27C4B2000D0003"
+			optional: true
+			shape: "hexagon"
+			subtitle: "Advanced factories"
+			tasks: [
+				{
+					advancement: "create:steam_engine_maxed"
+					criterion: ""
+					id: "5A27C4B2000D1002"
+					type: "advancement"
+				}
+			]
+			title: "&5Full Steam"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0001"
+			]
+			description: [
+				"&5Mastery.&r Eat every vanilla food at least once. Chefs, this one is yours."
+			]
+			icon: "minecraft:golden_carrot"
+			id: "5A27C4B2000D0004"
+			optional: true
+			shape: "hexagon"
+			subtitle: "Every food there is"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/balanced_diet"
+					criterion: ""
+					id: "5A27C4B2000D1003"
+					type: "advancement"
+				}
+			]
+			title: "&5A Balanced Diet"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0001"
+			]
+			description: [
+				"&5Mastery.&r Breed every breedable vanilla animal."
+			]
+			icon: "minecraft:wheat"
+			id: "5A27C4B2000D0005"
+			optional: true
+			shape: "hexagon"
+			subtitle: "Wildlife collection"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/bred_all_animals"
+					criterion: ""
+					id: "5A27C4B2000D1004"
+					type: "advancement"
+				}
+			]
+			title: "&5Two of Everything"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0001"
+			]
+			description: [
+				"&5Mastery.&r Two of every WinterBound toy and a snow globe, plus four wrapped gifts to share."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B2000D0006"
+			optional: true
+			shape: "hexagon"
+			subtitle: "Every toy, wrapped"
+			tasks: [
+				{
+					count: 2
+					id: "5A27C4B2000D1005"
+					item: "winterbound:toy_soldier"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5A27C4B2000D1006"
+					item: "winterbound:toy_train"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5A27C4B2000D1007"
+					item: "winterbound:plush_bear"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5A27C4B2000D1008"
+					item: "winterbound:wooden_rocking_horse"
+					type: "item"
+				}
+				{
+					id: "5A27C4B2000D1009"
+					item: "snowyspirit:snow_globe"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "5A27C4B2000D100A"
+					item: "winterbound:wrapped_gift"
+					type: "item"
+				}
+			]
+			title: "&5The Complete Toy Box"
+			x: 3.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0002"
+			]
+			description: [
+				"&5Mastery.&r Defeat every Cataclysm boss. The hardest road in the North, and entirely optional."
+			]
+			icon: "minecraft:netherite_sword"
+			id: "5A27C4B2000D0007"
+			optional: true
+			shape: "hexagon"
+			subtitle: "Every Cataclysm boss"
+			tasks: [
+				{
+					advancement: "cataclysm:kill_all_bosses"
+					criterion: ""
+					id: "5A27C4B2000D100B"
+					type: "advancement"
+				}
+			]
+			title: "&5Legendary Hunts"
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0003"
+			]
+			description: [
+				"&5Mastery.&r Visit every Overworld biome. Explorers and railway builders welcome."
+			]
+			icon: "minecraft:filled_map"
+			id: "5A27C4B2000D0008"
+			optional: true
+			shape: "hexagon"
+			subtitle: "All Overworld biomes"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/adventuring_time"
+					criterion: ""
+					id: "5A27C4B2000D100C"
+					type: "advancement"
+				}
+			]
+			title: "&5Every Corner of the World"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0004"
+				"5A27C4B18E937012"
+				"5A27C4B18E938017"
+				"5A27C4B18E934013"
+			]
+			description: [
+				"&5Mastery.&r Earn the Master Chef, Long Haul Express and Keeper of the Rituals masteries, then tick this to celebrate."
+			]
+			icon: "minecraft:enchanted_book"
+			id: "5A27C4B2000D0009"
+			optional: true
+			shape: "hexagon"
+			subtitle: "Cook, engineer, mage"
+			tasks: [
+				{
+					id: "5A27C4B2000D100D"
+					title: "I mastered three crafts"
+					type: "checkmark"
+				}
+			]
+			title: "&5Master of Many Crafts"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000D0005"
+			]
+			description: [
+				"&5Mastery.&r Grow the festival square into a whole winter town: streets of lit cottages, a railway station, a market and a skating pond."
+				"&7Self-guided: the book cannot see your build, so tick it honestly. No reward or community credit."
+			]
+			icon: "winterbound:festival_star"
+			id: "5A27C4B2000D000A"
+			optional: true
+			shape: "hexagon"
+			subtitle: "Self-guided build"
+			tasks: [
+				{
+					id: "5A27C4B2000D100E"
+					title: "Our town is a festival city"
+					type: "checkmark"
+				}
+			]
+			title: "&5A Festival City"
+			x: 6.0d
+			y: 2.5d
+		}
+	]
+	subtitle: [
+		"The story is told. These are long, optional goals for anyone who wants more; none of them is required."
+	]
+	title: "&bBeyond the Star"
+}

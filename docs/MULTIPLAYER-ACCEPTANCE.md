@@ -72,3 +72,13 @@ Run exact LC2.3.0.6 plus current authored settings with two real identities: cus
 - [ ] Event drops/XP, projectile block impacts, conversions and every skill/currency/fragment/token hook remain bounded; Standard/Hard enemy caps and 5–10 player tick load hold.
 - [ ] Shared victory reaches late joiners once; personal medal/tokens/trophy require participation and never repeat per key after replay, quest/team resets, death, disconnect or full inventory.
 - [ ] Crash/rollback at event completion, ledger save, entitlement intent, inventory insertion and confirmation enters conservative pending/review states. Do not infer atomic transactions from normal singleplayer persistence.
+
+## Christmas Reborn additions — deferred until server phase (2026-12-02)
+
+- [ ] Several players contribute to Santa's Workshop and the Festival across all routes; milestones resolve once; late joiners receive the rocking horse, plaque, ornaments, ribbon and keepsake once.
+- [ ] Festival square confirmation and celebration started by a non-op host on a dedicated server is refused; an operator can start it; everyone in the square receives the hamper once.
+- [ ] The Northern Star ceremony with several witnesses; a player logging out mid-ceremony; a server restart mid-ceremony records nothing.
+- [ ] Advent doors claimed by several players across a day boundary in the configured timezone; a server in another timezone uses the configured zone.
+- [ ] Secret Santa with 3–10 players: private assignments, delivery only to the assigned recipient, a member leaving mid-exchange, an offline giver, cancellation.
+- [ ] Snowball rounds between two or more players: bystanders never score or are scored on; rounds end and clean up; cups once per season.
+- [ ] Building competition: submissions, votes, host award; no self-award.

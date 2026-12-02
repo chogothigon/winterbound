@@ -3,7 +3,7 @@
 // Giving: a gift unwrapped by someone other than its wrapper, or handed to a villager, counts as one gift given.
 // Credit is stored per giver in world data (works while the giver is offline) and feeds the Gift Giver quest.
 
-const WB_TOYS = ['winterbound:toy_soldier', 'winterbound:toy_train', 'winterbound:plush_bear', 'snowyspirit:snow_globe']
+const WB_TOYS = ['winterbound:toy_soldier', 'winterbound:toy_train', 'winterbound:plush_bear', 'winterbound:wooden_rocking_horse', 'snowyspirit:snow_globe']
 
 ServerEvents.tags('item', event => {
   event.add('winterbound:toys', 'snowyspirit:snow_globe')
@@ -113,6 +113,7 @@ ItemEvents.rightClicked('winterbound:wrapped_gift', event => {
   if (wrapper && !mine) {
     let eligible = !global.wbProductionEligibility || !global.wbProductionEligibility(player.server, player)
     if (eligible) wbGiftCredit(player.server, wrapper)
+    if (eligible && global.wbSecretSantaUnwrap) global.wbSecretSantaUnwrap(player.server, wrapper, String(player.uuid))
     let from = nbt.WrapperName ? String(nbt.WrapperName) : 'a neighbour'
     player.tell(Text.green(`A gift from ${from}! Inside: ${Item.of(toy).displayName.string}.`))
   }

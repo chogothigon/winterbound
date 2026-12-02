@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0-dev — Christmas Reborn (static-validated, in progress, 2026-12-02)
+
+[Brief](design/CHRISTMAS-REBORN-BRIEF.md), ADR-042/043/044. 311 JARs unchanged. **The Longest Night live acceptance is still outstanding**: Computer Use was not available in this session, so Act VI ships behind a preview gate.
+
+- Act VI: Santa's Workshop (nine routes, tooled and restored milestones), Christmas Festival preparation (eight routes), a host-started celebration at a confirmed festival square, and the Northern Star ceremony at the Star Ward. Peaceful, once-per-world records, keyed personal keepsakes, cosmetic replays.
+- Holidays: original advent calendar (24 doors, configurable timezone, catch-up, keyed per season), Secret Santa exchanges, snowball rounds, building competitions and festive food baskets.
+- Twelve original items and blocks with code-drawn textures: Wooden Rocking Horse, Festive and Enchanted Ornaments, Gift Hamper, Festival Star, Advent Calendar, Workshop Plaque, Northern Star Topper, Festival Ribbon, Northern Star Keepsake, Snowball Cup, Builder's Rosette.
+- Questbook: 46 new quests in three chapters (Christmas Reborn, Christmas Traditions, Beyond the Star): 356 quests / 23 chapters. Stable IDs preserved.
+- `tools/Test-ChristmasReborn.mjs`: 16 logic scenarios (chain and gate, single recorded events, advent dates and timezone boundaries, Secret Santa pairing/membership, competitions).
+- Fixed a Rhino redeclaration in the Longest Night definitions check that made the committed 0.6.0 definitions report as invalid at runtime.
+- Presentation brief for the following milestone: [design/PRESENTATION-BRIEF.md](design/PRESENTATION-BRIEF.md).
+
 ## 0.6.0-dev — The Longest Night (experimental candidate, 2026-12-01)
 
 [Brief](design/LONGEST-NIGHT-BRIEF.md), [partial client evidence](docs/testing/longest-night-01.json), ADR-040/041. 311 JARs unchanged. **Full Story acceptance is outstanding.**

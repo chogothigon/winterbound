@@ -249,7 +249,7 @@ const wnValidate = D => {
   let errors = []
   try {
   if (!D || !D.difficulties || !D.enemies || !D.stations) return ['missing definitions']
-  const whole = (v, low, high) => Number.isInteger(v) && v >= low && v <= high
+  let whole = (v, low, high) => Number.isInteger(v) && v >= low && v <= high
   Object.keys(D.difficulties).forEach(k => {
     let d = D.difficulties[k]
     if (!whole(d.integrity, 1, 1000) || !whole(d.maxActive, 1, 24) || !whole(d.breakSeconds, 10, 300) || !whole(d.cooldownTicks, 0, 120000) || !whole(d.repairCap, 1, 100) || !whole(d.breachDamage, 1, 100) || !whole(d.heraldHealth, 1, 1000) || !whole(d.snuffPerWave, 0, 8)) errors.push(`${k}: invalid limits`)

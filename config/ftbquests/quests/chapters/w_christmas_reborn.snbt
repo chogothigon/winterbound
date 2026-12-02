@@ -1,0 +1,619 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "w_christmas_reborn"
+	group: "5A27C4B18E931002"
+	icon: "winterbound:northern_star_keepsake"
+	id: "5A27C4B2000B0000"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B2000A0005"
+			]
+			description: [
+				"&6Community project.&r After the Longest Night, the astronomers find the old workshop at the edge of the settlement: cold benches, silent machines, empty shelves. Bring it back together."
+				"Nine ways to help: handmade toys, toy parts and springs, wrapping paper and ribbon, wrapped gifts and hampers, workshop machinery, ornaments, magical supplies, festive treats, and timber, bricks and lights for the building."
+				"Offer at an Offering Box or with /winterbound contribute santas_workshop. Everyone receives a Wooden Rocking Horse when the workshop is tooled (400) and the Workshop Plaque when it is restored (900)."
+			]
+			icon: "winterbound:workshop_plaque"
+			id: "5A27C4B2000B0001"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: Act VI, part one"
+			tasks: [
+				{
+					icon: "winterbound:workshop_plaque"
+					id: "5A27C4B2000B1000"
+					tags: [
+						"winterbound_santas_workshop"
+					]
+					title: "Workshop restoration (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Restore Santa's Workshop"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0001"
+			]
+			description: [
+				"&6Community project.&r With the workshop humming, the settlement plans a festival for the whole North."
+				"Supplies come in eight kinds: decorations, feast food, toys and gifts, lighting, music, building materials, manufactured decorations and magical ornaments. Supplies prepare the festival; the square itself is something you build together."
+				"Offer with /winterbound contribute christmas_festival. Everyone receives four Festive Ornaments when preparations are complete."
+			]
+			icon: "christmasfestivity:christmas_tree"
+			id: "5A27C4B2000B0002"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: Act VI, part two"
+			tasks: [
+				{
+					icon: "christmasfestivity:christmas_tree"
+					id: "5A27C4B2000B1001"
+					tags: [
+						"winterbound_christmas_festival"
+					]
+					title: "Festival preparations (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Prepare the Christmas Festival"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0002"
+			]
+			description: [
+				"&6Community milestone.&r When preparations are complete and the square is confirmed, the host starts the celebration: the tree lights, music plays and the feast begins."
+				"Everyone receives a Festival Ribbon; those in the square also share a Gift Hamper. Nothing is built, broken or changed in the world; the celebration is light and sound."
+			]
+			icon: "winterbound:festival_star"
+			id: "5A27C4B2000B0003"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Community: the gathering"
+			tasks: [
+				{
+					icon: "winterbound:festival_star"
+					id: "5A27C4B2000B1002"
+					tags: [
+						"winterbound_festival_celebration"
+					]
+					title: "The festival celebrated (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Celebrate the Festival"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0003"
+			]
+			description: [
+				"&bThe end of the story.&r At the Star Ward, the fragments the settlement recovered across every land are set back into the sky, one light for each."
+				"It needs the Longest Night survived, the workshop restored and the festival celebrated. The host begins the ceremony when everyone is gathered; it asks nothing of you but to be there."
+				"Recovered fragments are read from the settlement's records: nothing is taken from your inventory. Everyone receives the Northern Star Keepsake."
+			]
+			icon: "winterbound:northern_star_keepsake"
+			id: "5A27C4B2000B0004"
+			shape: "diamond"
+			size: 1.8d
+			subtitle: "Community: the finale"
+			tasks: [
+				{
+					icon: "winterbound:northern_star_keepsake"
+					id: "5A27C4B2000B1003"
+					tags: [
+						"winterbound_northern_star"
+					]
+					title: "The Northern Star restored (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&bRestore the Northern Star"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"Behind a snowdrift taller than a house stands the workshop the old stories talk about. The roof holds; the benches are waiting."
+				"Every craft has a bench here. Hand-carved toys count as much as a factory line, and cooks, builders and mages are needed too."
+			]
+			icon: "winterbound:toy_parts"
+			id: "5A27C4B2000B0005"
+			shape: "rsquare"
+			subtitle: "Act VI begins"
+			tasks: [
+				{
+					id: "5A27C4B2000B1004"
+					title: "I've read the workshop's story"
+					type: "checkmark"
+				}
+			]
+			title: "Santa's Old Workshop"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0005"
+			]
+			description: [
+				"Make one offering to Santa's Workshop. Any of its nine routes counts."
+				"The settlement's record book notes your offering; this quest checks it."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B2000B0006"
+			shape: "rsquare"
+			subtitle: "Contribute to the workshop"
+			tasks: [
+				{
+					icon: "winterbound:hearth_offering"
+					id: "5A27C4B2000B1005"
+					tags: [
+						"winterbound_contributed_santas_workshop"
+					]
+					title: "Offer to Santa's Workshop"
+					type: "custom"
+				}
+			]
+			title: "A Bench of Your Own"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0005"
+			]
+			description: [
+				"Toy parts and the curved staves of a bow make a rocking horse. A mechanical crafter makes two from the same pattern."
+				"Wrap it as a gift or offer it to the workshop."
+			]
+			icon: "winterbound:wooden_rocking_horse"
+			id: "5A27C4B2000B0007"
+			shape: "rsquare"
+			subtitle: "A new toy"
+			tasks: [
+				{
+					id: "5A27C4B2000B1006"
+					item: "winterbound:wooden_rocking_horse"
+					type: "item"
+				}
+			]
+			title: "A Wooden Rocking Horse"
+			x: 0.0d
+			y: 5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0005"
+			]
+			description: [
+				"Glass panes, a gold nugget and any dye make four Festive Ornaments. Hang them on trees, or bring them to the workshop and the festival."
+				"Make eight."
+			]
+			icon: "winterbound:festive_ornament"
+			id: "5A27C4B2000B0008"
+			shape: "rsquare"
+			subtitle: "Glass, gold and colour"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B2000B1007"
+					item: "winterbound:festive_ornament"
+					type: "item"
+				}
+			]
+			title: "Ornaments by Hand"
+			x: 3.0d
+			y: 5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0008"
+			]
+			description: [
+				"An ornament with amethyst and glowstone becomes an Enchanted Ornament by hand. Mages can imbue them with Source instead, two at a time."
+				"Make two. Both routes are equally welcome."
+			]
+			icon: "winterbound:enchanted_ornament"
+			id: "5A27C4B2000B0009"
+			shape: "rsquare"
+			subtitle: "Hand or imbuement"
+			tasks: [
+				{
+					count: 2
+					id: "5A27C4B2000B1008"
+					item: "winterbound:enchanted_ornament"
+					type: "item"
+				}
+			]
+			title: "Ornaments That Glow"
+			x: 6.0d
+			y: 5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0006"
+			]
+			description: [
+				"Three festive foods, wrapping paper, ribbon and a wooden slab make a Gift Hamper. The workshop counts hampers as gifts; the festival counts them as feast food."
+			]
+			icon: "winterbound:gift_hamper"
+			id: "5A27C4B2000B000A"
+			shape: "rsquare"
+			subtitle: "Food packed for sharing"
+			tasks: [
+				{
+					id: "5A27C4B2000B1009"
+					item: "winterbound:gift_hamper"
+					type: "item"
+				}
+			]
+			title: "A Gift Hamper"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000A"
+			]
+			description: [
+				"&7Optional.&r Saws cut toy parts, presses make springs, mechanical crafters build toys and wrap gifts, and a sequenced assembly line builds trains. None of it is required."
+				"Bring 32 wrapped gifts, however you made them."
+			]
+			icon: "create:mechanical_crafter"
+			id: "5A27C4B2000B000B"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: automation"
+			tasks: [
+				{
+					count: 32
+					id: "5A27C4B2000B100A"
+					item: "winterbound:wrapped_gift"
+					type: "item"
+				}
+			]
+			title: "The Workshop Line"
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0009"
+			]
+			description: [
+				"&5Mastery.&r A soldier, a train, a bear and a rocking horse, made by you or your workshop."
+			]
+			icon: "winterbound:toy_train"
+			id: "5A27C4B2000B000C"
+			optional: true
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Every WinterBound toy"
+			tasks: [
+				{
+					id: "5A27C4B2000B100B"
+					item: "winterbound:toy_soldier"
+					type: "item"
+				}
+				{
+					id: "5A27C4B2000B100C"
+					item: "winterbound:toy_train"
+					type: "item"
+				}
+				{
+					id: "5A27C4B2000B100D"
+					item: "winterbound:plush_bear"
+					type: "item"
+				}
+				{
+					id: "5A27C4B2000B100E"
+					item: "winterbound:wooden_rocking_horse"
+					type: "item"
+				}
+			]
+			title: "&5Master Toymaker"
+			x: 9.0d
+			y: 5.5d
+		}
+		{
+			description: [
+				"A good festival square has a central Christmas tree, lights, market stalls, a place to eat together, room for music and a spot for exchanging gifts. Snowball and building contests are welcome extras."
+				"Choose a place in or near the village. Nothing is ever built or removed for you: the square is yours."
+			]
+			icon: "minecraft:writable_book"
+			id: "5A27C4B2000B000D"
+			shape: "rsquare"
+			subtitle: "What a festival needs"
+			tasks: [
+				{
+					id: "5A27C4B2000B100F"
+					title: "We have a plan for our square"
+					type: "checkmark"
+				}
+			]
+			title: "Plan the Festival"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000D"
+			]
+			description: [
+				"Craft a Festival Star from ornaments, gold and glowstone, and place it at the heart of your square, usually beside the tree."
+				"The host confirms the square with the link the star shows (or /winterbound festival site confirm). Breaking the star releases the square."
+			]
+			icon: "winterbound:festival_star"
+			id: "5A27C4B2000B000E"
+			shape: "rsquare"
+			subtitle: "Mark the heart of the square"
+			tasks: [
+				{
+					id: "5A27C4B2000B1010"
+					item: "winterbound:festival_star"
+					type: "item"
+				}
+			]
+			title: "The Festival Star"
+			x: 9.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000E"
+			]
+			description: [
+				"Sixteen strings of festive lights for the tree, the stalls and the paths in between."
+			]
+			icon: "snowyspirit:glow_lights_prismatic"
+			id: "5A27C4B2000B000F"
+			shape: "rsquare"
+			subtitle: "Strings of colour"
+			tasks: [
+				{
+					count: 16
+					id: "5A27C4B2000B1011"
+					item: "snowyspirit:glow_lights_prismatic"
+					type: "item"
+				}
+			]
+			title: "Lights Across the Square"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000D"
+			]
+			description: [
+				"Build a row of stalls around the square: one for baking, one for toys, one for anything your friends make best."
+				"&7Self-guided: the book cannot see your build, so tick it honestly. No reward or community credit."
+			]
+			icon: "lightmanscurrency:display_case"
+			id: "5A27C4B2000B0010"
+			shape: "rsquare"
+			subtitle: "Self-guided build"
+			tasks: [
+				{
+					id: "5A27C4B2000B1012"
+					title: "Our square has market stalls"
+					type: "checkmark"
+				}
+			]
+			title: "Market Stalls"
+			x: 6.0d
+			y: -5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0010"
+			]
+			description: [
+				"A long table, benches and something warm to sit beside. The festival feast needs somewhere to happen."
+				"&7Self-guided: the book cannot see your build, so tick it honestly. No reward or community credit."
+			]
+			icon: "minecraft:cake"
+			id: "5A27C4B2000B0011"
+			shape: "rsquare"
+			subtitle: "Self-guided build"
+			tasks: [
+				{
+					id: "5A27C4B2000B1013"
+					title: "Our square has a dining area"
+					type: "checkmark"
+				}
+			]
+			title: "A Table for Everyone"
+			x: 9.0d
+			y: -5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0011"
+			]
+			description: [
+				"Four note blocks for a carol corner (or a stage for instruments). Musical items also count for the festival's music route."
+			]
+			icon: "minecraft:note_block"
+			id: "5A27C4B2000B0012"
+			shape: "rsquare"
+			subtitle: "A place to play"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B2000B1014"
+					item: "minecraft:note_block"
+					type: "item"
+				}
+			]
+			title: "Music in the Square"
+			x: 12.0d
+			y: -5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000F"
+			]
+			description: [
+				"Make one offering to the Christmas Festival through any of its eight routes."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B2000B0013"
+			shape: "rsquare"
+			subtitle: "Contribute to the festival"
+			tasks: [
+				{
+					icon: "winterbound:hearth_offering"
+					id: "5A27C4B2000B1015"
+					tags: [
+						"winterbound_contributed_christmas_festival"
+					]
+					title: "Offer to the Christmas Festival"
+					type: "custom"
+				}
+			]
+			title: "Supplies for the Festival"
+			x: 15.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0012"
+			]
+			description: [
+				"Tree, lights, stalls, table, music and a place for gifts: the square is ready for everyone."
+				"&7Self-guided: the book cannot see your build, so tick it honestly. No reward or community credit."
+			]
+			icon: "christmasfestivity:christmas_tree"
+			id: "5A27C4B2000B0014"
+			shape: "rsquare"
+			subtitle: "Self-guided"
+			tasks: [
+				{
+					id: "5A27C4B2000B1016"
+					title: "Our festival square is complete"
+					type: "checkmark"
+				}
+			]
+			title: "The Square Is Ready"
+			x: 15.0d
+			y: -5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0013"
+			]
+			description: [
+				"Be in the square when the celebration starts. Everyone present shares a Gift Hamper, once."
+			]
+			icon: "winterbound:festival_ribbon"
+			id: "5A27C4B2000B0015"
+			shape: "rsquare"
+			subtitle: "Be in the square"
+			tasks: [
+				{
+					icon: "winterbound:festival_ribbon"
+					id: "5A27C4B2000B1017"
+					tags: [
+						"winterbound_festival_attended"
+					]
+					title: "Attend the Christmas Festival"
+					type: "custom"
+				}
+			]
+			title: "At the Festival"
+			x: 18.0d
+			y: -3.0d
+		}
+		{
+			description: [
+				"Where the settlement held the Longest Night, it will finish the story. Gather at the Star Ward with everyone who helped."
+				"The ceremony needs no armour and no weapons. Use /winterbound star to see what is still needed."
+			]
+			icon: "winterbound:star_ward"
+			id: "5A27C4B2000B0016"
+			shape: "rsquare"
+			subtitle: "The final gathering"
+			tasks: [
+				{
+					id: "5A27C4B2000B1018"
+					title: "I know where the ceremony happens"
+					type: "checkmark"
+				}
+			]
+			title: "Back to the Star Ward"
+			x: 15.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0016"
+			]
+			description: [
+				"Stand at the Star Ward as the star rises. Everyone present receives a Northern Star Topper for their own tree, once."
+			]
+			icon: "winterbound:northern_star_topper"
+			id: "5A27C4B2000B0017"
+			shape: "rsquare"
+			subtitle: "Be there"
+			tasks: [
+				{
+					icon: "winterbound:northern_star_topper"
+					id: "5A27C4B2000B1019"
+					tags: [
+						"winterbound_star_witness"
+					]
+					title: "Witness the ceremony"
+					type: "custom"
+				}
+			]
+			title: "Witness the Northern Star"
+			x: 18.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0017"
+			]
+			description: [
+				"From one shared fire to a star restored: a hearth, a market, a bakery, a railway, an observatory, a guard, the fragments, the Longest Night, the workshop and the festival."
+				"The story is complete for everyone, whether or not you finish every chapter. Winter stays, and so does Christmas. See Beyond the Star for what comes next."
+			]
+			icon: "winterbound:northern_star_keepsake"
+			id: "5A27C4B2000B0018"
+			shape: "rsquare"
+			size: 1.6d
+			subtitle: "Storyline complete"
+			tasks: [
+				{
+					icon: "winterbound:northern_star_keepsake"
+					id: "5A27C4B2000B101A"
+					tags: [
+						"winterbound_story_complete"
+					]
+					title: "The Northern Star restored"
+					type: "custom"
+				}
+			]
+			title: "&bThe Story of the North"
+			x: 21.0d
+			y: 3.0d
+		}
+	]
+	subtitle: [
+		"The final act: restore Santa's Workshop, celebrate the Christmas Festival and set the Northern Star back in the sky. Peaceful from beginning to end."
+	]
+	title: "&cChristmas Reborn"
+}

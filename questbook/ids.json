@@ -188,6 +188,57 @@
         32768,
         49151
       ]
+    },
+    "reborn": {
+      "prefix": "5A27C4B2000B",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "traditions": {
+      "prefix": "5A27C4B2000C",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "beyond": {
+      "prefix": "5A27C4B2000D",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
     }
   },
   "retiredPrefixes": [

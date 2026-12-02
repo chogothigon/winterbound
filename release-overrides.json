@@ -743,7 +743,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "59fb441477057e4af445b9ec12df16fce01151d127e2bff1b5802c4a18f93c17",
+      "sha256": "64a9d0b3ed66b522999b5c9ba742f05e98847ac9990dcc18cd9ba8f97dd86396",
       "targets": [
         "client",
         "server"
@@ -753,7 +753,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "1f3160da6c6f3c125b22abc7857bdb47eaa686700b0957da3cd98f7642ff8da7",
+      "sha256": "8cfd1bf40adc34eead1a06f0f2a22e35455c1338ed9ec093b97c8ff3b9e1e55d",
       "targets": [
         "client",
         "server"
@@ -971,7 +971,7 @@
     },
     {
       "path": "kubejs/server_scripts/45_toy_workshop.js",
-      "sha256": "f1231b180116e5e270b7f3a6b187ed1d1e58a79378d840b16c7bf51aeeaa0e8c",
+      "sha256": "78272589d25e847dab17c42847eb4149ec18bb5ddb741dbb460c3ad2a7fd3eec",
       "targets": [
         "client",
         "server"
@@ -1645,7 +1645,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "11d6860641fb1708bcdc8fda2ac7bbda683756f7222f85645e0963b3031d1892",
+      "sha256": "e8faaaebbdac2bc1d04bd5bffb5c404211352b0045057a8feba663bb400371f4",
       "targets": [
         "client",
         "server"
@@ -1689,6 +1689,194 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/server_scripts/70_christmas_reborn.js",
+      "sha256": "56ef6442f3a2d276f96a4de061c331d401501766e97e97d8fa32b5a0e0595ca7",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "kubejs/server_scripts/72_holidays.js",
+      "sha256": "53dc8572d3b6a52d8c73d43bcfd84d4c449790f70bf54f23329dfbac57c4140b",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "kubejs/server_scripts/74_reborn_tasks.js",
+      "sha256": "0e5ecd21057843bfeaa881112e13d3224f67cf5f3ddec337a32214744925e988",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "kubejs/startup_scripts/60_christmas_reborn.js",
+      "sha256": "2dd112ca9881f703ae56acb0b42fac5bbd9614942d83af229f31f9e61cb0dd81",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "config/winterbound/advent.json",
+      "sha256": "7df6fef10fc572b1e1939356eb056c77d9874536e1623ff6f134f7cc70fc1141",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_christmas_reborn.snbt",
+      "sha256": "fa4e5fd5a41447941cd09c0ae9f3a643f5e4fbba29bb23a60756774e9c45cc79",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/x_traditions.snbt",
+      "sha256": "e41451683f84c694e5b067f2d04b99106acf072ee285c3704494d74a03562dfa",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/y_beyond_the_star.snbt",
+      "sha256": "6c4f00b1a820d8d38e005fb14da5b44a43dd663171232119f8c3aa4b3f12819d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-content"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/advent_calendar.png",
+      "sha256": "a760ccfc86d73a4ce068fccff5f64d1eb2c57319a85b11a7f91d3796acb60a6d",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/builders_rosette.png",
+      "sha256": "367747f274adcf98788932de0f6f037ca41f3c4e999977889b78c3731ad9b400",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/enchanted_ornament.png",
+      "sha256": "adec5d16ff0b434619139127c249dcdce8ed3770a8bf56b7464b92f3bec08c02",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/festival_ribbon.png",
+      "sha256": "31b8831999d3b4eec1aef47aa762be71596983d83584580ba3fc689f6576b8ca",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/festival_star.png",
+      "sha256": "f8b26f45d397b7e61cc7787ce242fd83f12d0ae99d7ffdcade40513f0d380526",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/festive_ornament.png",
+      "sha256": "5ec78a35a810503a3231fb6849a24ecef1bd3dd29b9e046628807f9e1e7d27b1",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/gift_hamper.png",
+      "sha256": "aa0202193c47779d4accddc5ffaff26aec0f3f71230777719f7f410dd7c61666",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/northern_star_keepsake.png",
+      "sha256": "c452b356333d9d42f4c6db05eebf477ccf9b49bb321dc5bf00a8b7751e3950c6",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/northern_star_topper.png",
+      "sha256": "49872ef1d274e1824480237377d8ae6922edae2a786363e6cf6c4320050ea530",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/snowball_cup.png",
+      "sha256": "ca73fb05aa9f82d5db366c8e589b93150a0018a7842b27c628843b1562b7c978",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/wooden_rocking_horse.png",
+      "sha256": "a3188b5cc53809a7ac88d3d4401ee532ddf5991a948f227bddfd28161c87ce58",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/workshop_plaque.png",
+      "sha256": "9f132ca15449107acd0e219f8c0dc3599317139c804a9674f809ab5999d2cf9a",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

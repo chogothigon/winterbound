@@ -21,12 +21,12 @@ const WB_SUBMIT_COOLDOWN = 10
 const wbC = () => global.WB_CAMPAIGN
 
 // ---- Pure logic: plain objects in, plain objects out ------------------------------------------------------
-const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, log: [] })
+const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, flags: {}, log: [] })
 
 const wbMigrate = state => {
   if (!state || typeof state !== 'object') return wbNewState()
   if (state.schema > WB_SCHEMA) throw new Error('Ledger schema is newer than this build')
-  ;['projects', 'contrib', 'ent', 'contracts', 'routeDay', 'accomplished', 'activities', 'fragments'].forEach(k => { if (!state[k] || typeof state[k] !== 'object') state[k] = {} })
+  ;['projects', 'contrib', 'ent', 'contracts', 'routeDay', 'accomplished', 'activities', 'fragments', 'flags'].forEach(k => { if (!state[k] || typeof state[k] !== 'object') state[k] = {} })
   if (!Array.isArray(state.log)) state.log = []
   if (!state.ops) state.ops = 0
   if (!state.schema || state.schema < 2) {
@@ -66,6 +66,9 @@ const wbReached = (state, milestoneId) => {
 const wbIsUnlocked = (C, state, pid) => {
   const def = C.projects[pid]
   if (!def || def.status !== 'implemented') return false
+  // An act in 'preview' stays closed unless this world explicitly opted in (operator command); 'open' or absent is normal.
+  const gate = C.actGates ? C.actGates[def.act] : null
+  if (gate === 'preview' && !(state.flags && state.flags['preview:' + def.act])) return false
   return (def.requires || []).every(m => wbReached(state, m))
 }
 const wbIsOpen = (C, state, pid) => wbIsUnlocked(C, state, pid) && wbProject(state, pid).total < C.projects[pid].goal
@@ -602,7 +605,9 @@ global.wbLedgerApi = {
   deliver: (server, player, state) => wbDeliver(server, player, state), reached: (state, m) => wbReached(state, m),
   recordEventVictory: (state, pid, window) => wbRecordEventVictory(wbC(), state, pid, window),
   grantKeyed: (state, uuid, key, reward) => wbGrantKeyed(state, uuid, key, reward, 'event'),
-  extraFragments: state => wbExtraFragments(wbC(), state)
+  extraFragments: state => wbExtraFragments(wbC(), state),
+  isOpen: (state, pid) => wbIsOpen(wbC(), state, pid), unlocked: (state, pid) => wbIsUnlocked(wbC(), state, pid),
+  fragmentsApplied: state => Object.keys(state.fragments).filter(fid => state.fragments[fid].s === 'applied').length
 }
 
 ServerEvents.recipes(event => {
