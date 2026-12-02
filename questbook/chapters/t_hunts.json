@@ -3,7 +3,7 @@
   "range": "hunts",
   "group": "expeditions",
   "order": 3,
-  "title": "&4Legendary Hunts",
+  "title": "&aLegendary Hunts",
   "subtitle": "Optional boss encounters in four tiers. Choose your own path; no community goal requires any single one.",
   "icon": "cataclysm:ignitium_ingot",
   "quests": [

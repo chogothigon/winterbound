@@ -2,8 +2,8 @@
   "id": "5A27C4B18E934000",
   "range": "sorcery",
   "group": "your_craft",
-  "order": 3,
-  "title": "&dYour Craft: Sorcery",
+  "order": 4,
+  "title": "&bMagic",
   "subtitle": "Gentle, useful magic: Source, spell books and rituals. Personal progress.",
   "icon": "ars_nouveau:novice_spell_book",
   "quests": [

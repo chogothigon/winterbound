@@ -3,23 +3,20 @@
   "range": "hearth",
   "group": "your_craft",
   "order": 0,
-  "title": "&6Your Craft: Hearth",
-  "subtitle": "Farming and cooking: the craft that keeps everyone else going. Personal progress.",
+  "title": "&bFarming and Cooking",
+  "subtitle": "Grow new crops, cook meals that keep out the cold, and feed the whole settlement.",
   "icon": "farmersdelight:cooking_pot",
   "quests": [
     {
       "id": "5A27C4B18E937001",
       "scope": "personal",
-      "x": 0,
-      "y": 0,
+      "x": 0.5,
+      "y": -2.5,
       "title": "Seeds for Winter",
-      "subtitle": "New crops",
+      "subtitle": "Wild crops grow in patches",
       "icon": "farmersdelight:cabbage_seeds",
       "description": [
-        "&lWhy:&r cabbages, tomatoes, onions and rice give a kitchen far more to work with than wheat alone.",
-        "&lDo:&r find wild crops (shown in JEI) and collect their seeds.",
-        "&lExpected:&r this completes with Farmer's Delight's own seed advancement.",
-        "&lCommon mistake:&r forgetting that water must be covered to stay liquid in winter."
+        "Cabbages, tomatoes, onions and rice grow wild in small patches. Break one to collect its seeds. JEI (&fU&r on the seed) shows where each one grows."
       ],
       "tasks": [
         {
@@ -33,18 +30,19 @@
     {
       "id": "5A27C4B18E937002",
       "scope": "personal",
-      "x": 3,
+      "x": 2,
       "y": 0,
       "deps": [
-        "5A27C4B18E937001"
+        "5A27C4B18E937001",
+        "5A27C4B18E937007"
       ],
       "title": "The Cutting Board",
-      "subtitle": "Prepare ingredients",
+      "subtitle": "Introduction",
       "icon": "farmersdelight:cutting_board",
       "description": [
-        "&lWhy:&r slicing and chopping turns raw harvests into ingredients for proper meals.",
-        "&lDo:&r place a cutting board, put an item on it and use a knife.",
-        "&lExpected:&r this completes when you actually use the board, not just craft it."
+        "Place a cutting board, put a cabbage or a piece of meat on it, and use your knife on the board. You get more out of every ingredient this way.",
+        "",
+        "Most proper meals start here."
       ],
       "tasks": [
         {
@@ -53,23 +51,25 @@
           "advancement": "farmersdelight:main/use_cutting_board",
           "criterion": ""
         }
-      ]
+      ],
+      "size": 1.5,
+      "stage": "introduction"
     },
     {
       "id": "5A27C4B18E937003",
       "scope": "personal",
-      "x": 6,
+      "x": 6.5,
       "y": 0,
       "deps": [
         "5A27C4B18E937002"
       ],
       "title": "Over the Fire",
-      "subtitle": "A cooking pot on heat",
+      "subtitle": "Apprentice",
       "icon": "farmersdelight:cooking_pot",
       "description": [
-        "&lWhy:&r stews and soups feed you for a long time and warm you in the cold.",
-        "&lDo:&r place a cooking pot over a heat source (campfire, stove or fire) and cook a vegetable soup.",
-        "&lCommon mistake:&r no heat under the pot. It shows steam when it is working."
+        "Put a cooking pot on a lit campfire or stove, then add the ingredients. Steam rises when it's working. Make a vegetable soup: a bowl of it fills you for a long time.",
+        "",
+        "Soups and stews made this way also help you shake off the cold."
       ],
       "tasks": [
         {
@@ -91,23 +91,23 @@
           "item": "farmersdelight:onion",
           "count": 4
         }
-      ]
+      ],
+      "size": 1.5,
+      "stage": "apprentice"
     },
     {
       "id": "5A27C4B18E937004",
-      "scope": "personal",
-      "x": 3,
-      "y": 2.5,
+      "scope": "optional",
+      "x": 11,
+      "y": -4.5,
       "deps": [
-        "5A27C4B18E937002"
+        "5A27C4B18E93A006"
       ],
       "title": "Shaped Gingerbread",
-      "subtitle": "Cookie cutters",
+      "subtitle": "Star cutters and dough",
       "icon": "farmers_delight_christmas_editon:star_cookie_cutter",
       "description": [
-        "&lWhy:&r cut and frosted gingerbread is the best-loved treat at the market.",
-        "&lDo:&r make raw gingerbread dough, shape it with a star cutter and bake it.",
-        "&lExpected:&r baked gingerbread stars, ready to frost."
+        "Make gingerbread dough, cut it into stars and bake them. Frosted gingerbread is the most popular treat at any market stall."
       ],
       "tasks": [
         {
@@ -120,18 +120,17 @@
     },
     {
       "id": "5A27C4B18E937005",
-      "scope": "personal",
-      "x": 6,
-      "y": 2.5,
+      "scope": "optional",
+      "x": 9.5,
+      "y": -4.5,
       "deps": [
-        "5A27C4B18E937003"
+        "5A27C4B18E93A006"
       ],
       "title": "A Cup of Eggnog",
-      "subtitle": "Festive drinks",
+      "subtitle": "For long evenings",
       "icon": "snowyspirit:eggnog",
       "description": [
-        "&lWhy:&r warm festive drinks are comfort on a long night and favourites at gatherings.",
-        "&lDo:&r make eggnog (see JEI)."
+        "Eggnog is a festive favourite at any gathering. JEI shows the recipe."
       ],
       "tasks": [
         {
@@ -144,21 +143,20 @@
     },
     {
       "id": "5A27C4B18E937006",
-      "scope": "mastery",
-      "size": 1.4,
-      "x": 4.5,
-      "y": 5,
+      "scope": "personal",
+      "size": 1.5,
+      "x": 11,
+      "y": 0,
       "deps": [
-        "5A27C4B18E937004",
-        "5A27C4B18E937005"
+        "5A27C4B18E93700C"
       ],
-      "title": "&5A Feast for the Settlement",
-      "subtitle": "Mastery: serve a feast",
+      "title": "&6A Feast for the Settlement",
+      "subtitle": "Specialist",
       "icon": "farmersdelight:roast_chicken_block",
       "description": [
-        "&5Optional mastery.&r Cook a feast dish (roast chicken, shepherd's pie, honey-glazed ham) and set it down for others to share.",
-        "&lExpected:&r completes when you place the feast block.",
-        "Completing it once adds a small one-time share to the community projects."
+        "Cook a feast in the pot: roast chicken, stuffed pumpkin, honey-glazed ham or shepherd's pie. Then set the feast down on a table. Anyone can take a plate from it with a bowl.",
+        "",
+        "The first time you serve one, the settlement takes note and every community project gets a small boost."
       ],
       "tasks": [
         {
@@ -167,19 +165,19 @@
           "advancement": "farmersdelight:main/place_feast",
           "criterion": ""
         }
-      ]
+      ],
+      "stage": "specialist"
     },
     {
       "id": "5A27C4B18E937007",
       "scope": "personal",
-      "x": 0,
-      "y": 7.5,
+      "x": 0.5,
+      "y": 2.5,
       "title": "A Sharp Knife",
-      "subtitle": "Farmer's Delight knife",
+      "subtitle": "Flint works at first",
       "icon": "farmersdelight:flint_knife",
       "description": [
-        "A knife on a cutting board turns crops and meat into ingredients, and harvests straw from grass.",
-        "Craft any knife. Keep it in the hotbar while farming."
+        "Craft a knife. It slices crops and meat on a cutting board, and cutting tall grass with it gives you straw."
       ],
       "tasks": [
         {
@@ -188,22 +186,18 @@
           "advancement": "farmersdelight:main/craft_knife",
           "criterion": ""
         }
-      ],
-      "deps": [
-        "5A27C4B18E937002"
       ]
     },
     {
       "id": "5A27C4B18E937008",
       "scope": "personal",
-      "x": 3,
-      "y": 7.5,
+      "x": 9.5,
+      "y": -2.5,
       "title": "Rich Soil",
-      "subtitle": "Organic compost",
+      "subtitle": "Compost becomes soil",
       "icon": "farmersdelight:rich_soil",
       "description": [
-        "Organic compost slowly becomes rich soil, which speeds crops and grows mushroom colonies.",
-        "Success is rich soil in your inventory. Compost needs light and neighbouring mushrooms or water to mature."
+        "Craft organic compost and place it near water or mushrooms in the light. Over time it turns into rich soil, which grows crops faster and lets mushrooms spread."
       ],
       "tasks": [
         {
@@ -214,20 +208,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E937007"
+        "5A27C4B18E937003"
       ]
     },
     {
       "id": "5A27C4B18E937009",
       "scope": "personal",
-      "x": 6,
-      "y": 7.5,
+      "x": 12.5,
+      "y": -2.5,
       "title": "Rice in Shallow Water",
-      "subtitle": "A new staple",
+      "subtitle": "One block deep",
       "icon": "farmersdelight:rice",
       "description": [
-        "Rice grows in one block of water over dirt. It feeds many Farmer's Delight meals.",
-        "Plant rice. If it pops off, the water is too deep."
+        "Plant rice in water exactly one block deep over dirt. If it pops off, the water is too deep. Rice goes into many of the best meals."
       ],
       "tasks": [
         {
@@ -244,14 +237,13 @@
     {
       "id": "5A27C4B18E93700A",
       "scope": "personal",
-      "x": 0,
-      "y": 10,
+      "x": 5,
+      "y": 2.5,
       "title": "Sizzle",
-      "subtitle": "Cook with a skillet",
+      "subtitle": "A skillet over the fire",
       "icon": "farmersdelight:skillet",
       "description": [
-        "Hold a skillet over heat and right-click food to cook it quickly, or swing it in an emergency.",
-        "Success is cooking with a placed or held skillet."
+        "Place a skillet on a campfire or stove and put food in it, or hold it over a fire and right-click. It cooks fast, and it's a decent weapon in a pinch."
       ],
       "tasks": [
         {
@@ -262,20 +254,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E937007"
+        "5A27C4B18E937002"
       ]
     },
     {
       "id": "5A27C4B18E93700B",
       "scope": "personal",
-      "x": 3,
-      "y": 10,
+      "x": 8,
+      "y": 2.5,
       "title": "The Smokehouse",
-      "subtitle": "Ham",
+      "subtitle": "A knife on a pig",
       "icon": "farmersdelight:ham",
       "description": [
-        "Livestock feed the settlement too. A knife on a pig or hoglin yields ham for slow-cooked meals.",
-        "Breed animals before you harvest them; the Wildlife chapter covers caring for them."
+        "Kill a pig or hoglin with a knife in hand to get ham. It slow-cooks into some of the best meals in the pot. Breed a few pigs first so you're not left with none; &fAnimals and Companions&r covers how."
       ],
       "tasks": [
         {
@@ -286,20 +277,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E937007"
+        "5A27C4B18E937002"
       ]
     },
     {
       "id": "5A27C4B18E93700C",
       "scope": "personal",
-      "x": 6,
-      "y": 10,
+      "x": 9.5,
+      "y": 2.5,
       "title": "Comfort Food",
-      "subtitle": "A bowl of something warm",
+      "subtitle": "Something warm in a bowl",
       "icon": "farmersdelight:beef_stew",
       "description": [
-        "Comfort food lets you shrug off the cold's worst. Eat any comfort meal from the cooking pot.",
-        "Success is the advancement firing when you eat it. Share stews with friends returning from expeditions."
+        "Eat a comfort meal from the cooking pot, such as a stew or baked cod. Comfort food makes you resistant to the chill while it lasts, so it's the meal to eat before a long trip."
       ],
       "tasks": [
         {
@@ -310,20 +300,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93700B"
+        "5A27C4B18E937003"
       ]
     },
     {
       "id": "5A27C4B18E93700D",
       "scope": "personal",
-      "x": 9,
-      "y": 7.5,
+      "x": 12.5,
+      "y": 2.5,
       "title": "Grinding Spices",
-      "subtitle": "Croptopia mortar",
+      "subtitle": "A mortar and pestle",
       "icon": "croptopia:mortar_and_pestle",
       "description": [
-        "Croptopia adds dozens of crops and dishes. A mortar and pestle unlocks flour, spices and pastes.",
-        "Craft one, then explore JEI for what your climate can grow."
+        "Craft a mortar and pestle. Croptopia's dishes need flour, spices and pastes, and this makes them. Croptopia adds dozens of crops; JEI shows which grow where."
       ],
       "tasks": [
         {
@@ -334,20 +323,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E937009"
+        "5A27C4B18E937003"
       ]
     },
     {
       "id": "5A27C4B18E93700E",
       "scope": "personal",
-      "x": 9,
-      "y": 10,
+      "x": 14,
+      "y": 2.5,
       "title": "Cooked from Scratch",
-      "subtitle": "A crafted Croptopia dish",
+      "subtitle": "A Croptopia dish",
       "icon": "croptopia:apple_pie",
       "description": [
-        "Croptopia's crafted dishes combine tools (pot, frying pan, mortar) with your harvest.",
-        "Eat any crafted Croptopia dish. These also give Farmer and Chef skill experience when cooked."
+        "Cook and eat a crafted Croptopia dish. Each one uses a tool (pot, frying pan or mortar) plus your harvest. Cooking also earns Chef and Farmer skill experience: open &fK&r to spend it."
       ],
       "tasks": [
         {
@@ -364,14 +352,13 @@
     {
       "id": "5A27C4B18E93700F",
       "scope": "personal",
-      "x": 1.5,
-      "y": 12.5,
+      "x": 5,
+      "y": -2.5,
       "title": "Bread for the Village",
       "subtitle": "Bake in quantity",
       "icon": "minecraft:bread",
       "description": [
-        "The Great Bakery and the bread contract both run on bread. Bake a real batch.",
-        "Success is 32 bread at once. Common mistake: eating the batch before it reaches the bakery."
+        "Bake 32 bread in one go. A wheat field the size of a small garden plot keeps up easily once it's replanted. The settlement's bakery runs on bread, so keep a stack aside."
       ],
       "tasks": [
         {
@@ -396,14 +383,15 @@
     {
       "id": "5A27C4B18E937010",
       "scope": "personal",
-      "x": 3,
-      "y": 15,
+      "x": 15.5,
+      "y": 0,
       "title": "A Delivery for the Bakery",
-      "subtitle": "Fill the bread contract",
+      "subtitle": "Expert",
       "icon": "minecraft:bread",
       "description": [
-        "Use /winterbound contract daily_bread with 16 bread. The settlement's record book notes the delivery, and this quest checks that record.",
-        "One delivery every three game days (about an hour of play); missing one costs nothing. See the Winter Market chapter for how payment works."
+        "The settlement buys bread in batches of 16. Bake a batch (see The settlement buys bread in batches of 16. Carry themfBread for the VillageThe settlement buys bread in batches of 16. Carry themr), carry it and run &f/winterbound contract daily_bread&r to deliver.",
+        "",
+        "The bakery takes a delivery every three in-game days, about an hour of play. Missing one costs nothing. The quest finishes on your first delivery."
       ],
       "tasks": [
         {
@@ -417,21 +405,22 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93700F",
+        "5A27C4B18E937006",
         "5A27C4B200030002"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "expert"
     },
     {
       "id": "5A27C4B18E937011",
       "scope": "optional",
-      "x": 6,
-      "y": 15,
+      "x": 17,
+      "y": 2.5,
       "title": "The Bakery Counter",
-      "subtitle": "Optional business challenge",
+      "subtitle": "Sell what you bake",
       "icon": "lightmanscurrency:display_case",
       "description": [
-        "&7Optional.&r Open a stall that sells your baking to neighbours: bread, pies, cakes. Price fairly; Hearth Coins are scarce on purpose.",
-        "Create a Lightman's trader of your own; the advancement detects it. What you stock is up to you."
+        "Set up a trader of your own and stock it with bread, pies or cakes. Hearth Coins are scarce on purpose, so price for your neighbours, not for profit. &fTrade&r explains shops step by step."
       ],
       "tasks": [
         {
@@ -448,15 +437,15 @@
     {
       "id": "5A27C4B18E937012",
       "scope": "mastery",
-      "x": 9,
-      "y": 13,
-      "size": 1.4,
+      "x": 20.5,
+      "y": 0,
+      "size": 1.7,
       "title": "&5Master Chef",
-      "subtitle": "Every Farmer's Delight meal",
+      "subtitle": "Mastery",
       "icon": "farmersdelight:roast_chicken_block",
       "description": [
-        "&5Mastery.&r Cook and eat every meal Farmer's Delight offers. This is a long, gentle goal for dedicated cooks.",
-        "The Farmer's Delight advancement tracks progress; open it from the advancements screen to see what is left.",
+        "Cook and eat every meal Farmer's Delight has. Open your advancements screen to see which ones are left. It's a long, gentle goal for people who love the kitchen.",
+        "",
         "The first master chef on the server recovers a Star Fragment: the settlement's table is part of the story too."
       ],
       "tasks": [
@@ -468,21 +457,21 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93700C",
+        "5A27C4B18E937010",
         "5A27C4B18E93700E"
-      ]
+      ],
+      "stage": "mastery"
     },
     {
       "id": "5A27C4B18E937013",
       "scope": "optional",
-      "x": 12,
-      "y": 10,
+      "x": 22,
+      "y": -2.5,
       "title": "A Twilight Dinner",
-      "subtitle": "Optional: cook from another world",
+      "subtitle": "Venison and stranger things",
       "icon": "twilightforest:cooked_venison",
       "description": [
-        "&7Optional.&r Venison, meef and the forest's strange experiments make hearty expedition food. Cook and eat a Twilight meal.",
-        "Next: supply the Winter Guard's provisions route."
+        "Cook and eat a meal from the Twilight Forest. Venison and meef make hearty food for the road."
       ],
       "tasks": [
         {
@@ -493,20 +482,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93700E"
+        "5A27C4B18E937012"
       ]
     },
     {
       "id": "5A27C4B18E937014",
       "scope": "personal",
-      "x": 12,
-      "y": 12.5,
+      "x": 14,
+      "y": -2.5,
       "title": "Cocoa for the Night Watch",
-      "subtitle": "Warm drinks by the dozen",
+      "subtitle": "A dozen cups, nearly",
       "icon": "farmersdelight:hot_cocoa",
       "description": [
-        "Brew eight cups of hot cocoa for the Mess Hall. Each cup served at the Star Ward feeds everyone there and steadies them.",
-        "This shows you have the cocoa; serving it is the night's work."
+        "Brew 8 hot cocoa. In the Longest Night, each cup served at the Star Ward feeds and steadies everyone standing there. Start the stockpile early."
       ],
       "tasks": [
         {
@@ -517,19 +505,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93700E"
+        "5A27C4B18E937006"
       ]
     },
     {
       "id": "5A27C4B18E937015",
       "scope": "personal",
-      "x": 12,
-      "y": 15,
+      "x": 17,
+      "y": -2.5,
       "title": "Rations for the Long Night",
-      "subtitle": "Crew rations, again",
+      "subtitle": "Packed for the road",
       "icon": "winterbound:railway_ration",
       "description": [
-        "Pack sixteen Railway Crew Rations: they feed the Winter Guard, the Mess Hall and anyone who travels to the ward."
+        "Pack 16 Railway Crew Rations. They feed the Winter Guard, the Mess Hall and anyone travelling out to the Star Ward."
       ],
       "tasks": [
         {
@@ -542,6 +530,39 @@
       "deps": [
         "5A27C4B18E937014"
       ]
+    },
+    {
+      "id": "5A27C4B18E93A006",
+      "scope": "personal",
+      "x": 8,
+      "y": -2.5,
+      "deps": [
+        "5A27C4B18E937003"
+      ],
+      "title": "Hot Cocoa",
+      "subtitle": "Milk, sugar and cocoa beans",
+      "icon": "farmersdelight:hot_cocoa",
+      "description": [
+        "Brew hot cocoa in your cooking pot. It's the drink of the North: a cup before a long trip outside keeps the chill off for a while. Cocoa beans come from jungle trees or the market."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A106",
+          "type": "item",
+          "item": "farmersdelight:hot_cocoa"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B18E93A206",
+          "type": "item",
+          "item": "minecraft:cocoa_beans",
+          "count": 4
+        }
+      ],
+      "range": "start"
     }
-  ]
+  ],
+  "style": 2,
+  "stages": true
 }

@@ -1,9 +1,9 @@
 {
   "id": "5A27C4B18E933000",
   "range": "community",
-  "group": "our_winter",
-  "order": 0,
-  "title": "&6The Endless Winter",
+  "group": "start",
+  "order": 2,
+  "title": "&6Rebuilding the North",
   "subtitle": "The Endless Winter: shared projects the whole settlement fills together. Every kind of help counts.",
   "icon": "minecraft:campfire",
   "quests": [

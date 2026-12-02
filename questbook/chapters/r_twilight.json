@@ -3,7 +3,7 @@
   "range": "twilight",
   "group": "expeditions",
   "order": 1,
-  "title": "&2Expedition: The Twilight Forest",
+  "title": "&aThe Twilight Forest",
   "subtitle": "An optional adventure with its own rules. Each guardian lifts a curse on the next region, and this chapter follows those locks.",
   "icon": "twilightforest:magic_map",
   "quests": [

@@ -1,9 +1,9 @@
 {
   "id": "5A27C4B2000D0000",
   "range": "beyond",
-  "group": "our_winter",
-  "order": 6,
-  "title": "&bBeyond the Star",
+  "group": "start",
+  "order": 5,
+  "title": "&6Beyond the Star",
   "subtitle": "The story is told. These are long, optional goals for anyone who wants more; none of them is required.",
   "icon": "winterbound:northern_star_topper",
   "quests": [

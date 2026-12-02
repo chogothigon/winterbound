@@ -2,8 +2,8 @@
   "id": "5A27C4B200020000",
   "range": "wildlife",
   "group": "your_craft",
-  "order": 7,
-  "title": "&2Your Craft: Wildlife and Companions",
+  "order": 8,
+  "title": "&bAnimals and Companions",
   "subtitle": "Animals, pets and the creatures of the North. Gentle, optional and good company for any other craft.",
   "icon": "minecraft:bone",
   "quests": [

@@ -5,7 +5,7 @@
 	group: "5A27C4B18E931003"
 	icon: "sophisticatedstorage:iron_chest"
 	id: "5A27C4B200010000"
-	order_index: 6
+	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
@@ -347,5 +347,5 @@
 	subtitle: [
 		"From a tidy chest wall to automated deliveries. Digital storage is optional; every step has a non-digital route."
 	]
-	title: "&bYour Craft: Storage and Logistics"
+	title: "&bStorage and Logistics"
 }

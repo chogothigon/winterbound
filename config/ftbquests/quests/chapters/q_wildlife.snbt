@@ -5,7 +5,7 @@
 	group: "5A27C4B18E931003"
 	icon: "minecraft:bone"
 	id: "5A27C4B200020000"
-	order_index: 7
+	order_index: 8
 	quest_links: [ ]
 	quests: [
 		{
@@ -326,5 +326,5 @@
 	subtitle: [
 		"Animals, pets and the creatures of the North. Gentle, optional and good company for any other craft."
 	]
-	title: "&2Your Craft: Wildlife and Companions"
+	title: "&bAnimals and Companions"
 }

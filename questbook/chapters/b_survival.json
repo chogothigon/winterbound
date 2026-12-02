@@ -3,22 +3,22 @@
   "range": "survival",
   "group": "start",
   "order": 1,
-  "title": "&fWinter Survival",
-  "subtitle": "Tools that make the cold manageable. Useful, never required.",
-  "icon": "cold_sweat:thermometer",
+  "title": "&6Settling In",
+  "subtitle": "Turn a shelter into a homestead: iron, storage, a heated house, and your first steps into the settlement and its professions.",
+  "icon": "cold_sweat:boiler",
   "quests": [
     {
       "id": "5A27C4B18E93B001",
       "scope": "personal",
       "x": 0,
-      "y": 0,
+      "y": -1.5,
       "title": "Read the Weather",
-      "subtitle": "A thermometer",
+      "subtitle": "Know when to head indoors",
       "icon": "cold_sweat:thermometer",
       "description": [
-        "&lWhy:&r knowing the air temperature tells you when to head indoors.",
-        "&lDo:&r craft a thermometer and hold it or place it in an item frame.",
-        "&lExpected:&r it shows the temperature where you stand. Valleys and coasts are milder than peaks."
+        "Craft a thermometer. Hold it, or hang it in an item frame, to read the temperature where you stand. Valleys and coasts are milder than peaks, and caves are steady.",
+        "",
+        "It's worth carrying on long trips: when the number drops, head home before the cold reaches you."
       ],
       "tasks": [
         {
@@ -26,6 +26,9 @@
           "type": "item",
           "item": "cold_sweat:thermometer"
         }
+      ],
+      "deps": [
+        "5A27C4B18E93A010"
       ]
     },
     {
@@ -40,9 +43,7 @@
       "subtitle": "A waterskin",
       "icon": "cold_sweat:waterskin",
       "description": [
-        "&lWhy:&r a waterskin carries water you can pour over yourself or drink, and a warm one helps on cold trips.",
-        "&lDo:&r craft a waterskin and fill it at any water source.",
-        "&lCommon mistake:&r trying to fill it at frozen water. Break the ice first."
+        "Craft a waterskin and fill it at open water (break any ice first). Warm it beside a fire or boiler, and a warm waterskin in your hotbar takes the edge off a cold trip. Pour it over yourself for a quick burst of heat."
       ],
       "tasks": [
         {
@@ -55,18 +56,16 @@
     {
       "id": "5A27C4B18E93B003",
       "scope": "personal",
-      "x": 6,
-      "y": 0,
+      "x": 3,
+      "y": -1.5,
       "deps": [
-        "5A27C4B18E93B002"
+        "5A27C4B18E93B001"
       ],
       "title": "Fur-Lined",
-      "subtitle": "Insulate your clothes",
+      "subtitle": "The sewing table",
       "icon": "cold_sweat:sewing_table",
       "description": [
-        "&lWhy:&r the sewing table adds insulation (wool, fur, feathers) to armour you already like wearing.",
-        "&lDo:&r craft a sewing table and use it to line any piece of armour.",
-        "&lExpected:&r the armour tooltip shows its new insulation."
+        "Craft a sewing table. It sews insulation into armour you already wear, so you don't have to choose between protection and warmth."
       ],
       "tasks": [
         {
@@ -79,43 +78,45 @@
     {
       "id": "5A27C4B18E93B004",
       "scope": "personal",
-      "x": 3,
-      "y": 2.5,
+      "x": 0,
+      "y": 1.5,
       "deps": [
-        "5A27C4B18E93B001"
+        "5A27C4B18E93A010"
       ],
       "title": "Heat for the Whole House",
-      "subtitle": "A boiler",
+      "subtitle": "A boiler with a smokestack",
       "icon": "cold_sweat:boiler",
       "description": [
-        "&lWhy:&r a boiler fed with fuel keeps an entire enclosed building warm, so you can work without standing by a fire.",
-        "&lDo:&r craft a boiler, place it inside a closed building and give it fuel.",
-        "&lExpected:&r rooms connected to it stay warm. Gaps and open doors leak heat.",
-        "&7The agent has not yet confirmed comfortable boiler balance; tell the team if it feels wrong."
+        "A fire only warms the air near it. A boiler warms a whole closed building.",
+        "",
+        "1. Craft a boiler: a furnace surrounded by cobblestone.",
+        "2. Place it inside your house and put a smokestack on top.",
+        "3. Give it fuel.",
+        "",
+        "Rooms connected to it stay warm. Gaps and open doors let heat out."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93B104",
-          "type": "item",
-          "item": "cold_sweat:boiler"
+          "id": "5A27C4B18E93B10B",
+          "type": "advancement",
+          "advancement": "cold_sweat:use_smokestack",
+          "criterion": ""
         }
       ]
     },
     {
       "id": "5A27C4B18E93B005",
       "scope": "optional",
-      "size": 0.85,
-      "x": 6,
-      "y": 2.5,
+      "x": 1.5,
+      "y": 4.5,
       "deps": [
-        "5A27C4B18E93B003"
+        "5A27C4B18E93B004"
       ],
       "title": "Glide Over Snow",
-      "subtitle": "Optional: skis",
-      "icon": "skiing:ski",
+      "subtitle": "Skis and poles",
+      "icon": "minecraft:leather_boots",
       "description": [
-        "&7Optional.&r Skis turn deep snow into a fast road between homesteads.",
-        "&lDo:&r craft a pair of skis and ski poles, then try a gentle slope."
+        "Skis turn deep snow into a fast road between homesteads. Craft a pair and try a gentle slope first."
       ],
       "tasks": [
         {
@@ -128,14 +129,15 @@
     {
       "id": "5A27C4B18E93B006",
       "scope": "personal",
-      "x": 9,
-      "y": 0,
+      "x": 6,
+      "y": -1.5,
       "title": "Lined for the Long Night",
-      "subtitle": "Sewing table insulation",
-      "icon": "cold_sweat:sewing_table",
+      "subtitle": "Wool, fur or feathers",
+      "icon": "minecraft:leather_chestplate",
       "description": [
-        "Sew insulation into armour you already wear. Fur, wool and hoglin hide each change how quickly the cold reaches you.",
-        "Success is any insulated piece; the advancement fires when the sewing table finishes. A common mistake is insulating only boots: spread it out."
+        "Put a piece of armour and an insulating material (wool, fur, feathers or hide) into the sewing table and take the result. Its tooltip now shows the insulation.",
+        "",
+        "Spread insulation across your whole set. One heavily lined piece does less than four lightly lined ones."
       ],
       "tasks": [
         {
@@ -152,14 +154,13 @@
     {
       "id": "5A27C4B18E93B007",
       "scope": "personal",
-      "x": 3,
-      "y": 5,
+      "x": 6,
+      "y": 1.5,
       "title": "A Hearth That Heats",
-      "subtitle": "Cold Sweat hearth",
+      "subtitle": "Warmth for a bigger home",
       "icon": "cold_sweat:hearth",
       "description": [
-        "A Cold Sweat hearth warms a whole sealed room using fuel, which matters more than any single coat once friends move in.",
-        "Seal windows and doors; heat leaks through gaps. Next: a smokestack keeps the air clean."
+        "A hearth does the boiler's job for a larger, sealed home, and it can cool a room as well as heat it. It's worth having once friends move in or your house grows wings."
       ],
       "tasks": [
         {
@@ -175,15 +176,14 @@
     },
     {
       "id": "5A27C4B18E93B008",
-      "scope": "personal",
-      "x": 9,
-      "y": 2.5,
+      "scope": "optional",
+      "x": 4.5,
+      "y": 4.5,
       "title": "Light on Powder Snow",
-      "subtitle": "Leather boots on powder snow",
+      "subtitle": "Leather or wool boots",
       "icon": "minecraft:powder_snow_bucket",
       "description": [
-        "Powder snow swallows the unprepared. Leather (or wool) boots let you walk across it instead of sinking.",
-        "Walk across powder snow wearing leather boots. If you start sinking, you are wearing the wrong boots."
+        "Powder snow swallows anyone who walks into it. Leather boots, including the wool ones, let you walk across it instead of sinking."
       ],
       "tasks": [
         {
@@ -196,6 +196,155 @@
       "deps": [
         "5A27C4B18E93B005"
       ]
+    },
+    {
+      "id": "5A27C4B18E93A009",
+      "scope": "personal",
+      "x": 7.5,
+      "y": 4.5,
+      "deps": [
+        "5A27C4B18E93A010"
+      ],
+      "title": "Your First Offering",
+      "subtitle": "Meet the settlement",
+      "icon": "winterbound:hearth_offering",
+      "description": [
+        "The settlers rebuild the North together through community projects, which everyone on the server fills. Food, timber, machines, magic and festive goods all count.",
+        "",
+        "1. Craft a &eHearth Offering Box&r (planks, a barrel and a campfire) and place it.",
+        "2. Hold something the current project needs and use the box.",
+        "3. Sneak-use the box to see what each project still needs.",
+        "",
+        "Offerings only count in Survival."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A109",
+          "type": "item",
+          "item": "winterbound:hearth_offering"
+        },
+        {
+          "id": "5A27C4B18E93A10A",
+          "type": "custom",
+          "tags": [
+            "winterbound_first_offering"
+          ],
+          "title": "Make one offering",
+          "icon": "winterbound:hearth_offering"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B18E93A209",
+          "type": "item",
+          "item": "minecraft:lantern",
+          "count": 1
+        }
+      ],
+      "range": "start"
+    },
+    {
+      "id": "5A27C4B18E93A00A",
+      "scope": "personal",
+      "size": 1.6,
+      "x": 10.5,
+      "y": 0,
+      "deps": [
+        "5A27C4B18E93B006",
+        "5A27C4B18E93B007",
+        "5A27C4B18E93A009",
+        "5A27C4B18E93B00A"
+      ],
+      "title": "&6Find Your Calling",
+      "subtitle": "Where to go from here",
+      "icon": "minecraft:compass",
+      "description": [
+        "You have a home that stays warm, armour, a full pantry and a place in the settlement. From here, play the way you enjoy.",
+        "",
+        "&3Professions&r: farming and cooking, building, engineering, storage, magic, arms and armour, firearms, trade, and animals. Each one runs from a first step to mastery. Try one, several or none.",
+        "&3Expeditions&r: the wider world, other dimensions and the bosses waiting there.",
+        "&6The Northern Chronicle&r: the settlement's story continues in &6Rebuilding the North&r.",
+        "",
+        "Press &fK&r for the skill trees: small perks that grow with whatever you do."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A10B",
+          "type": "checkmark",
+          "title": "I've picked something to try"
+        }
+      ],
+      "range": "start"
+    },
+    {
+      "id": "5A27C4B18E93B009",
+      "scope": "personal",
+      "x": 0,
+      "y": -4.5,
+      "title": "Iron",
+      "subtitle": "Caves, ravines and a furnace",
+      "icon": "minecraft:iron_ingot",
+      "deps": [
+        "5A27C4B18E93A010"
+      ],
+      "description": [
+        "Iron ore is common in caves and cliffs. Smelt it in a furnace. Iron tools mine faster, and iron opens up buckets, shields and most of the machines in the North."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B108",
+          "type": "advancement",
+          "advancement": "minecraft:story/smelt_iron",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93B00A",
+      "scope": "personal",
+      "x": 3,
+      "y": -6,
+      "title": "Suit Up",
+      "subtitle": "Any piece of armour",
+      "icon": "minecraft:iron_chestplate",
+      "deps": [
+        "5A27C4B18E93B009"
+      ],
+      "description": [
+        "Strays and wolves get bolder as you wander further. Any armour helps. An iron chestplate is the biggest single step, and you can still line it with fur later."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B109",
+          "type": "advancement",
+          "advancement": "minecraft:story/obtain_armor",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93B00B",
+      "scope": "personal",
+      "x": 3,
+      "y": -3,
+      "title": "A Place for Everything",
+      "subtitle": "Four chests and a little order",
+      "icon": "minecraft:chest",
+      "deps": [
+        "5A27C4B18E93B009"
+      ],
+      "description": [
+        "Snow, logs, ore and food pile up fast. Build a small storage room. When chests stop being enough, the &bStorage and Logistics&r profession has upgradable barrels, backpacks and sorting machines."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B10A",
+          "type": "item",
+          "item": "minecraft:chest",
+          "count": 4
+        }
+      ]
     }
-  ]
+  ],
+  "style": 2
 }

@@ -29,10 +29,10 @@ PlayerEvents.loggedIn(event => {
   const player = event.player
   if (player.persistentData.winterboundWinterGuideV1) return
   const pages = [
-    'Welcome to WinterBound\n\nYour first day has temperature protection. Gather wood, stone, wool and food; build a small roofed home. Ordinary crops and fruit trees grow throughout our winter.',
-    'Keeping warm\n\nA lit campfire warms nearby air. Wool and string craft into leather winter clothes; check their recipes in JEI. A furnace surrounded by cobblestone crafts a Boiler. Add its smokestack and fuel to heat a home; follow its guide for airflow.',
-    'Food and shelter\n\nCover farm water so it cannot freeze. Clear snow before planting; a simple glass roof keeps a garden usable. Stew and hot cocoa help on cold trips. Snow is permanent, but summer-style crop restrictions are disabled.',
-    'Your own pace\n\nA prepared home should be comfortable. High mountains and frozen expeditions are colder. Bring clothes, warm food and a heat source; return home before exposure becomes dangerous. Festive crafting and decorations remain available year-round.'
+    'Welcome to WinterBound\n\nPress L to open the questbook. It walks you through your first night: wood, tools, a roof, a fire and food.\n\nFor your first day the cold cannot hurt you. Use it.',
+    'Staying warm\n\nStand near a lit campfire to warm up. Wool and string make winter clothes.\n\nThe gauge above your hotbar shows your body temperature. If it turns blue, head for a fire.',
+    'Finding your way\n\nU on an item shows its recipe; R shows its uses.\n\nHold W over a Create block to watch how it works.\n\nK opens your skills.',
+    'Farming in winter\n\nCrops still grow. Clear the snow, put a roof over the field and keep the water covered so it cannot freeze.\n\nThe questbook covers the rest when you are ready.'
   ].map(text => JSON.stringify({ text: text }))
   player.give(Item.of('minecraft:written_book', {
     title: 'WinterBound Field Guide', author: 'WinterBound', pages: pages

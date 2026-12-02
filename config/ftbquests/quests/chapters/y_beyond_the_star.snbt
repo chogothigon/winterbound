@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "y_beyond_the_star"
-	group: "5A27C4B18E931002"
+	group: "5A27C4B18E931001"
 	icon: "winterbound:northern_star_topper"
 	id: "5A27C4B2000D0000"
-	order_index: 6
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
@@ -287,5 +287,5 @@
 	subtitle: [
 		"The story is told. These are long, optional goals for anyone who wants more; none of them is required."
 	]
-	title: "&bBeyond the Star"
+	title: "&6Beyond the Star"
 }

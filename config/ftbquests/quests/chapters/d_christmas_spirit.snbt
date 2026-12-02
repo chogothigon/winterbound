@@ -5,7 +5,7 @@
 	group: "5A27C4B18E931002"
 	icon: "christmasfestivity:christmas_present_red"
 	id: "5A27C4B18E939000"
-	order_index: 1
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{

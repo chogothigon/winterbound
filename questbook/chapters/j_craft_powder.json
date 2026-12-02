@@ -2,8 +2,8 @@
   "id": "5A27C4B18E936000",
   "range": "powder",
   "group": "your_craft",
-  "order": 5,
-  "title": "&9Your Craft: Powder",
+  "order": 6,
+  "title": "&bFirearms",
   "subtitle": "Gunsmithing built on Create manufacturing. Entirely optional; nothing else depends on it.",
   "icon": "tacz:gun_smith_table",
   "quests": [

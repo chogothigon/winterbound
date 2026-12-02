@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "w_christmas_reborn"
-	group: "5A27C4B18E931002"
+	group: "5A27C4B18E931001"
 	icon: "winterbound:northern_star_keepsake"
 	id: "5A27C4B2000B0000"
 	order_index: 4
@@ -615,5 +615,5 @@
 	subtitle: [
 		"The final act: restore Santa's Workshop, celebrate the Christmas Festival and set the Northern Star back in the sky. Peaceful from beginning to end."
 	]
-	title: "&cChristmas Reborn"
+	title: "&6Christmas Reborn"
 }

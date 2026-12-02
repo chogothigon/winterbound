@@ -3,7 +3,7 @@
   "range": "engineering",
   "group": "your_craft",
   "order": 2,
-  "title": "&eYour Craft: Engineering",
+  "title": "&bEngineering",
   "subtitle": "Create machinery with a purpose: a small sweet factory. Quests complete when the machines actually run.",
   "icon": "create:mechanical_press",
   "quests": [

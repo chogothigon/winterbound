@@ -1,9 +1,9 @@
 {
   "id": "5A27C4B2000A0000",
   "range": "night",
-  "group": "our_winter",
+  "group": "start",
   "order": 3,
-  "title": "&9The Longest Night",
+  "title": "&6The Longest Night",
   "subtitle": "Raise the Star Ward, staff its stations and hold it until dawn. Every role has a station; Story difficulty can be played alone.",
   "icon": "winterbound:lantern_of_the_longest_night",
   "quests": [

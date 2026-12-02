@@ -314,7 +314,7 @@
     },
     {
       "path": "kubejs/server_scripts/10_winter_world.js",
-      "sha256": "3d3444b4df861e4a4392690a23b04ff4238f1e110e7288f8fa23be284179931b",
+      "sha256": "0ad2cfcef8d7535443e5d41b81e20e0fa19a451e86ad606c9e0481f83fc98f6d",
       "targets": [
         "client",
         "server"
@@ -693,7 +693,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapter_groups.snbt",
-      "sha256": "66c9117482c9a2ce7388845b0c1d78b26034dfe99f70315b059ee6659d6327e2",
+      "sha256": "5d39829f634a106ae88c7da0b4349207f6f98be8be490a9245a5d49a21431c2c",
       "targets": [
         "client",
         "server"
@@ -733,7 +733,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/a_welcome.snbt",
-      "sha256": "bb9ef8c377893851f582e8d5935dc23b451a40260b6fed1cee8198e910c7d0db",
+      "sha256": "4e77646dfda589b7b58883c20690bfae8e6b8d8e7953b7f25f06f27af5ec9ac9",
       "targets": [
         "client",
         "server"
@@ -743,7 +743,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/b_survival.snbt",
-      "sha256": "cc698c3fc365395097c76bdb395afb62ab80222d482ed210d3421c5186f22e26",
+      "sha256": "0ab819905df6dd190124b0ef89eae923ae521aa0f8b5d1b59616f010fc5b7e76",
       "targets": [
         "client",
         "server"
@@ -753,7 +753,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
-      "sha256": "d74a5a8df7301019c628b4200232d0d16ffe3725e885c079ead3490e36cc51ba",
+      "sha256": "59b1520962c11c0b77e3cd02bfd016c20647fad244244e7d43daf5aca7003898",
       "targets": [
         "client",
         "server"
@@ -763,7 +763,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/d_christmas_spirit.snbt",
-      "sha256": "5ce058f8679189ff035c9d9a5af0eedb20c4fa39b168586ca3a756e518ddeef4",
+      "sha256": "c3ed4819be48efbdca04f63e6658b0496a9f097d328c442dd606ebb2c9e5e871",
       "targets": [
         "client",
         "server"
@@ -773,7 +773,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
-      "sha256": "5b191a405bcef7d9f7be50362ed6a40e11b899680f19db9443e693c2230ac0c1",
+      "sha256": "5d5ff7c2ba1b6978583474e14cbb408659f2eb0cf5e65477774c0bc17f2a9fb0",
       "targets": [
         "client",
         "server"
@@ -783,7 +783,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/f_craft_architecture.snbt",
-      "sha256": "debecc599a02d799a58e26cc2148c20e92994edbeb058d0b765098bd0b006c6a",
+      "sha256": "732385be9ff48b24b083d04fda1d5d12595350164aa5444d4b1d35e41bfb9b6f",
       "targets": [
         "client",
         "server"
@@ -793,7 +793,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/g_craft_engineering.snbt",
-      "sha256": "661fbd9fdba93ce0376faf8b5c3a13dac5c0f42e91aeb41a4b31a8c5aae4c787",
+      "sha256": "f800b72003a4c4818af525441725ffc0baa2b7507ab46e62fb48eb5e1c8a69f1",
       "targets": [
         "client",
         "server"
@@ -803,7 +803,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
-      "sha256": "66167150803fd7f9bde3f40869ec2810fc779d84e78fdfac4581df5220e46286",
+      "sha256": "f600ce6e74eb0bcab1ef3154205cb816a1f6bf286010b49fe55e406464749c07",
       "targets": [
         "client",
         "server"
@@ -813,7 +813,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/i_craft_steel.snbt",
-      "sha256": "eed50431ca2c511ab378423a71859e13694ee5ae22f2a0f939e17f20b676555a",
+      "sha256": "5ce7cc188794db18860b584e9164d32d83737a5683ba1162b2c9b20a699a4940",
       "targets": [
         "client",
         "server"
@@ -823,7 +823,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
-      "sha256": "afa74986cb7e3daf76613bb4e2f1f1053cdd657076fe872ebb5d1d466bcc084d",
+      "sha256": "730d526efaa47e8dea96660429b5cf48d304899949e2918ec500852c31daa91b",
       "targets": [
         "client",
         "server"
@@ -833,7 +833,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
-      "sha256": "c9614428032e51f532fcdd6518215d983bcead1634140fa51884e525c697168a",
+      "sha256": "0ba854cfbe0e56c35a74471b3e1eb3fa94bc5fb82f08660533b8a1bf7558256a",
       "targets": [
         "client",
         "server"
@@ -843,7 +843,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/l_expeditions.snbt",
-      "sha256": "d7d1c821f97b696ae297f556ae35e7819174ae52f3372ae1a58e34d8aaae99e8",
+      "sha256": "4c623530356de388e1dbae26172d13a85e3c7929b3dde8bb17d0c45c48ec04ae",
       "targets": [
         "client",
         "server"
@@ -921,7 +921,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
-      "sha256": "942a041f925b2eb5f45505dd6406069b936d8b3819abee2120e83be0ff8e3860",
+      "sha256": "9904d30af6b69ddfb3e835109e2e7bff0c05e9547053677428234defb03b9323",
       "targets": [
         "client",
         "server"
@@ -981,7 +981,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/p_storage_logistics.snbt",
-      "sha256": "3d3526c5f99096d1af2c0447f19920c8c8ea04332a3a7659a0766471125c3b38",
+      "sha256": "5ff70f58dfb2ca58d7fdcba9cc9503e85a18e534d05a5f490af8062dcca207d6",
       "targets": [
         "client",
         "server"
@@ -991,7 +991,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/q_wildlife.snbt",
-      "sha256": "4711ecffc8e32c0b83f5d899e66298d04cff2122f3e29c8d9e2fbd6f8d6cc85a",
+      "sha256": "7c35bed95614833719fd4418a9cd00fc3e73b1132a03f6bcda36b755144dc78e",
       "targets": [
         "client",
         "server"
@@ -1480,7 +1480,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/r_twilight.snbt",
-      "sha256": "53a18afbe0a4b0896f0335f4ac0e58c87d982938978137a0459fd8ae55beb2b0",
+      "sha256": "73b593c206e72abcf0fd9719f2445d1fbbce2b4d9fbf5c755f79ffa7b1220b24",
       "targets": [
         "client",
         "server"
@@ -1490,7 +1490,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/s_skies.snbt",
-      "sha256": "085464518c7563be78b1b7c36a81bf07ea3b0eef35d296e18c7899e53984774f",
+      "sha256": "c3c5e0f8090dec7fa69e8044c301e85270de5130e022abaa8bf1d63b5faa515b",
       "targets": [
         "client",
         "server"
@@ -1500,7 +1500,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/t_hunts.snbt",
-      "sha256": "aae4b066f4cdea0446472cd421a4a9933fcea2dc3a43f2632aa4a28f0517c3d4",
+      "sha256": "6c46feb0b7626a4e9bfc51bb6b67a9dfb1dca94251288faff6132900c7da311a",
       "targets": [
         "client",
         "server"
@@ -1510,7 +1510,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/u_collections.snbt",
-      "sha256": "63b3a253dad6f470b2e6669191f7b1dc45d4b0429c6c46c9b8ea9f2f53ebd43d",
+      "sha256": "6dfd215a696df31962150b872db9a0916ad02c83c92e9ae355e1412115b42b6f",
       "targets": [
         "client",
         "server"
@@ -1625,7 +1625,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/v_longest_night.snbt",
-      "sha256": "fc3f59369105c4147a598c24ff432a09857c9c9797ab1250c2fc71be4fb2de99",
+      "sha256": "7eeea95dd2e6b23065237384c4a0582e3b5199628dba68119bd35a91132b1658",
       "targets": [
         "client",
         "server"
@@ -1712,7 +1712,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/w_christmas_reborn.snbt",
-      "sha256": "a25c25d082c7202833f7d2a9e625c11b677d5c39c8e6f9eeaf7ef69e89488182",
+      "sha256": "fc6303851bbd789661aa5d7df02a154d2cb1e3fe584142ecfe65c585ac88fd4a",
       "targets": [
         "client",
         "server"
@@ -1722,7 +1722,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/x_traditions.snbt",
-      "sha256": "e41451683f84c694e5b067f2d04b99106acf072ee285c3704494d74a03562dfa",
+      "sha256": "8be83ea69fe53092d16739923b460894139028c875641e4b05aaebf5654208ad",
       "targets": [
         "client",
         "server"
@@ -1732,7 +1732,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/y_beyond_the_star.snbt",
-      "sha256": "6c4f00b1a820d8d38e005fb14da5b44a43dd663171232119f8c3aa4b3f12819d",
+      "sha256": "da2f4c91ef4231eed34d39d51b45f2de9ae2f25f94f33bac881d434c38940520",
       "targets": [
         "client",
         "server"
@@ -2085,7 +2085,7 @@
     },
     {
       "path": "config/defaultoptions/options.txt",
-      "sha256": "116a3fd1f4aecef7c04c3ee261def5a2d0ee9b60da2daa55243dbd43a432ff35",
+      "sha256": "90c02e6d058a60e1444136636a4ed71f37a0002e19c132e1a35bceebb0d90de4",
       "targets": [
         "client"
       ],
@@ -2129,6 +2129,24 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "WinterBound-authored FancyMenu settings (welcome screen and editor overlay off); no third-party content"
+    },
+    {
+      "path": "config/sodiumextras-client.toml",
+      "sha256": "5e311710b50e1a47688d0fbc1b6726f0e0d3d3ebf230cc45481bb0ff929d3b94",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored Sodium Extras client defaults (FPS counter off so it does not cover the HUD); no third-party content"
+    },
+    {
+      "path": "config/sidebar_buttons.json",
+      "sha256": "6ca3f333fa2fa4dc56d9c1d7c8b6c18bed888f955f60e87f78625177e44fe469",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored FTB sidebar defaults (operator weather/time/gamemode toggles hidden); no third-party content"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

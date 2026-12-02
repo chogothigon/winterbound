@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_our_winter"
-	group: "5A27C4B18E931002"
+	group: "5A27C4B18E931001"
 	icon: "minecraft:campfire"
 	id: "5A27C4B18E933000"
-	order_index: 0
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
@@ -493,5 +493,5 @@
 	subtitle: [
 		"The Endless Winter: shared projects the whole settlement fills together. Every kind of help counts."
 	]
-	title: "&6The Endless Winter"
+	title: "&6Rebuilding the North"
 }

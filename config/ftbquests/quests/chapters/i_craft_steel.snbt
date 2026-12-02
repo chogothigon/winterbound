@@ -5,7 +5,7 @@
 	group: "5A27C4B18E931003"
 	icon: "simplyswords:iron_longsword"
 	id: "5A27C4B18E935000"
-	order_index: 4
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
@@ -376,5 +376,5 @@
 	subtitle: [
 		"Medieval melee: blades, shields and the road ahead. Optional for everyone."
 	]
-	title: "&bYour Craft: Steel"
+	title: "&bArms and Armour"
 }

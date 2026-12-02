@@ -2,8 +2,8 @@
   "id": "5A27C4B200010000",
   "range": "storage",
   "group": "your_craft",
-  "order": 6,
-  "title": "&bYour Craft: Storage and Logistics",
+  "order": 3,
+  "title": "&bStorage and Logistics",
   "subtitle": "From a tidy chest wall to automated deliveries. Digital storage is optional; every step has a non-digital route.",
   "icon": "sophisticatedstorage:iron_chest",
   "quests": [

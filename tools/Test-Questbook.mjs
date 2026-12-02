@@ -41,7 +41,8 @@ check('fragment projects accept no material routes',i=>{i.campaign.projects.star
 check('noncombat sources alone must reach the fragment goal',i=>{for(const f of Object.values(i.campaign.fragmentSources))f.combat=true;},/noncombat sources alone/);
 check('one quest cannot yield two fragments',i=>{const a=i.campaign.fragmentSources;a.frag_dup={...a.frag_tf_hydra};},/only one fragment/);
 check('boss participation tags must name a listed boss',i=>{i.chapters.find(c=>c.range==='twilight').quests.find(q=>q.tasks[0].type==='custom').tasks[0].tags=['winterbound_boss_unknown_beast'];},/unknown custom-task tag/);
-check('a subtitle label must match the quest shape',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.scope==='personal');q.subtitle='Optional: a side trip';},/subtitle says Optional/);
+check('a subtitle label must match the quest shape',i=>{const c=i.chapters.find(c=>c.quests.some(q=>q.scope==='personal'&&!q.stage));delete c.style;const q=c.quests.find(q=>q.scope==='personal'&&!q.stage);q.subtitle='Optional: a side trip';},/subtitle says Optional/);
+check('style 2: a stage milestone subtitle is the stage name',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.stage);q.subtitle='A big step';},/stage milestone subtitle/);
 check('combat-gated prerequisites cannot be labelled noncombat',i=>{i.campaign.fragmentSources.frag_bs_alchemy.combat=false;},/labelled noncombat/);
 const v2=i=>{const c=i.chapters.find(c=>c.quests.length>=4);c.style=2;return c;};
 check('style 2: nodes need half a unit of clear space',i=>{const c=v2(i);const [a,b]=c.quests;b.x=a.x+1.3;b.y=a.y;delete a.size;delete b.size;},/nodes too close/);

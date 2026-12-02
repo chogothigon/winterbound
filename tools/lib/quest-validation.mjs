@@ -83,7 +83,7 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   for(const q of ch.quests||[]){
    const qw=`${ch.file} quest ${q.id} "${q.title}"`;const qr=q.range||ch.range;claim(q.id,'quest',qr,qw);allQuests.set(q.id,{...q,chapter:ch.file});
    if(!QUEST_SHAPES[q.scope]||(q.shape&&q.shape!==QUEST_SHAPES[q.scope]))err(`${qw}: invalid scope/shape`);
-   {const lead=String(q.subtitle||'').match(/^(optional|mastery)\b/i);if(lead&&(style2||lead[1].toLowerCase()!==q.scope))err(style2?`${qw}: subtitle starts with "${lead[1]}"; the shape already says it`:`${qw}: subtitle says ${lead[1]} but the shape says ${q.scope}`);}
+   {const lead=String(q.subtitle||'').match(/^(optional|mastery)\b/i);if(style2&&q.stage){const want=q.stage[0].toUpperCase()+q.stage.slice(1);if(q.subtitle!==want)err(`${qw}: stage milestone subtitle must be "${want}"`);}else if(lead&&(style2||lead[1].toLowerCase()!==q.scope))err(style2?`${qw}: subtitle starts with "${lead[1]}"; the shape already says it`:`${qw}: subtitle says ${lead[1]} but the shape says ${q.scope}`);}
    if(style2)styleChecks(q,qw);
    if(!q.description?.length||!q.tasks?.length)err(`${qw}: descriptions/tasks required`);
    if(q.dependencies!==undefined)err(`${qw}: use deps in authored JSON; dependencies is generated SNBT only`);

@@ -3,8 +3,8 @@
   "range": "start",
   "group": "start",
   "order": 0,
-  "title": "&2Welcome to WinterBound",
-  "subtitle": "A gentle first week in the endless winter. Nothing here is mandatory; come back whenever you like.",
+  "title": "&6The First Winter",
+  "subtitle": "Your first day and night in the North: wood, a roof, a fire, warm clothes and a garden that survives the snow.",
   "icon": "minecraft:campfire",
   "quests": [
     {
@@ -13,20 +13,21 @@
       "size": 1.6,
       "x": 0,
       "y": 0,
-      "title": "&6Welcome to WinterBound",
-      "subtitle": "Start here",
+      "title": "&6Snowfall",
+      "subtitle": "Act I: A Cold Beginning",
       "icon": "minecraft:campfire",
       "description": [
-        "The Northern Star has shattered and winter no longer ends. A handful of settlers, you among them, have decided to stay and make the North a home again.",
+        "The Northern Star shattered years ago, and the winter it held back never left. A few settlers have decided to stay and make the North a home again. You have just arrived.",
         "",
-        "There is no single right way to play. Build, cook, farm, tinker, study magic, explore or fight: every path helps the settlement.",
-        "&7Tick the box when you are ready. This book will suggest one small next step at a time."
+        "Your first day is gentle: the cold can't hurt you until the first night falls. Use it to gather wood, find sheep and get a roof over your head.",
+        "",
+        "&7Open this book any time with &fL&7. Quests are suggestions, not orders, and the four paths below can be done in any order."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93A101",
+          "id": "5A27C4B18E93A100",
           "type": "checkmark",
-          "title": "I'm ready to begin"
+          "title": "Let's begin"
         }
       ],
       "rewards": [
@@ -39,78 +40,55 @@
       ]
     },
     {
-      "id": "5A27C4B18E93A002",
-      "scope": "personal",
-      "x": 3,
-      "y": 0,
-      "deps": [
-        "5A27C4B18E93A001"
-      ],
-      "title": "Reading This Book",
-      "subtitle": "Shapes tell you what a quest is",
-      "icon": "ftbquests:book",
-      "description": [
-        "&lRounded squares&r are personal steps you do alone. &lCircles&r are optional discoveries. &lDiamonds&r are community projects the whole server fills together. &lHexagons&r are mastery: extra depth for people who want it.",
-        "",
-        "Chapters on the left are grouped: &2Start Here&r, &6Our Winter&r (the shared story), &3Your Craft&r (specialisations), &fField Guide&r and &7Optional Expeditions&r.",
-        "&7Common mistake:&r thinking you must finish everything. You don't."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93A102",
-          "type": "checkmark",
-          "title": "I know what the shapes mean"
-        }
-      ]
-    },
-    {
       "id": "5A27C4B18E93A003",
       "scope": "personal",
       "x": 6,
-      "y": 0,
+      "y": -1.5,
       "deps": [
-        "5A27C4B18E93A002"
+        "5A27C4B18E93A004"
       ],
-      "title": "The First Winter Day",
-      "subtitle": "Stay alive for one full day",
-      "icon": "minecraft:clock",
+      "title": "A Bed for the Night",
+      "subtitle": "Three wool and three planks",
+      "icon": "minecraft:red_bed",
       "description": [
-        "&lWhy:&r the cold is real, but gentle at first. You start with a grace period before it bites.",
-        "&lDo:&r spend one in-game day (20 minutes of play) in this world. Gather wood, find food and watch the temperature gauge.",
-        "&lExpected:&r the gauge drifts toward blue outside and back toward neutral beside fire and under a roof.",
-        "&lNext:&r a shelter and a fire."
+        "Shear or hunt three sheep for wool and make a bed. Sleeping skips the coldest hours and sets your respawn point beside your fire."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93A103",
-          "type": "stat",
-          "stat": "minecraft:play_time",
-          "value": 24000
+          "id": "5A27C4B18E93A111",
+          "type": "advancement",
+          "advancement": "minecraft:adventure/sleep_in_bed",
+          "criterion": ""
         }
       ]
     },
     {
       "id": "5A27C4B18E93A004",
       "scope": "personal",
-      "x": 6,
-      "y": 2.5,
+      "x": 3,
+      "y": -1.5,
       "deps": [
-        "5A27C4B18E93A003"
+        "5A27C4B18E93A001"
       ],
-      "title": "Shelter and Warmth",
-      "subtitle": "A roof and a fire",
+      "title": "A Roof and a Fire",
+      "subtitle": "Walls stop the wind",
       "icon": "minecraft:campfire",
       "description": [
-        "&lWhy:&r walls stop the wind and a fire warms everything nearby. Together they keep you comfortable indefinitely.",
-        "&lDo:&r build any small roofed room and light a campfire inside it.",
-        "&lExpected:&r your temperature recovers to neutral while you stay inside.",
-        "&lCommon mistake:&r an open roof. Heat escapes upward."
+        "Build a small room with a roof and place a lit campfire inside. Fire warms the air around it, and walls and a roof keep that warmth in.",
+        "",
+        "Watch the temperature gauge above your hotbar: it drifts blue outside and settles back toward the middle beside your fire."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93A104",
-          "type": "item",
-          "item": "minecraft:campfire"
+          "id": "5A27C4B18E93A10F",
+          "type": "advancement",
+          "advancement": "farmersdelight:main/place_campfire",
+          "criterion": ""
+        },
+        {
+          "id": "5A27C4B18E93A110",
+          "type": "checkmark",
+          "title": "My campfire is under a roof"
         }
       ],
       "rewards": [
@@ -126,18 +104,17 @@
       "id": "5A27C4B18E93A005",
       "scope": "personal",
       "x": 3,
-      "y": 2.5,
+      "y": 1.5,
       "deps": [
-        "5A27C4B18E93A004"
+        "5A27C4B18E93A001"
       ],
       "title": "Dressed for Snow",
-      "subtitle": "Basic winter clothing",
+      "subtitle": "Wool works as well as leather",
       "icon": "minecraft:leather_chestplate",
       "description": [
-        "&lWhy:&r clothing slows how quickly the cold reaches you.",
-        "&lDo:&r craft leather or wool-and-string clothing (WinterBound adds a wool recipe so sheep farmers need no cows).",
-        "&lExpected:&r the cold creeps in noticeably slower outdoors.",
-        "&lNext:&r the &fWinter Survival&r chapter covers thermometers, waterskins and heating."
+        "Clothing slows how fast the cold reaches you. Craft a winter coat: leather works, or use WinterBound's wool-and-string recipe, so sheep are enough.",
+        "",
+        "Boots, trousers and a hood use the same materials. A full set makes a real difference outdoors."
       ],
       "tasks": [
         {
@@ -148,54 +125,22 @@
       ]
     },
     {
-      "id": "5A27C4B18E93A006",
-      "scope": "personal",
-      "x": 0,
-      "y": 2.5,
-      "deps": [
-        "5A27C4B18E93A005"
-      ],
-      "title": "Something Warm to Eat",
-      "subtitle": "Hot food and drink",
-      "icon": "farmersdelight:hot_cocoa",
-      "description": [
-        "&lWhy:&r warm meals help you recover from the cold and keep you fed through long nights.",
-        "&lDo:&r make a hot cocoa in a Farmer's Delight cooking pot (check JEI for the exact ingredients).",
-        "&lExpected:&r drinking it gives a short warming effect.",
-        "&lNext:&r the &3Hearth&r chapter turns cooking into a speciality."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93A106",
-          "type": "item",
-          "item": "farmersdelight:hot_cocoa"
-        }
-      ],
-      "rewards": [
-        {
-          "id": "5A27C4B18E93A206",
-          "type": "item",
-          "item": "minecraft:cocoa_beans",
-          "count": 4
-        }
-      ]
-    },
-    {
       "id": "5A27C4B18E93A007",
       "scope": "personal",
-      "x": 0,
-      "y": 5,
+      "x": 3,
+      "y": 4.5,
       "deps": [
-        "5A27C4B18E93A006"
+        "5A27C4B18E93A001"
       ],
       "title": "A Covered Garden",
-      "subtitle": "Crops grow in winter",
+      "subtitle": "Keep the water from freezing",
       "icon": "minecraft:wheat_seeds",
       "description": [
-        "&lWhy:&r crops still grow all year here, but open water freezes. A roof over the water keeps the garden alive.",
-        "&lDo:&r till soil beside water, roof it over with glass or wood, and plant any seed.",
-        "&lExpected:&r the water stays liquid and the seeds sprout.",
-        "&lCommon mistake:&r leaving the water open to the sky."
+        "Crops grow all year in WinterBound, but water left open to the sky freezes, and dry soil won't feed them.",
+        "",
+        "1. Clear the snow and till the soil beside a water source.",
+        "2. Put a roof over the water: glass lets the light in.",
+        "3. Plant any seeds. Grass drops wheat seeds."
       ],
       "tasks": [
         {
@@ -209,19 +154,16 @@
     {
       "id": "5A27C4B18E93A008",
       "scope": "personal",
-      "x": 3,
-      "y": 5,
+      "x": 4.5,
+      "y": -3,
       "deps": [
-        "5A27C4B18E93A005"
+        "5A27C4B18E93A004"
       ],
       "title": "A Festive Touch",
       "subtitle": "Christmas never leaves the North",
       "icon": "snowyspirit:glow_lights_red",
       "description": [
-        "&lWhy:&r Christmas is part of daily life here, not a once-a-year event.",
-        "&lDo:&r craft a string of glow lights and hang them in your home.",
-        "&lExpected:&r a warm glow on long nights.",
-        "&lNext:&r &6Christmas Spirit&r is full of baking, gifts, sleds and decorating."
+        "Hang a string of glow lights in your home. Out here, Christmas isn't a date on the calendar. The &eChristmas&r chapters have baking, gifts, sleds and decorations whenever you want them."
       ],
       "tasks": [
         {
@@ -232,75 +174,164 @@
       ]
     },
     {
-      "id": "5A27C4B18E93A009",
+      "id": "5A27C4B18E93A00B",
       "scope": "personal",
-      "x": 6,
-      "y": 5,
+      "x": 3,
+      "y": -4.5,
+      "title": "Timber and a Workbench",
+      "subtitle": "Spruce grows thick in the snow",
+      "icon": "minecraft:crafting_table",
       "deps": [
-        "5A27C4B18E93A004"
+        "5A27C4B18E93A001"
       ],
-      "title": "Your First Offering",
-      "subtitle": "Discover the community projects",
-      "icon": "winterbound:hearth_offering",
       "description": [
-        "&lWhy:&r the whole server works on shared projects. Every player's help counts, whatever they like doing.",
-        "&lDo:&r craft a Hearth Offering Box (planks, a barrel and a campfire), hold something the current project needs and use the box. Sneak-use it to see the totals.",
-        "&lExpected:&r a thank-you message and your points on the community bar in &6Our Winter&r.",
-        "&lCommon mistake:&r offering in Creative mode. Offerings only count in Survival."
+        "Punch a tree for a few logs, turn them into planks and craft a crafting table. Almost everything else starts here."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93A109",
-          "type": "item",
-          "item": "winterbound:hearth_offering"
-        },
-        {
-          "id": "5A27C4B18E93A10A",
-          "type": "custom",
-          "tags": [
-            "winterbound_first_offering"
-          ],
-          "title": "Make one offering",
-          "icon": "winterbound:hearth_offering"
-        }
-      ],
-      "rewards": [
-        {
-          "id": "5A27C4B18E93A209",
-          "type": "item",
-          "item": "minecraft:lantern",
-          "count": 1
+          "id": "5A27C4B18E93A10C",
+          "type": "advancement",
+          "advancement": "minecraft:story/root",
+          "criterion": ""
         }
       ]
     },
     {
-      "id": "5A27C4B18E93A00A",
+      "id": "5A27C4B18E93A00C",
       "scope": "personal",
-      "size": 1.4,
-      "x": 3,
-      "y": 7.5,
+      "x": 6,
+      "y": -4.5,
+      "title": "Stone Tools",
+      "subtitle": "A pickaxe that bites",
+      "icon": "minecraft:stone_pickaxe",
       "deps": [
-        "5A27C4B18E93A007",
-        "5A27C4B18E93A008",
-        "5A27C4B18E93A009"
+        "5A27C4B18E93A00B"
       ],
-      "title": "&bChoose Your Own Path",
-      "subtitle": "Where to go next",
-      "icon": "minecraft:compass",
       "description": [
-        "You have a home, warmth, food and a place in the community. From here the North is yours.",
-        "",
-        "&3Your Craft&r holds the specialisations: &lHearth&r (farming and cooking), &lArchitecture&r, &lEngineering&r, &lSorcery&r, &lSteel&r (melee) and &lPowder&r (gunsmithing). Pick one, several or none.",
-        "&6Our Winter&r follows the shared story and &6Christmas Spirit&r the festive activities.",
-        "&7The &fField Guide&r chapters explain unfamiliar mechanics when you need them."
+        "Dig through the snow to the stone below and make a stone pickaxe. An axe and a shovel save a lot of time too: snow is everywhere."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93A10B",
+          "id": "5A27C4B18E93A10D",
+          "type": "advancement",
+          "advancement": "minecraft:story/upgrade_tools",
+          "criterion": ""
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B18E93A200",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93A00D",
+      "scope": "personal",
+      "x": 9,
+      "y": -4.5,
+      "title": "Light for the Long Nights",
+      "subtitle": "Coal or charcoal",
+      "icon": "minecraft:torch",
+      "deps": [
+        "5A27C4B18E93A00C"
+      ],
+      "description": [
+        "Nights are long and the snow hides cave mouths. Craft a stack of torches. If you haven't found coal, burn logs in a furnace for charcoal."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A10E",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93A00E",
+      "scope": "personal",
+      "x": 6,
+      "y": 1.5,
+      "title": "Supper by the Fire",
+      "subtitle": "Cook it, don't eat it raw",
+      "icon": "minecraft:cooked_mutton",
+      "deps": [
+        "5A27C4B18E93A005"
+      ],
+      "description": [
+        "Place raw meat on a lit campfire and wait until it's cooked: no fuel and no furnace needed. A campfire can cook four pieces at once."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A112",
+          "type": "item",
+          "item": "minecraft:cooked_mutton",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93A00F",
+      "scope": "personal",
+      "x": 6,
+      "y": 4.5,
+      "title": "Bread from Your Own Wheat",
+      "subtitle": "Three wheat to a loaf",
+      "icon": "minecraft:bread",
+      "deps": [
+        "5A27C4B18E93A007"
+      ],
+      "description": [
+        "Harvest your first wheat and bake bread on a crafting table. Replant the seeds, and the garden keeps you fed from now on."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A113",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93A010",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6Through the First Night",
+      "subtitle": "Warm, fed and sheltered",
+      "icon": "minecraft:lantern",
+      "deps": [
+        "5A27C4B18E93A003",
+        "5A27C4B18E93A00E",
+        "5A27C4B18E93A00F",
+        "5A27C4B18E93A00D"
+      ],
+      "description": [
+        "A roof, a fire, warm clothes, bread from your own garden. That's more than most travellers manage on their first night in the North.",
+        "",
+        "Tick the box when you feel settled. &6Settling In&r comes next: iron, a properly heated house, and meeting the settlement."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A114",
           "type": "checkmark",
-          "title": "I've picked something to try"
+          "title": "I'm warm, fed and sheltered"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B18E93A202",
+          "type": "item",
+          "item": "minecraft:lantern",
+          "count": 2
         }
       ]
     }
-  ]
+  ],
+  "style": 2
 }

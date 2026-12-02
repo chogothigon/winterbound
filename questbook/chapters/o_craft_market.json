@@ -2,8 +2,8 @@
   "id": "5A27C4B200030000",
   "range": "market",
   "group": "your_craft",
-  "order": 8,
-  "title": "&6Your Craft: Winter Market",
+  "order": 7,
+  "title": "&bTrade",
   "subtitle": "Trade useful work, stock a stall and help your neighbours. Entirely optional; basic crafting never costs money.",
   "icon": "lightmanscurrency:coin_copper",
   "quests": [

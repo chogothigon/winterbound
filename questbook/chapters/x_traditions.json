@@ -2,8 +2,8 @@
   "id": "5A27C4B2000C0000",
   "range": "traditions",
   "group": "our_winter",
-  "order": 5,
-  "title": "&2Christmas Traditions",
+  "order": 1,
+  "title": "&cChristmas Traditions",
   "subtitle": "The advent calendar, gift exchanges, friendly contests and festive food. All optional, all year round except where December says otherwise.",
   "icon": "winterbound:advent_calendar",
   "quests": [

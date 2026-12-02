@@ -3,23 +3,22 @@
   "range": "fieldguide",
   "group": "field_guide",
   "order": 0,
-  "title": "&fField Guide: Help",
-  "subtitle": "Where to look when something is unfamiliar. Read whenever you need it.",
+  "title": "&fField Guide",
+  "subtitle": "Quick answers to the questions players ask most, from recipes to rewards.",
   "icon": "minecraft:book",
   "quests": [
     {
       "id": "5A27C4B18E93D001",
       "scope": "optional",
-      "size": 0.85,
-      "x": 0,
+      "x": 2.5,
       "y": 0,
-      "title": "Recipes and Uses",
+      "title": "Where Is That Recipe?",
       "subtitle": "JEI and Ponder",
       "icon": "minecraft:crafting_table",
       "description": [
-        "Hover any item and press &eR&r for its recipes or &eU&r for its uses (JEI).",
-        "For Create machines, hold &eW&r over an item to watch a Ponder scene showing exactly how it works.",
-        "Mods with their own guides: Ars Nouveau (Worn Notebook), AE2 (guide key G in its screens), Create (Ponder)."
+        "Hover over any item and press &fU&r to see how to make it, or &fR&r to see what it's used in. Type in the search box at the bottom right to find anything.",
+        "",
+        "For a Create block, hold &fW&r over it to watch a short scene showing how it works. Ars Nouveau has its Worn Notebook, and AE2 opens its guide with &fG&r."
       ],
       "tasks": [
         {
@@ -32,17 +31,18 @@
     {
       "id": "5A27C4B18E93D002",
       "scope": "optional",
-      "size": 0.85,
-      "x": 2.5,
+      "x": 5,
       "y": 0,
-      "title": "WinterBound Controls",
+      "title": "Which Key Does What?",
       "subtitle": "Keys that differ from other packs",
       "icon": "minecraft:redstone_torch",
       "description": [
-        "&lGuns:&r R reload, G fire mode, Z attachments, H inspect (only while holding a gun).",
-        "&lMagic:&r V cast and X spell wheel (Iron's), Alt+K book and Y radial (Ars).",
-        "&lOther:&r C zoom, Alt+V voice chat menu, Alt+X/C/Y/B Cataclysm armour abilities, Ctrl+C backpack interaction.",
-        "Change anything in Options > Controls; your choices are never overwritten."
+        "&fL&r questbook, &fK&r skills, &fC&r zoom.",
+        "Guns (while holding one): &fR&r reload, &fG&r fire mode, &fZ&r attachments, &fH&r inspect.",
+        "Iron's Spells: &fV&r cast, &fX&r spell wheel. Ars Nouveau: &fAlt+K&r spell book, &fY&r radial menu.",
+        "Voice chat menu: &fAlt+V&r.",
+        "",
+        "You can change any of them in Options, Controls. The pack never overwrites your choices."
       ],
       "tasks": [
         {
@@ -55,16 +55,15 @@
     {
       "id": "5A27C4B18E93D003",
       "scope": "optional",
-      "size": 0.85,
-      "x": 5,
-      "y": 0,
-      "title": "Community Rewards",
-      "subtitle": "Where did my reward go?",
+      "x": 0,
+      "y": 5,
+      "title": "Where Did My Reward Go?",
+      "subtitle": "Community projects",
       "icon": "minecraft:bell",
       "description": [
-        "When a community project finishes, every player receives its reward once. If your inventory was full it waits for you.",
-        "Use &e/winterbound claim&r after making space, and &e/winterbound project&r to see every project's progress.",
-        "Players who join later still receive rewards for projects finished before they arrived."
+        "When a community project finishes, everyone gets its reward once, including players who join later. If your inventory was full, it waits: make some space and run &f/winterbound claim&r.",
+        "",
+        "&f/winterbound project&r shows how every project is doing."
       ],
       "tasks": [
         {
@@ -77,16 +76,15 @@
     {
       "id": "5A27C4B18E93D004",
       "scope": "optional",
-      "size": 0.85,
-      "x": 0,
+      "x": 5,
       "y": 2.5,
-      "title": "Paying at a Winter Stall",
-      "subtitle": "A working shop example",
+      "title": "How Do I Pay at a Stall?",
+      "subtitle": "Coins go in the shop",
       "icon": "lightmanscurrency:shelf_oak",
       "description": [
-        "Normal-use a stocked player trader. Move coins from your inventory into its coin-input slots, then click the desired trade. Wallets/banks are optional alternatives; loose inventory coins alone are not a shop payment.",
-        "A purchase order buys your goods; a sale offer sells the owner’s stock. Arrows and orange warnings explain missing payment, missing goods or exhausted stock. Sneak-use your own trader for management.",
-        "The Winter Market chapter explains how to set up your own stall and the optional contracts."
+        "Right-click a player's trader, move coins from your inventory into its coin slots, then click the trade you want. The shop can't take coins straight from your pockets unless you carry a wallet.",
+        "",
+        "Read the arrow: a sale sells you the owner's goods, and a purchase buys yours. &bTrade&r covers opening your own stall."
       ],
       "tasks": [
         {
@@ -101,13 +99,13 @@
       "scope": "optional",
       "x": 2.5,
       "y": 2.5,
-      "title": "Skill Trees",
-      "subtitle": "Optional role perks",
+      "title": "What Are Skills For?",
+      "subtitle": "Press K",
       "icon": "minecraft:experience_bottle",
       "description": [
-        "Press K to open seven optional skill trees: Farmer and Chef, Builder, Engineer, Explorer, Warrior, Gunsmith and Magician.",
-        "Each tree gains experience only from its own activity (harvesting mature crops, crafting building materials, crafting Create parts, reaching new regions, defeating hostiles, firearms, casting). Placing and breaking blocks never gives experience.",
-        "Perks are small and never required. Respec any time for free: /winterbound skills reset <tree> confirm."
+        "Press &fK&r to open seven skill trees: Farmer and Chef, Builder, Engineer, Explorer, Warrior, Gunsmith and Magician. Each one grows from its own activity, such as harvesting ripe crops or crafting Create parts.",
+        "",
+        "Perks are small conveniences, never requirements. You can reset a tree for free at any time with &f/winterbound skills reset <tree> confirm&r."
       ],
       "tasks": [
         {
@@ -115,21 +113,18 @@
           "type": "checkmark",
           "title": "Got it"
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B18E93D006",
       "scope": "optional",
-      "x": 5,
-      "y": 2.5,
-      "title": "Toys and Gifts",
-      "subtitle": "How giving works",
+      "x": 2.5,
+      "y": 5,
+      "title": "How Do Gifts Work?",
+      "subtitle": "Wrap it, then give it",
       "icon": "winterbound:wrapped_gift",
       "description": [
-        "Toys come from the Toy Workshop (Christmas Spirit). Wrap a toy with paper and ribbon. Hand-wrapped gifts remember their wrapper.",
-        "A gift counts as given when someone else unwraps it, or when you hand it to a villager (one per villager per game day). Sneak and use to unwrap your own.",
-        "Wrapped gifts and toys also count for the Winter Market's festive route."
+        "Wrap a toy or any item with wrapping paper and ribbon. A gift counts as given when another player unwraps it, or when you hand it to a villager (one per villager per day). Sneak and use a gift to open your own."
       ],
       "tasks": [
         {
@@ -137,21 +132,20 @@
           "type": "checkmark",
           "title": "Got it"
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B18E93D007",
-      "scope": "personal",
-      "x": 0,
+      "scope": "optional",
+      "x": 5,
       "y": 5,
-      "title": "The Longest Night",
-      "subtitle": "How the event works",
+      "title": "How Does the Longest Night Work?",
+      "subtitle": "The final defence",
       "icon": "winterbound:star_ward",
       "description": [
-        "The Longest Night opens when the Observatory, the Winter Guard and the twelve Star Fragments are complete. Players raise a Star Ward on open ground, a host confirms the site, and stations are placed around it.",
-        "Right-click the core for status and choices. A boss bar shows the ward's integrity and the wave. Enemies come only from the arena edge and are removed when the night ends; they drop nothing and give no boss or skill credit.",
-        "Failure is never permanent. Victory on any difficulty opens Christmas Reborn."
+        "The Longest Night opens once the Observatory, the Winter Guard and all twelve Star Fragments are done. Players raise a Star Ward on open ground, the host confirms the site, and stations go up around it.",
+        "",
+        "Right-click the ward's core for its status. Enemies come only from the edge of the arena and vanish when the night ends. Losing is never permanent: you can try again, and a win on any difficulty opens &6Christmas Reborn&r."
       ],
       "tasks": [
         {
@@ -159,8 +153,53 @@
           "type": "checkmark",
           "title": "Got it"
         }
+      ]
+    },
+    {
+      "id": "5A27C4B18E93A002",
+      "scope": "optional",
+      "x": 0,
+      "y": 0,
+      "title": "Reading This Book",
+      "subtitle": "What the shapes mean",
+      "icon": "ftbquests:book",
+      "description": [
+        "&lRounded squares&r are steps for you. &lCircles&r are side trips worth knowing about. &lDiamonds&r are community projects the whole server fills together. &lHexagons&r are long goals for people who want more.",
+        "",
+        "The chapter list has five groups: the &6Northern Chronicle&r is the story, &bProfessions&r are crafts you can specialise in, &aExpeditions&r go further afield, &cChristmas&r is festive making, and this &fField Guide&r answers questions.",
+        "",
+        "You never need to finish everything."
       ],
-      "deps": []
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A102",
+          "type": "checkmark",
+          "title": "I know what the shapes mean"
+        }
+      ],
+      "range": "start"
+    },
+    {
+      "id": "5A27C4B18E93D008",
+      "scope": "optional",
+      "title": "Why Am I Freezing?",
+      "x": 0,
+      "y": 2.5,
+      "description": [
+        "The gauge above your hotbar is your body temperature. It drifts toward blue outdoors and at night, faster in wind, high up and in water.",
+        "",
+        "To warm up: stand near a lit campfire, get indoors, eat comfort food or drink hot cocoa. To stay warm: wear wool or leather clothes, and heat your home with a hearth or boiler (&6Settling In&r shows how)."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93D107",
+          "type": "checkmark",
+          "title": "Got it"
+        }
+      ],
+      "subtitle": "Warmth, clothes and shelter",
+      "icon": "cold_sweat:thermometer"
     }
-  ]
+  ],
+  "style": 2
 }

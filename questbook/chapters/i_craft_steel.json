@@ -2,8 +2,8 @@
   "id": "5A27C4B18E935000",
   "range": "steel",
   "group": "your_craft",
-  "order": 4,
-  "title": "&bYour Craft: Steel",
+  "order": 5,
+  "title": "&bArms and Armour",
   "subtitle": "Medieval melee: blades, shields and the road ahead. Optional for everyone.",
   "icon": "simplyswords:iron_longsword",
   "quests": [

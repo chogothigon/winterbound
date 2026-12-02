@@ -1,9 +1,29 @@
 {
   "groups": [
-    { "key": "start", "id": "5A27C4B18E931001", "title": "&2Start Here" },
-    { "key": "our_winter", "id": "5A27C4B18E931002", "title": "&6Our Winter" },
-    { "key": "your_craft", "id": "5A27C4B18E931003", "title": "&3Your Craft" },
-    { "key": "field_guide", "id": "5A27C4B18E931004", "title": "&fField Guide" },
-    { "key": "expeditions", "id": "5A27C4B18E931005", "title": "&7Optional Expeditions" }
+    {
+      "key": "start",
+      "id": "5A27C4B18E931001",
+      "title": "&6The Northern Chronicle"
+    },
+    {
+      "key": "your_craft",
+      "id": "5A27C4B18E931003",
+      "title": "&bProfessions"
+    },
+    {
+      "key": "expeditions",
+      "id": "5A27C4B18E931005",
+      "title": "&aExpeditions"
+    },
+    {
+      "key": "our_winter",
+      "id": "5A27C4B18E931002",
+      "title": "&cChristmas"
+    },
+    {
+      "key": "field_guide",
+      "id": "5A27C4B18E931004",
+      "title": "&fField Guide"
+    }
   ]
 }
