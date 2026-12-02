@@ -4,21 +4,21 @@
   "group": "your_craft",
   "order": 4,
   "title": "&bMagic",
-  "subtitle": "Gentle, useful magic: Source, spell books and rituals. Personal progress.",
+  "subtitle": "Gather Source, write your own spells, and set up rituals and familiars that work for the settlement.",
   "icon": "ars_nouveau:novice_spell_book",
   "quests": [
     {
       "id": "5A27C4B18E934001",
       "scope": "personal",
-      "x": 0,
+      "x": 2,
       "y": 0,
       "title": "A Spark of Source",
-      "subtitle": "Your first Source Gem",
+      "subtitle": "Introduction",
       "icon": "ars_nouveau:source_gem",
       "description": [
-        "&lWhy:&r Source powers rituals that grow crops, carry items and light the settlement.",
-        "&lDo:&r read the Worn Notebook you started with, build an Imbuement Chamber and imbue lapis into a Source Gem.",
-        "&lAlternative:&r an engineer can make Source Gems by heated Create mixing of lapis and amethyst."
+        "Source is the energy behind Ars Nouveau's magic. Your Worn Notebook (in the welcome kit, or crafted from a book) explains everything; this is the short version.",
+        "",
+        "Craft an imbuement chamber, place it, and put a piece of lapis inside. Wait: the chamber soaks up magic from the air and turns the lapis into a Source Gem."
       ],
       "tasks": [
         {
@@ -34,49 +34,59 @@
           "item": "minecraft:lapis_lazuli",
           "count": 4
         }
-      ]
+      ],
+      "size": 1.5,
+      "stage": "introduction"
     },
     {
       "id": "5A27C4B18E934002",
       "scope": "personal",
-      "x": 3,
-      "y": -1.2,
+      "x": 7.5,
+      "y": 0,
       "deps": [
         "5A27C4B18E934001"
       ],
       "title": "Words of Light",
-      "subtitle": "A first spell book",
+      "subtitle": "Apprentice",
       "icon": "ars_nouveau:novice_spell_book",
       "description": [
-        "&lWhy:&r a spell book holds small, practical spells: light, harvest, break, move.",
-        "&lDo:&r craft a Novice Spell Book, open it (Alt+K, or sneak-use the book) and write a Projectile + Light spell.",
-        "&lExpected:&r casting places a light where the bolt lands. Perfect for mines and snowy evenings.",
-        "&lCommon mistake:&r forgetting the form glyph. Every spell starts with Projectile, Touch or Self.",
-        "&7The book cannot check which spells you wrote; this completes when you own the spell book."
+        "Craft a novice spell book and open it with &fAlt+K&r. Every spell is a form followed by effects:",
+        "",
+        "&fProjectile&r + &fLight&r throws a light wherever it lands.",
+        "&fTouch&r + &fBreak&r mines the block you're looking at.",
+        "",
+        "Write one, close the book, and cast with right-click. It costs mana, which refills on its own. Tick the box once a spell you wrote works."
       ],
       "tasks": [
         {
           "id": "5A27C4B18E934102",
           "type": "item",
           "item": "ars_nouveau:novice_spell_book"
+        },
+        {
+          "id": "5A27C4B18E93411A",
+          "type": "checkmark",
+          "title": "I cast a spell I wrote myself"
         }
-      ]
+      ],
+      "size": 1.5,
+      "stage": "apprentice"
     },
     {
       "id": "5A27C4B18E934003",
       "scope": "personal",
-      "x": 3,
-      "y": 1.2,
+      "x": 6,
+      "y": -2.5,
       "deps": [
         "5A27C4B18E934001"
       ],
       "title": "A Jar for the Garden",
-      "subtitle": "Store and generate Source",
+      "subtitle": "Store Source near crops",
       "icon": "ars_nouveau:source_jar",
       "description": [
-        "&lWhy:&r Source has to live somewhere. Jars store it; sourcelinks fill them from nearby activity.",
-        "&lDo:&r craft a Source Jar and an Agronomic Sourcelink, and place them beside a growing farm.",
-        "&lExpected:&r the jar slowly fills as crops grow next to the sourcelink."
+        "Place a source jar beside an agronomic sourcelink, right next to a growing farm. Each time a crop grows nearby, the sourcelink turns a little of it into Source and fills the jar.",
+        "",
+        "Machines that use Source draw from any jar within a few blocks. Tick the box once you see the jar's level rise."
       ],
       "tasks": [
         {
@@ -88,24 +98,27 @@
           "id": "5A27C4B18E934104",
           "type": "item",
           "item": "ars_nouveau:agronomic_sourcelink"
+        },
+        {
+          "id": "5A27C4B18E934119",
+          "type": "checkmark",
+          "title": "My jar is filling from the sourcelink"
         }
       ]
     },
     {
       "id": "5A27C4B18E934004",
       "scope": "personal",
-      "x": 6,
-      "y": 1.2,
+      "x": 17,
+      "y": -2.5,
       "deps": [
-        "5A27C4B18E934003"
+        "5A27C4B18E93400B"
       ],
       "title": "A Brazier of Your Own",
-      "subtitle": "Craft a ritual brazier",
+      "subtitle": "A tablet for the ritual",
       "icon": "ars_nouveau:ritual_brazier",
       "description": [
-        "&lWhy:&r the ritual brazier turns stored Source into effects for a whole area.",
-        "&lDo:&r craft a Ritual Brazier and a Ritual of Overgrowth tablet.",
-        "&lNext:&r actually run the ritual."
+        "Craft a ritual brazier and a Ritual of Overgrowth tablet. A ritual turns stored Source into an effect over a whole area: overgrowth makes a garden grow fast."
       ],
       "tasks": [
         {
@@ -122,20 +135,18 @@
     },
     {
       "id": "5A27C4B18E934005",
-      "scope": "personal",
+      "scope": "optional",
       "size": 1,
-      "x": 9,
-      "y": 1.2,
+      "x": 17,
+      "y": 2.5,
       "deps": [
-        "5A27C4B18E934004"
+        "5A27C4B18E93400B"
       ],
       "title": "Around a Living Ritual",
-      "subtitle": "Observe: inspect a running brazier",
+      "subtitle": "Look at a neighbour's brazier",
       "icon": "ars_nouveau:ritual_overgrowth",
       "description": [
-        "A neighbour can demonstrate useful magic before you build your own setup. Use an already-running Ritual Brazier to inspect it.",
-        "This proves that you observed a working ritual, not that you built or powered it. It gives no campaign credit.",
-        "Overgrowth also sprouts tall grass: keep stone around a garden when that would be inconvenient."
+        "Right-click a ritual brazier that's already burning. It's the easiest way to see what a ritual does before you build your own. Watching doesn't count as running one yourself."
       ],
       "tasks": [
         {
@@ -151,21 +162,24 @@
     },
     {
       "id": "5A27C4B18E934006",
-      "scope": "mastery",
-      "size": 1.4,
-      "x": 12,
-      "y": 1.2,
+      "scope": "personal",
+      "size": 1.5,
+      "x": 18.5,
+      "y": 0,
       "deps": [
-        "5A27C4B18E934005"
+        "5A27C4B18E934004"
       ],
-      "title": "&5Keeper of Your Own Brazier",
-      "subtitle": "Mastery: activate the brazier you placed",
+      "title": "Keeper of Your Own Brazier",
+      "subtitle": "Expert",
       "icon": "ars_nouveau:ritual_brazier",
       "description": [
-        "Place your own Ritual Brazier near a supplied Source Jar, insert a tablet and activate it by hand.",
-        "This checks a stopped-to-running transition after your interaction with the most recently placed brazier. Merely watching a neighbour or using the quest editor does not count.",
-        "Survival or Adventure only; creative play and automated players do not earn this accomplishment.",
-        "A genuine activation supports the community once per player."
+        "Run a ritual of your own.",
+        "",
+        "1. Place your brazier within reach of a filled source jar.",
+        "2. Put the tablet in the brazier.",
+        "3. Right-click the brazier to light it.",
+        "",
+        "It keeps working while the jar has Source. The quest finishes when you light a brazier you placed yourself in survival. The first time you do, every community project gets a small boost."
       ],
       "tasks": [
         {
@@ -177,19 +191,19 @@
           "title": "Activate a ritual in your own placed brazier",
           "icon": "ars_nouveau:ritual_brazier"
         }
-      ]
+      ],
+      "stage": "expert"
     },
     {
       "id": "5A27C4B18E934007",
       "scope": "personal",
-      "x": 0,
-      "y": 3.5,
-      "title": "Your First Spell",
-      "subtitle": "Spell construction",
+      "x": 9,
+      "y": 2.5,
+      "title": "Your First Glyphs",
+      "subtitle": "At the scribe's table",
       "icon": "ars_nouveau:glyph_harvest",
       "description": [
-        "Ars spells combine a form (touch, projectile, self) with effects. Touch + Harvest reaps crops; Touch + Break mines a block.",
-        "Learn the Touch and Harvest glyphs at a scribe's table and inscribe them into your book. Gentle magic first; combat spells are optional."
+        "New glyphs are learned at a scribe's table. Put your book on the table, pick a glyph and supply its ingredients. Learn Touch and Harvest: together they reap a whole row of crops."
       ],
       "tasks": [
         {
@@ -210,14 +224,13 @@
     {
       "id": "5A27C4B18E934008",
       "scope": "personal",
-      "x": 3,
-      "y": 3.5,
-      "title": "The Imbuement Chamber",
-      "subtitle": "Source into materials",
+      "x": 9,
+      "y": -2.5,
+      "title": "Imbued",
+      "subtitle": "Gems, essences and more",
       "icon": "ars_nouveau:imbuement_chamber",
       "description": [
-        "The imbuement chamber infuses gems and essences with Source from nearby jars.",
-        "Imbue something. A chamber next to an empty jar does nothing; fill the jar first."
+        "With a filled jar nearby, an imbuement chamber works far faster, and it can make more than Source Gems. JEI shows its recipes (&fU&r on the chamber). Imbue something with your jar's help."
       ],
       "tasks": [
         {
@@ -225,6 +238,11 @@
           "type": "advancement",
           "advancement": "ars_nouveau:imbuement_chamber",
           "criterion": ""
+        },
+        {
+          "id": "5A27C4B18E93411B",
+          "type": "checkmark",
+          "title": "My chamber imbued something with Source from a jar"
         }
       ],
       "deps": [
@@ -234,14 +252,13 @@
     {
       "id": "5A27C4B18E934009",
       "scope": "personal",
-      "x": 6,
-      "y": 3.5,
+      "x": 11.5,
+      "y": -2.5,
       "title": "The Enchanting Apparatus",
-      "subtitle": "Pedestals and Source",
+      "subtitle": "Pedestals around a core",
       "icon": "ars_nouveau:enchanting_apparatus",
       "description": [
-        "The apparatus crafts with pedestals around an arcane core. WinterBound uses it for a magical precision mechanism, so mages can supply engineers.",
-        "Craft anything with the apparatus."
+        "Place the apparatus on an arcane core, set pedestals around it holding the ingredients, put the main item in the apparatus and power it from a jar. It's how charms, rings and armour are made, and it can make a precision mechanism for the engineers."
       ],
       "tasks": [
         {
@@ -249,6 +266,11 @@
           "type": "advancement",
           "advancement": "ars_nouveau:enchanting_apparatus",
           "criterion": ""
+        },
+        {
+          "id": "5A27C4B18E93411C",
+          "type": "checkmark",
+          "title": "I crafted something on my apparatus"
         }
       ],
       "deps": [
@@ -258,14 +280,13 @@
     {
       "id": "5A27C4B18E93400A",
       "scope": "personal",
-      "x": 0,
-      "y": 6,
-      "title": "Apprentice",
-      "subtitle": "A bigger spellbook",
+      "x": 11.5,
+      "y": 5,
+      "title": "A Mage's Spell Book",
+      "subtitle": "More glyphs, stronger spells",
       "icon": "ars_nouveau:apprentice_spell_book",
       "description": [
-        "An apprentice book holds more glyphs and stronger augments.",
-        "Upgrade your book."
+        "Upgrade your novice book into a mage's book. It holds more glyphs and stronger augments, and keeps the spells you already wrote."
       ],
       "tasks": [
         {
@@ -276,21 +297,25 @@
         }
       ],
       "deps": [
-        "5A27C4B18E934007",
-        "5A27C4B18E934009"
+        "5A27C4B18E934007"
       ]
     },
     {
       "id": "5A27C4B18E93400B",
       "scope": "personal",
-      "x": 3,
-      "y": 6,
+      "x": 13,
+      "y": 0,
       "title": "A Starbuncle Helper",
-      "subtitle": "Item transport familiar",
+      "subtitle": "Specialist",
       "icon": "ars_nouveau:starbuncle_charm",
       "description": [
-        "Starbuncles carry items between storage you bind them to: gentle, magical logistics.",
-        "Obtain a starbuncle charm (ritual or wild-taming). Bind it to a take and a deposit container with the dominion wand."
+        "Starbuncles are small, cheerful creatures that move items for you. Make a starbuncle charm and release it.",
+        "",
+        "1. Hold a dominion wand and click the Starbuncle, then a chest to take from.",
+        "2. Click the Starbuncle again, then the chest to deliver to.",
+        "3. Watch it hop between the two.",
+        "",
+        "Give it a filter scroll if it should only carry certain items. Tick the box once it's carrying on its own."
       ],
       "tasks": [
         {
@@ -298,23 +323,29 @@
           "type": "advancement",
           "advancement": "ars_nouveau:starby_charm",
           "criterion": ""
+        },
+        {
+          "id": "5A27C4B18E93411D",
+          "type": "checkmark",
+          "title": "My Starbuncle carries items from one container to another"
         }
       ],
       "deps": [
         "5A27C4B18E934009"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "specialist"
     },
     {
       "id": "5A27C4B18E93400C",
       "scope": "personal",
-      "x": 6,
-      "y": 6,
+      "x": 11.5,
+      "y": 2.5,
       "title": "A Garden Spirit",
       "subtitle": "Whirlisprig",
       "icon": "ars_nouveau:whirlisprig_charm",
       "description": [
-        "A whirlisprig grows nearby plants and produces Source from a varied garden. A farmer's magical friend.",
-        "Obtain a whirlisprig charm and place it near diverse plants."
+        "Get a whirlisprig charm and release the spirit in a varied garden. It helps nearby plants grow and makes Source from the variety. Farmers and mages both love it."
       ],
       "tasks": [
         {
@@ -331,14 +362,13 @@
     {
       "id": "5A27C4B18E93400D",
       "scope": "personal",
-      "x": 3,
-      "y": 8.5,
+      "x": 14.5,
+      "y": 2.5,
       "title": "A Familiar at Your Side",
-      "subtitle": "Bound familiars",
+      "subtitle": "Company on the road",
       "icon": "ars_nouveau:familiar_starbuncle",
       "description": [
-        "Familiars follow you and grant small bonuses. They are company on the road, not combat pets.",
-        "Summon any familiar with its familiar script."
+        "Bind a magical creature into a familiar with its familiar script. Familiars follow you around and give small bonuses: a Starbuncle familiar, for instance, speeds you up."
       ],
       "tasks": [
         {
@@ -355,14 +385,13 @@
     {
       "id": "5A27C4B18E93400E",
       "scope": "personal",
-      "x": 9,
-      "y": 3.5,
+      "x": 14.5,
+      "y": -2.5,
       "title": "The Warp Scroll",
-      "subtitle": "Magical transport",
+      "subtitle": "Bring everyone home",
       "icon": "ars_nouveau:warp_scroll",
       "description": [
-        "A warp scroll remembers a place. Mages can bring friends home after an expedition.",
-        "Craft and use a warp scroll."
+        "A warp scroll remembers a place. Sneak-use it to bind it, then use it anywhere to return. Mages can carry friends home after a long expedition."
       ],
       "tasks": [
         {
@@ -379,14 +408,13 @@
     {
       "id": "5A27C4B18E93400F",
       "scope": "personal",
-      "x": 12,
-      "y": 3.5,
+      "x": 20,
+      "y": -2.5,
       "title": "Spell Automation",
-      "subtitle": "Spell turret",
+      "subtitle": "A turret that casts for you",
       "icon": "ars_nouveau:basic_spell_turret",
       "description": [
-        "A spell turret casts on redstone: harvest a field, break stone or place blocks without you.",
-        "Craft and inscribe a turret."
+        "A spell turret casts whatever spell you inscribe into it when it gets a redstone pulse. Put a Break turret on a clock in front of a cobblestone generator, or a Harvest turret by a field. Tick the box once yours runs on redstone."
       ],
       "tasks": [
         {
@@ -394,23 +422,27 @@
           "type": "advancement",
           "advancement": "ars_nouveau:basic_spell_turret",
           "criterion": ""
+        },
+        {
+          "id": "5A27C4B18E93411E",
+          "type": "checkmark",
+          "title": "My turret casts on a redstone signal"
         }
       ],
       "deps": [
-        "5A27C4B18E93400E"
+        "5A27C4B18E934006"
       ]
     },
     {
       "id": "5A27C4B18E934010",
       "scope": "personal",
-      "x": -3,
-      "y": 3.5,
+      "x": 3.5,
+      "y": 2.5,
       "title": "Iron's Inscription Table",
       "subtitle": "A second school of magic",
       "icon": "irons_spellbooks:inscription_table",
       "description": [
-        "Iron's Spells uses scrolls inscribed into spellbooks and a mana bar of its own. Use the spell wheel key to pick spells.",
-        "Craft an inscription table."
+        "Iron's Spells is a separate kind of magic: you inscribe scrolls into a spellbook and cast from your own mana. Craft an inscription table to start. Press &fX&r to pick a spell and &fV&r to cast."
       ],
       "tasks": [
         {
@@ -427,14 +459,13 @@
     {
       "id": "5A27C4B18E934011",
       "scope": "personal",
-      "x": -3,
-      "y": 6,
+      "x": 6,
+      "y": 2.5,
       "title": "A Book in Hand",
       "subtitle": "Equip an Iron's spellbook",
       "icon": "irons_spellbooks:iron_spell_book",
       "description": [
-        "Equip a spellbook in its curio slot and inscribe a scroll. Utility spells such as healing and teleport serve every role.",
-        "Equip any Iron's spellbook."
+        "Put an Iron's spellbook in its slot and inscribe a scroll into it at the table. Heal and Teleport are useful to everyone, not just fighters."
       ],
       "tasks": [
         {
@@ -451,15 +482,14 @@
     {
       "id": "5A27C4B18E934012",
       "scope": "mastery",
-      "x": 12,
-      "y": 6,
-      "size": 1.4,
-      "title": "&5Archmage of the North",
-      "subtitle": "Ars archmage book",
+      "x": 22.5,
+      "y": 2.5,
+      "size": 1.2,
+      "title": "Archmage of the North",
+      "subtitle": "The largest spell book",
       "icon": "ars_nouveau:archmage_spell_book",
       "description": [
-        "&5Mastery.&r The archmage book holds the most glyphs and the strongest augments: a long goal for dedicated mages.",
-        "Upgrade through the apprentice book first, then obtain an archmage spell book."
+        "Upgrade all the way to an archmage spell book. It holds the most glyphs and the strongest augments: a long goal for people who love magic."
       ],
       "tasks": [
         {
@@ -470,22 +500,22 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93400F",
-        "5A27C4B18E93400D"
+        "5A27C4B18E93400A"
       ]
     },
     {
       "id": "5A27C4B18E934013",
       "scope": "mastery",
-      "x": 15,
-      "y": 1.2,
-      "size": 1.4,
+      "x": 24,
+      "y": 0,
+      "size": 1.7,
       "title": "&5Keeper of the Rituals",
-      "subtitle": "Mastery: five rituals of your own",
+      "subtitle": "Mastery",
       "icon": "ars_nouveau:ritual_brazier",
       "description": [
-        "&5Optional mastery.&r Start five rituals on braziers you placed yourself: overgrowth for the farms, warming, sunrise, whatever the settlement needs.",
-        "Magical research feeds the Observatory's search. The first keeper on the server recovers a Star Fragment. Recognised with a Frost Token."
+        "Light five rituals on braziers you placed yourself: overgrowth for the farms, sunrise for a long night, warding for the village. Whatever the settlement needs.",
+        "",
+        "The first keeper on the server recovers a Star Fragment."
       ],
       "tasks": [
         {
@@ -500,19 +530,19 @@
       ],
       "deps": [
         "5A27C4B18E934006"
-      ]
+      ],
+      "stage": "mastery"
     },
     {
       "id": "5A27C4B18E934014",
       "scope": "personal",
-      "x": 0,
-      "y": 8.5,
+      "x": 9,
+      "y": 5,
       "title": "A Healer's Kit",
-      "subtitle": "Support magic for the Winter Guard",
+      "subtitle": "For the Winter Guard",
       "icon": "irons_spellbooks:greater_healing_potion",
       "description": [
-        "Brew a Greater Healing potion from Iron's Spells alchemy, or learn Heal and Healing Circle for your spellbook. Healers keep expeditions alive.",
-        "Healing supplies are welcome in the Winter Guard. Success: hold a Greater Healing potion."
+        "Brew a Greater Healing potion with Iron's alchemy, or learn Heal for your spellbook. Healers keep expeditions alive, and the Winter Guard always wants supplies."
       ],
       "tasks": [
         {
@@ -522,20 +552,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93400A"
+        "5A27C4B18E934011"
       ]
     },
     {
       "id": "5A27C4B18E934015",
       "scope": "optional",
-      "x": -3,
-      "y": 8.5,
+      "x": 6,
+      "y": 5,
       "title": "Dungeon Delving",
-      "subtitle": "Optional: follow the Wayward Compass",
+      "subtitle": "Follow the Wayward Compass",
       "icon": "irons_spellbooks:wayward_compass",
       "description": [
-        "&7Optional.&r A Wayward Compass points toward catacombs where old spellbooks and inks lie with the dead. Enter the catacombs.",
-        "Their master, the Dead King, waits in Legendary Hunts."
+        "A Wayward Compass points toward the catacombs, where old spellbooks and inks lie with the dead. Step inside. Their master waits in &aLegendary Hunts&r."
       ],
       "tasks": [
         {
@@ -552,13 +581,13 @@
     {
       "id": "5A27C4B18E934016",
       "scope": "optional",
-      "x": 0,
-      "y": 11,
+      "x": 9,
+      "y": 7.5,
       "title": "A Light That Holds",
-      "subtitle": "Optional: the Light glyph",
+      "subtitle": "The Light glyph",
       "icon": "ars_nouveau:glyph_light",
       "description": [
-        "&7Optional.&r Learn Ars Nouveau's Light glyph. Conjured lights keep the dark back around the ward while the Lantern Bearers work."
+        "Learn Ars Nouveau's Light glyph. In the Longest Night, conjured lights keep the dark back around the Star Ward."
       ],
       "tasks": [
         {
@@ -571,5 +600,7 @@
         "5A27C4B18E934014"
       ]
     }
-  ]
+  ],
+  "style": 2,
+  "stages": true
 }

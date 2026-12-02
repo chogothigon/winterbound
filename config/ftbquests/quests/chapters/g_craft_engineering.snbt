@@ -10,14 +10,12 @@
 	quests: [
 		{
 			description: [
-				"&lWhy:&r andesite alloy is the base of almost every early machine."
-				"&lDo:&r mix andesite with iron nuggets (or zinc) in a crafting grid."
-				"&lNext:&r shafts, cogwheels and something to turn them."
+				"Combine andesite with iron nuggets (or zinc nuggets) in a crafting grid. Shafts, cogwheels, casings and most early machines are made from it."
 			]
 			icon: "create:andesite_alloy"
 			id: "5A27C4B18E938001"
 			shape: "rsquare"
-			subtitle: "Andesite alloy"
+			subtitle: "The base of every early machine"
 			tasks: [
 				{
 					advancement: "create:andesite_alloy"
@@ -26,24 +24,24 @@
 					type: "advancement"
 				}
 			]
-			title: "Sturdier Rocks"
-			x: 0.0d
-			y: 0.0d
+			title: "Andesite Alloy"
+			x: 0.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E938001"
 			]
 			description: [
-				"&lWhy:&r machines need rotation. Running water is free and never stops."
-				"&lDo:&r place a water wheel in flowing water and connect a shaft."
-				"&lExpected:&r completes when the wheel actually produces torque."
-				"&lCommon mistake:&r frozen water. Cover it, or use a hand crank or windmill instead."
+				"Machines in Create run on rotation. Put a water wheel in flowing water and attach a shaft to it. The shaft spins, and anything connected spins with it."
+				""
+				"Water open to the sky freezes, so cover the channel with a roof or glass. Hold &fW&r over the water wheel in JEI to watch how it fits together."
 			]
 			icon: "create:water_wheel"
 			id: "5A27C4B18E938002"
 			shape: "rsquare"
-			subtitle: "A water wheel"
+			size: 1.5d
+			subtitle: "Introduction"
 			tasks: [
 				{
 					advancement: "create:water_wheel"
@@ -53,7 +51,7 @@
 				}
 			]
 			title: "Turning Power"
-			x: 3.0d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
@@ -61,14 +59,12 @@
 				"5A27C4B18E938002"
 			]
 			description: [
-				"&lWhy:&r some machines need more speed; others need more strength. Gears trade one for the other."
-				"&lDo:&r connect a large cogwheel to a small one."
-				"&lTip:&r engineer's goggles show speed and stress."
+				"Mesh a large cogwheel with a small one to change speed. Faster machines work faster but use more of your power. Engineer's goggles show the speed and the load on any shaft."
 			]
 			icon: "create:large_cogwheel"
 			id: "5A27C4B18E938003"
 			shape: "rsquare"
-			subtitle: "Change speed"
+			subtitle: "Faster or stronger"
 			tasks: [
 				{
 					advancement: "create:shifting_gears"
@@ -78,17 +74,17 @@
 				}
 			]
 			title: "Shifting Gears"
-			x: 6.0d
-			y: 0.0d
+			x: 3.5d
+			y: 2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938003"
+				"5A27C4B18E938002"
 			]
 			description: [
-				"&lWhy:&r iron sheets feed boilers, gunsmithing tables and most Create machines."
-				"&lDo:&r power a mechanical press above a depot or belt and feed it iron ingots."
-				"&lExpected:&r completes when the press makes a sheet."
+				"Place a mechanical press two blocks above a depot, power it, and put an iron ingot on the depot. The press comes down and flattens it into an iron sheet."
+				""
+				"Boilers, gunsmithing benches and half the machines in Create need sheets."
 			]
 			icon: "create:mechanical_press"
 			id: "5A27C4B18E938004"
@@ -101,7 +97,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Press iron sheets"
+			subtitle: "A press over a depot"
 			tasks: [
 				{
 					advancement: "create:mechanical_press"
@@ -112,22 +108,21 @@
 			]
 			title: "Bonk!"
 			x: 6.0d
-			y: 2.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938004"
+				"5A27C4B18E938019"
 			]
 			description: [
-				"&lWhy:&r the mixer and basin combine ingredients in bulk: dough, chocolate, alloys."
-				"&lDo:&r place a basin under a powered mechanical mixer and add ingredients for any mixing recipe."
-				"&lExpected:&r completes when a mix finishes."
-				"&lCommon mistake:&r a recipe that needs heat. Look for the flame icon in JEI and add a blaze burner."
+				"Place a basin, then a powered mechanical mixer two blocks above it. Drop in the ingredients for any mixing recipe (dough is an easy first one) and the mixer combines them."
+				""
+				"If JEI shows a flame under the recipe, it needs heat: put a lit blaze burner under the basin."
 			]
 			icon: "create:mechanical_mixer"
 			id: "5A27C4B18E938005"
 			shape: "rsquare"
-			subtitle: "A mechanical mixer"
+			subtitle: "A mixer over a basin"
 			tasks: [
 				{
 					advancement: "create:mechanical_mixer"
@@ -137,26 +132,27 @@
 				}
 			]
 			title: "Mixing It Up"
-			x: 3.0d
-			y: 2.5d
+			x: 11.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E938005"
 			]
 			description: [
-				"&5Optional mastery.&r Build a small Create Confectionery line: mix chocolate in a basin, then cast it into bars."
-				"&lWhy automate:&r the Winter Market and Great Bakery always want treats, and a line keeps making them while you build."
-				"&lDo:&r collect 16 full chocolate bars. Follow Confectionery's recipes in JEI."
-				"Completing it once adds a small one-time share to the community projects."
-				"&7Bars are counted by possession; the activity evidence is the Mixing It Up quest before this one, which Create awards when a mixer you placed processes a recipe."
+				"Build a small chocolate factory with Create Confectionery. Mix the chocolate in a basin, pipe it out, and set it into bars. JEI (&fU&r on a chocolate bar) shows each step."
+				""
+				"1. Mixer: cocoa, sugar and milk become liquid chocolate."
+				"2. Pump the chocolate into a tank or straight to a spout."
+				"3. Spout or mould it into bars."
+				""
+				"Make 16 full chocolate bars. The Winter Market and the Great Bakery always want treats, and the first line you run gives every community project a small boost."
 			]
 			icon: "create_confectionery:full_chocolate_bar"
 			id: "5A27C4B18E938006"
-			optional: true
-			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Mastery: chocolate by the dozen"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Specialist"
 			tasks: [
 				{
 					count: 16
@@ -165,24 +161,23 @@
 					type: "item"
 				}
 			]
-			title: "&5A Sweet Production Line"
-			x: 0.0d
-			y: 2.5d
+			title: "&6A Sweet Production Line"
+			x: 13.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938005"
+				"5A27C4B18E93800B"
 			]
 			description: [
-				"&7Optional.&r Precision mechanisms unlock trains, advanced machines and modern firearms."
-				"&lDo:&r assemble one with sequenced assembly, or ask a mage: the Ars enchanting apparatus can make one too."
+				"Build a precision mechanism by sequenced assembly: a gold sheet passes under a deployer several times, collecting a cogwheel, a large cogwheel and an iron nugget each round. A mage's enchanting apparatus can also make one."
 			]
 			icon: "create:precision_mechanism"
 			id: "5A27C4B18E938007"
 			optional: true
 			shape: "circle"
 			size: 0.85d
-			subtitle: "Optional: a precision mechanism"
+			subtitle: "A precision mechanism"
 			tasks: [
 				{
 					advancement: "create:precision_mechanism"
@@ -192,21 +187,22 @@
 				}
 			]
 			title: "Complex Curiosities"
-			x: 3.0d
+			x: 17.0d
 			y: 5.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938003"
+				"5A27C4B18E938019"
 			]
 			description: [
-				"A pair of crushing wheels turns one ore into crushed ore plus extras, roughly doubling your metal."
-				"Build a working pair; they must spin toward each other. Stress matters: check it with goggles."
+				"Two crushing wheels side by side, spinning toward each other, turn raw ore into crushed ore and a little extra. Smelt the crushed ore: you get noticeably more metal from every trip underground."
+				""
+				"Crushing wheels need a lot of power. Check with your goggles."
 			]
 			icon: "create:crushing_wheel"
 			id: "5A27C4B18E938008"
 			shape: "rsquare"
-			subtitle: "Ore doubling"
+			subtitle: "More metal from every ore"
 			tasks: [
 				{
 					advancement: "create:crushing_wheel"
@@ -216,16 +212,15 @@
 				}
 			]
 			title: "Crushing Wheels"
-			x: 9.0d
-			y: 0.0d
+			x: 11.5d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E938008"
 			]
 			description: [
-				"Brass needs a heated mixer: copper and zinc (from crushing) over a Blaze Burner. It unlocks Create's precise machines."
-				"Make your first brass ingot. A burner without fuel will not heat the basin."
+				"Mix copper and zinc in a basin heated by a lit blaze burner. Brass opens up Create's precise machines: arms, crafters, deployers and trains. Crushed zinc ore smelts into zinc."
 			]
 			icon: "create:brass_ingot"
 			id: "5A27C4B18E938009"
@@ -240,7 +235,7 @@
 				}
 			]
 			title: "Brass"
-			x: 9.0d
+			x: 14.5d
 			y: 2.5d
 		}
 		{
@@ -248,13 +243,12 @@
 				"5A27C4B18E938009"
 			]
 			description: [
-				"Brass casing houses smart machines: brass tunnels, mechanical crafters, arms and sequenced gearshifts."
-				"Apply brass to stripped wood."
+				"Use a brass ingot on a stripped log to make brass casing. Train parts, mechanical crafters and packagers are built on it."
 			]
 			icon: "create:brass_casing"
 			id: "5A27C4B18E93800A"
 			shape: "rsquare"
-			subtitle: "The precise tier"
+			subtitle: "Brass on stripped wood"
 			tasks: [
 				{
 					advancement: "create:brass_casing"
@@ -264,7 +258,7 @@
 				}
 			]
 			title: "Brass Casing"
-			x: 12.0d
+			x: 17.0d
 			y: 2.5d
 		}
 		{
@@ -272,13 +266,12 @@
 				"5A27C4B18E938009"
 			]
 			description: [
-				"A deployer uses items on blocks or other items, which is how sequenced assembly and many festive recipes are automated."
-				"Place and power a deployer."
+				"A deployer uses whatever it holds on the block or item in front of it, as if a player had right-clicked. Machines that assemble things in several steps are built around deployers."
 			]
 			icon: "create:deployer"
 			id: "5A27C4B18E93800B"
 			shape: "rsquare"
-			subtitle: "Deployer"
+			subtitle: "Deployers"
 			tasks: [
 				{
 					advancement: "create:deployer"
@@ -288,7 +281,7 @@
 				}
 			]
 			title: "A Helping Hand"
-			x: 9.0d
+			x: 14.5d
 			y: 5.0d
 		}
 		{
@@ -296,13 +289,12 @@
 				"5A27C4B18E93800A"
 			]
 			description: [
-				"Mechanical crafters build recipes too large for a table, and automate ordinary ones. The Toy Workshop wraps two gifts per pattern this way."
-				"Craft with a mechanical crafter grid. All crafters face the same direction and connect with a wrench."
+				"Mechanical crafters, placed in a grid facing the same way and joined with a wrench, craft large recipes and can repeat ordinary ones forever. The Toy Workshop uses them to wrap gifts two at a time."
 			]
 			icon: "create:mechanical_crafter"
 			id: "5A27C4B18E93800C"
 			shape: "rsquare"
-			subtitle: "Large recipes by machine"
+			subtitle: "Recipes too big for a table"
 			tasks: [
 				{
 					advancement: "create:mechanical_crafter"
@@ -312,21 +304,20 @@
 				}
 			]
 			title: "Mechanical Crafting"
-			x: 12.0d
-			y: 5.0d
+			x: 22.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E93800A"
 			]
 			description: [
-				"A fluid tank boiler with burners and a steam engine produces serious stress for factories and trains."
-				"Run a steam engine. Water supply and heat both scale the boiler level shown with goggles."
+				"Stack fluid tanks into a boiler, put blaze burners underneath, supply water, and attach a steam engine. One boiler can power a whole workshop. Goggles show the boiler level and what's holding it back."
 			]
 			icon: "create:steam_engine"
 			id: "5A27C4B18E93800D"
 			shape: "rsquare"
-			subtitle: "Boiler and engine"
+			subtitle: "Tanks, burners and an engine"
 			tasks: [
 				{
 					advancement: "create:steam_engine"
@@ -336,21 +327,20 @@
 				}
 			]
 			title: "Steam Power"
-			x: 15.0d
+			x: 20.0d
 			y: 2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938004"
+				"5A27C4B18E938002"
 			]
 			description: [
-				"Belts carry items between machines. Funnels put items on and take them off."
-				"Connect two shafts with a belt."
+				"Hold a mechanical belt and click two shafts on the same line to join them. Items dropped on it travel along. A funnel at either end puts items on or takes them off."
 			]
 			icon: "create:belt_connector"
 			id: "5A27C4B18E93800E"
 			shape: "rsquare"
-			subtitle: "Moving items"
+			subtitle: "Two shafts and a belt"
 			tasks: [
 				{
 					advancement: "create:belt"
@@ -361,20 +351,19 @@
 			]
 			title: "Belted"
 			x: 6.0d
-			y: 5.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E93800E"
+				"5A27C4B18E938019"
 			]
 			description: [
-				"A mechanical arm moves items between up to many targets without belts. It is the tidy way to feed machines."
-				"Place an arm and give it input and output targets while holding it."
+				"A mechanical arm picks items up from one place and puts them down in another. Hold the arm and click its inputs and outputs before you place it. It's the neat way to feed a machine from a chest."
 			]
 			icon: "create:mechanical_arm"
 			id: "5A27C4B18E93800F"
 			shape: "rsquare"
-			subtitle: "Precise item movement"
+			subtitle: "Tidier than belts"
 			tasks: [
 				{
 					advancement: "create:mechanical_arm"
@@ -384,21 +373,20 @@
 				}
 			]
 			title: "The Mechanical Arm"
-			x: 6.0d
-			y: 7.5d
+			x: 9.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938007"
+				"5A27C4B18E938006"
 			]
 			description: [
-				"Spouts fill and coat items on belts: chocolate glaze, honey and potions. Festive confectionery leans on them."
-				"Use a spout on an item."
+				"A spout pours liquid onto whatever passes underneath it: chocolate, honey or potions. Put one over your belt and coat something on its way past."
 			]
 			icon: "create:spout"
 			id: "5A27C4B18E938010"
 			shape: "rsquare"
-			subtitle: "Spouts and festive treats"
+			subtitle: "Spouts over a belt"
 			tasks: [
 				{
 					advancement: "create:spout"
@@ -408,21 +396,20 @@
 				}
 			]
 			title: "A Glazing Line"
-			x: 3.0d
-			y: 7.5d
+			x: 14.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E93800F"
+				"5A27C4B18E93800A"
 			]
 			description: [
-				"Packagers box items into addressed packages that travel by belt, chain conveyor, frogport or train."
-				"Package something. The Storage and Logistics chapter covers routing."
+				"A packager boxes items from a chest into a package with an address on it. Packages travel by belt, chain conveyor, frogport or train. &bStorage and Logistics&r covers routing."
 			]
 			icon: "create:packager"
 			id: "5A27C4B18E938011"
 			shape: "rsquare"
-			subtitle: "Create logistics"
+			subtitle: "Boxes with an address"
 			tasks: [
 				{
 					advancement: "create:packager"
@@ -432,21 +419,20 @@
 				}
 			]
 			title: "Packages"
-			x: 9.0d
-			y: 7.5d
+			x: 20.0d
+			y: 5.0d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E938011"
 			]
 			description: [
-				"A stock ticker shows and requests items from linked storage, so a workshop can order parts instead of searching chests."
-				"Place and use a stock ticker linked to a stock link."
+				"Link your storage with a stock link and place a stock ticker. Seat a villager (or another mob) behind the ticker as your clerk, then ask it for items: they arrive as a package. The quest finishes on your first order."
 			]
 			icon: "create:stock_ticker"
 			id: "5A27C4B18E938012"
 			shape: "rsquare"
-			subtitle: "Stock ticker"
+			subtitle: "Order instead of search"
 			tasks: [
 				{
 					advancement: "create:stock_ticker"
@@ -456,8 +442,8 @@
 				}
 			]
 			title: "Stock Keeping"
-			x: 12.0d
-			y: 7.5d
+			x: 22.5d
+			y: 2.5d
 		}
 		{
 			dependencies: [
@@ -465,15 +451,16 @@
 				"5A27C4B18E93800C"
 			]
 			description: [
-				"&5Mastery.&r Factory gauges request ingredients and keep stock topped up. Build a small factory that restocks a festive product without you."
-				"The Create advancement fires when a gauge is in use."
+				"Factory gauges watch your stock and order ingredients when it runs low. Build a small factory that keeps something topped up (chocolate, sheets, gifts) without you ever touching it."
+				""
+				"The quest finishes when one of your gauges starts placing orders."
 			]
 			icon: "create:factory_gauge"
 			id: "5A27C4B18E938013"
 			optional: true
 			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Factory gauges"
+			size: 1.7d
+			subtitle: "Mastery"
 			tasks: [
 				{
 					advancement: "create:factory_gauge"
@@ -483,21 +470,20 @@
 				}
 			]
 			title: "&5A Factory That Plans"
-			x: 15.0d
-			y: 7.5d
+			x: 24.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938001"
+				"5A27C4B18E938006"
 			]
 			description: [
-				"Train track is made from andesite alloy and wood. The Northern Railway project accepts track and train parts from everyone."
-				"Place your first track."
+				"Craft some train track. Trains come later, but the Northern Railway project takes track from anyone who wants to help."
 			]
 			icon: "create:track"
 			id: "5A27C4B18E938014"
 			shape: "rsquare"
-			subtitle: "Railway beginnings"
+			subtitle: "Alloy and wood"
 			tasks: [
 				{
 					advancement: "create:track_0"
@@ -507,21 +493,29 @@
 				}
 			]
 			title: "Laying Track"
-			x: -3.0d
-			y: 0.0d
+			x: 17.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
+				"5A27C4B18E93800A"
 				"5A27C4B18E938014"
 			]
 			description: [
-				"Bogeys, a casing, controls and a station assemble a train. Its stress comes from its own engine; no power cables needed."
-				"Assemble a train at a station. If it refuses, check that bogeys sit on the track."
+				"Build a train and send it on its way."
+				""
+				"1. Place a train station beside your track."
+				"2. Put bogeys on the track and connect them with train casing."
+				"3. Add controls, then use the station to assemble."
+				"4. Write a schedule (stop at one station, travel to another) and hand it to a seat or a conductor."
+				""
+				"It needs no power from you: the train carries its own. The quest finishes when you've assembled a train and given it a schedule."
 			]
 			icon: "create:controls"
 			id: "5A27C4B18E938015"
 			shape: "rsquare"
-			subtitle: "Assemble at a station"
+			size: 1.5d
+			subtitle: "Expert"
 			tasks: [
 				{
 					advancement: "create:train"
@@ -529,25 +523,30 @@
 					id: "5A27C4B18E938114"
 					type: "advancement"
 				}
+				{
+					advancement: "create:conductor"
+					criterion: ""
+					id: "5A27C4B18E93811A"
+					type: "advancement"
+				}
 			]
-			title: "A Train of Your Own"
-			x: -3.0d
-			y: 2.5d
+			title: "All Aboard"
+			x: 18.5d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938015"
+				"5A27C4B18E938017"
 			]
 			description: [
-				"&5Mastery.&r Run a scheduled train over a long route with signals, so several trains can share a line."
-				"Complete the Create long travel advancement."
+				"Ride a train and step off more than 5,000 blocks from where you boarded. That's a line out to another region of the world, and a long winter's work to lay."
 			]
 			icon: "create:track_signal"
 			id: "5A27C4B18E938016"
 			optional: true
 			shape: "hexagon"
-			size: 1.4d
-			subtitle: "A real line"
+			size: 1.2d
+			subtitle: "5,000 blocks from home"
 			tasks: [
 				{
 					advancement: "create:long_travel"
@@ -556,25 +555,25 @@
 					type: "advancement"
 				}
 			]
-			title: "&5Long Haul"
-			x: -3.0d
-			y: 5.0d
+			title: "Field Trip"
+			x: 21.5d
+			y: -5.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E938016"
+				"5A27C4B18E938015"
 			]
 			description: [
-				"&5Optional mastery.&r Build a line long enough to matter: at least 600 blocks between stations. Ride (or drive) a train the whole way without getting off."
-				"Signals, a schedule and a second station turn it into a real service for the settlement's freight contract."
-				"The first long-haul run on the server recovers a Star Fragment. Recognised with a Frost Token."
+				"Build a line at least 600 blocks long and ride a train the whole way in one trip. Signals at each station let a second train share the line safely. The quest finishes when you arrive."
+				""
+				"The first long run on the server recovers a Star Fragment."
 			]
 			icon: "create:controls"
 			id: "5A27C4B18E938017"
 			optional: true
 			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Mastery: 600 blocks in one ride"
+			size: 1.2d
+			subtitle: "600 blocks without getting off"
 			tasks: [
 				{
 					icon: "create:track"
@@ -586,17 +585,16 @@
 					type: "custom"
 				}
 			]
-			title: "&5The Long Haul Express"
-			x: -3.0d
-			y: 7.5d
+			title: "The Long Haul Express"
+			x: 20.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E938007"
 			]
 			description: [
-				"Precision mechanisms, Star Lenses, electron tubes and clockwork springs repair the Star Ward far more than plain iron. Make four precision mechanisms for the Workshop."
-				"This shows the parts; the repair happens at the Ward Workshop."
+				"Make 4 precision mechanisms for the Ward Workshop. In the Longest Night they repair the Star Ward far better than plain iron."
 			]
 			icon: "create:precision_mechanism"
 			id: "5A27C4B18E938018"
@@ -611,12 +609,56 @@
 				}
 			]
 			title: "Fine Parts for the Ward"
-			x: 0.0d
-			y: 10.0d
+			x: 18.5d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E938004"
+				"5A27C4B18E93800E"
+			]
+			description: [
+				"Now make the press do the work. Run a belt underneath it instead of a depot, and feed iron ingots onto the belt with a funnel from a chest. Put a second funnel at the far end into another chest."
+				""
+				"1. Ingots go onto the belt."
+				"2. Each ingot stops under the press and gets stamped."
+				"3. Sheets ride on into the output chest."
+				""
+				"Collect a stack of 64 sheets, then tick the box once your press is stamping sheets on its own."
+			]
+			icon: "create:iron_sheet"
+			id: "5A27C4B18E938019"
+			rewards: [
+				{
+					count: 16
+					id: "5A27C4B18E938200"
+					item: "create:andesite_alloy"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Apprentice"
+			tasks: [
+				{
+					count: 64
+					id: "5A27C4B18E938118"
+					item: "create:iron_sheet"
+					type: "item"
+				}
+				{
+					id: "5A27C4B18E938119"
+					title: "My press stamps iron sheets from a belt without me"
+					type: "checkmark"
+				}
+			]
+			title: "Iron Sheets by the Stack"
+			x: 7.5d
+			y: 0.0d
 		}
 	]
 	subtitle: [
-		"Create machinery with a purpose: a small sweet factory. Quests complete when the machines actually run."
+		"Build Create machines that press, mix, carry and deliver while you get on with other things."
 	]
 	title: "&bEngineering"
 }

@@ -865,6 +865,20 @@
     "5A27C4B18E93B10A": "task:survival",
     "5A27C4B18E93B10B": "task:survival",
     "5A27C4B18E93D008": "quest:fieldguide",
-    "5A27C4B18E93D107": "task:fieldguide"
+    "5A27C4B18E93D107": "task:fieldguide",
+    "5A27C4B18E938019": "quest:engineering",
+    "5A27C4B18E938118": "task:engineering",
+    "5A27C4B18E938119": "task:engineering",
+    "5A27C4B18E938200": "reward:engineering",
+    "5A27C4B18E93811A": "task:engineering",
+    "5A27C4B200011012": "task:storage",
+    "5A27C4B200011013": "task:storage",
+    "5A27C4B200011014": "task:storage",
+    "5A27C4B18E934119": "task:sorcery",
+    "5A27C4B18E93411A": "task:sorcery",
+    "5A27C4B18E93411B": "task:sorcery",
+    "5A27C4B18E93411C": "task:sorcery",
+    "5A27C4B18E93411D": "task:sorcery",
+    "5A27C4B18E93411E": "task:sorcery"
   }
 }

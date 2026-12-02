@@ -783,7 +783,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/f_craft_architecture.snbt",
-      "sha256": "732385be9ff48b24b083d04fda1d5d12595350164aa5444d4b1d35e41bfb9b6f",
+      "sha256": "7dbf8b3bd5abd90c5c4c75a187982badbb935803cf41ae9c458204bf783ab706",
       "targets": [
         "client",
         "server"
@@ -793,7 +793,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/g_craft_engineering.snbt",
-      "sha256": "f800b72003a4c4818af525441725ffc0baa2b7507ab46e62fb48eb5e1c8a69f1",
+      "sha256": "b57195b8803f4ffa3d1593808292b4f48020b13f086a35a4e2c1d739e885c3f7",
       "targets": [
         "client",
         "server"
@@ -803,7 +803,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
-      "sha256": "f600ce6e74eb0bcab1ef3154205cb816a1f6bf286010b49fe55e406464749c07",
+      "sha256": "d9800e253907c387804fd46275ce563893e19e43902768e3a7188982311ea8a8",
       "targets": [
         "client",
         "server"
@@ -981,7 +981,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/p_storage_logistics.snbt",
-      "sha256": "5ff70f58dfb2ca58d7fdcba9cc9503e85a18e534d05a5f490af8062dcca207d6",
+      "sha256": "d6feb1191d79edc0a213f853a80f7facab9263c99526ee6c146a9b82bb9ca597",
       "targets": [
         "client",
         "server"

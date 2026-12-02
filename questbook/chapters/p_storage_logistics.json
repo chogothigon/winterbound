@@ -4,20 +4,19 @@
   "group": "your_craft",
   "order": 3,
   "title": "&bStorage and Logistics",
-  "subtitle": "From a tidy chest wall to automated deliveries. Digital storage is optional; every step has a non-digital route.",
+  "subtitle": "Turn a pile of chests into a storeroom that sorts itself and delivers to your door.",
   "icon": "sophisticatedstorage:iron_chest",
   "quests": [
     {
       "id": "5A27C4B200010001",
       "scope": "personal",
-      "x": 0,
+      "x": 2,
       "y": 0,
       "title": "A Sophisticated Barrel",
-      "subtitle": "Introduction • upgradable storage",
+      "subtitle": "Introduction",
       "icon": "sophisticatedstorage:barrel",
       "description": [
-        "Sophisticated Storage chests and barrels hold more, accept upgrades and can be tiered up in place without emptying them.",
-        "Craft a barrel. A label on the front helps friends find things in a shared storeroom."
+        "Craft a barrel from Sophisticated Storage. It holds more than a chest, takes upgrades, and can be improved later without emptying it. Put an item frame or a label on the front so you and your friends know what's inside."
       ],
       "tasks": [
         {
@@ -26,19 +25,19 @@
           "item": "sophisticatedstorage:barrel"
         }
       ],
-      "deps": []
+      "size": 1.5,
+      "stage": "introduction"
     },
     {
       "id": "5A27C4B200010002",
       "scope": "personal",
-      "x": 3,
-      "y": -1.2,
+      "x": 6,
+      "y": -2.5,
       "title": "Upgrade in Place",
-      "subtitle": "Tier upgrades",
+      "subtitle": "Wood to iron",
       "icon": "sophisticatedstorage:basic_to_iron_tier_upgrade",
       "description": [
-        "Tier upgrades turn a wooden chest or barrel into iron, gold or diamond without moving the contents.",
-        "Craft a wood-to-iron tier upgrade and use it on a placed container."
+        "Craft a wood-to-iron tier upgrade and use it on a placed barrel or chest. It becomes iron with everything still inside. Gold and diamond tiers follow the same way."
       ],
       "tasks": [
         {
@@ -54,14 +53,15 @@
     {
       "id": "5A27C4B200010003",
       "scope": "personal",
-      "x": 6,
-      "y": -1.2,
+      "x": 7.5,
+      "y": 0,
       "title": "One Screen for Many Chests",
-      "subtitle": "Storage controller",
+      "subtitle": "Apprentice",
       "icon": "sophisticatedstorage:controller",
       "description": [
-        "A storage controller joins touching Sophisticated containers into one searchable inventory. Storage links extend its reach.",
-        "This is the recommended non-digital storeroom; nothing here needs AE2."
+        "Place a storage controller touching your Sophisticated chests and barrels. Opening the controller shows everything inside all of them in one searchable list. Storage links let it reach containers that aren't touching.",
+        "",
+        "This is a full storeroom with no machines and no power."
       ],
       "tasks": [
         {
@@ -77,19 +77,20 @@
       ],
       "deps": [
         "5A27C4B200010002"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "apprentice"
     },
     {
       "id": "5A27C4B200010004",
       "scope": "personal",
-      "x": 3,
-      "y": 1.2,
+      "x": 3.5,
+      "y": 2.5,
       "title": "A Pack for the Road",
-      "subtitle": "Sophisticated Backpacks",
+      "subtitle": "Wear it on your back",
       "icon": "sophisticatedbackpacks:backpack",
       "description": [
-        "Backpacks carry a chest's worth on your back and take upgrades for feeding, magnets and crafting.",
-        "Craft a backpack. Wear it in the back slot to keep your hands free."
+        "Craft a backpack. It carries a chest's worth of items and goes in your back slot, so your hands stay free. Press the backpack key to open it while you wear it."
       ],
       "tasks": [
         {
@@ -105,14 +106,13 @@
     {
       "id": "5A27C4B200010005",
       "scope": "personal",
-      "x": 6,
-      "y": 1.2,
+      "x": 9,
+      "y": 2.5,
       "title": "Pick It All Up",
-      "subtitle": "Backpack upgrades",
+      "subtitle": "Magnet and feeding upgrades",
       "icon": "sophisticatedbackpacks:magnet_upgrade",
       "description": [
-        "Pickup and magnet upgrades gather drops while you work; a feeding upgrade keeps you fed on long trips.",
-        "Craft a magnet upgrade and a feeding upgrade."
+        "Craft a magnet upgrade and a feeding upgrade for your backpack. The magnet pulls in drops around you; the feeding upgrade eats from the pack when you get hungry."
       ],
       "tasks": [
         {
@@ -133,14 +133,13 @@
     {
       "id": "5A27C4B200010006",
       "scope": "personal",
-      "x": 0,
-      "y": 3.5,
+      "x": 11.5,
+      "y": 2.5,
       "title": "The Item Vault",
       "subtitle": "Create bulk storage",
       "icon": "create:item_vault",
       "description": [
-        "Create item vaults are huge, simple and machine-friendly: belts and funnels feed them directly.",
-        "Craft a vault. Placed side by side, they merge into one larger vault."
+        "Craft a Create item vault. Vaults placed side by side merge into one huge container, and belts and funnels can feed them directly. They're the storage that machines like best."
       ],
       "tasks": [
         {
@@ -150,49 +149,61 @@
         }
       ],
       "deps": [
-        "5A27C4B200010001",
+        "5A27C4B200010003",
         "5A27C4B18E938001"
       ]
     },
     {
       "id": "5A27C4B200010007",
       "scope": "personal",
-      "x": 3,
-      "y": 3.5,
+      "x": 13,
+      "y": 0,
       "title": "Sorting by Machine",
-      "subtitle": "Funnels and filters",
+      "subtitle": "Specialist",
       "icon": "create:filter",
       "description": [
-        "Brass funnels with filters sort a belt into the right chests. This is the classic Create storeroom.",
-        "Craft a brass funnel and a list filter."
+        "Build a sorting line. Run a belt past your storage and put a brass funnel into each container, with a filter in the funnel naming what belongs there.",
+        "",
+        "1. Drop mixed items onto the start of the belt.",
+        "2. Each funnel pulls off only what its filter allows.",
+        "3. Whatever's left runs off the end into an overflow vault.",
+        "",
+        "Tick the box once a mixed load sorts itself into the right places."
       ],
       "tasks": [
-        {
-          "id": "5A27C4B200011008",
-          "type": "item",
-          "item": "create:brass_funnel"
-        },
         {
           "id": "5A27C4B200011009",
           "type": "item",
           "item": "create:filter"
+        },
+        {
+          "id": "5A27C4B200011012",
+          "type": "checkmark",
+          "title": "My belt sorts items into the right containers by itself"
         }
       ],
       "deps": [
         "5A27C4B200010006"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "specialist"
     },
     {
       "id": "5A27C4B200010008",
       "scope": "personal",
-      "x": 6,
-      "y": 3.5,
+      "x": 18.5,
+      "y": 0,
       "title": "Frogport Deliveries",
-      "subtitle": "Packages between buildings",
+      "subtitle": "Expert",
       "icon": "create:package_frogport",
       "description": [
-        "Frogports throw and catch addressed packages along chain conveyors. Neighbours can run deliveries between homes.",
-        "Place a frogport and send a package."
+        "Send packages between buildings without walking.",
+        "",
+        "1. Build a chain conveyor between two points (chains on large cogwheels).",
+        "2. Put a packager on a chest at one end with an address on a sign.",
+        "3. Place a frogport on the conveyor at each end.",
+        "",
+        "The frogport throws packages onto the chain and catches the ones addressed to it. The quest finishes when a frogport catches its first package."
       ],
       "tasks": [
         {
@@ -204,19 +215,20 @@
       ],
       "deps": [
         "5A27C4B200010007"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "expert"
     },
     {
       "id": "5A27C4B200010009",
       "scope": "optional",
-      "x": 9,
-      "y": 0,
+      "x": 17,
+      "y": -2.5,
       "title": "Certus and Fluix",
-      "subtitle": "Optional • AE2 materials",
+      "subtitle": "Applied Energistics",
       "icon": "ae2:fluix_crystal",
       "description": [
-        "&7Optional.&r Applied Energistics 2 is a digital storage network. It is powerful, never required, and Create storage does the same jobs.",
-        "Grow or find certus quartz, charge it, and make fluix crystals."
+        "Applied Energistics 2 is a digital storage network. It's powerful and never needed: Create and Sophisticated Storage do the same jobs. To start, find or grow certus quartz, charge it, and drop it in water with redstone and quartz to grow fluix crystals."
       ],
       "tasks": [
         {
@@ -227,20 +239,19 @@
         }
       ],
       "deps": [
-        "5A27C4B200010003"
+        "5A27C4B200010007"
       ]
     },
     {
       "id": "5A27C4B20001000A",
       "scope": "optional",
-      "x": 12,
-      "y": 0,
+      "x": 20,
+      "y": -2.5,
       "title": "An ME Network",
-      "subtitle": "Optional • controller, drive and cell",
+      "subtitle": "Controller, drive and cell",
       "icon": "ae2:controller",
       "description": [
-        "&7Optional.&r The inscriber prints processors; a controller, drive and storage cell make a working network.",
-        "Build a powered network with a terminal. Energy acceptors take Create rotation through compatible generators or other power."
+        "Find all four inscriber presses in meteorites, craft a controller, and make your first 1k storage cell. Add a drive, a terminal and power, and you have a working network."
       ],
       "tasks": [
         {
@@ -268,15 +279,16 @@
     {
       "id": "5A27C4B20001000B",
       "scope": "mastery",
-      "x": 12,
-      "y": 2.5,
-      "size": 1.4,
+      "x": 24,
+      "y": 0,
+      "size": 1.7,
       "title": "&5Autocrafting",
-      "subtitle": "Mastery • patterns and CPUs",
+      "subtitle": "Mastery",
       "icon": "ae2:molecular_assembler",
       "description": [
-        "&5Mastery.&r Encode patterns, add a crafting CPU and let the network craft on request. Create factory gauges are the non-digital equivalent.",
-        "Complete the AE2 crafting CPU advancement."
+        "Build a crafting CPU, put your patterns in pattern providers beside the machines (or molecular assemblers), and ask the terminal for something. The network gathers the ingredients and makes it.",
+        "",
+        "Prefer Create? Factory gauges in &bEngineering&r do the same job without a network."
       ],
       "tasks": [
         {
@@ -284,23 +296,28 @@
           "type": "advancement",
           "advancement": "ae2:main/crafting_cpu",
           "criterion": ""
+        },
+        {
+          "id": "5A27C4B200011013",
+          "type": "checkmark",
+          "title": "My network crafted something I asked for"
         }
       ],
       "deps": [
         "5A27C4B20001000A"
-      ]
+      ],
+      "stage": "mastery"
     },
     {
       "id": "5A27C4B20001000C",
-      "scope": "personal",
-      "x": 9,
+      "scope": "optional",
+      "x": 22.5,
       "y": 2.5,
       "title": "Patterns for Everything",
-      "subtitle": "Encode what you make often",
+      "subtitle": "A pattern encoding terminal",
       "icon": "ae2:pattern_encoding_terminal",
       "description": [
-        "A Pattern Encoding Terminal writes crafting and processing patterns. Place them in a Pattern Provider next to your machines (or a molecular assembler) and the network can make the item on request.",
-        "Start with something boring and frequent: iron sheets, bread, toy parts."
+        "Craft a pattern encoding terminal. Patterns tell the network how to make something. Start with the dull, frequent jobs: iron sheets, bread, toy parts."
       ],
       "tasks": [
         {
@@ -311,33 +328,33 @@
         }
       ],
       "deps": [
-        "5A27C4B200010009"
+        "5A27C4B20001000A"
       ]
     },
     {
       "id": "5A27C4B20001000D",
       "scope": "mastery",
-      "x": 15,
+      "x": 25.5,
       "y": 2.5,
-      "size": 1.4,
-      "title": "&5Crafting Chains",
-      "subtitle": "Mastery: multi-step autocrafting",
+      "size": 1.2,
+      "title": "Crafting Chains",
+      "subtitle": "Ingredients that need crafting too",
       "icon": "ae2:crafting_unit",
       "description": [
-        "&5Optional mastery.&r Request an item whose ingredients must themselves be crafted, and let the crafting CPU plan the whole chain.",
-        "Ordinary community participation never needs digital storage; this is convenience for those who enjoy it."
+        "Request something whose ingredients also have to be crafted, and watch the CPU plan the whole chain. Tick the box once it finishes a request that took more than one step."
       ],
       "tasks": [
         {
-          "id": "5A27C4B200011011",
-          "type": "advancement",
-          "advancement": "ae2:main/recursive",
-          "criterion": ""
+          "id": "5A27C4B200011014",
+          "type": "checkmark",
+          "title": "My network planned and crafted a multi-step recipe"
         }
       ],
       "deps": [
         "5A27C4B20001000B"
       ]
     }
-  ]
+  ],
+  "style": 2,
+  "stages": true
 }
