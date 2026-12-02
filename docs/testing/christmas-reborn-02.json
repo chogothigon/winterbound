@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.8.0-dev",
+  "branch": "claude/project-thread-nhqvuo",
+  "batch": "christmas-reborn-client-02",
+  "result": "passed-singleplayer-acceptance",
+  "observer": "agent via Computer Use (supported interface)",
+  "environment": {
+    "os": "Windows",
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17,
+    "jarCount": 311,
+    "mode": "integrated singleplayer, CurseForge launcher, player Chogothigon, Survival, Peaceful, cheats on for fixtures",
+    "world": "WB-Dev-ChristmasReborn (new disposable world created for this run; never shared with WB-Dev-LongestNight)",
+    "players": 1,
+    "localTime": "2026-12-01 20:58-21:40 MST (America/Denver), so advent door 1 was the open door"
+  },
+  "fixtures": [
+    "/wbdev seedact6 (local 91_longest_night_dev.js, developer worlds only): marks Acts II-V complete in this disposable ledger so Act VI can be reached without replaying them. wb_dev was removed before every production check.",
+    "Datapack wb-act6 (local, in the world folder only): a kit (Star Ward, Festival Star, Hearth Offering Box, 3 Star Shards, food) and one prepared held stack per contribution route via /item replace. Contributions themselves went through /winterbound contribute and the Hearth Offering Box.",
+    "/give of crafting ingredients (paper, red dye), basket food and dirt to fill the inventory; config/winterbound/advent.json swapped temporarily (invalid values, then Pacific/Kiritimati) and restored to the default.",
+    "Use Item temporarily bound to End (synthetic right-clicks do not register in-world); restored to Right Button at the end of the run."
+  ],
+  "passed": [
+    {
+      "id": "preview-gate",
+      "observed": "Before preview: Act VI projects listed '(not yet open)'; a toy-parts offering was refused ('locked or complete', nothing taken). /winterbound campaign preview christmas_reborn on enabled it with a testing-only notice."
+    },
+    {
+      "id": "workshop-contributions",
+      "observed": "Nine routes credited (workshop_parts, wrapping, gifts, machinery, ornaments, magic, treats, construction) to 900/900. The workshop_parts daily cap stopped at 160 ('daily route cap reached', nothing taken). The final 56 points went through a placed Hearth Offering Box with planks; only the 56 planks needed were taken."
+    },
+    {
+      "id": "workshop-milestones",
+      "observed": "santas_workshop_tooled (400) and santas_workshop_restored (900) delivered one Wooden Rocking Horse and one Workshop Plaque; claim afterwards delivered 0."
+    },
+    {
+      "id": "festival-prep",
+      "observed": "Christmas Festival opened only after the workshop; eight routes credited to 900/900; christmas_festival_ready delivered four Festive Ornaments."
+    },
+    {
+      "id": "order-refusals",
+      "observed": "Ceremony before the festival: 'cannot begin: locked'. Celebration before confirming the square: 'cannot start: nosite'."
+    },
+    {
+      "id": "festival-square",
+      "observed": "Placing the Festival Star proposed the square with a [Confirm the square] link; /winterbound festival site confirm confirmed it (no blocks changed)."
+    },
+    {
+      "id": "celebration",
+      "observed": "Title 'The Christmas Festival / Light the tree!', particles, chimes and fireworks for 45 s; then 'Merry Christmas! 1 settler(s) prepared the workshop and the festival. Your share: 900 workshop and 900 festival points.' Gift Hamper and Festival Ribbon delivered once. Immediate replay refused: cooldown."
+    },
+    {
+      "id": "northern-star-ceremony",
+      "observed": "Status listed all four prerequisites ticked. 60 s ceremony at the Star Ward (title, light ring, rising column, fireworks); 'The star is whole again. The winter stays, the snow stays, and so does Christmas'. Northern Star Keepsake and Topper delivered once; immediate replay refused: cooldown."
+    },
+    {
+      "id": "star-shards-not-consumed",
+      "observed": "/clear @s winterbound:star_shard 0 reported 4 before and 4 after the ceremony."
+    },
+    {
+      "id": "winter-persists",
+      "observed": "Snowfall, snowy biome and cold continued after the ceremony; nothing about the world changed."
+    },
+    {
+      "id": "cosmetic-replays",
+      "observed": "After one game day (game time ~32900): the festival replay ran its full 45 s and the ceremony replay its full 60 s; Gift Hamper, Northern Star Keepsake and Northern Star Topper stayed at one each, and Star Shards stayed at 4."
+    },
+    {
+      "id": "duplicate-prevention",
+      "observed": "/winterbound claim delivered 0 after each milestone, the celebration and the ceremony."
+    },
+    {
+      "id": "save-reload",
+      "observed": "After Save and Quit and reload: festival 'has been celebrated', celebrations held 1, cooldown still active; Northern Star 'shines over the North again'; claim delivered 0; advent door 1 still shown as opened (not clickable)."
+    },
+    {
+      "id": "advent-craft-place-ui",
+      "observed": "The 3x3 recipe (paper, red dye, planks) crafted an Advent Calendar in a crafting table; placing it and using it printed the 24-door calendar with door 1 clickable."
+    },
+    {
+      "id": "advent-claims",
+      "observed": "Clicking door 1 delivered 6 cookies; door 2 'not yet!'; door 1 again 'already opened'."
+    },
+    {
+      "id": "advent-config-validation",
+      "observed": "An invalid advent.json (Mars/Olympus_Mons, month 13, firstDay 9, doors 25, catchUpUntil 20) logged five '[Advent] config ... using the default' warnings and the calendar behaved as Dec 1-24, America/Denver."
+    },
+    {
+      "id": "advent-timezone-and-full-inventory",
+      "observed": "After the fix below, timezone Pacific/Kiritimati (already 2 December) opened door 2. With a full inventory: '1 reward(s) are waiting'; after clearing space /winterbound claim delivered 1, then 0. Restoring America/Denver left door 2 claimed (no reopening)."
+    },
+    {
+      "id": "feast-basket",
+      "observed": "Small basket refused while short ('Nothing was taken'), delivered once with the full set (+2 ornaments), then refused for the season."
+    },
+    {
+      "id": "building-contest-singleplayer",
+      "observed": "Open, submit from position, self-vote refused, self-award refused, close."
+    },
+    {
+      "id": "secret-santa-singleplayer",
+      "observed": "Start, join, assignment refused with one member ('At least 3 members are needed'), cancel ('No rewards were lost')."
+    },
+    {
+      "id": "gate-open-runtime",
+      "observed": "With actGates.christmas_reborn = 'open' loaded: the preview command answered 'That act is not in preview.'; in WB-Dev-LongestNight (genuine Act V victory, never previewed, wb_dev removed) /winterbound project listed Restore Santa's Workshop 0/900 as open while the later Act VI projects stayed '(not yet open)'."
+    }
+  ],
+  "failedThenFixed": [
+    {
+      "id": "advent-timezone-ignored",
+      "observed": "Every configured timezone, including the shipped America/Denver, was rejected as 'not a valid IANA zone' because KubeJS JsonIO returns a non-string value; the calendar silently fell back to America/Denver. Fixed in 72_holidays.js (whConfigText) with a regression test; runtime-confirmed with Pacific/Kiritimati."
+    },
+    {
+      "id": "basket-labels",
+      "observed": "Missing-item text read 'any winterbound:gingerbread men'. Fixed (whNeedLabel) and runtime-confirmed ('12 any meals, 2 christmas pudding ...')."
+    }
+  ],
+  "gateOpened": "actGates.christmas_reborn set to 'open' in 25_campaign_definitions.js after this run and longest-night-02; Act VI still requires longest_night_survived.",
+  "notes": [
+    "The 'daily route cap reached; offering to Prepare the Christmas Festival' message names the same project when one item matches two routes of it (redstone lamp: lighting then manufactured). Wording only.",
+    "Local 92_registry_autodump.js re-adds wb_dev on every world load; removed manually each time."
+  ],
+  "unrun": [
+    "Snowball rounds, Secret Santa delivery and festival/ceremony witnesses with several players (multiplayer, deferred ADR-017)",
+    "Quest completion for the three Act VI chapters was not inspected in the questbook"
+  ],
+  "limits": "Single player, integrated server; Act II-V state seeded by a developer fixture in a disposable world. Not release approval."
+}

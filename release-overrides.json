@@ -723,7 +723,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "8cfd1bf40adc34eead1a06f0f2a22e35455c1338ed9ec093b97c8ff3b9e1e55d",
+      "sha256": "d23e1c2bd4c41ba2f94176c1964701e2dfdff9ff87970ca0647385d949bd6e05",
       "targets": [
         "client",
         "server"
@@ -1672,7 +1672,7 @@
     },
     {
       "path": "kubejs/server_scripts/72_holidays.js",
-      "sha256": "0914e305ff164a20472f70b4cefaf7182225ddc9ff4ca2dd008e22143c55a9cf",
+      "sha256": "b71f23d7399232fd0f88ed4cf59c1df269f163073f07c4dca561c149f53563de",
       "targets": [
         "client",
         "server"

@@ -1,21 +1,21 @@
 # WinterBound project status
 
-Updated **2026-12-02**. Phase: **0.8.0-dev — The Christmas Edition** (feature freeze: presentation, correctness, acceptance). Version in [pack.json](../pack.json). The single current backlog is [RELEASE-READINESS.md](RELEASE-READINESS.md); this page summarises it. **Not ready for Beta.**
+Updated **2026-12-02**. Phase: **0.8.0-dev — The Christmas Edition** (feature freeze: presentation, correctness, acceptance). Acts V and VI passed singleplayer client acceptance on 2026-12-01. Version in [pack.json](../pack.json). The single current backlog is [RELEASE-READINESS.md](RELEASE-READINESS.md); this page summarises it. **Not ready for Beta.**
 
 ## Current state
 
-- **Content (frozen):** 311 JARs, 356 quests / 23 chapters, seven skill trees, six-act campaign in source (Act VI behind `actGates.christmas_reborn = 'preview'`), Hearth Coins and Frost Tokens, Toy Workshop, Longest Night, Christmas Reborn, advent calendar and holiday activities.
-- **0.8.0 work so far (static, unverified on screen):** correctness fixes (ADR-045), original branding and loading tips (ADR-046, [PRESENTATION.md](PRESENTATION.md)), revised default controls ([CONTROLS.md](CONTROLS.md)), host guide ([HOST-GUIDE.md](HOST-GUIDE.md)), workshop smoke test retired, quest wording cleaned.
-- **Tests:** Test-ChristmasReborn 18, Test-Progression 23 + 47, Test-LongestNight 23, Test-Questbook 28; source and instance validators pass. Last client evidence: script load and registry only ([christmas-reborn-01](testing/christmas-reborn-01.json)).
-- **Blocked by client access (Computer Use unavailable in the 0.7.0 and 0.8.0 sessions):** The Longest Night acceptance, Act VI in a preview world, advent/basket/building client checks, all demonstrations, menu/loading/questbook visual review, preset measurements, fresh CurseForge import.
-- **Release blockers outside gameplay:** inherited ChristmasPack panorama, client export and release lock. (Inherited music kept by owner decision, 2026-12-02.)
+- **Content (frozen):** 311 JARs, 356 quests / 23 chapters, seven skill trees, six-act campaign; Act VI gate **opened** (`actGates.christmas_reborn = 'open'`, still after `longest_night_survived`). Hearth Coins and Frost Tokens, Toy Workshop, Longest Night, Christmas Reborn, advent calendar and holiday activities.
+- **Client acceptance (2026-12-01, Computer Use, singleplayer):** The Longest Night Story passed ([longest-night-02](testing/longest-night-02.json); victory played by the owner, recorded by the agent). Act VI passed in a disposable preview world ([christmas-reborn-02](testing/christmas-reborn-02.json)), as did the advent calendar, baskets and the single-player parts of building contests and Secret Santa.
+- **Fixed from that run:** the advent timezone setting was always ignored (KubeJS JSON values are not JS strings); basket messages showed raw tag names.
+- **Open gaps:** Corail Tombstone and vanilla advancements still credit Longest Night kills; Standard/Hard unrun; presentation: the inherited ChristmasPack still supplies the edition line, panorama and splash text, and default tips appear instead of WinterBound tips; MCA onboarding offers desert/savanna starts.
+- **Tests:** Test-ChristmasReborn 20, Test-Progression 23 + 47, Test-LongestNight 23, Test-Questbook 28; source and instance validators pass.
 - **Deferred (ADR-017):** all dedicated-server and multiplayer runtime ([MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md)).
 
 ## Recommended next steps
 
-1. With Computer Use: The Longest Night acceptance per [HANDOFF.md](HANDOFF.md), then flip the Act VI gate to `'open'` in a runtime-tested commit, then an Act VI preview-world run.
-2. Visual pass: title screen, loading screen, tips, all 23 chapters; then build a FancyMenu layout if the vanilla-slot wordmark is not enough.
-3. A clean CurseForge export and first-launch test.
+1. Presentation: decide on the ChristmasPack (retire or reorder below WinterBound assets), replace splashes, make WinterBound tips the only pool, then a visual pass over title, loading and all 23 chapters.
+2. Decide how to treat Corail Tombstone knowledge/perk gains from event kills (accept as minor, or block via a Tombstone event hook).
+3. Standard/Hard Longest Night runs; a clean CurseForge export and first-launch test.
 
 ## Earlier milestone details
 

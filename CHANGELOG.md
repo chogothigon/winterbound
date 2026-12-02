@@ -2,7 +2,12 @@
 
 ## 0.8.0-dev — The Christmas Edition (in progress, 2026-12-02)
 
-Feature freeze. ADR-045/046. 311 JARs and 356 quests / 23 chapters unchanged. **Client acceptance is still blocked** (Computer Use unavailable): Acts V and VI and the holidays remain unplayed.
+Feature freeze. ADR-045/046/047. 311 JARs and 356 quests / 23 chapters unchanged.
+
+- **Runtime-tested (2026-12-01, singleplayer client via Computer Use):** The Longest Night Story acceptance ([longest-night-02](docs/testing/longest-night-02.json)) and Act VI, advent and holiday checks ([christmas-reborn-02](docs/testing/christmas-reborn-02.json)).
+- **Act VI opened:** `actGates.christmas_reborn` is now `'open'`; Christmas Reborn still starts only after the Longest Night is survived. The operator preview command remains for any future gated act.
+- Fixed: the advent calendar ignored `config/winterbound/advent.json` timezones (every zone was refused and replaced by America/Denver).
+- Fixed: festive basket messages showed raw tag names ("any winterbound:gingerbread men").
 
 - Fixes: projectile-impact snowball scoring; advent configuration validation; celebration/ceremony stop safely when their marker vanishes; Secret Santa reconciliation for offline givers; integrated-world host check.
 - Original branding drawn in code: title wordmark, Christmas Edition ribbon, star-and-pine emblem, snowy village loading background; eleven original loading tips.

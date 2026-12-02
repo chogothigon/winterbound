@@ -136,7 +136,7 @@ global.WB_CAMPAIGN = {
       milestones: [{ id: 'longest_night_survived', at: 1, reward: { item: 'winterbound:lantern_of_the_longest_night', count: 1 } }],
       questTask: '5A27C4B2000A1004'
     },
-    // ---- Act VI, Christmas Reborn (0.7.0). Behind actGates until Act V runtime acceptance; see 70_christmas_reborn.js.
+    // ---- Act VI, Christmas Reborn (0.7.0). Gate opened in 0.8.0 after runtime acceptance; see 70_christmas_reborn.js.
     santas_workshop: {
       title: "Restore Santa's Workshop",
       story: 'Toys, wrapping, machines, magic and treats bring the old workshop back to life. Every craft has a bench here.',
@@ -196,8 +196,9 @@ global.WB_CAMPAIGN = {
   },
   projectOrder: ['last_hearth', 'winter_market', 'great_bakery', 'northern_railway', 'northern_observatory', 'winter_guard', 'star_fragments', 'longest_night', 'santas_workshop', 'christmas_festival', 'festival_celebration', 'northern_star'],
   // 'preview': the act's projects stay closed unless an operator opts a world in (/winterbound campaign preview <act> on).
-  // Christmas Reborn stays in preview until The Longest Night has passed full runtime acceptance; then set 'open'.
-  actGates: { christmas_reborn: 'preview' },
+  // Christmas Reborn opened 2026-12-01 after The Longest Night Story acceptance and an Act VI preview-world run
+  // (docs/testing/longest-night-02.json, christmas-reborn-02.json). 'open' still requires longest_night_survived.
+  actGates: { christmas_reborn: 'open' },
 
   // ---- Echoes of the Star (0.5.0) ----------------------------------------------------------------------------
   // Boss participation (35_quest_tasks.js): a player who wounds the boss and is within radius when it dies, in an

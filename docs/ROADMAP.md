@@ -4,10 +4,10 @@ Updated **2026-12-02**. Current: **0.8.0-dev — The Christmas Edition** (featur
 
 | 0.8.0 exit criterion | State |
 |---|---|
-| The Longest Night full Story acceptance and runtime-tested Act V commit | Blocked (client access) |
-| Act VI preview-world run; production gate opened | Blocked |
-| Representative holiday checks (advent, baskets, building) | Blocked |
-| Original branding visible on title and loading screens | Built, not inspected |
+| The Longest Night full Story acceptance and runtime-tested Act V commit | **Passed** (Story, singleplayer; [longest-night-02](testing/longest-night-02.json)); Standard/Hard unrun |
+| Act VI preview-world run; production gate opened | **Passed**; gate `'open'` ([christmas-reborn-02](testing/christmas-reborn-02.json)) |
+| Representative holiday checks (advent, baskets, building) | **Passed** singleplayer paths; two bugs fixed; multiplayer parts deferred |
+| Original branding visible on title and loading screens | Partial: wordmark and loading art seen; edition ribbon, splashes and tips overridden by inherited packs |
 | Questbook visual and writing pass over all 23 chapters | Writing pass done for internal terms; visual pass blocked |
 | Engineering, storage and magic demonstrations turned into tutorials | Blocked |
 | Cozy and Performance presets measured | Unrun |

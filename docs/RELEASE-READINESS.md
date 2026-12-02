@@ -2,7 +2,7 @@
 
 The single authoritative list. Updated **2026-12-02** at 0.8.0-dev. Historical evidence stays in `docs/testing/` with its own limits; this page states what is true now. Status words: **Passed**, **Partial**, **Failed**, **Unrun**, **Blocked** (needs client access: Computer Use), **Deferred** (multiplayer/server phase, ADR-017).
 
-**Verdict: not ready for Beta.** The essential campaign acceptance (Acts V and VI) is unrun, and nothing visual from 0.8.0 has been seen on screen.
+**Verdict: not ready for Beta.** Acts V and VI passed singleplayer client acceptance on 2026-12-01; presentation, export and all multiplayer work remain.
 
 ## Essential client acceptance
 
@@ -20,12 +20,12 @@ The single authoritative list. Updated **2026-12-02** at 0.8.0-dev. Historical e
 | Storage (AE2) | Blocked | Powered network and autocrafting demo |
 | Dimensions | Partial | Twilight/Everbright entries and a Naga kill recorded; most bosses unrun |
 | Original festive crafting | Passed (limited) | Toy wrapping, villager gifting, JEI routes (rebuilding-north-01); Create toy line **Blocked** |
-| **The Longest Night** | **Blocked** | Partial checkpoint run in [longest-night-01](testing/longest-night-01.json); resume, full Story run, failure/retry, safety hooks, rewards. A definitions bug fixed in 0.7.0 means earlier partial evidence predates working validation |
-| **Christmas Reborn (Act VI)** | **Blocked** | Logic-tested (18 scenarios); no client run; still behind the preview gate |
-| Advent calendar | Blocked | Date logic and config validation tested; client claims, full inventory and reload unrun |
-| Secret Santa, snowball, building, baskets | Blocked / Deferred | Logic-tested; singleplayer parts (baskets, build submission) Blocked; pair/round play Deferred |
-| Save/reload persistence | Partial | Skills, economy, Act V checkpoint passed earlier; Act VI and holidays unrun |
-| Original visual presentation | Blocked | Wordmark, loading art and tips built; not seen on screen; FancyMenu layout not built |
+| **The Longest Night** | **Passed (Story, singleplayer)** | [longest-night-02](testing/longest-night-02.json): checkpoint resume, failure, cleanup, cooldown/retry, all four stations, combat, death/interrupt, owner-played Story victory with Frost Herald, rewards, duplicate prevention, save/reload. Gaps: Corail Tombstone/vanilla advancements still credit event kills; Standard/Hard unrun |
+| **Christmas Reborn (Act VI)** | **Passed (singleplayer)** | [christmas-reborn-02](testing/christmas-reborn-02.json): gate, contributions and caps, milestones, festival square, celebration, ceremony (Star Shards kept), duplicate prevention, save/reload. Gate now `'open'` |
+| Advent calendar | Passed (singleplayer) | Craft, place, door UI, claims, future/repeat refusal, full inventory → pending claim, config validation, timezone, reload ([christmas-reborn-02](testing/christmas-reborn-02.json)); timezone bug fixed |
+| Secret Santa, snowball, building, baskets | Partial / Deferred | Baskets and building-contest host paths passed; Secret Santa refuses under three members; pair/round play Deferred (multiplayer) |
+| Save/reload persistence | Passed (limited) | Skills, economy, Act V checkpoint and victory, Act VI and advent state across reloads |
+| Original visual presentation | Partial | Seen 2026-12-01: WinterBound wordmark and village loading art show. Inherited ChristmasPack still wins the edition line ('Java Edition'), panorama and splash text (e.g. a Grinch song title); the four loading screens seen showed default Tips-mod entries, no WinterBound tip; MCA onboarding offers desert/savanna starts |
 | Cozy / Performance presets | Unrun | Proposed in [PRESENTATION.md](PRESENTATION.md); no measurements |
 
 ## Release blockers outside gameplay

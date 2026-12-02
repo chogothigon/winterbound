@@ -29,13 +29,21 @@ const whAdventStatus = (date, cfg) => {
 // exactly 24 consecutive doors in that month (the calendar interface shows 24), and a catch-up deadline from the
 // last door's day to the end of the month. Unsupported values fall back to the defaults (America/Denver, Dec 1-24,
 // catch-up through Dec 31) field by field, with a logged warning.
+const whConfigText = v => {
+  if (v === undefined || v === null) return null
+  let s = String(v)
+  if (s.length >= 2 && s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') { try { s = String(JSON.parse(s)) } catch (e) { } }
+  return s
+}
 const WH_MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 const whAdventValidate = (raw, zoneOk) => {
   let c = Object.assign({}, WH_ADVENT_DEFAULT)
   let errors = []
   let o = raw && typeof raw === 'object' ? raw : {}
   let num = (k, ok) => { if (o[k] === undefined || o[k] === null) return; let v = Number(o[k]); if (Number.isInteger(v) && ok(v)) c[k] = v; else errors.push(k + ' ' + o[k] + ' is not supported') }
-  if (o.timezone !== undefined && o.timezone !== null) { if (typeof o.timezone === 'string' && /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)*$/.test(o.timezone) && (!zoneOk || zoneOk(o.timezone))) c.timezone = o.timezone; else errors.push('timezone ' + o.timezone + ' is not a valid IANA zone') }
+  // KubeJS JsonIO hands back Java/JSON values, not JS strings (typeof 'object'; a JSON primitive prints with quotes).
+  let tz = whConfigText(o.timezone)
+  if (tz !== null) { if (/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)*$/.test(tz) && (!zoneOk || zoneOk(tz))) c.timezone = tz; else errors.push('timezone ' + tz + ' is not a valid IANA zone') }
   num('month', v => v >= 1 && v <= 12)
   num('doors', v => v === 24)
   num('firstDay', v => v >= 1 && v + 23 <= WH_MONTH_DAYS[c.month - 1])
@@ -185,6 +193,8 @@ const WH_BASKETS = {
   bakery: { label: 'a bakery showcase', needs: [['minecraft:bread', 16], ['minecraft:pumpkin_pie', 4], ['minecraft:cake', 2], ['christmasfestivity:panettone', 2]], reward: ['winterbound:gift_hamper', 1] },
   feast: { label: 'a communal feast', needs: [['#farmersdelight:meals', 12], ['christmasfestivity:christmas_pudding', 2], ['christmasfestivity:yule_log', 2], ['farmersdelight:hot_cocoa', 6]], reward: ['winterbound:gift_hamper', 2] }
 }
+// '#winterbound:gingerbread_men' -> 'any gingerbread men'; 'minecraft:cookie' -> 'cookie'.
+const whNeedLabel = spec => (spec.charAt(0) === '#' ? 'any ' : '') + spec.replace('#', '').replace(/^[a-z0-9_.-]+:/, '').replace(/_/g, ' ')
 const whSeason = date => date.m === 12 ? date.y : date.y - 1
 const whBasketKey = (season, size) => `feast:${season}:${size}`
 
@@ -358,7 +368,7 @@ const whDeliverBasket = (server, player, size) => {
   let uuid = String(player.uuid)
   if (ledger.ent[uuid] && ledger.ent[uuid][key]) { player.tell(Text.gray(`[Feast] You already delivered ${b.label} this season.`)); return 0 }
   let missing = b.needs.filter(n => whCountTagOrItem(player, n[0]) < n[1])
-  if (missing.length) { player.tell(Text.gray('[Feast] Still needed: ' + missing.map(n => `${n[1]} ${n[0].replace('#', 'any ').replace(/^[a-z_]+:/, '').replace(/_/g, ' ')}`).join(', ') + '. Nothing was taken.')); return 0 }
+  if (missing.length) { player.tell(Text.gray('[Feast] Still needed: ' + missing.map(n => `${n[1]} ${whNeedLabel(n[0])}`).join(', ') + '. Nothing was taken.')); return 0 }
   b.needs.forEach(n => whTakeTagOrItem(player, n[0], n[1]))
   whApi().grantKeyed(ledger, uuid, key, { item: b.reward[0], count: b.reward[1] })
   whApi().save(server, ledger)
@@ -427,6 +437,6 @@ ServerEvents.commandRegistry(event => {
       }))))
       .then(Commands.literal('close').executes(games((ctx, g) => whCanHost(ctx.source) ? say(ctx, whContestClose(g) === 'closed' ? '[Build] Judging is closed. Thank you, builders!' : '[Build] Nothing to close.') : 0))))
     .then(Commands.literal('feast')
-      .executes(ctx => { Object.keys(WH_BASKETS).forEach(k => ctx.source.sendSuccess(Text.gold(`[Feast] ${k}: ${WH_BASKETS[k].label} - ` + WH_BASKETS[k].needs.map(n => `${n[1]} ${n[0].replace('#', 'any ').replace(/^[a-z_]+:/, '').replace(/_/g, ' ')}`).join(', ')).append(Text.of('  [Deliver]').green().clickRunCommand('/winterbound feast deliver ' + k)), false)); return 1 })
+      .executes(ctx => { Object.keys(WH_BASKETS).forEach(k => ctx.source.sendSuccess(Text.gold(`[Feast] ${k}: ${WH_BASKETS[k].label} - ` + WH_BASKETS[k].needs.map(n => `${n[1]} ${whNeedLabel(n[0])}`).join(', ')).append(Text.of('  [Deliver]').green().clickRunCommand('/winterbound feast deliver ' + k)), false)); return 1 })
       .then(Commands.literal('deliver').then(Commands.argument('size', Strings.word()).executes(ctx => ctx.source.player ? whDeliverBasket(ctx.source.server, ctx.source.player, String(Strings.getString(ctx, 'size'))) : 0)))))
 })

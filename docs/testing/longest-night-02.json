@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.8.0-dev",
+  "branch": "claude/project-thread-nhqvuo",
+  "batch": "longest-night-client-02",
+  "result": "passed-story-acceptance-with-recorded-gaps",
+  "observer": "agent via Computer Use; the Story victory run was played by the owner (Ryan) and recorded by the agent from the client and logs",
+  "environment": {
+    "os": "Windows", "minecraft": "1.20.1", "forge": "47.4.6", "java": 17, "jarCount": 311,
+    "mode": "integrated singleplayer, CurseForge launcher, player Chogothigon; driven through Computer Use (supported interface)",
+    "world": "WB-Dev-LongestNight (disposable)", "players": 1,
+    "scripts": "repository HEAD 1dce35f plus the local, gitignored 90_dev_probe.js / 91_longest_night_dev.js / 92_registry_autodump.js"
+  },
+  "assistance": [
+    "Prepared resources and fixtures only (no command granted victory): Acts II-IV seeded earlier, supplies via the m6_supplies fixture, a sewing table and hearth for warmth.",
+    "m8_aim.mcfunction (local): disclosed assisted aim during the agent's own attempts (camera faced the nearest event enemy every 2 ticks; no health, AI or damage changes). Not active in the owner's victory run.",
+    "Removed four iron trapdoors and the campfires of the earlier m6_warm_shelter fixture because zombies stood on them and never pathed (fixture defect, not product code).",
+    "Use Item was temporarily bound to End because synthetic right-clicks do not register in-world; restored by the owner afterwards."
+  ],
+  "passed": [
+    { "id": "checkpoint-recovery", "observed": "Saved wave-3 night3 reloaded as INTERRUPTED with a [Resume] link; Resume moved it to PREPARING; Begin started wave 3 from the checkpoint." },
+    { "id": "failure", "observed": "With 7 integrity the ward fell: 'Star Ward went dark on wave 3'." },
+    { "id": "cleanup", "observed": "After failure the tagged control pig wb_night_cleanup_control survived (count 1), no other non-player entities remained within 80 blocks, and the fixture chest at 2020 200 2020 was intact: event enemies were removed and unrelated entities and blocks were unaffected." },
+    { "id": "cooldown-retry", "observed": "An immediate retry was refused ('The ward is still recovering'); after the cooldown a fresh Story attempt (night4) started normally." },
+    { "id": "stations", "observed": "During preparation the mess refused ('use during the night'). In a respite: infirmary consumed a golden carrot (+2 medicine, regeneration); lantern relit (+2 ward, +1 light); workshop consumed an iron ingot (+4 integrity, +2 repair); mess consumed bread (+2 meals). A second immediate use refused with 'Give these supplies time to work before serving again'." },
+    { "id": "combat", "observed": "night4 wave 1 held through real melee kills by the agent; enemies breached and damaged the ward and player." },
+    { "id": "death-interrupt", "observed": "The agent's death in wave 2 put night4 into INTERRUPTED ('resume from wave 2') with personal points kept; a resumed attempt later failed on wave 3." },
+    { "id": "story-victory", "observed": "Owner-played night5, 20:41:31-20:46:30 MST: five waves, ward 93-100, lanterns relit each wave, stations used in respites, Frost Herald appeared on wave 5 and fell within about 21 s; log 'night5 survived on story: shared applied, 2 personal reward(s)'. Owner confirmed no deaths." },
+    { "id": "shared-and-individual-rewards", "observed": "Dawn message; Night Watch Medal, Frost Token and Lantern of the Longest Night in inventory; watch score 33 (defense 17, light 8, repair 4, medicine 2, meals 2)." },
+    { "id": "duplicate-prevention", "observed": "/winterbound claim after victory: 'Delivered 0 reward(s)'. Status reads COMPLETED - Story with replays giving no further rewards beyond first victories per difficulty." },
+    { "id": "save-reload", "observed": "Save and Quit, reload: COMPLETED - Story and the 33-point watch persisted; medal, lantern and tokens still in inventory; claim again delivered 0." }
+  ],
+  "gaps": [
+    { "id": "tombstone-natural-progression", "severity": "release-relevant", "observed": "Killing an event husk granted Corail Tombstone 'Knowledge of Death (+2)', its advancements [Knowledge of Death] and [Ashes 'n Bones] and a perk level; the vanilla [Monster Hunter] advancement also triggered from an event kill. The Tombstone config has no switch for this. Event kills are therefore not fully excluded from other mods' progression; one-time advancement grants only." },
+    { "id": "possible-torch-use", "severity": "minor, unverified", "observed": "Using a torch on an already-lit lantern may place or consume the torch." },
+    { "id": "local-autodump-sets-wb_dev", "severity": "developer fixture only", "observed": "The gitignored 92_registry_autodump.js adds the wb_dev objective 10 s after the first login of every server start, which silently flags any reloaded world as a developer world (claims then refuse). Not in Git or release overrides; remove wb_dev after each load when testing production paths." }
+  ],
+  "unrun": [
+    "Standard and Hard difficulties; replay of a completed difficulty end to end (status text checked only)",
+    "Arrow, conversion, loot and XP hooks were not isolated individually in this run (not checked in this run; 45_boss_damage.js hooks remain logic- and code-reviewed only)",
+    "Late-joiner lantern and all multiplayer behaviour (deferred, ADR-017)"
+  ],
+  "limits": "Single player, integrated server. The Story victory was played by the owner; the agent's own inputs through Computer Use were too slow for a full run. Not release approval."
+}

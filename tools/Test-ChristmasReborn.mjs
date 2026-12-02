@@ -17,7 +17,7 @@ const api = vm.runInContext(`({wbNewState,wbMigrate,wbIsOpen,wbIsUnlocked,wbAddP
   wrNew,wrMigrate,wrProposeSite,wrConfirmSite,wrRemoveSite,wrCelebrationCheck,wrBeginCelebration,wrEndCelebration,wrCeremonyCheck,wrBeginCeremony,wrEndCeremony,wrRecover,wrAbortCelebration,wrAbortCeremony,whAdventValidate,
   whAdventStatus,whAdventCheck,whAdventKey,whAdventReward,WH_ADVENT_DEFAULT,WH_ADVENT_REWARDS,whSantaNew,whSantaCreate,whSantaJoin,whSantaLeave,whSantaAssign,whSantaDepart,whSantaCancel,
   whSantaRecipient,whSantaDeliver,whSantaCurrent,whGamesNew,whArenaSet,whRoundOpen,whRoundJoin,whRoundLeave,whRoundStart,whRoundHit,whRoundEnd,whContestOpen,whContestSubmit,whContestVote,
-  whContestAward,whContestClose,whContestTally,whSeason,whBasketKey,WH_BASKETS})`, context);
+  whContestAward,whContestClose,whContestTally,whSeason,whBasketKey,WH_BASKETS,whNeedLabel})`, context);
 const C = context.global.WB_CAMPAIGN;
 const results = [];
 const test = (name, fn) => { fn(); results.push(name); };
@@ -30,11 +30,13 @@ test('Act VI keeps reserved project and milestone IDs and requires the Longest N
   assert.equal(C.projects.northern_star.kind, 'event'); assert.equal(C.projects.festival_celebration.kind, 'event');
   assert(Object.keys(C.projects.santas_workshop.routes).length >= 8 && Object.keys(C.projects.christmas_festival.routes).length >= 8);
 });
-test('the preview gate keeps Act VI closed in normal worlds until opted in, and never without the Longest Night', () => {
-  assert.equal(C.actGates.christmas_reborn, 'preview');
-  const s = actV(); assert.equal(api.wbIsOpen(C, s, 'santas_workshop'), false);
-  s.flags['preview:christmas_reborn'] = true; assert.equal(api.wbIsOpen(C, s, 'santas_workshop'), true);
+test('Act VI is open after the Longest Night (gate opened in 0.8.0), never before it; the preview gate still works', () => {
+  assert.equal(C.actGates.christmas_reborn, 'open');
+  const s = actV(); assert.equal(api.wbIsOpen(C, s, 'santas_workshop'), true);
   const t = api.wbNewState(); t.flags['preview:christmas_reborn'] = true; assert.equal(api.wbIsOpen(C, t, 'santas_workshop'), false);
+  const P = { ...C, actGates: { christmas_reborn: 'preview' } };
+  const u = actV(); assert.equal(api.wbIsOpen(P, u, 'santas_workshop'), false);
+  u.flags['preview:christmas_reborn'] = true; assert.equal(api.wbIsOpen(P, u, 'santas_workshop'), true);
   const old = api.wbMigrate({ schema: 3, projects: {}, ent: {} }); assert.deepEqual(JSON.parse(JSON.stringify(old.flags)), {});
 });
 test('the workshop reaches its tooled and restored milestones, then opens the festival', () => {
@@ -161,5 +163,21 @@ test('advent configuration: defaults kept, supported alternatives accepted, unsu
   assert.equal(v({ catchUpUntil: 20 }).config.catchUpUntil, 31); assert.equal(v({ month: 11 }).config.catchUpUntil, 30);
   assert.equal(api.whAdventValidate({ timezone: 'Not/AZone' }, () => false).config.timezone, 'America/Denver'); assert.equal(v({ timezone: 'bad zone!' }).errors.length, 1);
   assert.equal(api.whAdventStatus({ y: 2026, m: 11, d: 30 }, v({ month: 11, firstDay: 7 }).config).phase, 'doors');
+});
+test('advent configuration: timezone read through KubeJS JsonIO (Java / JSON values, not JS strings) is accepted', () => {
+  // Runtime finding 2026-12-01: JsonIO.read returned a non-string timezone, so every configured zone (even the default)
+  // was refused and silently replaced by America/Denver.
+  const zones = []; const ok = z => { zones.push(z); return true };
+  const jsonPrimitive = { toString: () => '"Pacific/Kiritimati"' }; const javaString = { toString: () => 'Europe/London' };
+  assert.equal(api.whAdventValidate({ timezone: jsonPrimitive }, ok).config.timezone, 'Pacific/Kiritimati');
+  assert.equal(api.whAdventValidate({ timezone: javaString }, ok).config.timezone, 'Europe/London');
+  assert.equal(typeof api.whAdventValidate({ timezone: jsonPrimitive }, ok).config.timezone, 'string');
+  assert.ok(zones.every(z => typeof z === 'string'));
+  assert.equal(api.whAdventValidate({ timezone: { toString: () => '"Mars/Olympus_Mons"' } }, () => false).config.timezone, 'America/Denver');
+});
+test('feast basket labels drop namespaces for items and tags (runtime finding 2026-12-01)', () => {
+  assert.equal(api.whNeedLabel('#winterbound:gingerbread_men'), 'any gingerbread men');
+  assert.equal(api.whNeedLabel('minecraft:cookie'), 'cookie');
+  assert.equal(api.whNeedLabel('#farmersdelight:meals'), 'any meals');
 });
 console.log(`PASS: ${results.length} Christmas Reborn logic scenarios. Client ceremonies and multiplayer exchanges remain separate.`);
