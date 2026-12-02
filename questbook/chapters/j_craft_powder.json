@@ -61,7 +61,13 @@
       ],
       "title": "Frontier Arms",
       "subtitle": "Apprentice",
-      "icon": "tacz:modern_kinetic_gun",
+      "icon": {
+        "id": "tacz:modern_kinetic_gun",
+        "Count": 1,
+        "tag": {
+          "GunId": "tacz:m1911"
+        }
+      },
       "description": [
         "Build any firearm and 16 rounds that fit it. The table shows which ammunition each gun takes.",
         "",
@@ -71,13 +77,27 @@
         {
           "id": "5A27C4B18E936103",
           "type": "item",
-          "item": "tacz:modern_kinetic_gun"
+          "item": {
+            "id": "tacz:modern_kinetic_gun",
+            "Count": 1,
+            "tag": {
+              "GunId": "tacz:m1911"
+            }
+          },
+          "title": "Any firearm"
         },
         {
           "id": "5A27C4B18E936104",
           "type": "item",
-          "item": "tacz:ammo",
-          "count": 16
+          "item": {
+            "id": "tacz:ammo",
+            "Count": 1,
+            "tag": {
+              "AmmoId": "tacz:45acp"
+            }
+          },
+          "count": 16,
+          "title": "Any ammunition"
         }
       ],
       "size": 1.5,
@@ -189,7 +209,13 @@
       "y": 2.5,
       "title": "First Attachment",
       "subtitle": "Fit it to your gun",
-      "icon": "tacz:attachment",
+      "icon": {
+        "id": "tacz:attachment",
+        "Count": 1,
+        "tag": {
+          "AttachmentId": "tacz:oem_sight_1"
+        }
+      },
       "description": [
         "Craft an attachment and fit it to your gun with &fZ&r."
       ],
@@ -312,7 +338,13 @@
       "size": 1.7,
       "title": "&5Marksman of the North",
       "subtitle": "Mastery",
-      "icon": "tacz:ammo",
+      "icon": {
+        "id": "tacz:ammo",
+        "Count": 1,
+        "tag": {
+          "AmmoId": "tacz:45acp"
+        }
+      },
       "description": [
         "Defeat 25 hostile creatures with firearms. Every round was manufactured, so count them.",
         "",
@@ -326,7 +358,13 @@
             "winterbound_gun_kills_25"
           ],
           "title": "Defeat 25 hostiles with firearms",
-          "icon": "tacz:ammo"
+          "icon": {
+            "id": "tacz:ammo",
+            "Count": 1,
+            "tag": {
+              "AmmoId": "tacz:45acp"
+            }
+          }
         }
       ],
       "deps": [

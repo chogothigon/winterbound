@@ -13,6 +13,10 @@ Feature freeze continues. ADR-054 to ADR-056. 311 JARs; 368 quests in 23 chapter
 - Clearer client defaults: no FPS counter over the HUD, no operator buttons in the inventory sidebar, GUI scale 3, and the welcome book points to L, U/R, W and K.
 - New [progression journey review](design/PROGRESSION-JOURNEY.md) and [reference review](design/REFERENCE-REVIEW.md); before screenshots in `docs/testing/ui-091/before/`.
 - Loading-screen tips now name The First Winter and the new professions.
+- **Owner playtest fixes (static-validated, 2026-12-02):** the crafting table, stone pickaxe and torches are one quest (*Tools for the Snow*); *A Bed for the Night* says you must sleep at night; glow lights moved to Settling In after Iron (they need amethyst); the coat quest says wool is the safe route and leather is at your own risk; the campfire supper takes any four cooked meat.
+- New players get 30 minutes of cold immunity; a death in that time gives the rest back, and every later respawn gives five minutes. Each new player finds four sheep nearby after their first minute, and cold biomes spawn more sheep.
+- Firearms quest icons show a real gun, ammunition and sight instead of blank items.
+- The export now lists Complementary Reimagined r5.6.1, and shaders (Complementary + Euphoria Patches) are on by default.
 - **Runtime-tested (partial, 2026-12-02):** the 0.9.1 export imports fresh, loads with 0 script errors, and reaches a new survival world; after screenshots at GUI scales 2, 3 and 4 in `docs/testing/ui-091/after/` ([playtest-091](docs/testing/playtest-091.json)). The timed first hour and the engineering, casual and adventure paths have not been played yet.
 
 ## 0.9.0-dev — Progression, Difficulty and Balance (in progress, 2026-12-02)

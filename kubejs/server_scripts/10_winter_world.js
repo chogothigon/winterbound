@@ -27,9 +27,13 @@ ServerEvents.recipes(event => {
 
 PlayerEvents.loggedIn(event => {
   const player = event.player
-  if (player.persistentData.winterboundWinterGuideV1) return
+  // 0.9.1 first-winter state: players who already had the welcome book had their first day before 0.9.1.
+  const veteran = !!player.persistentData.winterboundWinterGuideV1
+  if (!player.persistentData.contains('winterbound_first_grace_used')) player.persistentData.putInt('winterbound_first_grace_used', veteran ? 36000 : 0)
+  if (!player.persistentData.contains('winterbound_starter_flock')) player.persistentData.putInt('winterbound_starter_flock', veteran ? 2 : 1)
+  if (veteran) return
   const pages = [
-    'Welcome to WinterBound\n\nPress L to open the questbook. It walks you through your first night: wood, tools, a roof, a fire and food.\n\nFor your first day the cold cannot hurt you. Use it.',
+    'Welcome to WinterBound\n\nPress L to open the questbook. It walks you through your first night: wood, tools, a roof, a fire and food.\n\nFor your first 30 minutes the cold cannot hurt you. Use them.',
     'Staying warm\n\nStand near a lit campfire to warm up. Wool and string make winter clothes.\n\nThe gauge above your hotbar shows your body temperature. If it turns blue, head for a fire.',
     'Finding your way\n\nU on an item shows its recipe; R shows its uses.\n\nHold W over a Create block to watch how it works.\n\nK opens your skills.',
     'Farming in winter\n\nCrops still grow. Clear the snow, put a roof over the field and keep the water covered so it cannot freeze.\n\nThe questbook covers the rest when you are ready.'
@@ -38,4 +42,60 @@ PlayerEvents.loggedIn(event => {
     title: 'WinterBound Field Guide', author: 'WinterBound', pages: pages
   }))
   player.persistentData.winterboundWinterGuideV1 = true
+})
+
+ServerEvents.tags('item', event => {
+  // Any cooked meat counts for the First Winter's campfire supper.
+  event.add('winterbound:campfire_meat', ['minecraft:cooked_beef', 'minecraft:cooked_porkchop', 'minecraft:cooked_mutton',
+    'minecraft:cooked_chicken', 'minecraft:cooked_rabbit', '#forge:cooked_beef', '#forge:cooked_pork',
+    '#forge:cooked_mutton', '#forge:cooked_chicken'])
+})
+
+// ---- First-winter grace (0.9.1, owner request) --------------------------------------------------------------
+// Cold Sweat's Grace effect makes a player immune to temperature. A new player gets 30 minutes of it (config/coldsweat
+// main.toml, 36000 ticks). Time is counted here while the player is online; a death during those 30 minutes gives the
+// rest of the time back, and once less than five minutes remain (or none), every respawn gives five minutes.
+const WB_GRACE_FIRST = 36000
+const WB_GRACE_RESPAWN = 6000
+const WB_GRACE_KEY = 'winterbound_first_grace_used'
+
+PlayerEvents.tick(event => {
+  const player = event.player
+  if (player.age % 20 !== 0 || !player.isAlive()) return
+  const data = player.persistentData
+  const used = data.getInt(WB_GRACE_KEY)
+  if (used < WB_GRACE_FIRST) data.putInt(WB_GRACE_KEY, Math.min(WB_GRACE_FIRST, used + 20))
+})
+
+PlayerEvents.respawned(event => {
+  const player = event.player
+  if (event.endConquered) return
+  const left = WB_GRACE_FIRST - player.persistentData.getInt(WB_GRACE_KEY)
+  const ticks = Math.max(WB_GRACE_RESPAWN, left)
+  const name = player.username
+  // Cold Sweat applies its own respawn grace; replace it a moment later with the WinterBound amount.
+  event.server.scheduleInTicks(2, () => {
+    event.server.runCommandSilent(`effect clear ${name} cold_sweat:grace`)
+    event.server.runCommandSilent(`effect give ${name} cold_sweat:grace ${Math.ceil(ticks / 20)} 0 true`)
+  })
+})
+
+// ---- A starter flock (0.9.1, owner request) -----------------------------------------------------------------
+// Wool is the safe route to winter clothes, so each new player finds a few sheep nearby once they have been playing
+// for a minute (after any MCA destiny teleport). Placed on the surface around the player; overworld only.
+const WB_FLOCK_KEY = 'winterbound_starter_flock' // 1 pending, 2 done (set at first login above)
+
+PlayerEvents.tick(event => {
+  const player = event.player
+  if (player.age < 1200 || player.age % 100 !== 0) return
+  const data = player.persistentData
+  if (data.getInt(WB_FLOCK_KEY) !== 1) return
+  if (String(player.level.dimension) !== 'minecraft:overworld' || player.isSpectator()) return
+  data.putInt(WB_FLOCK_KEY, 2)
+  const name = player.username
+  const server = event.server
+  for (let i = 0; i < 4; i++) server.runCommandSilent(`execute at ${name} run summon minecraft:sheep ~ ~ ~ {Tags:["wb_starter_flock"]}`)
+  server.runCommandSilent(`execute at ${name} run spreadplayers ~ ~ 2 10 false @e[type=minecraft:sheep,tag=wb_starter_flock,distance=..2]`)
+  server.runCommandSilent(`tag @e[type=minecraft:sheep,tag=wb_starter_flock] remove wb_starter_flock`)
+  player.tell(Text.gray('A few sheep wander nearby. Shear them for wool: wool and string make winter clothes.'))
 })

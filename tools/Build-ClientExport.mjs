@@ -28,6 +28,11 @@ const files = inventory.mods.map(m => {
   if (m.metadataHashMatches !== true) errors.push(`${m.filename}: CurseForge file hash not confirmed against the installed bytes`);
   return { projectID: cf.projectId, fileID: cf.fileId, required: true, name: cf.name || m.filename };
 }).sort((a, b) => a.projectID - b.projectID);
+// Non-mod CurseForge projects (shader packs) the launcher installs alongside the mods; pack.json extraProjects.
+for (const x of pack.extraProjects || []) {
+  if (!(x.projectID > 0 && x.fileID > 0) || x.kind !== 'shaderpack') errors.push(`pack.json extraProjects: invalid entry ${x.name}`);
+  files.push({ projectID: x.projectID, fileID: x.fileID, required: true, name: x.name });
+}
 const seen = new Set();
 for (const f of files) { if (seen.has(f.projectID)) errors.push(`duplicate project ${f.projectID}`); seen.add(f.projectID); }
 

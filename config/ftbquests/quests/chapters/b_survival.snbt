@@ -346,6 +346,30 @@
 			x: 3.0d
 			y: -3.0d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E93B009"
+			]
+			description: [
+				"Hang a string of glow lights in your home. They need amethyst, so they wait until you're mining underground."
+				""
+				"Out here, Christmas isn't a date on the calendar. The &eChristmas&r chapters have baking, gifts, sleds and decorations whenever you want them."
+			]
+			icon: "snowyspirit:glow_lights_red"
+			id: "5A27C4B18E93A008"
+			shape: "rsquare"
+			subtitle: "Christmas never leaves the North"
+			tasks: [
+				{
+					id: "5A27C4B18E93A108"
+					item: "snowyspirit:glow_lights_red"
+					type: "item"
+				}
+			]
+			title: "A Festive Touch"
+			x: 6.0d
+			y: -4.5d
+		}
 	]
 	subtitle: [
 		"Turn a shelter into a homestead: iron, storage, a heated house, and your first steps into the settlement and its professions."

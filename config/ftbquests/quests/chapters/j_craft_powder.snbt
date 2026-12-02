@@ -60,7 +60,13 @@
 				""
 				"&fR&r reloads, &fG&r changes fire mode, &fZ&r opens attachments and &fH&r inspects the gun."
 			]
-			icon: "tacz:modern_kinetic_gun"
+			icon: {
+				Count: 1
+				id: "tacz:modern_kinetic_gun"
+				tag: {
+					GunId: "tacz:m1911"
+				}
+			}
 			id: "5A27C4B18E936003"
 			shape: "rsquare"
 			size: 1.5d
@@ -68,13 +74,27 @@
 			tasks: [
 				{
 					id: "5A27C4B18E936103"
-					item: "tacz:modern_kinetic_gun"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunId: "tacz:m1911"
+						}
+					}
+					title: "Any firearm"
 					type: "item"
 				}
 				{
 					count: 16
 					id: "5A27C4B18E936104"
-					item: "tacz:ammo"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:45acp"
+						}
+					}
+					title: "Any ammunition"
 					type: "item"
 				}
 			]
@@ -187,7 +207,13 @@
 			description: [
 				"Craft an attachment and fit it to your gun with &fZ&r."
 			]
-			icon: "tacz:attachment"
+			icon: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:oem_sight_1"
+				}
+			}
 			id: "5A27C4B18E936008"
 			shape: "rsquare"
 			subtitle: "Fit it to your gun"
@@ -311,7 +337,13 @@
 				""
 				"Some foes shrug off bullets, and weapons work less well in the Skylands. Guns are a choice, never a requirement."
 			]
-			icon: "tacz:ammo"
+			icon: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:45acp"
+				}
+			}
 			id: "5A27C4B18E93600D"
 			optional: true
 			shape: "hexagon"
@@ -319,7 +351,13 @@
 			subtitle: "Mastery"
 			tasks: [
 				{
-					icon: "tacz:ammo"
+					icon: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:45acp"
+						}
+					}
 					id: "5A27C4B18E93610E"
 					tags: [
 						"winterbound_gun_kills_25"

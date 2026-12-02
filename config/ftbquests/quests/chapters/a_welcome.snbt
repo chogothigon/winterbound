@@ -12,7 +12,7 @@
 			description: [
 				"The Northern Star shattered years ago, and the winter it held back never left. A few settlers have decided to stay and make the North a home again. You have just arrived."
 				""
-				"Your first day is gentle: the cold can't hurt you until the first night falls. Use it to gather wood, find sheep and get a roof over your head."
+				"Your first half hour is gentle: the cold can't hurt you for 30 minutes, shown by the timer at the top left. Use it to gather wood, find sheep and get a roof over your head."
 				""
 				"&7Open this book any time with &fL&7. Quests are suggestions, not orders, and the four paths below can be done in any order."
 			]
@@ -45,12 +45,14 @@
 				"5A27C4B18E93A004"
 			]
 			description: [
-				"Shear or hunt three sheep for wool and make a bed. Sleeping skips the coldest hours and sets your respawn point beside your fire."
+				"Shear three sheep for wool, or take a bed from a village, and craft or place it inside your shelter."
+				""
+				"Beds only work at night or in a thunderstorm. The quest finishes the first time you sleep in one, and sleeping also sets your respawn point beside your fire."
 			]
 			icon: "minecraft:red_bed"
 			id: "5A27C4B18E93A003"
 			shape: "rsquare"
-			subtitle: "Three wool and three planks"
+			subtitle: "Sleep in it once night falls"
 			tasks: [
 				{
 					advancement: "minecraft:adventure/sleep_in_bed"
@@ -106,14 +108,14 @@
 				"5A27C4B18E93A001"
 			]
 			description: [
-				"Clothing slows how fast the cold reaches you. Craft a winter coat: leather works, or use WinterBound's wool-and-string recipe, so sheep are enough."
+				"Clothing slows how fast the cold reaches you. Craft a winter coat from wool and string: shear sheep for wool, and spiders drop string. Press &eU&r on a leather chestplate to see the recipe."
 				""
-				"Boots, trousers and a hood use the same materials. A full set makes a real difference outdoors."
+				"Leather works too, but hunting for it out here is at your own risk. Boots, trousers and a hood use the same wool recipe, and a full set makes a real difference outdoors."
 			]
 			icon: "minecraft:leather_chestplate"
 			id: "5A27C4B18E93A005"
 			shape: "rsquare"
-			subtitle: "Wool works as well as leather"
+			subtitle: "Wool is the safe route"
 			tasks: [
 				{
 					id: "5A27C4B18E93A105"
@@ -154,58 +156,15 @@
 		}
 		{
 			dependencies: [
-				"5A27C4B18E93A004"
-			]
-			description: [
-				"Hang a string of glow lights in your home. Out here, Christmas isn't a date on the calendar. The &eChristmas&r chapters have baking, gifts, sleds and decorations whenever you want them."
-			]
-			icon: "snowyspirit:glow_lights_red"
-			id: "5A27C4B18E93A008"
-			shape: "rsquare"
-			subtitle: "Christmas never leaves the North"
-			tasks: [
-				{
-					id: "5A27C4B18E93A108"
-					item: "snowyspirit:glow_lights_red"
-					type: "item"
-				}
-			]
-			title: "A Festive Touch"
-			x: 4.5d
-			y: -3.0d
-		}
-		{
-			dependencies: [
 				"5A27C4B18E93A001"
 			]
 			description: [
-				"Punch a tree for a few logs, turn them into planks and craft a crafting table. Almost everything else starts here."
-			]
-			icon: "minecraft:crafting_table"
-			id: "5A27C4B18E93A00B"
-			shape: "rsquare"
-			subtitle: "Spruce grows thick in the snow"
-			tasks: [
-				{
-					advancement: "minecraft:story/root"
-					criterion: ""
-					id: "5A27C4B18E93A10C"
-					type: "advancement"
-				}
-			]
-			title: "Timber and a Workbench"
-			x: 3.0d
-			y: -4.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93A00B"
-			]
-			description: [
-				"Dig through the snow to the stone below and make a stone pickaxe. An axe and a shovel save a lot of time too: snow is everywhere."
+				"Punch a tree for logs, turn them into planks and craft a crafting table. Dig through the snow to the stone below for a stone pickaxe, then make a stack of torches."
+				""
+				"If you haven't found coal, burn logs in a furnace for charcoal. An axe and a shovel save time too: snow is everywhere."
 			]
 			icon: "minecraft:stone_pickaxe"
-			id: "5A27C4B18E93A00C"
+			id: "5A27C4B18E93A00B"
 			rewards: [
 				{
 					count: 8
@@ -215,31 +174,20 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "A pickaxe that bites"
+			subtitle: "A workbench, a stone pickaxe and torches"
 			tasks: [
+				{
+					advancement: "minecraft:story/root"
+					criterion: ""
+					id: "5A27C4B18E93A10C"
+					type: "advancement"
+				}
 				{
 					advancement: "minecraft:story/upgrade_tools"
 					criterion: ""
 					id: "5A27C4B18E93A10D"
 					type: "advancement"
 				}
-			]
-			title: "Stone Tools"
-			x: 6.0d
-			y: -4.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93A00C"
-			]
-			description: [
-				"Nights are long and the snow hides cave mouths. Craft a stack of torches. If you haven't found coal, burn logs in a furnace for charcoal."
-			]
-			icon: "minecraft:torch"
-			id: "5A27C4B18E93A00D"
-			shape: "rsquare"
-			subtitle: "Coal or charcoal"
-			tasks: [
 				{
 					count: 16
 					id: "5A27C4B18E93A10E"
@@ -247,8 +195,8 @@
 					type: "item"
 				}
 			]
-			title: "Light for the Long Nights"
-			x: 9.0d
+			title: "Tools for the Snow"
+			x: 4.5d
 			y: -4.5d
 		}
 		{
@@ -256,17 +204,24 @@
 				"5A27C4B18E93A005"
 			]
 			description: [
-				"Place raw meat on a lit campfire and wait until it's cooked: no fuel and no furnace needed. A campfire can cook four pieces at once."
+				"Place raw meat on a lit campfire and wait until it's cooked: no fuel and no furnace needed. A campfire cooks four pieces at once, and any meat counts."
 			]
-			icon: "minecraft:cooked_mutton"
+			icon: "minecraft:cooked_beef"
 			id: "5A27C4B18E93A00E"
 			shape: "rsquare"
-			subtitle: "Cook it, don't eat it raw"
+			subtitle: "Four pieces of cooked meat"
 			tasks: [
 				{
 					count: 4
 					id: "5A27C4B18E93A112"
-					item: "minecraft:cooked_mutton"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:campfire_meat"
+						}
+					}
+					title: "Any 4 cooked meat"
 					type: "item"
 				}
 			]
@@ -302,7 +257,7 @@
 				"5A27C4B18E93A003"
 				"5A27C4B18E93A00E"
 				"5A27C4B18E93A00F"
-				"5A27C4B18E93A00D"
+				"5A27C4B18E93A00B"
 			]
 			description: [
 				"A roof, a fire, warm clothes, bread from your own garden. That's more than most travellers manage on their first night in the North."

@@ -9,5 +9,15 @@
   "status": "christmas-edition-static-candidate-client-acceptance-blocked",
   "observedInventory": "mods.observed.json",
   "currentInventory": "mods.current.json",
-  "releaseLock": null
+  "releaseLock": null,
+  "extraProjects": [
+    {
+      "projectID": 627557,
+      "fileID": 7090226,
+      "name": "Complementary Shaders - Reimagined",
+      "file": "ComplementaryReimagined_r5.6.1.zip",
+      "kind": "shaderpack",
+      "why": "Euphoria Patcher (already a mod) builds the patched pack from it on first launch; on by default (owner decision 2026-12-02)"
+    }
+  ]
 }

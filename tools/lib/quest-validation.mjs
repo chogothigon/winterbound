@@ -16,6 +16,10 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
  const errors=[],warnings=[],seen=new Map(),allQuests=new Map(),milestones=new Map();
  const err=m=>errors.push(m);
  const resource=(value,kind,where)=>{
+  if(kind==='item'&&value&&typeof value==='object'){ // item stack with NBT, e.g. a TaCZ gun icon or an Item Filters tag filter
+   if(Object.keys(value).some(k=>!['id','Count','tag'].includes(k))||!value.tag||typeof value.tag!=='object'){err(`${where}: an item stack needs only id, Count and tag`);return;}
+   value=value.id;
+  }
   if(!RESOURCE.test(value||'')){err(`${where}: invalid ${kind} reference ${value}`);return;}
   const registry=registries[kind];
   if(registry&&!registry.has(value))err(`${where}: unavailable ${kind} ${value}`);

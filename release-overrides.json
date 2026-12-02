@@ -284,7 +284,7 @@
     },
     {
       "path": "config/coldsweat/main.toml",
-      "sha256": "c1f2a95187c22eae156d6e86c8fbfb2842a3b006df0683a992e9a3cbb919b965",
+      "sha256": "f2c956035c6c1ff06ecb8106eecb1389c9b6c537a73903b2caf64c31561117e4",
       "targets": [
         "client",
         "server"
@@ -314,7 +314,7 @@
     },
     {
       "path": "kubejs/server_scripts/10_winter_world.js",
-      "sha256": "0ad2cfcef8d7535443e5d41b81e20e0fa19a451e86ad606c9e0481f83fc98f6d",
+      "sha256": "e77f3cf51130cf44daef5c44093db9024a4727a96a7e9a75903a275a8fd70481",
       "targets": [
         "client",
         "server"
@@ -733,7 +733,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/a_welcome.snbt",
-      "sha256": "f622ff97d6c46e608d52dd7dbc286b5e8338c1f21d4520cc41d7e1bd4a512f7e",
+      "sha256": "1fe0152b4c4dedaad356eec3696acf25acbf9edf56b2a5fcc6e1f4a20d9be170",
       "targets": [
         "client",
         "server"
@@ -743,7 +743,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/b_survival.snbt",
-      "sha256": "ab30919d5ace27dd6ef7554c40968b764c9f7417d5a34a5fbf56e8f67d0ff31b",
+      "sha256": "5b0ba402ad397e4f466bb4d412882e5f43df25a46489076dc4067d091456130d",
       "targets": [
         "client",
         "server"
@@ -823,7 +823,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
-      "sha256": "d34f8232555e318c2ce949078e40c5f61a9fc95228e6cb7a89c1653cb61da5da",
+      "sha256": "0b15fc30d4a15292f74f2d29a46511bc837092f69f630292101715dad3f18d95",
       "targets": [
         "client",
         "server"
@@ -2147,6 +2147,25 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "WinterBound-authored FTB sidebar defaults (operator weather/time/gamemode toggles hidden); no third-party content"
+    },
+    {
+      "path": "config/oculus.properties",
+      "sha256": "42c25c6a0ef21e65c740c9b3bdc874a4e96b7733ff34ace1bd43104c52e3309d",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound client default: Complementary Reimagined + Euphoria Patches on by default (owner decision 2026-12-02)"
+    },
+    {
+      "path": "kubejs/data/winterbound/forge/biome_modifier/sheep_in_cold_biomes.json",
+      "sha256": "fe4791c1d6f3b74024477eccd01189c02fb6322d5b6aefb6d5d7adf39b7749db",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound spawn tweak: more sheep in cold biomes (owner playtest 2026-12-02)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

@@ -72,6 +72,7 @@
 /config/fancymenu/*
 !/config/fancymenu/options.txt
 !/config/sodiumextras-client.toml
+!/config/oculus.properties
 !/config/sidebar_buttons.json
 !/config/blue_skies-client.toml
 
