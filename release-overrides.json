@@ -3,36 +3,6 @@
   "status": "candidate",
   "files": [
     {
-      "path": "kubejs/startup_scripts/00_workshop_sample.js",
-      "sha256": "b920dc8793ee76a632ccb979cac5e8876ab215554264241fc9742ba873acb6a2",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
-    },
-    {
-      "path": "kubejs/server_scripts/00_workshop_recipes.js",
-      "sha256": "d595f0ea1a1d5df085984c865244655bee4b32c4b918f4e288938b5062addf4e",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
-    },
-    {
-      "path": "kubejs/server_scripts/01_workshop_loot.js",
-      "sha256": "1a9fffa58b7a41ffab9c7e2ed2fe59a1f34da0343e979634c68c657b80906beb",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound technical smoke-test content authored for this project"
-    },
-    {
       "path": "kubejs/data/alexsdelight/recipes/barbecue_on_a_stick.json",
       "sha256": "e5b628964049279006a82dd8e9c10df93f2f13b7054be159656bc1677f984651",
       "targets": [
@@ -694,7 +664,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "1e5ca36fae0b290408450cf0ffa86ce3ec65bca0606a57dd0f89bee6fa927718",
+      "sha256": "fa353ac8876cf0acf287e2979b58783987df39409bf935235882fd8bccc547a0",
       "targets": [
         "client"
       ],
@@ -783,7 +753,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
-      "sha256": "e227ebcb941d73a6bd0ee0986b3eab765c363f8014432afae8b42af3f114b208",
+      "sha256": "1832eba0dcca622487357bd7c5a87dd8ba5d18ef4d5b6aff63f799041f990b52",
       "targets": [
         "client",
         "server"
@@ -1645,7 +1615,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "e8faaaebbdac2bc1d04bd5bffb5c404211352b0045057a8feba663bb400371f4",
+      "sha256": "75c30c749a12b68354da5877291b726766f9cada0e66f5105446cddae1661dc9",
       "targets": [
         "client",
         "server"
@@ -1692,7 +1662,7 @@
     },
     {
       "path": "kubejs/server_scripts/70_christmas_reborn.js",
-      "sha256": "56ef6442f3a2d276f96a4de061c331d401501766e97e97d8fa32b5a0e0595ca7",
+      "sha256": "73bac788c33e21d9d569f5cec01b53677ed17fa2471a78cd84962a3d5d5ec59d",
       "targets": [
         "client",
         "server"
@@ -1702,7 +1672,7 @@
     },
     {
       "path": "kubejs/server_scripts/72_holidays.js",
-      "sha256": "53dc8572d3b6a52d8c73d43bcfd84d4c449790f70bf54f23329dfbac57c4140b",
+      "sha256": "0914e305ff164a20472f70b4cefaf7182225ddc9ff4ca2dd008e22143c55a9cf",
       "targets": [
         "client",
         "server"
@@ -1712,7 +1682,7 @@
     },
     {
       "path": "kubejs/server_scripts/74_reborn_tasks.js",
-      "sha256": "0e5ecd21057843bfeaa881112e13d3224f67cf5f3ddec337a32214744925e988",
+      "sha256": "e934ee1274ea794d635aa18ba157b79658ce00537a99b2bc362d5c43b2c103ff",
       "targets": [
         "client",
         "server"
@@ -1722,7 +1692,7 @@
     },
     {
       "path": "kubejs/startup_scripts/60_christmas_reborn.js",
-      "sha256": "2dd112ca9881f703ae56acb0b42fac5bbd9614942d83af229f31f9e61cb0dd81",
+      "sha256": "f6f820c6b01fbb23d18d28a6fdc6f6838905361175768737c5f8ed5222c50e96",
       "targets": [
         "client",
         "server"
@@ -1877,6 +1847,151 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original-WinterBound-0.7.0-texture-(tools/Build-Textures.mjs)"
+    },
+    {
+      "path": "kubejs/server_scripts/05_compat_recipes.js",
+      "sha256": "712b9a0e625bfeb7e694bdab2f2f1b28c08e4b954ab4b51d625b5113745a01d0",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-compat-recipe"
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/minecraft.png",
+      "sha256": "25d5f7205d8adb8954d573a79fc7f838890d1b77cb6e07687366c785742a0b3a",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/minecraft/textures/gui/title/edition.png",
+      "sha256": "4279382da97e8a5863645642b588b7819ac8d5bd4f796cce433614059bb3baf0",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/loadingbackgrounds/textures/gui/backgrounds/winterbound_village.png",
+      "sha256": "566cbef204db75aa62fcce9ea9c96ae5c5dfe6bded03f2b3e377ff74b32c6af9",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/lang/en_us.json",
+      "sha256": "15d93044ca73af92be81e0c5e14fd1a7e5a11dbf9550997c4afa7b7d643e28d6",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/advent.json",
+      "sha256": "535b425253a6b7746c07678bd5cb7aec76538c6b25fd5fb003bc301a25589e95",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/community.json",
+      "sha256": "5df3edbe6e67199248fcea25c1b97f9daa34f9646527b1676cb6625c846f8eda",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/crafts.json",
+      "sha256": "0477d6e1a4bedb5833ff445af79ddae1bbf80bb46a76f7ab437fdc91f4fddd50",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/explore.json",
+      "sha256": "b00e62b68af1a7e89677730d81df7656c4c1675f4353149a48d1cd106f1dfe71",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/offline.json",
+      "sha256": "45f859473fd2db8735080573360f66f5bb0b4c4bbc7644fd723fd52726ea314d",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/personal.json",
+      "sha256": "038ba70f7098a96981eb04298b6eb61eb5ef7a7a8bcc3e2a522841e0cc79c446",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/questbook.json",
+      "sha256": "5d216e83e529f183d0ee6eb4ca054647714a60306191728c4b3b6a0a259ed73d",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/shops.json",
+      "sha256": "49640a63db13bb1b343d7229ce23122925a64dbbade4fc7a55a145be00a14d4d",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/skills.json",
+      "sha256": "1008a31326350f750c06d6f3f59c1869d65a57a409aed4ce1788727eb7eb1939",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/toys.json",
+      "sha256": "3081a2132e87f29295e84f1e3b52f0fe5b5dfc7ac4e1e2cac11f8572b8d1d9d7",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
+    },
+    {
+      "path": "kubejs/assets/winterbound/tips/warmth.json",
+      "sha256": "1112cbef9280521a9a8b7723fcf868b031eb55f1edba466af6d6a22b17dcd29e",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

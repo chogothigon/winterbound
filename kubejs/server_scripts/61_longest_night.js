@@ -816,7 +816,7 @@ BlockEvents.rightClicked('winterbound:star_ward', event => {
   event.cancel()
 })
 
-const wnCanHost = (source) => source.hasPermission(2) || !source.server.isDedicated()
+const wnCanHost = (source) => source.hasPermission(2) || (!source.server.isDedicated() && !!source.player && source.server.isSingleplayerOwner(source.player.gameProfile))
 ServerEvents.commandRegistry(event => {
   let { commands: Commands } = event
   let Strings = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')

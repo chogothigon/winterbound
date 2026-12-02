@@ -1,0 +1,9 @@
+{
+  "title": {
+    "translate": "tip.winterbound.community.title",
+    "color": "gold"
+  },
+  "tip": {
+    "translate": "tip.winterbound.community"
+  }
+}

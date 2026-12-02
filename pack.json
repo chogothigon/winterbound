@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "WinterBound",
-  "version": "0.7.0-dev",
+  "version": "0.8.0-dev",
   "minecraft": "1.20.1",
   "forge": "47.4.6",
   "java": 17,
-  "status": "christmas-reborn-static-candidate-longest-night-acceptance-open",
+  "status": "christmas-edition-static-candidate-client-acceptance-blocked",
   "observedInventory": "mods.observed.json",
   "currentInventory": "mods.current.json",
   "releaseLock": null

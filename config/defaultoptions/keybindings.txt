@@ -22,7 +22,7 @@ key_key.spectatorOutlines:key.keyboard.unknown:NONE
 key_key.swapOffhand:key.keyboard.f:NONE
 key_key.saveToolbarActivator:key.keyboard.c:NONE
 key_key.loadToolbarActivator:key.keyboard.x:NONE
-key_key.advancements:key.keyboard.l:NONE
+key_key.advancements:key.keyboard.l:ALT
 key_key.hotbar.1:key.keyboard.1:NONE
 key_key.hotbar.2:key.keyboard.2:NONE
 key_key.hotbar.3:key.keyboard.3:NONE
@@ -74,7 +74,7 @@ key_key.jei.toggleEditMode:key.keyboard.unknown:NONE
 key_key.jei.nextSearch:key.keyboard.down:NONE
 key_key.ponder.ponder:key.keyboard.w:NONE
 key_iris.keybind.reload:key.keyboard.unknown:NONE
-key_iris.keybind.toggleShaders:key.keyboard.k:NONE
+key_iris.keybind.toggleShaders:key.keyboard.k:CONTROL
 key_iris.keybind.shaderPackSelection:key.keyboard.o:NONE
 key_key.weaponmaster_ydm.opengui:key.keyboard.u:ALT
 key_keybind.sophisticatedcore.item_highlight:key.keyboard.semicolon:NONE
@@ -98,7 +98,7 @@ key_key.cataclysm.helmet_ability:key.keyboard.c:ALT
 key_key.cataclysm.chestplate_ability:key.keyboard.y:ALT
 key_key.cataclysm.boots_ability:key.keyboard.b:ALT
 key_key.ftbteams.open_gui:key.keyboard.unknown:NONE
-key_key.ftbquests.quests:key.keyboard.unknown:NONE
+key_key.ftbquests.quests:key.keyboard.l:NONE
 key_artifacts.key.helium_flamingo.activate:key.keyboard.unknown:NONE
 key_artifacts.key.night_vision_goggles.toggle:key.keyboard.unknown:NONE
 key_artifacts.key.universal_attractor.toggle:key.keyboard.unknown:NONE
@@ -113,7 +113,7 @@ key_key.journeymap.zoom_in:key.keyboard.equal:NONE
 key_key.journeymap.zoom_out:key.keyboard.minus:NONE
 key_key.journeymap.minimap_type:key.keyboard.left.bracket:NONE
 key_key.journeymap.minimap_preset:key.keyboard.backslash:NONE
-key_key.journeymap.create_waypoint:key.keyboard.b:NONE
+key_key.journeymap.create_waypoint:key.keyboard.b:CONTROL
 key_key.journeymap.toggle_waypoints:key.keyboard.unknown:NONE
 key_key.journeymap.fullscreen_create_waypoint:key.keyboard.b:NONE
 key_key.journeymap.fullscreen_chat_position:key.keyboard.c:NONE
@@ -166,3 +166,4 @@ key_key.ars_nouveau.previous_slot:key.keyboard.unknown:NONE
 key_key.ars_nouveau.head_curio_hotkey:key.keyboard.unknown:NONE
 key_key.voice_chat:key.keyboard.v:ALT
 key_key.voice_chat_group:key.keyboard.unknown:NONE
+key_key.puffish_skills.open:key.keyboard.k:NONE

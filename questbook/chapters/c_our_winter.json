@@ -393,7 +393,7 @@
       "icon": "winterbound:hearth_offering",
       "description": [
         "Offer anything the Observatory accepts at a Hearth Offering Box: a stack of stone bricks or glass is enough. Shift-use the box to see every project's progress.",
-        "Success: the ledger records your offering to the Observatory."
+        "Success: the settlement's record book notes your offering to the Observatory."
       ],
       "tasks": [
         {
@@ -420,7 +420,7 @@
       "icon": "minecraft:golden_carrot",
       "description": [
         "Offer anything the Winter Guard accepts: rations, golden carrots, wool, arrows, an iron sword or wall stone. Each route has its own daily limit.",
-        "Success: the ledger records your offering to the Winter Guard."
+        "Success: the settlement's record book notes your offering to the Winter Guard."
       ],
       "tasks": [
         {

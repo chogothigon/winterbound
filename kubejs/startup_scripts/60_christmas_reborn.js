@@ -22,3 +22,21 @@ StartupEvents.registry('block', event => {
   deco('workshop_plaque', "Santa's Workshop Plaque", 'wood').tagBlock('minecraft:mineable/axe')
   deco('northern_star_topper', 'Northern Star Topper', 'amethyst').lightLevel(1.0).tagBlock('minecraft:mineable/pickaxe')
 })
+
+// Snowball rounds (server_scripts/72_holidays.js): report snowballs that strike a player. Zero-damage impacts never
+// reach hurt events reliably, so the projectile-impact event is used. Server side only; never cancels the impact.
+try {
+  ForgeEvents.onEvent('net.minecraftforge.event.entity.ProjectileImpactEvent', event => {
+    try {
+      let projectile = event.getProjectile()
+      if (!projectile || projectile.level.isClientSide() || String(projectile.type) !== 'minecraft:snowball') return
+      let hit = event.getRayTraceResult()
+      if (!hit || String(hit.getType()) !== 'ENTITY') return
+      let target = hit.getEntity()
+      let owner = projectile.getOwner()
+      if (global.wbSnowballHit && target && owner) global.wbSnowballHit(owner, target)
+    } catch (e) { /* never break projectiles */ }
+  })
+} catch (e) {
+  console.warn('[WinterBound] projectile impact event unavailable')
+}

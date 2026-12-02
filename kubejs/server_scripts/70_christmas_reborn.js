@@ -55,6 +55,10 @@ const wrCeremonyCheck = (st, siteOk, open, restored, now) => {
 }
 const wrBeginCeremony = (st, kind, now) => { st.ceremony = { kind: kind, start: now }; st.lastCeremony = now; return st.ceremony }
 const wrEndCeremony = st => { let c = st.ceremony; st.ceremony = null; if (c) st.ceremonies += 1; return c }
+// A sequence whose marker block disappears (broken, or its chunk unloaded) stops without recording anything.
+// The first celebration/ceremony may be retried at once; a cosmetic replay keeps its cooldown.
+const wrAbortCelebration = st => { let r = st.running; st.running = null; if (r && r.kind === 'celebrate') st.lastRun = -1e9; return r }
+const wrAbortCeremony = st => { let c = st.ceremony; st.ceremony = null; if (c && c.kind === 'restore') st.lastCeremony = -1e9; return c }
 // Interrupted sequences (server stop mid-celebration) never record anything; they simply end on the next load.
 const wrRecover = st => { let changed = !!(st.running || st.ceremony); st.running = null; st.ceremony = null; return changed }
 
@@ -63,7 +67,7 @@ const wrLoad = server => { try { let raw = server.persistentData.getString(WR_FE
 const wrSave = (server, st) => server.persistentData.putString(WR_FEST_KEY, JSON.stringify(st))
 const wrApi = () => global.wbLedgerApi
 const wrNow = server => Number(server.overworld().time)
-const wrCanHost = source => source.hasPermission(2) || !source.server.isDedicated()
+const wrCanHost = source => source.hasPermission(2) || (!source.server.isDedicated() && !!source.player && source.server.isSingleplayerOwner(source.player.gameProfile))
 const wrEligible = (server, player) => !!global.wbProductionEligibility && !global.wbProductionEligibility(server, player)
 const wrAt = site => `execute in ${site.dim} positioned ${site.x + 0.5} ${site.y + 1} ${site.z + 0.5} run`
 const wrNear = (server, site, r) => server.players.filter(p => String(p.level.dimension) === site.dim && Math.hypot(p.x - site.x - 0.5, p.z - site.z - 0.5) <= r && Math.abs(p.y - site.y) < 24)
@@ -236,16 +240,24 @@ ServerEvents.tick(event => {
   let st = wrLoad(server)
   if (!st || (!st.running && !st.ceremony)) return
   let now = wrNow(server)
-  if (st.running && st.site) {
+  if (st.running) {
     let t = now - st.running.start
-    if (t < 0 || t > WR_CELEBRATION_TICKS + 40) { wrEndCelebration(st); wrSave(server, st); return }
+    if (!st.site || t < 0 || t > WR_CELEBRATION_TICKS + 40 || !wrMarker(server, st.site, 'winterbound:festival_star')) {
+      wrAbortCelebration(st); wrSave(server, st)
+      server.players.forEach(p => p.tell(Text.gray('[Festival] The celebration stopped because the Festival Star is gone or its square is no longer loaded. Nothing was recorded; the host can start again.')))
+      return
+    }
     wrCelebrationStep(server, st.site, Math.floor(t / 10) * 10)
     if (t >= WR_CELEBRATION_TICKS) { let run = wrEndCelebration(st); wrSave(server, st); wrFinishCelebration(server, st, run) }
   }
   if (st.ceremony) {
     let site = wrNightSite(server)
     let t = now - st.ceremony.start
-    if (!site || t < 0 || t > WR_CEREMONY_TICKS + 40) { wrEndCeremony(st); wrSave(server, st); return }
+    if (!site || t < 0 || t > WR_CEREMONY_TICKS + 40 || !wrMarker(server, site, 'winterbound:star_ward')) {
+      wrAbortCeremony(st); wrSave(server, st)
+      server.players.forEach(p => p.tell(Text.gray('[Northern Star] The ceremony paused because the Star Ward is gone or no longer loaded. Nothing was recorded; the host can begin again.')))
+      return
+    }
     let ledger = wrApi().load(server)
     wrCeremonyStep(server, site, Math.floor(t / 10) * 10, ledger ? wrApi().fragmentsApplied(ledger) : 12)
     if (t >= WR_CEREMONY_TICKS) { let run = wrEndCeremony(st); wrSave(server, st); wrFinishCeremony(server, run, site) }

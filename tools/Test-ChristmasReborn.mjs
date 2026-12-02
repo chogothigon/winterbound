@@ -14,7 +14,7 @@ const context = vm.createContext({
 for (const f of ['25_campaign_definitions.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js', '70_christmas_reborn.js', '72_holidays.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wbNewState,wbMigrate,wbIsOpen,wbIsUnlocked,wbAddPoints,wbRecordEventVictory,wbGrantKeyed,wbReached,
-  wrNew,wrMigrate,wrProposeSite,wrConfirmSite,wrRemoveSite,wrCelebrationCheck,wrBeginCelebration,wrEndCelebration,wrCeremonyCheck,wrBeginCeremony,wrEndCeremony,wrRecover,
+  wrNew,wrMigrate,wrProposeSite,wrConfirmSite,wrRemoveSite,wrCelebrationCheck,wrBeginCelebration,wrEndCelebration,wrCeremonyCheck,wrBeginCeremony,wrEndCeremony,wrRecover,wrAbortCelebration,wrAbortCeremony,whAdventValidate,
   whAdventStatus,whAdventCheck,whAdventKey,whAdventReward,WH_ADVENT_DEFAULT,WH_ADVENT_REWARDS,whSantaNew,whSantaCreate,whSantaJoin,whSantaLeave,whSantaAssign,whSantaDepart,whSantaCancel,
   whSantaRecipient,whSantaDeliver,whSantaCurrent,whGamesNew,whArenaSet,whRoundOpen,whRoundJoin,whRoundLeave,whRoundStart,whRoundHit,whRoundEnd,whContestOpen,whContestSubmit,whContestVote,
   whContestAward,whContestClose,whContestTally,whSeason,whBasketKey,WH_BASKETS})`, context);
@@ -145,5 +145,21 @@ test('building competitions: no self votes or self awards, votes advisory, one a
 test('food baskets are once per season per size, with modest rewards and no currency', () => {
   assert.equal(api.whSeason(D(2026, 12, 10)), 2026); assert.equal(api.whSeason(D(2027, 3, 1)), 2026); assert.equal(api.whBasketKey(2026, 'small'), 'feast:2026:small');
   Object.values(api.WH_BASKETS).forEach(b => { assert(!/coin/.test(b.reward[0])); assert(b.reward[1] <= 2); });
+});
+test('a vanished marker stops the first celebration or ceremony without recording; the first may be retried at once', () => {
+  const f = api.wrNew(); api.wrProposeSite(f, { dim: 'minecraft:overworld', x: 0, y: 64, z: 0 }); api.wrConfirmSite(f, 'h');
+  api.wrBeginCelebration(f, 'celebrate', 100); api.wrAbortCelebration(f); assert.equal(f.celebrations, 0); assert.equal(api.wrCelebrationCheck(f, true, false, true, 120), 'celebrate');
+  api.wrBeginCelebration(f, 'replay', 200); api.wrAbortCelebration(f); assert.equal(api.wrCelebrationCheck(f, true, true, true, 300), 'cooldown');
+  api.wrBeginCeremony(f, 'restore', 10); api.wrAbortCeremony(f); assert.equal(f.ceremonies, 0); assert.equal(api.wrCeremonyCheck(f, true, true, false, 20), 'restore');
+});
+test('advent configuration: defaults kept, supported alternatives accepted, unsupported values refused field by field', () => {
+  const ok = () => true; const v = r => api.whAdventValidate(r, ok);
+  assert.deepEqual({ ...v(null).config }, { ...api.WH_ADVENT_DEFAULT }); assert.equal(v({}).errors.length, 0);
+  assert.equal(v({ timezone: 'Europe/London', catchUpUntil: 28 }).config.catchUpUntil, 28); assert.equal(v({ timezone: 'Europe/London' }).config.timezone, 'Europe/London');
+  assert.equal(v({ doors: 25 }).config.doors, 24); assert.equal(v({ doors: 12 }).errors.length, 1);
+  assert.equal(v({ month: 13 }).config.month, 12); assert.equal(v({ firstDay: 9 }).config.firstDay, 1);
+  assert.equal(v({ catchUpUntil: 20 }).config.catchUpUntil, 31); assert.equal(v({ month: 11 }).config.catchUpUntil, 30);
+  assert.equal(api.whAdventValidate({ timezone: 'Not/AZone' }, () => false).config.timezone, 'America/Denver'); assert.equal(v({ timezone: 'bad zone!' }).errors.length, 1);
+  assert.equal(api.whAdventStatus({ y: 2026, m: 11, d: 30 }, v({ month: 11, firstDay: 7 }).config).phase, 'doors');
 });
 console.log(`PASS: ${results.length} Christmas Reborn logic scenarios. Client ceremonies and multiplayer exchanges remain separate.`);

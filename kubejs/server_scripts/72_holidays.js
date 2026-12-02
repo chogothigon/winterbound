@@ -25,6 +25,25 @@ const whAdventStatus = (date, cfg) => {
   if (date.d <= c.catchUpUntil) return { phase: 'catchup', season: date.y, open: c.doors }
   return { phase: 'inactive', season: null, open: 0 }
 }
+// Validate config/winterbound/advent.json. Supported: any IANA timezone, any month, a first day that leaves room for
+// exactly 24 consecutive doors in that month (the calendar interface shows 24), and a catch-up deadline from the
+// last door's day to the end of the month. Unsupported values fall back to the defaults (America/Denver, Dec 1-24,
+// catch-up through Dec 31) field by field, with a logged warning.
+const WH_MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+const whAdventValidate = (raw, zoneOk) => {
+  let c = Object.assign({}, WH_ADVENT_DEFAULT)
+  let errors = []
+  let o = raw && typeof raw === 'object' ? raw : {}
+  let num = (k, ok) => { if (o[k] === undefined || o[k] === null) return; let v = Number(o[k]); if (Number.isInteger(v) && ok(v)) c[k] = v; else errors.push(k + ' ' + o[k] + ' is not supported') }
+  if (o.timezone !== undefined && o.timezone !== null) { if (typeof o.timezone === 'string' && /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)*$/.test(o.timezone) && (!zoneOk || zoneOk(o.timezone))) c.timezone = o.timezone; else errors.push('timezone ' + o.timezone + ' is not a valid IANA zone') }
+  num('month', v => v >= 1 && v <= 12)
+  num('doors', v => v === 24)
+  num('firstDay', v => v >= 1 && v + 23 <= WH_MONTH_DAYS[c.month - 1])
+  if (c.firstDay + 23 > WH_MONTH_DAYS[c.month - 1]) { errors.push('firstDay ' + c.firstDay + ' leaves no room for 24 doors'); c.firstDay = 1 }
+  num('catchUpUntil', v => v >= c.firstDay + 23 && v <= WH_MONTH_DAYS[c.month - 1])
+  if (c.catchUpUntil < c.firstDay + 23 || c.catchUpUntil > WH_MONTH_DAYS[c.month - 1]) { errors.push('catchUpUntil ' + c.catchUpUntil + ' is outside the month or before the last door'); c.catchUpUntil = WH_MONTH_DAYS[c.month - 1] }
+  return { config: c, errors: errors }
+}
 const whAdventKey = (season, door) => `advent:${season}:${door}`
 // claimed: object keyed by entitlement key. Returns 'claim' or a refusal.
 const whAdventCheck = (status, door, claimed, cfg) => {
@@ -176,12 +195,16 @@ const whLoadKey = (server, key, fresh) => { try { let raw = server.persistentDat
 const whSaveKey = (server, key, v) => server.persistentData.putString(key, JSON.stringify(v))
 const whApi = () => global.wbLedgerApi
 const whEligible = (server, player) => !!global.wbProductionEligibility && !global.wbProductionEligibility(server, player)
-const whCanHost = source => source.hasPermission(2) || !source.server.isDedicated()
+const whCanHost = source => source.hasPermission(2) || (!source.server.isDedicated() && !!source.player && source.server.isSingleplayerOwner(source.player.gameProfile))
 let whAdventCfg = null
 const whAdventConfig = () => {
   if (whAdventCfg) return whAdventCfg
-  whAdventCfg = Object.assign({}, WH_ADVENT_DEFAULT)
-  try { let o = JsonIO.read('config/winterbound/advent.json'); if (o) Object.keys(WH_ADVENT_DEFAULT).forEach(k => { if (o[k] !== undefined && o[k] !== null) whAdventCfg[k] = k === 'timezone' ? String(o[k]) : Number(o[k]) }) } catch (e) { /* defaults */ }
+  let raw = null
+  try { raw = JsonIO.read('config/winterbound/advent.json') } catch (e) { raw = null }
+  let zoneOk = tz => { try { Java.loadClass('java.time.ZoneId').of(tz); return true } catch (e) { return false } }
+  let v = whAdventValidate(raw, zoneOk)
+  v.errors.forEach(e => console.warn('[Advent] config ' + e + '; using the default'))
+  whAdventCfg = v.config
   return whAdventCfg
 }
 const whToday = () => {
@@ -240,31 +263,47 @@ BlockEvents.rightClicked('winterbound:advent_calendar', event => {
 global.wbSecretSantaUnwrap = (server, giver, opener) => {
   let s = whLoadKey(server, WH_SANTA_KEY, whSantaNew)
   if (!s) return
-  let r = whSantaDeliver(s, giver, opener)
-  if (r !== 'delivered') return
-  let x = whSantaCurrent(s)
-  let ledger = whApi().load(server)
-  if (ledger && !x.rewarded[giver]) {
-    whApi().grantKeyed(ledger, giver, `santa:${x.id}:giver`, { item: 'winterbound:festive_ornament', count: 3 })
-    whApi().grantKeyed(ledger, opener, `santa:${x.id}:recipient`, { item: 'minecraft:cookie', count: 6 })
-    whApi().save(server, ledger)
-    x.rewarded[giver] = true
-  }
+  if (whSantaDeliver(s, giver, opener) !== 'delivered') return
+  // The delivery is saved first. Rewards are keyed ledger entitlements (once per exchange and role, ever), so a crash
+  // between the two saves can at worst delay a reward; /winterbound santa reconciles undelivered rewards later.
   whSaveKey(server, WH_SANTA_KEY, s)
+  whSantaReconcile(server, s)
   server.players.forEach(p => {
-    if (String(p.uuid) === giver) { p.persistentData.putBoolean('winterbound_santa_delivered', true); p.tell(Text.green('[Secret Santa] Your gift reached the right person. Ho ho ho!')); whApi().deliver(server, p, whApi().load(server)) }
-    if (String(p.uuid) === opener) whApi().deliver(server, p, whApi().load(server))
+    if (String(p.uuid) === giver) { p.persistentData.putBoolean('winterbound_santa_delivered', true); p.tell(Text.green('[Secret Santa] Your gift reached the right person. Ho ho ho!')) }
   })
 }
+// Grant any keyed Secret Santa rewards not yet issued for recorded deliveries (works for offline givers too; they
+// receive them on their next login through the normal pending-reward delivery).
+const whSantaReconcile = (server, s) => {
+  let ledger = whApi().load(server)
+  if (!ledger) return
+  let changed = false
+  Object.keys(s.exchanges).forEach(id => {
+    let x = s.exchanges[id]
+    Object.keys(x.delivered || {}).forEach(giver => {
+      if (x.rewarded[giver]) return
+      let recipient = x.pairs[giver]
+      whApi().grantKeyed(ledger, giver, `santa:${x.id}:giver`, { item: 'winterbound:festive_ornament', count: 3 })
+      if (recipient) whApi().grantKeyed(ledger, recipient, `santa:${x.id}:recipient`, { item: 'minecraft:cookie', count: 6 })
+      x.rewarded[giver] = true
+      changed = true
+    })
+  })
+  if (!changed) return
+  whApi().save(server, ledger)
+  whSaveKey(server, WH_SANTA_KEY, s)
+  server.players.forEach(p => whApi().deliver(server, p, whApi().load(server)))
+}
 
-// Snowball hits: only between joined players in a running round inside the arena. Snowballs deal no damage anyway.
-EntityEvents.hurt(event => {
-  let target = event.entity
-  let src = event.source
-  if (!target || !target.isPlayer() || !src || !src.immediate || String(src.immediate.type) !== 'minecraft:snowball') return
-  let thrower = src.actual
-  if (!thrower || !thrower.isPlayer()) return
-  let server = event.server
+// Snowball hits: only between joined players in a running round inside the arena. Vanilla snowballs deal zero
+// damage to players, so attack/hurt events are not a reliable signal; the Forge projectile-impact event
+// (startup_scripts/60_christmas_reborn.js) reports each snowball that strikes a player and calls this.
+global.wbSnowballHit = (thrower, target) => {
+  if (!thrower || !target || !thrower.isPlayer || !thrower.isPlayer() || !target.isPlayer()) return
+  let server = target.server
+  if (!server) return
+  let raw = server.persistentData.getString(WH_GAMES_KEY)
+  if (!raw || raw.indexOf('"running"') < 0) return
   let g = whLoadKey(server, WH_GAMES_KEY, whGamesNew)
   if (!g || !g.round || g.round.status !== 'running') return
   let r = whRoundHit(g, String(thrower.uuid), String(target.uuid), { dim: String(target.level.dimension), x: target.x, y: target.y, z: target.z }, Number(server.overworld().time))
@@ -272,7 +311,7 @@ EntityEvents.hurt(event => {
   whSaveKey(server, WH_GAMES_KEY, g)
   thrower.persistentData.putInt('winterbound_snowball_hits', Math.min(1000, Number(thrower.persistentData.getInt('winterbound_snowball_hits')) + 1))
   thrower.tell(Text.aqua(`[Snowball] Hit! Score ${g.round.players[String(thrower.uuid)].score}`))
-})
+}
 ServerEvents.tick(event => {
   let server = event.server
   if (server.tickCount % 40 !== 0) return
@@ -344,6 +383,7 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('open').then(Commands.argument('door', Ints.integer(1, 24)).executes(ctx => ctx.source.player ? whOpenDoor(ctx.source.server, ctx.source.player, Number(Ints.getInteger(ctx, 'door'))) : 0))))
     .then(Commands.literal('santa')
       .executes(santa((ctx, s) => {
+        whSantaReconcile(ctx.source.server, s)
         let x = whSantaCurrent(s)
         let me = ctx.source.player ? String(ctx.source.player.uuid) : ''
         if (!x || x.status === 'completed' || x.status === 'cancelled') return say(ctx, '[Secret Santa] No exchange is running. A host can start one with /winterbound santa start.')

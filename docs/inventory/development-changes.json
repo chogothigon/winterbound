@@ -82,8 +82,8 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "1e5ca36fae0b290408450cf0ffa86ce3ec65bca0606a57dd0f89bee6fa927718",
-      "reason": "Alpha.5 control scheme generated from config/winterbound/keymap.json by tools/Apply-Keymap.mjs (ADR-021)."
+      "sha256": "fa353ac8876cf0acf287e2979b58783987df39409bf935235882fd8bccc547a0",
+      "reason": "Alpha.5 control scheme generated from config/winterbound/keymap.json by tools/Apply-Keymap.mjs (ADR-021). 0.8.0: questbook L, skills K, JourneyMap quick waypoint Ctrl+B, shader toggle Ctrl+K, advancements Alt+L (ADR-045)."
     },
     {
       "path": "config/ftbquests/quests/data.snbt",

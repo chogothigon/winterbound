@@ -1,30 +1,20 @@
 # Development roadmap
 
-Updated **2026-12-02**. Current **0.7.0-dev — Christmas Reborn** (static candidate behind a preview gate); The Longest Night acceptance is still owed first. [Brief](../design/CHRISTMAS-REBORN-BRIEF.md), [status](PROJECT_STATUS.md).
+Updated **2026-12-02**. Current: **0.8.0-dev — The Christmas Edition** (feature freeze). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Status: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-| 0.7 area | State / exit criterion |
+| 0.8.0 exit criterion | State |
 |---|---|
-| Act V acceptance | Open: resume night3, failure/retry, genuine Story run, safety and reward checks, then flip `actGates.christmas_reborn` to open in a runtime-tested commit. Needs Computer Use. |
-| Workshop, Festival, Star | Implemented and logic-tested. Exit: one preview-world playthrough through all three, with save/reload and duplicate checks. |
-| Holidays | Implemented and logic-tested. Exit: client claims of a few advent doors, a feast basket and a building submission; multiplayer parts deferred. |
-| Questbook | 356 / 23 written. Exit: registry dump, SNBT generated, visual pass of the three new chapters. |
-| Demonstrations | Carried over (Confectionery, slicer, two-station train, AE2, Ars, Iron's, toy assembly, Star Lens recipes). |
-| Presentation | Brief written; implementation is the next milestone. |
+| The Longest Night full Story acceptance and runtime-tested Act V commit | Blocked (client access) |
+| Act VI preview-world run; production gate opened | Blocked |
+| Representative holiday checks (advent, baskets, building) | Blocked |
+| Original branding visible on title and loading screens | Built, not inspected |
+| Questbook visual and writing pass over all 23 chapters | Writing pass done for internal terms; visual pass blocked |
+| Engineering, storage and magic demonstrations turned into tutorials | Blocked |
+| Cozy and Performance presets measured | Unrun |
+| Audio rights resolved | Owner decision pending |
+| Clean client export and first launch | Unrun |
 
-
-| 0.6 area | State / exit criterion |
-|---|---|
-| Controller, site, stations | Source implemented; limited client registration/start/repair/medicine checks passed. Complete all station and safety runtime checks. |
-| Story sequence | Five configured waves; first two cleared, saved during wave three. Complete a genuine full Story run with modest gear and recorded assistance. |
-| Recovery | Normal restart preserved checkpoint two, attempt and support points. Verify actual resume, failure, cleanup, cooldown and retry. |
-| Rewards | Shared victory and bounded keyed personal rewards implemented/logic-tested. Verify live victory, no-attendance refusal, payout and replay prevention. |
-| Standard / Hard | Six/seven waves and capped snapshot scaling implemented. Configuration/logic only; cooperative balance deferred. |
-| Questbook | 310 quests / 20 chapters; 23-quest event chapter. Complete current-client visual/task review. |
-| Fragment integrity | 30 sources, 16 classified noncombat; transitive quest-gate validation and bounded extra bonus. Representative runtime routes remain. |
-| Boss evidence | Positive post-mitigation/recent/minimum share implemented. Test ordinary and multipart bosses; do not use attempted-hit fallback. |
-| Christmas Reborn | Concise proposal only. Review after Act V acceptance; no full Act VI/calendar implemented. |
-
-**Current blocker:** Computer Use remains in a reported Escape-stop state despite the user's clarification. Resume client acceptance in a fresh turn; do not mark full Story passed. Final handling changes after client activity are static-only.
+**Next stage after 0.8.0: Beta** — exact release lock, dedicated-server packaging, Ubuntu LXC deployment, real multiplayer compatibility, performance testing and release stabilization (ADR-017). Not started during 0.8.0.
 
 ## Carry-over tests
 

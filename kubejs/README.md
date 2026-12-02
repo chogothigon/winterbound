@@ -6,4 +6,4 @@ Use startup_scripts/ for item registration, server_scripts/ for server-authorita
 
 Personal progression and the shared campaign require the prototype described in ../docs/PROGRESSION-PROTOTYPE.md before production implementation.
 
-Original smoke examples register winterbound:workshop_sample, add a paper/snowball crafting recipe, replace the vanilla compass's iron input with the Forge iron tag, and add a valueless sample to snow-block loot. This is not a production currency, reward ledger or progression gate. See ../docs/M2-FRAMEWORK-CHECKPOINT.md for exact testing steps.
+The Milestone 2 smoke examples (workshop sample item, recipe and snow-block loot) were retired in 0.8.0; the compass iron-tag edit lives on in server_scripts/05_compat_recipes.js. Developer probes (90_dev_probe.js) are inert unless a world has the wb_dev objective; local fixtures (91_, 92_) are gitignored and never released.

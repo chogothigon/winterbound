@@ -31,7 +31,7 @@ try {
   json('docs/inventory/assets.json');
   const reconciliation = json('docs/inventory/current-reconciliation.json');
   check(pack.minecraft === '1.20.1' && pack.forge === '47.4.6' && pack.java === 17, 'Platform changed: update decisions and validator together.');
-  check(pack.releaseLock === null && ['winter-candidate-runtime-pending','winter-client-server-candidate-open-issues','alpha5-client-candidate-runtime-pending','alpha5-client-candidate-open-issues','rebuilding-north-client-candidate-open-issues','longest-night-client-candidate-open-issues','christmas-reborn-static-candidate-longest-night-acceptance-open'].includes(pack.status), 'This checkpoint validator does not certify a release lock.');
+  check(pack.releaseLock === null && ['winter-candidate-runtime-pending','winter-client-server-candidate-open-issues','alpha5-client-candidate-runtime-pending','alpha5-client-candidate-open-issues','rebuilding-north-client-candidate-open-issues','longest-night-client-candidate-open-issues','christmas-reborn-static-candidate-longest-night-acceptance-open','christmas-edition-static-candidate-client-acceptance-blocked'].includes(pack.status), 'This checkpoint validator does not certify a release lock.');
   check(originalInventory.status === 'observed-not-approved' && inventory.status === 'candidate-not-approved', 'Original and candidate inventories must not be presented as approved release locks.');
   check(additions.mods.length > 0 && new Set(additions.mods.map(m=>m.filename)).size === additions.mods.length && inventory.mods.length === originalInventory.mods.length + additions.mods.length - removals.mods.length, 'Current list differs from recorded additions/removals.');
   check(curation.mods.length === originalInventory.mods.length && new Set(curation.mods.map(m=>m.filename)).size === originalInventory.mods.length, 'Every original JAR requires exactly one curation decision.');
@@ -77,7 +77,7 @@ try {
     ...execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0'),
     ...execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0')
   ].filter(Boolean))];
-  const allowed = /^(?:AGENTS\.md|README\.md|CHANGELOG\.md|\.gitignore|\.gitattributes|pack\.json|mods\.(?:observed|current)\.json|release-overrides\.json|config\/ftbquests\/quests\/(?:chapters\/[a-z]_[a-z_]+\.snbt|chapter_groups\.snbt|data\.snbt)|config\/defaultoptions\/keybindings\.txt|defaultconfigs\/(?:tacz-server|irons_spellbooks-server)\.toml|(?:docs|design|tools|server|questbook|\.github|kubejs|config\/winterbound|config\/sereneseasons|config\/coldsweat)\/|config\/lightmanscurrency-(?:common|server)\.txt|config\/lightmanscurrency\/SeasonalEvents\.json|config\/simplyswords\/loot\.toml|config\/(?:tacz-common\.toml|takesapillage-common\.toml|snowy-common\.toml|snowyspirit-common\.toml|snowrealmagic-common\.yaml|dynamictrees-common\.toml|christmas_festivity_common\.toml))/;
+  const allowed = /^(?:AGENTS\.md|README\.md|CHANGELOG\.md|\.gitignore|\.gitattributes|pack\.json|mods\.(?:observed|current)\.json|release-overrides\.json|config\/ftbquests\/quests\/(?:chapters\/[a-z]_[a-z_]+\.snbt|chapter_groups\.snbt|data\.snbt)|config\/defaultoptions\/keybindings\.txt|defaultconfigs\/(?:tacz-server|irons_spellbooks-server)\.toml|(?:docs|design|branding|tools|server|questbook|\.github|kubejs|config\/winterbound|config\/sereneseasons|config\/coldsweat)\/|config\/lightmanscurrency-(?:common|server)\.txt|config\/lightmanscurrency\/SeasonalEvents\.json|config\/simplyswords\/loot\.toml|config\/(?:tacz-common\.toml|takesapillage-common\.toml|snowy-common\.toml|snowyspirit-common\.toml|snowrealmagic-common\.yaml|dynamictrees-common\.toml|christmas_festivity_common\.toml))/;
   const privatePath = /(?:^|\/)(?:minecraftinstance\.json|servers\.dat(?:_old)?|usercache\.json|usernamecache\.json|\.env(?:\..*)?|.*\.(?:jar|zip|pem|key|log))$/i;
   const secret = /(?:-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|(?:accessToken|refreshToken|clientToken)\s*["']?\s*[:=]\s*["'][^"']{12,})/;
   for (const p of gitFiles) {
@@ -92,7 +92,7 @@ try {
   try { console.log(execFileSync(process.execPath, [path.join(root, 'tools/Build-Questbook.mjs'), '--check'], { cwd: root, encoding: 'utf8' }).trim()); }
   catch (e) { errors.push('Questbook source check failed: ' + String(e.stdout || e.message).trim()); }
   // Generated skill trees and original item textures must match their source generators.
-  for (const tool of ['tools/Build-Skills.mjs', 'tools/Build-Textures.mjs']) {
+  for (const tool of ['tools/Build-Skills.mjs', 'tools/Build-Textures.mjs', 'tools/Build-Branding.mjs']) {
     try { console.log(execFileSync(process.execPath, [path.join(root, tool), '--check'], { cwd: root, encoding: 'utf8' }).trim()); }
     catch (e) { errors.push(`${tool} --check failed: ` + String(e.stderr || e.stdout || e.message).trim()); }
   }

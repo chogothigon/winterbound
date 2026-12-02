@@ -99,3 +99,4 @@
 /tools/demos/m6_*.mcfunction
 /kubejs/server_scripts/91_longest_night_dev.js
 /kubejs/server_scripts/92_registry_autodump.js
+!/branding/

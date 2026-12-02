@@ -11,6 +11,7 @@ const wrtLedger = player => { try { let raw = player.server.persistentData.getSt
 const wrtReached = (state, m) => !!state && Object.keys(state.projects || {}).some(k => state.projects[k].reached && state.projects[k].reached[m])
 const wrtHasKey = (state, uuid, key) => !!state && !!state.ent && !!state.ent[uuid] && !!state.ent[uuid][key]
 const wrtGamesEntry = player => { try { let g = JSON.parse(player.server.persistentData.getString('winterbound_games') || '{}'); let uuid = String(player.uuid); return Object.keys(g.contests || {}).some(id => g.contests[id].entries && g.contests[id].entries[uuid]) } catch (e) { return false } }
+const wrtSantaDelivered = player => { try { let s = JSON.parse(player.server.persistentData.getString('winterbound_santa') || '{}'); let uuid = String(player.uuid); return Object.keys(s.exchanges || {}).some(id => s.exchanges[id].delivered && s.exchanges[id].delivered[uuid]) } catch (e) { return false } }
 const wrtSet = (data, n) => { if (Number(data.getProgress()) < n) data.setProgress(n) }
 
 try {
@@ -27,7 +28,7 @@ try {
     let led = fn => player => { let st = wrtLedger(player); return st ? fn(st, String(player.uuid)) : 0 }
     if (simple('winterbound_advent_doors_12', 12, pd('winterbound_advent_doors'))) return
     if (simple('winterbound_advent_door', 1, pd('winterbound_advent_doors'))) return
-    if (simple('winterbound_santa_delivered', 1, pd('winterbound_santa_delivered', 'bool'))) return
+    if (simple('winterbound_santa_delivered', 1, p => (p.persistentData.getBoolean('winterbound_santa_delivered') || wrtSantaDelivered(p)) ? 1 : 0)) return
     if (simple('winterbound_snowball_hits', 5, pd('winterbound_snowball_hits'))) return
     if (simple('winterbound_build_entry', 1, p => wrtGamesEntry(p) ? 1 : 0)) return
     if (simple('winterbound_basket_small', 1, pd('winterbound_basket_small', 'bool'))) return

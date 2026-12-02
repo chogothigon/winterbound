@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0-dev — The Christmas Edition (in progress, 2026-12-02)
+
+Feature freeze. ADR-045/046. 311 JARs and 356 quests / 23 chapters unchanged. **Client acceptance is still blocked** (Computer Use unavailable): Acts V and VI and the holidays remain unplayed.
+
+- Fixes: projectile-impact snowball scoring; advent configuration validation; celebration/ceremony stop safely when their marker vanishes; Secret Santa reconciliation for offline givers; integrated-world host check.
+- Original branding drawn in code: title wordmark, Christmas Edition ribbon, star-and-pine emblem, snowy village loading background; eleven original loading tips.
+- Controls: questbook on L, skills on K, conflicts with backpacks and shader toggles removed; new [controls reference](docs/CONTROLS.md) and [host guide](docs/HOST-GUIDE.md).
+- Retired the Milestone 2 workshop smoke-test item, recipe and snow-block loot from production.
+- Player-facing quest wording cleaned of remaining internal terms.
+- New [release-readiness checklist](docs/RELEASE-READINESS.md) and [presentation notes](docs/PRESENTATION.md) with an audio-rights review and proposed client presets.
+
 ## 0.7.0-dev — Christmas Reborn (static-validated, in progress, 2026-12-02)
 
 [Brief](design/CHRISTMAS-REBORN-BRIEF.md), ADR-042/043/044. 311 JARs unchanged. **The Longest Night live acceptance is still outstanding**: Computer Use was not available in this session, so Act VI ships behind a preview gate.
