@@ -44,3 +44,4 @@ You can change it later. Nothing contributed is lost, finished projects stay fin
 - Default controls for new players: `config/winterbound/keymap.json`, applied with `node tools/Apply-Keymap.mjs`.
 
 Multiplayer behaviour of every feature above is still to be accepted in the server phase; see [MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md).
+- Villager AI chat (MCA): **off by default** (`enableVillagerChatAI: false` in `config/mca.json`), because it sends what players type to villagers to an outside service (api.conczin.net by default). A host who accepts that can set it to `true` and restart; tell players first.

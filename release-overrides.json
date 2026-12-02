@@ -2113,7 +2113,7 @@
     },
     {
       "path": "config/mca.json",
-      "sha256": "3765955f0b1a2ca43feb679690168e614bb98f6bfea2a8de0ec9e3525769709e",
+      "sha256": "45612c5f6aff4e24c8aeeb64b4deb032e37e54ff6e4cc2c11407c2319585578f",
       "targets": [
         "client",
         "server"
