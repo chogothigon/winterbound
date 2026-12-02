@@ -931,7 +931,7 @@
     },
     {
       "path": "kubejs/server_scripts/40_skills.js",
-      "sha256": "1db851840a92798171d350ddc79fbc767aebc3843d5032f3cfe959980de05d04",
+      "sha256": "27a6b93d401e211614ce6dec6b8e1daffb965d8ca8f3ce01b4cb59ec7a2f4726",
       "targets": [
         "client",
         "server"
@@ -1071,7 +1071,7 @@
     },
     {
       "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/definitions.json",
-      "sha256": "2c1f7ae7b7588801fd0f57eb32aa9bda047748cf5e8b58e147b58e648ff78880",
+      "sha256": "e7dfdc98f323c41f1f2d8feea3485bce99163523ef8402af6a4c00867f6c9e2b",
       "targets": [
         "client",
         "server"
@@ -1171,7 +1171,7 @@
     },
     {
       "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/definitions.json",
-      "sha256": "5e0497fb65ddb3bdd1cf36172a034beb56e618344197d96700bc7ef419bcc0c7",
+      "sha256": "882899d51550b191d162c91fdcf8736e15860e86184296684c4a0d4235880424",
       "targets": [
         "client",
         "server"

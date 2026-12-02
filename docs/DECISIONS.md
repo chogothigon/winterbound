@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-052 — Skill experience limits and reach trim (accepted, 2026-12-02)
+
+Keep the skill curves. Apply the per-area kill limit to firearm kills, which had none. Limit spell-cast experience to one grant per 10 seconds and 150 XP per player per game day. Lower the farmer and engineer reach perks to 0.25 each, so every tree together gives +2.25 block reach instead of +3. Perk IDs are unchanged. See [skills review](balance/skills.md).
+
 ## ADR-051 — Contract windows and a player-wide pay cap (accepted, 2026-12-02)
 
 Short contracts reopen every three game days instead of every game day, with the same two-per-window budget. All contract pay is capped at 18 HC per player per seven game days. Stable contract IDs are kept. Window records remember their length, so saves from before 0.9.0 neither strand nor reopen. This brings the worst-case contract income from about 18 to about 7.7 HC per player-hour. Frost Tokens are unchanged. See [economy plan](ECONOMY-PLAN.md).

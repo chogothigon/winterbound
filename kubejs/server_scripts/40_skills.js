@@ -100,8 +100,8 @@ PlayerEvents.tick(event => {
 })
 
 // Gunsmith: hostile mobs defeated with TaCZ bullets (personal persistent counter lives in 35_quest_tasks.js).
-// Warrior: hostile mobs defeated any other way, min(1 + max health / 10, 25) experience, at most 12 kills per
-// player per 16x16 chunk per five minutes of game time (replaces Pufferfish's own anti-farming limit).
+// Warrior: hostile mobs defeated any other way, min(1 + max health / 10, 25) experience. Both trees share a limit of
+// 12 kills per player per 16x16 chunk per five minutes of game time (replaces Pufferfish's own anti-farming limit).
 const wbWarriorFarm = {}
 EntityEvents.death(event => {
   const source = event.source
@@ -113,7 +113,7 @@ EntityEvents.death(event => {
   // Longest Night enemies give no skill experience (no event farming).
   if (event.entity.tags.contains('wb_night')) return
   const direct = source.immediate
-  if (direct && String(direct.type).indexOf('tacz:bullet') >= 0) { global.wbSkillXp(player, 'gunsmith', 3); return }
+  const gun = !!(direct && String(direct.type).indexOf('tacz:bullet') >= 0)
   const now = Number(event.level.time)
   const key = String(player.uuid) + '|' + String(event.level.dimension) + '|' + Math.floor(event.entity.x / 16) + '|' + Math.floor(event.entity.z / 16)
   let rec = wbWarriorFarm[key]
@@ -122,22 +122,32 @@ EntityEvents.death(event => {
     wbWarriorFarm.size = (wbWarriorFarm.size || 0) + 1
     if (wbWarriorFarm.size > 4096) Object.keys(wbWarriorFarm).forEach(k => { delete wbWarriorFarm[k] })
   }
+  // 0.9.0: the same per-area limit applies to firearm kills (a mob farm plus a gun earned unlimited experience).
   if (rec.n >= 12) return
   rec.n += 1
   wbWarriorFarm[key] = rec
+  if (gun) { global.wbSkillXp(player, 'gunsmith', 3); return }
   let health = 20
   try { health = Number(event.entity.maxHealth) } catch (e) { health = 20 }
   global.wbSkillXp(player, 'warrior', Math.min(25, Math.max(1, Math.floor(1 + health / 10))))
 })
 
-// Magician: spell casts reported by startup_scripts/40_skill_events.js; at most one grant every 3 seconds.
+// Magician: spell casts reported by startup_scripts/40_skill_events.js. 0.9.0: at most one grant every 10 seconds
+// and 150 experience per player per game day (spamming the cheapest spell once maxed a tree in about half an hour).
+const WB_CAST_XP = 2, WB_CAST_COOLDOWN = 200, WB_CAST_DAILY = 150
 global.wbSkillCast = (entity, system) => {
   if (!entity || !entity.isPlayer || !entity.isPlayer()) return
   const now = Number(entity.level.time)
-  const last = Number(entity.persistentData.getLong('winterbound_last_cast_xp'))
-  if (last > 0 && now >= last && now - last < 60) return
-  entity.persistentData.putLong('winterbound_last_cast_xp', now)
-  global.wbSkillXp(entity, 'magician', 2)
+  const data = entity.persistentData
+  const last = Number(data.getLong('winterbound_last_cast_xp'))
+  if (last > 0 && now >= last && now - last < WB_CAST_COOLDOWN) return
+  const day = Math.floor(now / 24000)
+  const used = Number(data.getLong('winterbound_cast_xp_day')) === day ? Number(data.getInt('winterbound_cast_xp_used')) : 0
+  if (used + WB_CAST_XP > WB_CAST_DAILY) return
+  data.putLong('winterbound_last_cast_xp', now)
+  data.putLong('winterbound_cast_xp_day', day)
+  data.putInt('winterbound_cast_xp_used', used + WB_CAST_XP)
+  global.wbSkillXp(entity, 'magician', WB_CAST_XP)
 }
 
 // Free, player-initiated respec. Pufferfish's reset returns every spent point for that tree.

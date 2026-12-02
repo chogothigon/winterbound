@@ -36,7 +36,7 @@ const ROLES = {
       hearty: { title: 'Hearty Cooking', description: 'Proper meals restore 1 extra hunger point.', icon: item('farmersdelight:cooking_pot'), rewards: [tag('wb_perk_hearty')] },
       healing: { title: 'Good Food, Good Health', description: '+5% healing received.', icon: effect('regeneration'), rewards: [attr('puffish_attributes:healing', 0.05, 'multiply_base')] },
       regen: { title: 'Warm Kitchen', description: '+5% natural regeneration.', icon: item('minecraft:campfire'), rewards: [attr('puffish_attributes:natural_regeneration', 0.05, 'multiply_base')] },
-      reach: { title: 'Long Rows', description: '+0.5 block reach.', icon: item('minecraft:iron_hoe'), rewards: [attr('forge:block_reach', 0.5)] },
+      reach: { title: 'Long Rows', description: '+0.25 block reach.', icon: item('minecraft:iron_hoe'), rewards: [attr('forge:block_reach', 0.25)] },
       cap: { title: 'Harvest Festival', description: 'Proper meals also restore 1 extra saturation.', icon: item('minecraft:cake'), frame: frame('challenge'), rewards: [tag('wb_perk_feast')] }
     },
     nodes: [['root', 0, 0, 'roots', null], ['b1', -1, -1, 'bountiful', 'root'], ['b2', -2, -1, 'sturdy', 'b1'], ['b3', -3, 0, 'reach', 'b2'],
@@ -69,8 +69,8 @@ const ROLES = {
     sources: [],
     defs: {
       roots: { title: 'Mechanic', description: '+5% pickaxe speed.', icon: item('create:wrench'), frame: frame('goal'), rewards: [attr('puffish_attributes:pickaxe_speed', 0.05, 'multiply_base')] },
-      reach1: { title: 'Machine Reach', description: '+0.5 block reach.', icon: item('create:shaft'), rewards: [attr('forge:block_reach', 0.5)] },
-      reach2: { title: 'Gantry Reach', description: '+0.5 block reach.', icon: item('create:gantry_shaft'), rewards: [attr('forge:block_reach', 0.5)] },
+      reach1: { title: 'Machine Reach', description: '+0.25 block reach.', icon: item('create:shaft'), rewards: [attr('forge:block_reach', 0.25)] },
+      reach2: { title: 'Gantry Reach', description: '+0.25 block reach.', icon: item('create:gantry_shaft'), rewards: [attr('forge:block_reach', 0.25)] },
       tough: { title: 'Workshop Apron', description: '+1 armor.', icon: item('minecraft:leather_chestplate'), rewards: [attr('minecraft:generic.armor', 1)] },
       kb: { title: 'Planted Stance', description: '+5% knockback resistance.', icon: item('create:andesite_casing'), rewards: [attr('minecraft:generic.knockback_resistance', 0.05)] },
       axe: { title: 'Millwright', description: '+5% axe speed.', icon: item('create:water_wheel'), rewards: [attr('puffish_attributes:axe_speed', 0.05, 'multiply_base')] },

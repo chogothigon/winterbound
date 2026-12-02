@@ -27,7 +27,7 @@
   },
   "reach1": {
     "title": "Machine Reach",
-    "description": "+0.5 block reach.",
+    "description": "+0.25 block reach.",
     "icon": {
       "type": "item",
       "data": {
@@ -39,7 +39,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "forge:block_reach",
-          "value": 0.5,
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -47,7 +47,7 @@
   },
   "reach2": {
     "title": "Gantry Reach",
-    "description": "+0.5 block reach.",
+    "description": "+0.25 block reach.",
     "icon": {
       "type": "item",
       "data": {
@@ -59,7 +59,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "forge:block_reach",
-          "value": 0.5,
+          "value": 0.25,
           "operation": "addition"
         }
       }
