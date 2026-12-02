@@ -713,7 +713,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "40257ab7f8e9c58ca4ddb7170e3ac28d1786a2e153b16f1fe441cb033e4a1e76",
+      "sha256": "cea4130882370923bf536e1d4e12b0fc7da34f0e5ea75f639daeb90a5f626a5e",
       "targets": [
         "client",
         "server"
@@ -723,7 +723,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "471de52d1d30dab4e679a97988e9665010f2bcc30a3eff0c27bf867078568d2b",
+      "sha256": "cddbe921342e3887526776f0795b4e5ed0e91d0c9c23289b4145ed741da4388e",
       "targets": [
         "client",
         "server"
@@ -773,7 +773,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
-      "sha256": "5ea20176cba7618fd11a9cdf60313e3147584d9492789857a6cb69a6699a4142",
+      "sha256": "5b191a405bcef7d9f7be50362ed6a40e11b899680f19db9443e693c2230ac0c1",
       "targets": [
         "client",
         "server"
@@ -921,7 +921,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
-      "sha256": "7610bbf3618a86dc0096ade953627919b4a8d2f137a07508f82449c62e54b6ac",
+      "sha256": "942a041f925b2eb5f45505dd6406069b936d8b3819abee2120e83be0ff8e3860",
       "targets": [
         "client",
         "server"

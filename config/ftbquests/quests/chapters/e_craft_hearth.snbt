@@ -368,7 +368,7 @@
 				"5A27C4B18E937001"
 			]
 			description: [
-				"The Great Bakery and daily bread contracts both run on bread. Bake a real batch."
+				"The Great Bakery and the bread contract both run on bread. Bake a real batch."
 				"Success is 32 bread at once. Common mistake: eating the batch before it reaches the bakery."
 			]
 			icon: "minecraft:bread"
@@ -402,12 +402,12 @@
 			]
 			description: [
 				"Use /winterbound contract daily_bread with 16 bread. The settlement's record book notes the delivery, and this quest checks that record."
-				"One delivery per game day; missing a day costs nothing. See the Winter Market chapter for how payment works."
+				"One delivery every three game days (about an hour of play); missing one costs nothing. See the Winter Market chapter for how payment works."
 			]
 			icon: "minecraft:bread"
 			id: "5A27C4B18E937010"
 			shape: "rsquare"
-			subtitle: "Fill the daily bread contract"
+			subtitle: "Fill the bread contract"
 			tasks: [
 				{
 					icon: "minecraft:bread"

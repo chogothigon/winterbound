@@ -16,15 +16,26 @@ Initial issuance uses schema3 ledger pending entitlements, not direct give comma
 
 | Stable contract ID | Goods | Payout | Window |
 |---|---|---:|---:|
-| daily_bread |16 bread |2 HC |1 game day |
-| daily_produce |32 carrots |2 HC |1 game day |
-| daily_building |32 stone bricks |2 HC |1 game day |
-| daily_workshop |8 iron sheets |3 HC |1 game day |
-| daily_source |4 Source Gems |3 HC |1 game day |
-| weekly_festive |8 Confectionery gingerbread men |6 HC |7 game days |
-| weekly_expedition |16 amethyst shards |4 HC |7 game days |
+| daily_bread | 16 bread | 2 HC | 3 game days (short) |
+| daily_produce | 32 carrots | 2 HC | 3 game days (short) |
+| daily_building | 32 stone bricks | 2 HC | 3 game days (short) |
+| daily_workshop | 8 iron sheets | 3 HC | 3 game days (short) |
+| daily_source | 4 Source Gems | 3 HC | 3 game days (short) |
+| weekly_festive | 8 Confectionery gingerbread men | 6 HC | 7 game days |
+| weekly_freight | 12 railway rations (after the railway) | 5 HC | 7 game days |
+| weekly_expedition | 16 amethyst shards | 4 HC | 7 game days |
 
-Maximum issuance is12 HC per game day plus10 per seven-day window if one player performs every role; production/automation cannot bypass the caps. Rates are a small experimental starting budget, not a fully balanced100-hour economy. Existing pending rewards retain their snapshots (including the old cookie prototype); only newly earned entitlements use new payouts.
+**0.9.0 limits.** The 0.8.0 rules (two daily contracts per 20-minute game day) let one player earn up to 18 HC per hour of play from short contracts alone. Now:
+
+- short contracts (IDs keep the `daily_` prefix) reopen every three game days, about one real hour;
+- a player can fill at most two different short contracts per short window;
+- all contract pay is capped at **18 HC per player per seven game days** (about 2 h 20 min of play), whatever the mix.
+
+The worst case is therefore about 7.7 HC per player-hour, and a 70-game-day run in `Test-Progression` confirms it never exceeds 18 per seven days. A refused contract takes nothing and says which limit applied. Records from before 0.9.0 carry over: a daily record neither blocks nor reopens the longer window. Production and automation cannot bypass the caps.
+
+Sinks are unchanged and optional: coins offered to community projects (1 HC = 1 point, at most 10% of a project), Money Mending, and auction fees. Frost Tokens stay scarce: 23 one-time sources (boss and major-milestone quests, 1-2 each), one entitlement per player per source, and no exchange from coins.
+
+Existing pending rewards retain their snapshots (including the old cookie prototype); only newly earned entitlements use new payouts.
 
 Optional native Money Mending repairs consume1 copper per repaired durability (Infinity surcharge retained). Auctions are configured for a1-HC submission fee and5% final fee, destroyed rather than stored in a reclaimable server tax pool. These are optional convenience/service sinks, not survival gates. **Repair/auction interactions and the newly changed auction effective values remain unrun** until the next client batch. Player shops can fund buy orders, but the budget must be deposited by the owner; no infinite NPC farmable-goods buyback is installed.
 

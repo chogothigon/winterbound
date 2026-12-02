@@ -381,26 +381,49 @@ const wbTakePending = (C, state, uuid, freeSlots) => {
   return out
 }
 
-const wbContract = (C, state, uuid, cid, window) => {
+// Contract windows are in units of the contract's windowDays; records remember their unit (d) so a change of window
+// length never strands or reopens a record (a record without d is from before 0.9.0, when short contracts were daily).
+const wbContractCoins = (C, state, uuid, day) => {
+  const cap = C.contractCoinCap
+  if (!cap || !(cap.windowDays > 0)) return 0
+  const span = Math.floor(day / cap.windowDays)
+  let sum = 0
+  Object.keys(state.ent[uuid] || {}).forEach(id => { const e = state.ent[uuid][id]; if (e && e.source === 'contract' && e.reward && Math.floor((e.day >= 0 ? e.day : e.w) / cap.windowDays) === span) sum += e.reward.count })
+  return sum
+}
+// Why a contract would be refused now: null when it can be filled. Does not mutate state.
+const wbContractRefusal = (C, state, uuid, cid, window, day) => {
   const def = C.contracts[cid]
-  if (!def) return false
-  if (!state.contracts[uuid]) state.contracts[uuid] = {}
-  if (state.contracts[uuid][cid] && state.contracts[uuid][cid].w > window) return false
-  const old = state.contracts[uuid][cid]
-  const rec = { w: window, n: old && old.w === window ? old.n : 0 }
-  if (rec.n >= def.perWindow) return false
-  // Shared daily budget: at most contractDailyLimit different daily contracts per player per game day.
-  if (!(def.windowDays > 1) && C.contractDailyLimit && rec.n === 0) {
+  if (!def) return 'unknown'
+  const days = def.windowDays || 1
+  const mine = state.contracts[uuid] || {}
+  const old = mine[cid]
+  if (old && old.w * (old.d || 1) > window * days) return 'window'
+  const n = old && old.w === window && (old.d || 1) === days ? old.n : 0
+  if (n >= def.perWindow) return 'window'
+  // Shared short-contract budget: at most contractDailyLimit different short contracts per player per short window.
+  if (days < 7 && C.contractDailyLimit && n === 0) {
     let used = 0
-    Object.keys(state.contracts[uuid]).forEach(k => { const d = C.contracts[k]; const r = state.contracts[uuid][k]; if (k !== cid && d && !(d.windowDays > 1) && r && r.w === window && r.n > 0) used++ })
-    if (used >= C.contractDailyLimit) return false
+    Object.keys(mine).forEach(k => { const d = C.contracts[k]; const r = mine[k]; if (k !== cid && d && (d.windowDays || 1) === days && r && r.w === window && (r.d || 1) === days && r.n > 0) used++ })
+    if (used >= C.contractDailyLimit) return 'short'
   }
+  // Player-wide pay cap over a longer span, whatever mix of contracts earned it.
+  if (C.contractCoinCap && wbContractCoins(C, state, uuid, day >= 0 ? day : window * days) + def.reward.count > C.contractCoinCap.coins) return 'pay'
+  return null
+}
+const wbContract = (C, state, uuid, cid, window, day) => {
+  const def = C.contracts[cid]
+  if (!def || wbContractRefusal(C, state, uuid, cid, window, day)) return false
+  if (!state.contracts[uuid]) state.contracts[uuid] = {}
+  const days = def.windowDays || 1
+  const old = state.contracts[uuid][cid]
+  const rec = { w: window, d: days, n: old && old.w === window && (old.d || 1) === days ? old.n : 0 }
   rec.n += 1
   if (!state.ent[uuid]) state.ent[uuid] = {}
-  const eid = `contract:${cid}:${window}:${rec.n}`
+  const eid = `contract:${cid}:${window}${days === 1 || days === 7 ? '' : '@' + days}:${rec.n}`
   if (state.ent[uuid][eid]) return false
   state.contracts[uuid][cid] = rec
-  state.ent[uuid][eid] = { s: 'pending', source: 'contract', w: window * (def.windowDays || 1), reward: { item: def.reward.item, count: def.reward.count } }
+  state.ent[uuid][eid] = { s: 'pending', source: 'contract', w: window * (def.windowDays || 1), day: day >= 0 ? day : window * (def.windowDays || 1), reward: { item: def.reward.item, count: def.reward.count } }
   state.ops += 1
   wbLog(state, { k: 'contract', u: uuid, c: cid, w: window })
   return true
@@ -452,7 +475,7 @@ const wbDeliver = (server, player, state) => {
     if (slots.length < needed) return
     // An interrupted intent is held for review, never automatically issued a second time.
     const previous = mine[id]
-    mine[id] = { s: 'delivering', reward: { item: reward.item, count: reward.count }, source: previous.source || 'milestone', w: previous.w }
+    mine[id] = { s: 'delivering', reward: { item: reward.item, count: reward.count }, source: previous.source || 'milestone', w: previous.w, day: previous.day }
     wbSave(server, state)
     try {
       let left = reward.count
@@ -582,7 +605,15 @@ const wbFulfillContract = (server, player, cid) => {
   if (!state) return false
   if (def.requires && !wbReached(state, def.requires)) { player.tell(`${cid} opens when the settlement reaches ${def.requires}. Nothing was taken.`); return false }
   const window = Math.floor(wbWindow(server) / (def.windowDays || 1))
-  if (!wbContract(wbC(), state, String(player.uuid), cid, window)) { player.tell(`That contract is already complete for this game-time window, or you already filled today's ${wbC().contractDailyLimit || ""} daily contracts. Nothing was taken.`); return false }
+  const today = wbWindow(server)
+  const why = wbContractRefusal(wbC(), state, String(player.uuid), cid, window, today)
+  if (why || !wbContract(wbC(), state, String(player.uuid), cid, window, today)) {
+    const C = wbC()
+    player.tell(why === 'short' ? `You have filled ${C.contractDailyLimit} short contracts this hour of game time; more open soon. Nothing was taken.`
+      : why === 'pay' ? `You have earned this week's contract pay (${C.contractCoinCap.coins} Hearth Coins per ${C.contractCoinCap.windowDays} game days). Nothing was taken.`
+      : 'That contract is already complete for this game-time window. Nothing was taken.')
+    return false
+  }
   if (wbRemoveItem(player, def.item, def.count) !== def.count) { player.tell('Inventory changed; contract was not recorded and any partial removal was restored.'); return false }
   wbSave(server, state)
   wbDeliver(server, player, state)
@@ -750,6 +781,10 @@ const wbSelfTest = () => {
   check('activity refused on closed project', wbRecordActivity(C, s3, 'late', 'b', 5, 1) === 'closed')
   check('contract cap per window', wbContract(C, s, 'A', 'daily', 5) && !wbContract(C, s, 'A', 'daily', 5))
   check('contract reopens next window only', wbContract(C, s, 'A', 'daily', 6) && !wbContract(C, s, 'A', 'daily', 6))
+  const legacy = { contracts: { daily: { windowDays: 3, item: 'z', count: 1, perWindow: 1, reward: { item: 'r', count: 4 } } }, contractCoinCap: { windowDays: 7, coins: 6 } }
+  const ls = wbNewState(); ls.contracts.B = { daily: { w: 30, n: 1 } }
+  check('pre-0.9 daily record neither strands nor reopens a longer window', !wbContract(legacy, ls, 'B', 'daily', 9) && wbContract(legacy, ls, 'B', 'daily', 10))
+  check('player-wide contract pay cap', wbContract(legacy, ls, 'B', 'daily', 11) === false && wbContractRefusal(legacy, ls, 'B', 'daily', 11) === 'pay')
   const round = wbMigrate(JSON.parse(JSON.stringify(s)))
   check('serialize round trip', round.projects.a.total === s.projects.a.total && wbEntStatus(round.ent.A.a_done) === 'delivered')
   const v1 = wbMigrate({ schema: 1, ops: 7, projects: { a: { total: 5, reached: {} } }, ent: { A: { a_done: 'pending' } } })
@@ -877,6 +912,8 @@ ServerEvents.commandRegistry(event => {
     }))
     .then(Commands.literal('contracts').executes(ctx => {
       Object.keys(wbC().contracts).forEach(id => { const d = wbC().contracts[id]; ctx.source.sendSuccess(Text.of(`${id}: ${d.count} ${d.item}; reward ${d.reward.count} ${d.reward.item}; ${d.perWindow} per ${d.windowDays || 1} game day(s).${d.requires ? ' Opens after ' + d.requires + '.' : ''}`), false) })
+      const C = wbC()
+      if (C.contractCoinCap) ctx.source.sendSuccess(Text.of(`At most ${C.contractDailyLimit} different short contracts per short window, and ${C.contractCoinCap.coins} Hearth Coins of contract pay per ${C.contractCoinCap.windowDays} game days.`), false)
       return 1
     }))
     .then(Commands.literal('contract').executes(ctx => ctx.source.player && wbFulfillContract(ctx.source.server, ctx.source.player, 'daily_bread') ? 1 : 0)

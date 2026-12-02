@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-051 — Contract windows and a player-wide pay cap (accepted, 2026-12-02)
+
+Short contracts reopen every three game days instead of every game day, with the same two-per-window budget. All contract pay is capped at 18 HC per player per seven game days. Stable contract IDs are kept. Window records remember their length, so saves from before 0.9.0 neither strand nor reopen. This brings the worst-case contract income from about 18 to about 7.7 HC per player-hour. Frost Tokens are unchanged. See [economy plan](ECONOMY-PLAN.md).
+
 ## ADR-050 — Longest Night scaling for 1-10 players and the Frost Herald's escort (accepted, 2026-12-02)
 
 Replace the linear multiplier capped at 2.5 (reached at four players) with a diminishing-returns table for one to ten players (up to 3.8). Let the enemy field grow by one per extra player (at most 24) and the Herald's health by 30% of base per extra player (at most 1,000). Everything is still snapshotted at preparation. Give the Herald a bounded second phase: at half health, once per final wave, it calls a small escort that is scaled like the wave and counted in the wave's enemy total. Keep per-wave repair caps fixed. Cap Hard's spare-fragment bonus at +15. Keep the Standard star-fragment requirement at 12 (17 noncombat sources). Wave lists stay unchanged until a client run is timed. See [Longest Night scaling](balance/longest-night-scaling.md) and [Star Fragments](balance/star-fragments.md).

@@ -25,7 +25,7 @@ const player=server=>{
  Object.defineProperty(p,'mainHandItem',{get:()=>slots[0]});server.players.push(p);return p;
 };
 const clone=x=>JSON.parse(JSON.stringify(x));
-test('existing ledger regression suite remains green',()=>{const r=api.wbSelfTest();assert.equal(r.length,55);assert.deepEqual(Array.from(r.filter(x=>x.startsWith('FAIL'))),[]);});
+test('existing ledger regression suite remains green',()=>{const r=api.wbSelfTest();assert.equal(r.length,57);assert.deepEqual(Array.from(r.filter(x=>x.startsWith('FAIL'))),[]);});
 test('all new states use schema 4, a stored profile, and refuse future schemas',()=>{assert.equal(api.wbNewState().schema,4);assert.equal(api.wbNewState().flags.profile,'standard');assert.throws(()=>api.wbMigrate({schema:99}));});
 test('legacy uncertain accomplishments wait for review, not credit',()=>{const s=api.wbMigrate({schema:2,accomplished:{a:{one:{s:'waiting'}}}});assert.equal(s.accomplished.a.one.s,'review');});
 test('creative, spectator, fake and developer actors are ineligible',()=>{
@@ -62,12 +62,12 @@ test('unknown explicit project and unreadable ledger preserve inventory',()=>{
 });
 test('full-inventory contract consumes once and queues a reward without dropping it',()=>{
  const s=world(),p=player(s);p.slots.fill(null);for(let i=0;i<36;i++)p.slots[i]=stack('minecraft:stone',64);p.slots[0]=stack('minecraft:bread',64);
- assert(api.wbFulfillContract(s,p,'daily_bread'));assert.equal(p.slots[0].count,48);const ledger=api.wbLoad(s);assert.equal(ledger.ent[p.uuid]['contract:daily_bread:0:1'].s,'pending');
+ assert(api.wbFulfillContract(s,p,'daily_bread'));assert.equal(p.slots[0].count,48);const ledger=api.wbLoad(s);assert.equal(ledger.ent[p.uuid]['contract:daily_bread:0@3:1'].s,'pending');
  s.tickCount+=20;assert.equal(api.wbFulfillContract(s,p,'daily_bread'),false);assert.equal(p.slots[0].count,48);
  p.slots[5]=stack();assert.equal(api.wbDeliver(s,p,ledger),1);assert.equal(p.slots[5].id,'lightmanscurrency:coin_copper');assert.equal(p.slots[5].count,2);assert.equal(api.wbDeliver(s,p,ledger),0);
 });
 test('reward snapshots survive config changes while pending',()=>{
- const s=api.wbNewState(),C=clone(context.global.WB_CAMPAIGN);assert(api.wbContract(C,s,'A','daily_bread',0));C.contracts.daily_bread.reward.count=60;assert.equal(s.ent.A['contract:daily_bread:0:1'].reward.count,2);
+ const s=api.wbNewState(),C=clone(context.global.WB_CAMPAIGN);assert(api.wbContract(C,s,'A','daily_bread',0));C.contracts.daily_bread.reward.count=60;assert.equal(s.ent.A['contract:daily_bread:0@3:1'].reward.count,2);
 });
 test('contract windows are monotonic and reconnect-safe',()=>{
  const C=context.global.WB_CAMPAIGN,s=api.wbNewState();assert(api.wbContract(C,s,'A','daily_bread',7));assert.equal(api.wbContract(C,s,'A','daily_bread',6),false);const again=api.wbMigrate(clone(s));assert.equal(api.wbContract(C,again,'A','daily_bread',7),false);assert(api.wbContract(C,again,'A','daily_bread',8));
@@ -94,11 +94,24 @@ test('gift giver credit requires recorded gift proof',()=>{
  const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest;
  handlers.completed({getObject:()=>({getCodeString:()=>id}),getPlayer:()=>p});assert.equal(s.persistentData.getString('winterbound_campaign'),'');
 });
-test('daily contracts share a two-per-game-day budget; weekly contracts do not count',()=>{
+test('short contracts share a two-per-window budget (three game days); weekly contracts do not count',()=>{
  const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;assert.equal(C.contractDailyLimit,2);
  const fill=cid=>{const d=C.contracts[cid];p.slots[0]=stack(d.item,d.count);s.tickCount+=40;return api.wbFulfillContract(s,p,cid);};
  assert(fill('daily_bread'));assert(fill('daily_produce'));assert.equal(fill('daily_building'),false);assert.equal(p.slots[0].count,C.contracts.daily_building.count);
- assert(fill('weekly_festive'));s.day+=1;assert(fill('daily_building'));
+ assert(fill('weekly_festive'));s.day+=1;assert.equal(fill('daily_building'),false);s.day+=2;assert(fill('daily_building'));
+});
+test('contract pay is capped per player at 18 HC per seven game days and the refusal takes nothing',()=>{
+ const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;assert.deepEqual({...C.contractCoinCap},{windowDays:7,coins:18});
+ const fill=cid=>{const d=C.contracts[cid];p.slots[0]=stack(d.item,d.count);s.tickCount+=40;return api.wbFulfillContract(s,p,cid);};
+ // days 0-6: weekly 6 + 4, short window 0: 3 + 3 (16 HC); short window 3 would add 3 more (19) and is refused.
+ assert(fill('weekly_festive'));assert(fill('weekly_expedition'));assert(fill('daily_workshop'));assert(fill('daily_source'));
+ s.day=3;assert.equal(fill('daily_workshop'),false);assert.equal(p.slots[0].count,C.contracts.daily_workshop.count);assert(p.messages.some(m=>m.includes("this week's contract pay")));
+ assert(fill('daily_bread'),'a 2-HC contract still fits (18)');assert.equal(fill('daily_produce'),false);
+ s.day=7;assert(fill('daily_workshop'),'the next seven-day span pays again');
+ // Worst case over a long run: never above 18 HC per 7 game days (2 h 20 min), i.e. under 8 HC per player-hour.
+ const t=world(),q=player(t);let paid=0;const all=Object.keys(C.contracts).filter(c=>!C.contracts[c].requires);
+ for(t.day=0;t.day<70;t.day++)for(const cid of all){const d=C.contracts[cid];q.slots[0]=stack(d.item,d.count);t.tickCount+=40;if(api.wbFulfillContract(t,q,cid)){paid+=d.reward.count;}}
+ assert(paid<=180,`paid ${paid} over 70 game days`);assert(paid/(70*20/60)<8);
 });
 test('northern railway opens only after market and bakery, values items by effort, bounds each route and reaches its milestones',()=>{
  const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();st.projects.winter_market={total:1600,reached:{winter_market_raised:1}};api.wbSave(s,st);
@@ -184,4 +197,4 @@ test('echoes found before the Observatory wait and apply in discovery order when
  L=api.wbLoad(s);assert.equal(L.projects.star_fragments.total,3);assert.equal(L.fragments.frag_bs_two_skies.s,'applied');assert.equal(L.fragments.frag_ow_deep_dark.s,'applied');
  assert(L.ent[a.uuid]['fragment:frag_bs_two_skies']);
 });
-console.log(`PASS: ${results.length} progression scenarios plus 55 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);
+console.log(`PASS: ${results.length} progression scenarios plus 57 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);

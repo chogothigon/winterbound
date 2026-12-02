@@ -308,15 +308,19 @@ global.WB_CAMPAIGN = {
   activities: {},
 
   // At most two different daily contracts per player per game day (about 6 HC); weekly contracts are separate.
+  // 0.9.0: short contracts (IDs keep their daily_ prefix) reopen every 3 game days, about one real hour; at most
+  // contractDailyLimit different short contracts per player per short window. contractCoinCap bounds all contract pay
+  // per player over a 7-game-day span (about 2 h 20 min of play), so contracts top out near 7.7 HC per player-hour.
   contractDailyLimit: 2,
+  contractCoinCap: { windowDays: 7, coins: 18 },
   contracts: {
     // Windows are game days (20 minutes of loaded simulation), not real-world calendar deadlines.
     // Low-value experimental issuance; ordinary crafting/community participation never requires coins.
-    daily_bread: { item: 'minecraft:bread', count: 16, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
-    daily_produce: { item: 'minecraft:carrot', count: 32, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
-    daily_building: { item: 'minecraft:stone_bricks', count: 32, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
-    daily_workshop: { item: 'create:iron_sheet', count: 8, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 3 } },
-    daily_source: { item: 'ars_nouveau:source_gem', count: 4, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 3 } },
+    daily_bread: { windowDays: 3, item: 'minecraft:bread', count: 16, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
+    daily_produce: { windowDays: 3, item: 'minecraft:carrot', count: 32, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
+    daily_building: { windowDays: 3, item: 'minecraft:stone_bricks', count: 32, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 2 } },
+    daily_workshop: { windowDays: 3, item: 'create:iron_sheet', count: 8, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 3 } },
+    daily_source: { windowDays: 3, item: 'ars_nouveau:source_gem', count: 4, perWindow: 1, reward: { item: 'lightmanscurrency:coin_copper', count: 3 } },
     weekly_festive: { item: 'create_confectionery:gingerbread_man', count: 8, perWindow: 1, windowDays: 7, reward: { item: 'lightmanscurrency:coin_copper', count: 6 } },
     weekly_freight: { item: 'winterbound:railway_ration', count: 12, perWindow: 1, windowDays: 7, requires: 'northern_railway_connected', reward: { item: 'lightmanscurrency:coin_copper', count: 5 } },
     weekly_expedition: { item: 'minecraft:amethyst_shard', count: 16, perWindow: 1, windowDays: 7, reward: { item: 'lightmanscurrency:coin_copper', count: 4 } }
