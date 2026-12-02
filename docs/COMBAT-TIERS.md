@@ -1,6 +1,6 @@
 # Combat styles and encounter roster
 
-Updated 2026-12-01 for 0.6.0 The Longest Night. **Design roster, not a balance certificate.** Tier assignments follow each mod's own progression and the health values read in [alpha5-01](testing/alpha5-01.json). Live AI-enabled evidence is listed per encounter in [echoes-01](testing/echoes-01.json); event checks are in [longest-night-01](testing/longest-night-01.json); unlisted live encounters remain untested. Multiplayer raid scaling is deferred (ADR-017).
+Updated 2026-12-02 for 0.9.0 (earlier: 0.6.0 The Longest Night). **Design roster, not a balance certificate.** Tier assignments follow each mod's own progression and the health values read in [alpha5-01](testing/alpha5-01.json). Live AI-enabled evidence is listed per encounter in [echoes-01](testing/echoes-01.json); event checks are in [longest-night-01](testing/longest-night-01.json); unlisted live encounters remain untested. Multiplayer raid scaling is deferred (ADR-017).
 
 ## Distinct styles
 
@@ -24,7 +24,7 @@ Credit for every listed boss is **participation**: deal at least min(20, 5% maxi
 | 3 Advanced | Snow Queen, Starlit Crusher, Arachnarch; Maledictus; Ignis; Echo of Tyros | Netherite, heavy firearms, archmage spells | Ignis ignores arrows and bullets (observed alpha.5): melee or magic only |
 | 4 Legendary | Harbinger, Ender Guardian, Leviathan, Ancient Remnant | Best kit, potions, groups | Intended for experienced players or eventual cooperative groups |
 
-No community objective needs any single boss: Star Fragments have 30 sources, 16 without combat, and a goal of 12.
+No community objective needs any single boss: Star Fragments have 31 sources, 17 without combat, and a Standard goal of 12 (see [Star Fragments](balance/star-fragments.md)).
 
 ## Progression restrictions verified (installed jars)
 
@@ -33,7 +33,7 @@ No community objective needs any single boss: Star Fragments have 30 sources, 16
 
 ## Interactions and decisions
 
-1. **Wither armour vs bullets.** The armoured phase rejects arrow entities only; TaCZ bullets still hit (observed alpha.5). Decision: accepted tradeoff. Firearms are expensive (Create parts, ammunition) and the Wither is optional; it remains a meaningful reason to own guns.
+1. **Wither armour vs bullets.** The armoured phase rejects arrow entities only; TaCZ bullets still hit (observed alpha.5) even though bullets carry the projectile tag. 0.8.0 accepted this. **0.9.0 reverses it (ADR-053):** while the Wither is armoured, bullet hits are cancelled, matching arrows. Below half health the Wither now needs melee or magic, like Ignis; firearms still work in its first phase. Static-validated only; the live check is in the list below.
 2. **Ignis rejects bullets and arrows.** Accepted: Ignis is one optional advanced hunt that favours melee and magic, balanced by firearm-favoured encounters (flyers, the Ur-Ghast with traps).
 3. **TaCZ multiplier 0.6.** Kept pending live encounter evidence; the stationary alpha.5 numbers (AK ~90 DPS vs iron sword ~10 at multiplier 1.0) are not balance evidence.
 4. **Simply Swords uniques** were reachable from the first dungeon (weight 0.05 everywhere outside villages, hard pity 75 openings). 0.5.0 makes them late finds: weight 0.03, soft pity from 50 openings, hard pity 150, removed from early tables (simple dungeon, mineshaft, shipwrecks, ruins, temples, outposts, buried treasure) and favoured in late tables (End city, ancient city, bastion treasure, stronghold library, mansion). Ordinary and runic loot unchanged.
@@ -53,5 +53,5 @@ Run each in a disposable world, AI on, no invulnerability; record kit, perks, ti
 - Complete Naga melee with an iron longsword and shield, plus an early magic encounter. Preserve the already completed assisted pistol run; repeat only for a materially different comparison.
 - Knight Phantoms with a steel kit and with novice/mage spells.
 - Blue Skies Summoner with native vs Overworld diamond sword; then magic in Everbright to review foreign-gear handling. Preserve the existing pistol penalty measurements.
-- Wither with bullets during its armoured phase (confirm still effective), Ignis with melee only.
+- Wither with bullets: confirm hits land above half health and are refused while armoured (0.9.0 change); Ignis with melee only.
 - Ender Dragon with a bow and with firearms.

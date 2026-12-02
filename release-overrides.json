@@ -634,7 +634,7 @@
     },
     {
       "path": "kubejs/server_scripts/20_alpha5_integration.js",
-      "sha256": "8e34084f81b6596af82d90279983aa017d3f8f3a9702fa95a77935057247bb2a",
+      "sha256": "a569a10cd31881645ac7bc48cf937fb019d1c8bc2825f591ecf4df41b04d833d",
       "targets": [
         "client",
         "server"

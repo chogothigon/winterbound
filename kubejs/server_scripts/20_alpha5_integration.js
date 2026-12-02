@@ -96,3 +96,15 @@ ServerEvents.recipes(event => {
 ServerEvents.tags('damage_type', event => {
   event.add('minecraft:is_projectile', ['tacz:bullet', 'tacz:bullet_ignore_armor', 'tacz:bullet_void', 'tacz:bullet_void_ignore_armor'])
 })
+
+// 0.9.0 (ADR-053): the Wither's armoured phase (below half health) rejects arrow entities by class, not by the damage
+// tag above, so bullets went straight through it. Bullets now share the arrows' rule. Only the Wither is affected.
+EntityEvents.hurt(event => {
+  const target = event.entity
+  if (!target || String(target.type) !== 'minecraft:wither') return
+  const direct = event.source.immediate
+  if (!direct || String(direct.type).indexOf('tacz:bullet') < 0) return
+  let powered = false
+  try { powered = !!target.isPowered() } catch (e) { powered = false }
+  if (powered) event.cancel()
+})

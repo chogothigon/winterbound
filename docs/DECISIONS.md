@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-053 — Bullets share the Wither's arrow immunity (accepted, 2026-12-02)
+
+Reverse the 0.8.0 tradeoff (COMBAT-TIERS decision 1). While the Wither is armoured (below half health), bullet damage to it is cancelled, as arrow damage already is. The rule lives in `20_alpha5_integration.js`, touches only the Wither and only TaCZ bullet entities, and makes the existing comment ("ranged immunities apply to bullets exactly as they do to arrows") true. Firearms still work in the first phase. A live check is pending. See [engineering and firearms audit](balance/engineering-and-firearms.md).
+
 ## ADR-052 — Skill experience limits and reach trim (accepted, 2026-12-02)
 
 Keep the skill curves. Apply the per-area kill limit to firearm kills, which had none. Limit spell-cast experience to one grant per 10 seconds and 150 XP per player per game day. Lower the farmer and engineer reach perks to 0.25 each, so every tree together gives +2.25 block reach instead of +3. Perk IDs are unchanged. See [skills review](balance/skills.md).
