@@ -1,22 +1,42 @@
 # WinterBound project status
 
-Updated **2026-12-02**. Phase: **0.8.0-dev — The Christmas Edition** (feature freeze: presentation, correctness, acceptance). Acts V and VI passed singleplayer client acceptance on 2026-12-01. Version in [pack.json](../pack.json). The single current backlog is [RELEASE-READINESS.md](RELEASE-READINESS.md); this page summarises it. **Not ready for Beta.**
+Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balance** (feature freeze continues). Version in [pack.json](../pack.json). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Balance report: [docs/balance](balance/README.md). **Not ready for Beta.**
 
 ## Current state
 
-- **Content (frozen):** 311 JARs, 356 quests / 23 chapters, seven skill trees, six-act campaign; Act VI gate **opened** (`actGates.christmas_reborn = 'open'`, still after `longest_night_survived`). Hearth Coins and Frost Tokens, Toy Workshop, Longest Night, Christmas Reborn, advent calendar and holiday activities.
-- **Client acceptance (2026-12-01, Computer Use, singleplayer):** The Longest Night Story passed ([longest-night-02](testing/longest-night-02.json); victory played by the owner, recorded by the agent). Act VI passed in a disposable preview world ([christmas-reborn-02](testing/christmas-reborn-02.json)), as did the advent calendar, baskets and the single-player parts of building contests and Secret Santa.
-- **Fixed from that run:** the advent timezone setting was always ignored (KubeJS JSON values are not JS strings); basket messages showed raw tag names.
-- **Open gaps:** Corail Tombstone and vanilla advancements still credit Longest Night kills; Standard/Hard unrun; MCA onboarding offers desert/savanna starts; ChristmasPack redistribution rights unreviewed.
-- **Presentation (2026-12-02, runtime-checked):** original title screen (wordmark, Christmas Edition ribbon, snowy-valley panorama, original splash text) via the `winterbound_title` pack above ChristmasPack; WinterBound-only loading tips ([presentation-01](testing/presentation-01.json), ADR-048).
-- **Tests:** Test-ChristmasReborn 20, Test-Progression 23 + 47, Test-LongestNight 23, Test-Questbook 28; source and instance validators pass.
-- **Deferred (ADR-017):** all dedicated-server and multiplayer runtime ([MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md)).
+- **0.9.0 balance work (static-validated, not yet played):**
+  - effort-based contribution values with per-route shares, a Standard campaign of 29,000 points, and host-chosen campaign profiles (`/winterbound scale`; ADR-049);
+  - Longest Night scaling for 1-10 players and the Frost Herald's escort (ADR-050);
+  - contract windows and a pay cap (ADR-051);
+  - skill experience exploits closed (ADR-052);
+  - the Wither's armoured phase refuses bullets (ADR-053);
+  - quest category labels enforced;
+  - a campaign model for 1/4/6/10 players (`tools/Simulate-Campaign.mjs`).
+- **Content (frozen):** 311 JARs, 356 quests in 23 chapters, seven skill trees, six-act campaign; Act VI gate open.
+- **Client acceptance so far (singleplayer):** Longest Night Story and Act VI passed on 2026-12-01; title screen on 2026-12-02. None of the 0.9.0 numbers have been seen in a client.
+- **Tests:** Test-Progression 27 + 57, Test-LongestNight 27, Test-ChristmasReborn 20, Test-Questbook 29, Simulate-Campaign; the source validator passes.
+- **Open gaps:**
+  - client checks of the 0.9.0 changes;
+  - Standard/Hard timing;
+  - the residual live combat list;
+  - questbook visual pass;
+  - memory and benchmark measurements;
+  - MCA onboarding (desert/savanna starts);
+  - jar checks listed in the [engineering audit](balance/engineering-and-firearms.md) and the [Tombstone note](balance/exploits.md);
+  - clean CurseForge export;
+  - ChristmasPack redistribution rights.
+- **Deferred (ADR-017):** all dedicated-server and multiplayer runtime.
 
 ## Recommended next steps
 
-1. Presentation: visual pass over all 23 questbook chapters; MCA onboarding text; settle ChristmasPack redistribution before a public release.
-2. Corail Tombstone credit from event kills: accepted as minor for 0.9.0 ([exploit review](balance/exploits.md)); check the jar for a narrow knowledge event at the next instance session.
-3. Standard/Hard Longest Night runs; a clean CurseForge export and first-launch test.
+1. With client access: a 0.9.0 smoke check covering:
+   - an offering message and percentage;
+   - `/winterbound scale`;
+   - a contract refusal;
+   - a timed solo Standard night with the Herald's second phase;
+   - the Wither with bullets.
+2. MCA onboarding fix from the instance's MCA config, the jar checks, and the questbook visual pass.
+3. Clean CurseForge export and a fresh-import first launch; memory and benchmark notes.
 
 ## Earlier milestone details
 

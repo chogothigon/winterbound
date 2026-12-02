@@ -1,4 +1,10 @@
-# WinterBound handoff — 2026-12-01 (0.8.0-dev, after client acceptance)
+# WinterBound handoff — 2026-12-02 (0.9.0-dev, balance work static-validated)
+
+0.9.0 is the balance milestone (feature freeze). Start from the [balance report](balance/README.md) and [RELEASE-READINESS.md](RELEASE-READINESS.md). Everything in 0.9.0 is logic-tested only. The next session with Computer Use should run the smoke checks in PROJECT_STATUS "Recommended next steps" before anything else. Then fix the MCA onboarding (needs `config/mca*.json` from the instance) and do the jar checks.
+
+Static tools added: `node tools/Simulate-Campaign.mjs` (balance model, exits non-zero if any group cannot finish). Host command: `/winterbound scale [solo|small|standard|large]`.
+
+## Earlier handoff — 2026-12-01 (0.8.0-dev, after client acceptance)
 
 0.8.0 is a feature freeze. Start from [RELEASE-READINESS.md](RELEASE-READINESS.md). Acts V and VI passed singleplayer client acceptance ([longest-night-02](testing/longest-night-02.json), [christmas-reborn-02](testing/christmas-reborn-02.json)) and the Act VI gate is open.
 

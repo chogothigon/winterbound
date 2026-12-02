@@ -1,6 +1,18 @@
 # Development roadmap
 
-Updated **2026-12-02**. Current: **0.8.0-dev — The Christmas Edition** (feature freeze). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Status: [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Updated **2026-12-02**. Current: **0.9.0-dev — Progression, Difficulty and Balance** (feature freeze). Balance work is static-validated; see the [balance report](balance/README.md) for its acceptance table.
+
+| 0.9.0 exit criterion | State |
+|---|---|
+| Contribution values, route shares, campaign profiles | Static-validated |
+| Group simulation 1/4/6/10 | Done (model with stated assumptions) |
+| Longest Night 1-10 scaling and Herald finale | Static-validated; durations unmeasured |
+| Economy, skills, exploits, engineering and firearm audits | Static-validated; jar checks listed |
+| Live combat, magic and boss tests; benchmarks | Blocked (client access) |
+| MCA onboarding; questbook visual review | Blocked (client access) |
+| Clean CurseForge export and fresh import | Unrun |
+
+Previous: 0.8.0-dev — The Christmas Edition. Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Status: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 | 0.8.0 exit criterion | State |
 |---|---|
