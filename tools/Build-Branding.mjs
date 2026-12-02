@@ -2,13 +2,16 @@
 // Original WinterBound branding, drawn entirely in code (no third-party artwork, fonts or photos).
 // Palette: pine green, cranberry, parchment, brass, snow white. Pixel art, nearest-neighbour scaling only.
 // Outputs (run: node tools/Build-Branding.mjs [--check]):
-//   kubejs/assets/minecraft/textures/gui/title/minecraft.png   title-screen wordmark (vanilla 256x64 logo slot)
-//   kubejs/assets/minecraft/textures/gui/title/edition.png     "CHRISTMAS EDITION" ribbon (vanilla 128x16 slot)
+// Title-screen art lives in the small resource pack resourcepacks/winterbound_title/ (ordered above the
+// inherited ChristmasPack, which would otherwise win the edition line and panorama; see ADR-048):
+//   .../textures/gui/title/minecraft.png   title-screen wordmark (vanilla 256x64 logo slot)
+//   .../textures/gui/title/edition.png     "CHRISTMAS EDITION" ribbon (vanilla 128x16 slot)
+//   .../textures/gui/title/background/panorama_0..5.png   title-screen panorama (snowy valley at night)
+//   resourcepacks/winterbound_title/pack.png               pack icon (the emblem)
 //   kubejs/assets/loadingbackgrounds/textures/gui/backgrounds/winterbound_village.png   loading background
 //   branding/winterbound_emblem_32.png, _128.png               star-and-pine emblem (icon, documentation)
 //   branding/winterbound_logo.png                              transparent wordmark for documentation
 //   branding/winterbound_menu_village.png                      menu/loading scene (same art as the background)
-//   kubejs/assets/minecraft/textures/gui/title/background/panorama_0..5.png   title-screen panorama (snowy valley at night)
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
@@ -158,7 +161,10 @@ const panorama = () => {
   ridge(57, 4, 5, 2.1, [30, 40, 70])
   const wrapPine = (x, base, h, c) => [-W, 0, W].forEach(o => pine(img, x + o, base, h, c, true))
   for (let i = 0; i < 70; i++) wrapPine(rnd() * W, 62 + rnd() * 3, 8 + rnd() * 8, C.pineDark)
-  for (let y = 64; y < H; y++) for (let x = 0; x < W; x++) img.set(x, y, y < 66 ? C.snowShade : ((x * 3 + y * 7) % 13 ? C.snow : C.snowShade))
+  // Snowfield: a soft blue-grey shade near the horizon fading to white, with sparse sparkles (no stripes,
+  // which the panorama projection turns into converging lines).
+  for (let y = 64; y < H; y++) { const t = Math.min(1, (y - 64) / 28); const c = lerp(C.snowShade, C.snow, t); for (let x = 0; x < W; x++) img.set(x, y, c) }
+  for (let i = 0; i < 90; i++) img.set(rnd() * W, 68 + rnd() * 60, C.snowShade)
   const cottage = (x, w, h, base) => {
     img.rect(x, base - h, w, h, C.wood); img.rect(x, base - 1, w, 1, C.woodDark)
     for (let r = 0; r <= w / 2 + 1; r++) img.rect(x - 1 + r, base - h - r, w + 2 - 2 * r, 1, r < 2 ? C.snow : C.snowShade)
@@ -175,20 +181,22 @@ const panorama = () => {
   const up = new Img(256, 256); up.rect(0, 0, 256, 256, C.skyTop)
   for (let i = 0; i < 90; i++) { const x = rnd() * 128 | 0, y = rnd() * 128 | 0, c = rnd() < 0.3 ? C.snow : C.snowShade; up.rect(x * 2, y * 2, 2, 2, c) }
   const down = new Img(256, 256)
-  for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) down.set(x, y, ((x >> 1) * 3 + (y >> 1) * 7) % 13 ? C.snow : C.snowShade)
+  down.rect(0, 0, 256, 256, C.snow)
+  for (let i = 0; i < 40; i++) down.rect((rnd() * 128 | 0) * 2, (rnd() * 128 | 0) * 2, 2, 2, C.snowShade)
   return [...faces, up, down]
 }
 const pano = panorama()
 
 const outputs = {
-  'kubejs/assets/minecraft/textures/gui/title/minecraft.png': logo(),
-  'kubejs/assets/minecraft/textures/gui/title/edition.png': edition(),
+  'resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/minecraft.png': logo(),
+  'resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/edition.png': edition(),
   'kubejs/assets/loadingbackgrounds/textures/gui/backgrounds/winterbound_village.png': (seed = 20261225, village().scale(3)),
+  'resourcepacks/winterbound_title/pack.png': emblem().scale(4),
   'branding/winterbound_emblem_32.png': emblem(),
   'branding/winterbound_emblem_128.png': emblem().scale(4),
   'branding/winterbound_logo.png': logo().scale(2),
   'branding/winterbound_menu_village.png': (seed = 20261225, village().scale(3)),
-  ...Object.fromEntries(pano.map((img, i) => [`kubejs/assets/minecraft/textures/gui/title/background/panorama_${i}.png`, img]))
+  ...Object.fromEntries(pano.map((img, i) => [`resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/background/panorama_${i}.png`, img]))
 }
 const check = process.argv.includes('--check')
 let drift = 0

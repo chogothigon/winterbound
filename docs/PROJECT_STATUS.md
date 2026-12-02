@@ -7,13 +7,14 @@ Updated **2026-12-02**. Phase: **0.8.0-dev — The Christmas Edition** (feature 
 - **Content (frozen):** 311 JARs, 356 quests / 23 chapters, seven skill trees, six-act campaign; Act VI gate **opened** (`actGates.christmas_reborn = 'open'`, still after `longest_night_survived`). Hearth Coins and Frost Tokens, Toy Workshop, Longest Night, Christmas Reborn, advent calendar and holiday activities.
 - **Client acceptance (2026-12-01, Computer Use, singleplayer):** The Longest Night Story passed ([longest-night-02](testing/longest-night-02.json); victory played by the owner, recorded by the agent). Act VI passed in a disposable preview world ([christmas-reborn-02](testing/christmas-reborn-02.json)), as did the advent calendar, baskets and the single-player parts of building contests and Secret Santa.
 - **Fixed from that run:** the advent timezone setting was always ignored (KubeJS JSON values are not JS strings); basket messages showed raw tag names.
-- **Open gaps:** Corail Tombstone and vanilla advancements still credit Longest Night kills; Standard/Hard unrun; presentation: the inherited ChristmasPack still supplies the edition line, panorama and splash text, and default tips appear instead of WinterBound tips; MCA onboarding offers desert/savanna starts.
+- **Open gaps:** Corail Tombstone and vanilla advancements still credit Longest Night kills; Standard/Hard unrun; MCA onboarding offers desert/savanna starts; ChristmasPack redistribution rights unreviewed.
+- **Presentation (2026-12-02, runtime-checked):** original title screen (wordmark, Christmas Edition ribbon, snowy-valley panorama, original splash text) via the `winterbound_title` pack above ChristmasPack; WinterBound-only loading tips ([presentation-01](testing/presentation-01.json), ADR-048).
 - **Tests:** Test-ChristmasReborn 20, Test-Progression 23 + 47, Test-LongestNight 23, Test-Questbook 28; source and instance validators pass.
 - **Deferred (ADR-017):** all dedicated-server and multiplayer runtime ([MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md)).
 
 ## Recommended next steps
 
-1. Presentation: decide on the ChristmasPack (retire or reorder below WinterBound assets), replace splashes, make WinterBound tips the only pool, then a visual pass over title, loading and all 23 chapters.
+1. Presentation: visual pass over all 23 questbook chapters; MCA onboarding text; settle ChristmasPack redistribution before a public release.
 2. Decide how to treat Corail Tombstone knowledge/perk gains from event kills (accept as minor, or block via a Tombstone event hook).
 3. Standard/Hard Longest Night runs; a clean CurseForge export and first-launch test.
 

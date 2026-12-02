@@ -1,0 +1,20 @@
+{
+  "id": "presentation-01",
+  "date": "2026-12-02",
+  "label": "runtime-tested",
+  "environment": "Singleplayer client on the owner's desktop (Computer Use), Forge 47.4.6, 330 mods, fresh launch from CurseForge",
+  "scope": "Title screen and loading screens after ADR-048",
+  "checks": [
+    { "check": "Title wordmark", "result": "pass", "observed": "WINTERBOUND wordmark from winterbound_title" },
+    { "check": "Edition line", "result": "pass", "observed": "CHRISTMAS EDITION ribbon; ChristmasPack 'Java Edition' no longer shows" },
+    { "check": "Panorama", "result": "pass", "observed": "Original snowy valley with cottages and lit tree, after blue_skies custom_panorama = false. Before that change Blue Skies showed its own dimension scenes" },
+    { "check": "Splash text", "result": "pass", "observed": "'Snowmen are friends!' and 'Now with more snow!' from the WinterBound list" },
+    { "check": "Loading tips", "result": "pass", "observed": "Three loading screens entering WB-Dev-ChristmasReborn showed WinterBound tips only: 'Pick a craft, or several', 'The advent calendar', 'Christmas crafting'" },
+    { "check": "Loading background", "result": "pass", "observed": "Village loading art" },
+    { "check": "In-game textures", "result": "not checked in detail", "observed": "ChristmasPack still enabled; world list shows its candy-stripe background" }
+  ],
+  "incidents": [
+    "Enabling the pack inside a client that had run for about two hours triggered a resource reload that ran out of heap; Minecraft cleared all selected packs. The owner approved a quit and relaunch; the pack list was restored on disk and the next fresh launch loaded normally."
+  ],
+  "notSeen": "Splash list not exhaustively cycled; tips pool sampled three times"
+}

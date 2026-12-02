@@ -25,7 +25,7 @@ The single authoritative list. Updated **2026-12-02** at 0.8.0-dev. Historical e
 | Advent calendar | Passed (singleplayer) | Craft, place, door UI, claims, future/repeat refusal, full inventory → pending claim, config validation, timezone, reload ([christmas-reborn-02](testing/christmas-reborn-02.json)); timezone bug fixed |
 | Secret Santa, snowball, building, baskets | Partial / Deferred | Baskets and building-contest host paths passed; Secret Santa refuses under three members; pair/round play Deferred (multiplayer) |
 | Save/reload persistence | Passed (limited) | Skills, economy, Act V checkpoint and victory, Act VI and advent state across reloads |
-| Original visual presentation | Partial | Seen 2026-12-01: WinterBound wordmark and village loading art show. Inherited ChristmasPack still wins the edition line ('Java Edition'), panorama and splash text (e.g. a Grinch song title); the four loading screens seen showed default Tips-mod entries, no WinterBound tip; MCA onboarding offers desert/savanna starts |
+| Original visual presentation | Runtime-checked 2026-12-02 (title screen) | WinterBound wordmark, CHRISTMAS EDITION ribbon, original snowy-valley panorama and original splash text all show on the title screen (ADR-048). Village loading art shows. Three loading screens showed only WinterBound tips (crafts, advent, Christmas crafting) ([presentation-01](testing/presentation-01.json)). MCA onboarding still offers desert/savanna starts |
 | Cozy / Performance presets | Unrun | Proposed in [PRESENTATION.md](PRESENTATION.md); no measurements |
 
 ## Release blockers outside gameplay
@@ -33,7 +33,7 @@ The single authoritative list. Updated **2026-12-02** at 0.8.0-dev. Historical e
 | Item | Status |
 |---|---|
 | Audio: Christmas Music Discs and two music resource packs | Passed (owner decision 2026-12-02: keep; the music is fine) |
-| Inherited ChristmasPack panorama/edition and other Christmas Chronicles branding | Partial; wordmark replaced, panorama remains |
+| Inherited ChristmasPack panorama/edition and other Christmas Chronicles branding | Done on the title screen (shadowed by winterbound_title, ADR-048); ChristmasPack's in-game textures kept, redistribution rights still unreviewed |
 | Client export (CurseForge manifest + reviewed overrides only) | Unrun; approach in [PACKAGING.md](PACKAGING.md); `releaseLock` is null |
 | Exact release lock (`mods.lock.json`) | Unrun (Beta) |
 | Developer content out of the release | Partial: workshop smoke test retired; probes inert without `wb_dev`; 91_/92_ fixtures gitignored; overrides contain no fixtures |

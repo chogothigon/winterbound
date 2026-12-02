@@ -1859,7 +1859,7 @@
       "rightsEvidence": "Original-WinterBound-compat-recipe"
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/minecraft.png",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/minecraft.png",
       "sha256": "25d5f7205d8adb8954d573a79fc7f838890d1b77cb6e07687366c785742a0b3a",
       "targets": [
         "client"
@@ -1868,7 +1868,7 @@
       "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/edition.png",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/edition.png",
       "sha256": "4279382da97e8a5863645642b588b7819ac8d5bd4f796cce433614059bb3baf0",
       "targets": [
         "client"
@@ -1994,8 +1994,8 @@
       "rightsEvidence": "Original-WinterBound-0.8.0-presentation-(tools/Build-Branding.mjs)"
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_0.png",
-      "sha256": "707017f2165cb7527cb0d9454979e694864f54ed20678334c06028065d9f9547",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/background/panorama_0.png",
+      "sha256": "abf4a110a2b9cd0b5d5fede21661061cf0801e186adc4a6cb8f111d91fb3bbea",
       "targets": [
         "client"
       ],
@@ -2003,8 +2003,8 @@
       "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_1.png",
-      "sha256": "da1a4483e2a5630a5bae3e27660e6f39990e4bd7571f8beb3e2ab03340afd9b2",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/background/panorama_1.png",
+      "sha256": "9af0af9790ad6babee96cf7010a837d39a04b572ec44291d019519ee763df75e",
       "targets": [
         "client"
       ],
@@ -2012,8 +2012,8 @@
       "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_2.png",
-      "sha256": "1f04d00146b5b2981607ecf0e2c03dac53f65ed759bd4ffc3e3d648e5459a02a",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/background/panorama_2.png",
+      "sha256": "ff1611e9a8bd45301969f0684a1ffa493dc1110bd29efe7891eaffdb5ecdd203",
       "targets": [
         "client"
       ],
@@ -2021,8 +2021,8 @@
       "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_3.png",
-      "sha256": "70b470cd216f7013a60c84d6ea9fa5cb2e19317a267fd3ee76cf32c70c312a2b",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/background/panorama_3.png",
+      "sha256": "8ffe0c8ae520147d7de4b4228d42f322bd099740a12fbfef2d2e1b77f3579462",
       "targets": [
         "client"
       ],
@@ -2030,8 +2030,8 @@
       "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_4.png",
-      "sha256": "f5027704d07272a694d288cf4a7558c6772e4cdf1c3f8573ae364355f131bbab",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/background/panorama_4.png",
+      "sha256": "d0ea3952da0018e568428785505917dc0e3b038eea32518debac53372af9df3c",
       "targets": [
         "client"
       ],
@@ -2039,8 +2039,8 @@
       "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
     },
     {
-      "path": "kubejs/assets/minecraft/textures/gui/title/background/panorama_5.png",
-      "sha256": "618f5a29161b387f50f886e3df33e2d231e44e0250221ebc8b02b059bda57dec",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/textures/gui/title/background/panorama_5.png",
+      "sha256": "552c25e2b8556deb7e6987c10999e8a88ca62af3fa27743e46947d2e0b4dad19",
       "targets": [
         "client"
       ],
@@ -2048,7 +2048,7 @@
       "rightsEvidence": "Original WinterBound title-screen art drawn in code by tools/Build-Branding.mjs; no third-party artwork."
     },
     {
-      "path": "kubejs/assets/minecraft/texts/splashes.txt",
+      "path": "resourcepacks/winterbound_title/assets/minecraft/texts/splashes.txt",
       "sha256": "19f735500325a74126ae218a1479c9fc5fa60815b801b0b8ae6b5084635c282d",
       "targets": [
         "client"
@@ -2064,6 +2064,42 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "WinterBound-authored Tips mod settings: hides the default tipsmod tips so only WinterBound tips show."
+    },
+    {
+      "path": "resourcepacks/winterbound_title/pack.mcmeta",
+      "sha256": "d41a085e914185612381f5b878fcc5450eeb3c881d4aeb3f78a47737f21031d9",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored resource pack metadata."
+    },
+    {
+      "path": "resourcepacks/winterbound_title/pack.png",
+      "sha256": "ef7169366c422e0591d205b328f57da9ca1e71bc85f3c9a9a21831e2053a5228",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound emblem drawn in code by tools/Build-Branding.mjs."
+    },
+    {
+      "path": "config/defaultoptions/options.txt",
+      "sha256": "116a3fd1f4aecef7c04c3ee261def5a2d0ee9b60da2daa55243dbd43a432ff35",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound default client options (DefaultOptions mod), including resource-pack order with winterbound_title above ChristmasPack."
+    },
+    {
+      "path": "config/blue_skies-client.toml",
+      "sha256": "8f7f5ea70400f705f3947a4b2fbe9a8a891e9c41b398640af85aafa48ce8ee02",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound client setting: turns off the Blue Skies title panorama so the original WinterBound panorama shows."
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

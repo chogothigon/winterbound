@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-048 — Original title screen layered above ChristmasPack (accepted, 2026-12-02)
+
+The owner asked for whatever looks nicest. ChristmasPack stays enabled for its festive in-game textures, GUI and music, but its title-screen files (edition line, panorama, splash text including song titles) are shadowed by a new WinterBound resource pack, `resourcepacks/winterbound_title/`, ordered above it in `config/defaultoptions/options.txt`. The pack holds only original code-drawn art and original splash text. KubeJS assets cannot be used for this, because the KubeJS pack loads below file resource packs. `config/blue_skies-client.toml` turns off the Blue Skies title panorama, and `config/tips.json` hides the default Tips-mod tips. ChristmasPack's redistribution status remains unreviewed and must be settled before a public release.
+
 ## ADR-047 — Act VI opened after client acceptance (accepted, 2026-12-01)
 
 The Longest Night passed Story acceptance in an integrated singleplayer client (owner-played victory, agent-recorded; [longest-night-02](testing/longest-night-02.json)) and Act VI passed in a separate disposable preview world ([christmas-reborn-02](testing/christmas-reborn-02.json)). `actGates.christmas_reborn` changes from `'preview'` to `'open'` (ADR-043's condition met). Act VI keeps its `longest_night_survived` requirement; the preview mechanism stays for later acts. Known gap, owner decision pending: Corail Tombstone knowledge/perk and vanilla advancements can still be earned from event kills (one-time, no items). Standard/Hard and every multiplayer path remain unaccepted (ADR-017).

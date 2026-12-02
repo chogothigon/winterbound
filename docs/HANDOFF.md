@@ -8,6 +8,9 @@
 
 **Next:** presentation fixes (ChristmasPack edition/panorama/splashes, tips pool, MCA onboarding text), a decision on Tombstone credit from event kills, Standard/Hard runs, questbook visual pass, clean export.
 
+
+**Resource packs:** don't toggle packs in a long-running client. On 2026-12-02 an in-session reload ran out of heap (8 GB) and Minecraft cleared every selected pack. Relaunch instead; the default order lives in `config/defaultoptions/options.txt` (last entry wins).
+
 ## Earlier handoff (0.8.0 static work)
 
 

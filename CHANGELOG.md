@@ -8,6 +8,7 @@ Feature freeze. ADR-045/046/047. 311 JARs and 356 quests / 23 chapters unchanged
 - **Act VI opened:** `actGates.christmas_reborn` is now `'open'`; Christmas Reborn still starts only after the Longest Night is survived. The operator preview command remains for any future gated act.
 - Fixed: the advent calendar ignored `config/winterbound/advent.json` timezones (every zone was refused and replaced by America/Denver).
 - Fixed: festive basket messages showed raw tag names ("any winterbound:gingerbread men").
+- **Runtime-checked (2026-12-02):** original title screen. A new `winterbound_title` resource pack (ordered above ChristmasPack) carries the wordmark, Christmas Edition ribbon, a code-drawn snowy-valley panorama and 40 original splash lines; the Blue Skies panorama is turned off; loading screens show only WinterBound tips. ChristmasPack's in-game textures are kept (ADR-048).
 
 - Fixes: projectile-impact snowball scoring; advent configuration validation; celebration/ceremony stop safely when their marker vanishes; Secret Santa reconciliation for offline givers; integrated-world host check.
 - Original branding drawn in code: title wordmark, Christmas Edition ribbon, star-and-pine emblem, snowy village loading background; eleven original loading tips.

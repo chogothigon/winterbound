@@ -15,6 +15,9 @@
 !/mods.current.json
 !/pack.json
 !/release-overrides.json
+!/resourcepacks/
+/resourcepacks/*
+!/resourcepacks/winterbound_title/
 !/config/
 /config/*
 !/config/winterbound/
@@ -64,6 +67,7 @@
 !/config/coldsweat/item.toml
 !/config/christmas_festivity_common.toml
 !/config/tips.json
+!/config/blue_skies-client.toml
 
 # Authored alpha.5 combat/magic settings, controls and questbook presentation test.
 !/config/tacz-common.toml
@@ -71,6 +75,7 @@
 !/config/defaultoptions/
 /config/defaultoptions/*
 !/config/defaultoptions/keybindings.txt
+!/config/defaultoptions/options.txt
 !/config/ftbquests/quests/chapter_groups.snbt
 !/config/ftbquests/quests/data.snbt
 !/config/ftbquests/quests/chapters/winterbound_presentation_test.snbt
