@@ -10,15 +10,15 @@ export default [{
       description: [
         '&6Community project.&r With the railway joining the homesteads, the settlers can finally study the strange sky. Somewhere out there lie the shards of the Northern Star.',
         'Offer at any Hearth Offering Box: building stone, glass, hand-ground lenses and instruments, books and maps, arcane supplies, finds from other lands, or copper coins. Every route has a small daily limit, so many hands finish it faster than one.',
-        'At 300 points everyone receives Star Charts; at 600 the Observatory is established and the search for the fragments begins.'],
+        'Part way, everyone receives Star Charts; when it is complete the Observatory is established and the search for the fragments begins. Instruments and expedition finds count for much more than glass and stone.'],
       tasks: [{ type: 'custom', tags: ['winterbound_northern_observatory'], title: 'Shared progress (all settlers)', icon: 'minecraft:spyglass' }], deps: [RAILWAY] },
     { key: 'guard', x: 14, y: -1.6, size: 1.6, scope: 'community', title: '&6Prepare the Winter Guard', subtitle: 'Community: ready for the Longest Night', icon: 'minecraft:shield',
       description: [
         '&6Community project.&r The Observatory sees something coming with the Longest Night. The settlement prepares: arms and armour, arrows and ammunition, healing, provisions, warm clothing and wall stone.',
         'Nobody has to fight. A cook\'s rations and a tailor\'s furs count as much as a smith\'s blades. No raid will strike your homes: this is preparation.',
-        'At 250 points the guard is mustered; at 500 it is ready.'],
+        'Part way the guard is mustered; when it is complete it is ready. Arms, healing, provisions, warm clothes and fortifications each supply only part.'],
       tasks: [{ type: 'custom', tags: ['winterbound_winter_guard'], title: 'Shared progress (all settlers)', icon: 'minecraft:shield' }], deps: ['obs'] },
-    { key: 'frags', x: 14, y: 1.6, size: 1.6, scope: 'community', title: '&6Recover the Star Fragments', subtitle: 'Community: 12 shards of light', icon: 'winterbound:star_shard',
+    { key: 'frags', x: 14, y: 1.6, size: 1.6, scope: 'community', title: '&6Recover the Star Fragments', subtitle: 'Community: shards of light', icon: 'winterbound:star_shard',
       description: [
         '&6Community project.&r Each shard returns when someone on the server first completes one of many remarkable deeds: a Twilight guardian, a skyland discovery, a far journey, a sky survey, a long rail run, ten gifts given, or the Observatory and Winter Guard themselves.',
         'Fragments cannot be offered or crafted. Over half the deeds need no fighting at all, and no single land, boss or role is required.',

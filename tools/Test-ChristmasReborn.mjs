@@ -11,7 +11,7 @@ const context = vm.createContext({
   EntityEvents: { spawned: noop, death: noop, hurt: noop }, BlockEvents: { placed: noop, broken: noop, rightClicked: noop },
   ItemEvents: { rightClicked: noop }, Item: { exists: () => true, of: () => ({}) }, Text: new Proxy({}, { get: () => x => x })
 });
-for (const f of ['25_campaign_definitions.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js', '70_christmas_reborn.js', '72_holidays.js'])
+for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js', '70_christmas_reborn.js', '72_holidays.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wbNewState,wbMigrate,wbIsOpen,wbIsUnlocked,wbAddPoints,wbRecordEventVictory,wbGrantKeyed,wbReached,
   wrNew,wrMigrate,wrProposeSite,wrConfirmSite,wrRemoveSite,wrCelebrationCheck,wrBeginCelebration,wrEndCelebration,wrCeremonyCheck,wrBeginCeremony,wrEndCeremony,wrRecover,wrAbortCelebration,wrAbortCeremony,whAdventValidate,
@@ -37,17 +37,17 @@ test('Act VI is open after the Longest Night (gate opened in 0.8.0), never befor
   const P = { ...C, actGates: { christmas_reborn: 'preview' } };
   const u = actV(); assert.equal(api.wbIsOpen(P, u, 'santas_workshop'), false);
   u.flags['preview:christmas_reborn'] = true; assert.equal(api.wbIsOpen(P, u, 'santas_workshop'), true);
-  const old = api.wbMigrate({ schema: 3, projects: {}, ent: {} }); assert.deepEqual(JSON.parse(JSON.stringify(old.flags)), {});
+  const old = api.wbMigrate({ schema: 3, projects: {}, ent: {} }); assert.deepEqual(JSON.parse(JSON.stringify(old.flags)), { profile: 'standard' });
 });
 test('the workshop reaches its tooled and restored milestones, then opens the festival', () => {
   const s = actV(); s.flags['preview:christmas_reborn'] = true;
-  api.wbAddPoints(C, s, 'u1', 'santas_workshop', 400, 0, { k: 't' }); assert(api.wbReached(s, 'santas_workshop_tooled')); assert.equal(api.wbIsOpen(C, s, 'christmas_festival'), false);
-  api.wbAddPoints(C, s, 'u2', 'santas_workshop', 600, 0, { k: 't' }); assert.equal(s.projects.santas_workshop.total, 900); assert(api.wbReached(s, 'santas_workshop_restored'));
+  api.wbAddPoints(C, s, 'u1', 'santas_workshop', 2800, 0, { k: 't' }); assert(api.wbReached(s, 'santas_workshop_tooled')); assert.equal(api.wbIsOpen(C, s, 'christmas_festival'), false);
+  api.wbAddPoints(C, s, 'u2', 'santas_workshop', 3700, 0, { k: 't' }); assert.equal(s.projects.santas_workshop.total, 6500); assert(api.wbReached(s, 'santas_workshop_restored'));
   assert.equal(api.wbIsOpen(C, s, 'christmas_festival'), true); assert.equal(api.wbIsOpen(C, s, 'santas_workshop'), false);
 });
 test('festival supplies do not celebrate by themselves; the celebration and the star are single recorded events', () => {
-  const s = actV(); s.flags['preview:christmas_reborn'] = true; s.projects.santas_workshop = { total: 900, reached: { santas_workshop_restored: 1 } };
-  api.wbAddPoints(C, s, 'u1', 'christmas_festival', 900, 0, { k: 't' }); assert(api.wbReached(s, 'christmas_festival_ready')); assert.equal(api.wbReached(s, 'christmas_festival_celebrated'), false);
+  const s = actV(); s.flags['preview:christmas_reborn'] = true; s.projects.santas_workshop = { total: 6500, reached: { santas_workshop_restored: 1 } };
+  api.wbAddPoints(C, s, 'u1', 'christmas_festival', 6000, 0, { k: 't' }); assert(api.wbReached(s, 'christmas_festival_ready')); assert.equal(api.wbReached(s, 'christmas_festival_celebrated'), false);
   assert.equal(api.wbRecordEventVictory(C, s, 'northern_star', 0), 'closed');
   assert.equal(api.wbRecordEventVictory(C, s, 'festival_celebration', 0), 'applied'); assert.equal(api.wbRecordEventVictory(C, s, 'festival_celebration', 0), 'duplicate');
   assert.equal(api.wbRecordEventVictory(C, s, 'northern_star', 0), 'applied'); assert(api.wbReached(s, 'northern_star_restored')); assert.equal(api.wbRecordEventVictory(C, s, 'northern_star', 1), 'duplicate');

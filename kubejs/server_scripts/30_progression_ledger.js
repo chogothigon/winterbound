@@ -2,7 +2,8 @@
 // Server-authoritative state lives in KubeJS persistent data, separate from FTB Quests team progress.
 // Personal progress stays in FTB Quests (one solo team per player). See docs/PROGRESSION-PROTOTYPE.md.
 //
-// Player commands:   /winterbound project | contribute | contract | claim | fragments
+// Player commands:   /winterbound project | contribute | contract | claim | fragments | scale
+// Host/operator:     /winterbound scale <profile> (campaign size, stored in the ledger)
 // Operator commands: /winterbound log | selftest (permission 2), resetledger confirm (permission 4)
 //
 // Design rules (documented in PROGRESSION-PROTOTYPE.md "Ledger rules"):
@@ -12,16 +13,59 @@
 //  * Creative and spectator players, fake players and submissions faster than one per 10 ticks are refused.
 //  * Rewards are entitlements: pending until the player has free inventory space, then delivered and marked
 //    in the same server tick. Ledger and inventories are saved by the same world save; see residual risks.
+//  * 0.9.0: items are worth their effort value (26_contribution_values.js), each route may supply at most
+//    maxShare of a project's goal, and goals follow the world's campaign profile. A project whose final milestone
+//    was reached stays complete under any later profile; reached milestones are never undone.
 
 const WB_LEDGER_KEY = 'winterbound_campaign'
-const WB_SCHEMA = 3
+const WB_SCHEMA = 4
 const WB_DAY_TICKS = 24000
 const WB_LOG_LIMIT = 200
 const WB_SUBMIT_COOLDOWN = 10
-const wbC = () => global.WB_CAMPAIGN
+const wbC = () => {
+  const c = global.WB_CAMPAIGN
+  if (c && !c.values && global.WB_VALUES) c.values = global.WB_VALUES
+  return c
+}
 
 // ---- Pure logic: plain objects in, plain objects out ------------------------------------------------------
-const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, flags: {}, log: [] })
+const wbDefaultProfile = () => { try { return (global.WB_CAMPAIGN && global.WB_CAMPAIGN.defaultProfile) || 'standard' } catch (e) { return 'standard' } }
+const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, flags: { profile: wbDefaultProfile() }, log: [] })
+
+// ---- Campaign scale (0.9.0) -------------------------------------------------------------------------------
+// Goals and milestone thresholds derive from the stored profile. Without profiles (old or test campaigns) the
+// definitions are used unchanged.
+const wbProfileScale = (C, state) => {
+  const id = state && state.flags && state.flags.profile
+  const prof = C.profiles && C.profiles[id]
+  return prof && prof.scale > 0 ? prof.scale : 1
+}
+const wbGoal = (C, state, pid) => {
+  const def = C.projects[pid]
+  if (def.goalByProfile && state.flags && def.goalByProfile[state.flags.profile] > 0) return def.goalByProfile[state.flags.profile]
+  if (def.kind === 'event' || def.kind === 'fragments' || !C.profiles) return def.goal
+  return Math.max(1, Math.round(def.goal * wbProfileScale(C, state) / 50) * 50)
+}
+const wbAt = (C, state, pid, m) => {
+  const def = C.projects[pid]
+  if (m.at >= def.goal) return wbGoal(C, state, pid)
+  return Math.max(1, Math.round(m.at * wbGoal(C, state, pid) / def.goal))
+}
+// Complete: the goal is met, or the final milestone was reached under an earlier profile.
+const wbComplete = (C, state, pid) => {
+  const def = C.projects[pid]
+  const p = wbProject(state, pid)
+  if (p.total >= wbGoal(C, state, pid)) return true
+  const ms = def.milestones || []
+  return ms.length > 0 && !!p.reached[ms[ms.length - 1].id]
+}
+// Effort value of one item for a route: exact item, first matching value tag, else the route's fallback points.
+const wbItemValue = (C, route, itemId, hasTag) => {
+  const V = C.values
+  if (V && V.items && V.items[itemId] > 0) return V.items[itemId]
+  if (V && V.tags && hasTag) for (let i = 0; i < V.tags.length; i++) if (hasTag(V.tags[i][0].substring(1))) return V.tags[i][1]
+  return route.points > 0 ? route.points : 1
+}
 
 const wbMigrate = state => {
   if (!state || typeof state !== 'object') return wbNewState()
@@ -43,6 +87,12 @@ const wbMigrate = state => {
     state.schema = 3
     wbLog(state, { k: 'migrate', to: 3 })
   }
+  if (state.schema < 4) {
+    // v3 -> v4: campaign profiles. An existing world keeps Standard goals until its host chooses otherwise.
+    state.schema = 4
+    wbLog(state, { k: 'migrate', to: 4 })
+  }
+  if (!state.flags.profile) state.flags.profile = wbDefaultProfile()
   return state
 }
 
@@ -54,6 +104,7 @@ const wbLog = (state, entry) => {
 
 const wbProject = (state, pid) => {
   if (!state.projects[pid]) state.projects[pid] = { total: 0, reached: {} }
+  if (!state.projects[pid].routes) state.projects[pid].routes = {}
   return state.projects[pid]
 }
 
@@ -71,27 +122,34 @@ const wbIsUnlocked = (C, state, pid) => {
   if (gate === 'preview' && !(state.flags && state.flags['preview:' + def.act])) return false
   return (def.requires || []).every(m => wbReached(state, m))
 }
-const wbIsOpen = (C, state, pid) => wbIsUnlocked(C, state, pid) && wbProject(state, pid).total < C.projects[pid].goal
+const wbIsOpen = (C, state, pid) => wbIsUnlocked(C, state, pid) && !wbComplete(C, state, pid)
 
 // How many items of a stack would be taken, and how many points credited. Does not mutate state.
-const wbPlan = (C, state, uuid, pid, route, count, window) => {
+// value: effort points per item (wbItemValue); omitted means the route's fallback points.
+const wbPlan = (C, state, uuid, pid, route, count, window, value) => {
   const def = C.projects[pid]
   const r = def.routes[route]
+  const v = value > 0 ? value : (r.points > 0 ? r.points : 1)
   const rec = state.routeDay[`${uuid}|${pid}|${route}`]
   const usedToday = rec && rec.w >= window ? rec.n : 0
   const capLeft = Math.max(0, r.capPerDay - usedToday)
-  const goalLeft = Math.max(0, def.goal - wbProject(state, pid).total)
-  const byCap = Math.floor(capLeft / r.points)
-  const byGoal = Math.ceil(goalLeft / r.points)
-  const used = Math.max(0, Math.min(count, byCap, byGoal))
-  return { used: used, credited: Math.min(used * r.points, goalLeft), capLeft: capLeft, goalLeft: goalLeft }
+  const goal = wbGoal(C, state, pid)
+  const project = wbProject(state, pid)
+  const goalLeft = Math.max(0, goal - project.total)
+  // A route's share of the goal is bounded, so one commodity cannot finish a project on its own.
+  const shareLeft = r.maxShare > 0 ? Math.max(0, Math.floor(r.maxShare * goal) - (project.routes[route] || 0)) : goalLeft
+  const byCap = Math.floor(capLeft / v)
+  const byShare = r.maxShare > 0 ? Math.floor(shareLeft / v) : Infinity
+  const byGoal = Math.ceil(goalLeft / v)
+  const used = Math.max(0, Math.min(count, byCap, byGoal, byShare))
+  return { used: used, credited: Math.min(used * v, goalLeft), capLeft: capLeft, goalLeft: goalLeft, shareLeft: shareLeft, value: v }
 }
 
 const wbCheckMilestones = (C, state, pid, window) => {
   const project = wbProject(state, pid)
   let reachedNow = []
   ;(C.projects[pid].milestones || []).forEach(m => {
-    if (project.total >= m.at && !project.reached[m.id]) { project.reached[m.id] = state.ops; wbLog(state, { k: 'milestone', p: pid, m: m.id, w: window }); reachedNow.push(m.id) }
+    if (project.total >= wbAt(C, state, pid, m) && !project.reached[m.id]) { project.reached[m.id] = state.ops; wbLog(state, { k: 'milestone', p: pid, m: m.id, w: window }); reachedNow.push(m.id) }
   })
   // A milestone may itself be a Star Fragment source, and may open the fragment project for waiting echoes.
   reachedNow.forEach(mid => Object.keys(C.fragmentSources || {}).forEach(fid => { if (C.fragmentSources[fid].milestone === mid) wbRecordFragment(C, state, fid, null, '', window) }))
@@ -137,9 +195,9 @@ const wbApplyFragments = (C, state, window) => {
 const wbRecordEventVictory = (C, state, pid, window) => {
   const def = C.projects[pid]
   if (!def || def.kind !== 'event') return 'unknown'
-  if (wbProject(state, pid).total >= def.goal) return 'duplicate'
+  if (wbComplete(C, state, pid)) return 'duplicate'
   if (!wbIsOpen(C, state, pid)) return 'closed'
-  wbAddPoints(C, state, null, pid, def.goal, window, { k: 'event', p: pid, w: window })
+  wbAddPoints(C, state, null, pid, wbGoal(C, state, pid), window, { k: 'event', p: pid, w: window })
   return 'applied'
 }
 // Personal keyed reward: one entitlement per player per stable key, ever (e.g. night:medal, night:victory:story).
@@ -155,7 +213,7 @@ const wbGrantKeyed = (state, uuid, key, reward, source) => {
 // Unique fragments recorded after the goal was reached (kept as waiting): a bounded Star Ward bonus in 0.6.0.
 const wbExtraFragments = (C, state) => {
   const pid = wbFragmentProject(C)
-  if (!pid || wbProject(state, pid).total < C.projects[pid].goal) return 0
+  if (!pid || wbProject(state, pid).total < wbGoal(C, state, pid)) return 0
   return Object.keys(state.fragments).filter(fid => state.fragments[fid].s === 'waiting').length
 }
 
@@ -176,7 +234,7 @@ const wbGrantToken = (C, state, uuid, tid) => {
 
 const wbAddPoints = (C, state, uuid, pid, points, window, logEntry) => {
   const project = wbProject(state, pid)
-  const room = Math.max(0, C.projects[pid].goal - project.total)
+  const room = Math.max(0, wbGoal(C, state, pid) - project.total)
   const add = Math.min(points, room)
   if (add <= 0) return 0
   project.total += add
@@ -196,9 +254,12 @@ const wbApply = (C, state, uuid, pid, route, plan, window) => {
   if (plan.used <= 0) return 0
   const key = `${uuid}|${pid}|${route}`
   const rec = state.routeDay[key] && state.routeDay[key].w === window ? state.routeDay[key] : { w: window, n: 0 }
-  rec.n += plan.used * C.projects[pid].routes[route].points
+  rec.n += plan.used * (plan.value > 0 ? plan.value : C.projects[pid].routes[route].points)
   state.routeDay[key] = rec
-  return wbAddPoints(C, state, uuid, pid, plan.credited, window, { k: 'credit', u: uuid, p: pid, r: route, w: window })
+  const added = wbAddPoints(C, state, uuid, pid, plan.credited, window, { k: 'credit', u: uuid, p: pid, r: route, w: window })
+  const project = wbProject(state, pid)
+  project.routes[route] = (project.routes[route] || 0) + added
+  return added
 }
 
 // First open project (campaign order) with a route whose tag test accepts the item.
@@ -213,7 +274,7 @@ const wbTarget = (C, state, accepts) => {
 
 // Never silently redirect an explicit selection. Automatic offers may choose only one eligible
 // project; multiple matches require a named selection. Capped routes do not hide other choices.
-const wbOfferPlan = (C, state, uuid, accepts, count, window, selected) => {
+const wbOfferPlan = (C, state, uuid, accepts, count, window, selected, itemId) => {
   const choices = []
   C.projectOrder.forEach(pid => {
     if (selected && selected !== pid) return
@@ -221,8 +282,10 @@ const wbOfferPlan = (C, state, uuid, accepts, count, window, selected) => {
     Object.keys(def.routes).forEach(route => {
       if (!accepts(def.routes[route].tag)) return
       const open = wbIsOpen(C, state, pid)
-      const plan = wbPlan(C, state, uuid, pid, route, count, window)
-      choices.push({ pid: pid, route: route, plan: plan, reason: !open ? 'locked or complete' : plan.used <= 0 ? 'daily route cap reached' : 'accepts your items' })
+      const r = def.routes[route]
+      const plan = wbPlan(C, state, uuid, pid, route, count, window, itemId ? wbItemValue(C, r, itemId, accepts) : 0)
+      const full = plan.shareLeft <= 0 || (plan.shareLeft < plan.value && plan.capLeft >= plan.value)
+      choices.push({ pid: pid, route: route, plan: plan, reason: !open ? 'locked or complete' : plan.used > 0 ? 'accepts your items' : full ? 'has all it can use of this kind; try another kind of help' : 'daily route cap reached' })
     })
   })
   const eligible = choices.filter(x => x.reason === 'accepts your items')
@@ -242,7 +305,8 @@ const wbAccomplish = (C, state, uuid, accId, window) => {
   let target = null
   def.projects.forEach(pid => { if (!target && wbIsOpen(C, state, pid)) target = pid })
   if (!target) { state.accomplished[uuid][accId] = { s: 'waiting', eligible: true }; return 'waiting' }
-  const added = wbAddPoints(C, state, uuid, target, def.points, window, { k: 'accomplish', u: uuid, a: accId, p: target, w: window })
+  const points = C.profiles ? Math.max(1, Math.round(def.points * wbProfileScale(C, state))) : def.points
+  const added = wbAddPoints(C, state, uuid, target, points, window, { k: 'accomplish', u: uuid, a: accId, p: target, w: window })
   state.accomplished[uuid][accId] = { s: 'applied', p: target, n: added }
   return 'applied'
 }
@@ -256,6 +320,19 @@ const wbRecordActivity = (C, state, activityId, pid, points, window) => {
   const added = wbAddPoints(C, state, null, pid, points, window, { k: 'activity', a: activityId, p: pid, w: window })
   state.activities[activityId] = { p: pid, n: added }
   return 'applied'
+}
+
+// Host decision: change the campaign profile. Totals, reached milestones and entitlements are kept; milestones
+// whose new threshold is already met are reached now; nothing is ever un-reached or reissued.
+const wbSetProfile = (C, state, profile, window) => {
+  if (!C.profiles || !C.profiles[profile]) return 'unknown'
+  if (state.flags.profile === profile) return 'unchanged'
+  const from = state.flags.profile
+  state.flags.profile = profile
+  state.ops += 1
+  wbLog(state, { k: 'profile', from: from, to: profile, w: window })
+  C.projectOrder.forEach(pid => { if (wbIsUnlocked(C, state, pid)) wbCheckMilestones(C, state, pid, window) })
+  return 'changed'
 }
 
 // Create pending entitlements for reached milestones and retry waiting accomplishments.
@@ -456,8 +533,9 @@ const wbEligible = (server, player) => {
 const wbStatusLine = (C, state, pid) => {
   const def = C.projects[pid]
   const p = wbProject(state, pid)
-  const status = p.total >= def.goal ? ' (done!)' : (wbIsOpen(C, state, pid) ? '' : ' (not yet open)')
-  return `[${pid}] ${def.title}: ${Math.min(p.total, def.goal)}/${def.goal}${status}`
+  const goal = wbGoal(C, state, pid)
+  const status = wbComplete(C, state, pid) ? ' (done!)' : (wbIsOpen(C, state, pid) ? '' : ' (not yet open)')
+  return `[${pid}] ${def.title}: ${Math.min(p.total, goal)}/${goal}${status}`
 }
 
 // Shared by the command and the Hearth Offering Box. Boxes are interchangeable anywhere in the world: every
@@ -474,7 +552,7 @@ const wbContribute = (server, player, explicit) => {
   const uuid = String(player.uuid)
   const selected = explicit || String(player.persistentData.getString('winterbound_offer_target'))
   if (selected && C.projectOrder.indexOf(selected) < 0) { player.tell('Unknown project. Use /winterbound project for stable project names.'); return false }
-  const offer = wbOfferPlan(C, state, uuid, tag => stack.hasTag(tag), stack.count, window, selected)
+  const offer = wbOfferPlan(C, state, uuid, tag => stack.hasTag(tag), stack.count, window, selected, String(stack.id))
   const target = offer.target
   if (!target) {
     offer.choices.forEach(x => player.tell(`${C.projects[x.pid].title} (${x.pid}), ${x.route}: ${x.reason}.`))
@@ -484,13 +562,13 @@ const wbContribute = (server, player, explicit) => {
   const plan = target.plan
   const def = C.projects[target.pid]
   offer.choices.filter(x => x.reason !== 'accepts your items').forEach(x => player.tell(`${C.projects[x.pid].title}: ${x.reason}; offering to ${def.title}.`))
-  if (plan.used <= 0) { player.tell(`You have given all the ${target.route} help ${def.title} can use today.`); return false }
+  if (plan.used <= 0) { player.tell(`${def.title} has all the ${target.route} help it can use right now. Nothing was taken.`); return false }
   const credited = wbApply(C, state, uuid, target.pid, target.route, plan, window)
   stack.shrink(plan.used)
   wbSave(server, state)
   console.info(`[WinterBound ledger] ${player.username} gave ${plan.used} via ${target.route} to ${target.pid} for ${credited} points`)
-  player.tell(Text.green(`Thank you! +${credited} points (${target.route}). ${wbStatusLine(C, state, target.pid)}`))
-  if (wbProject(state, target.pid).total >= def.goal) server.players.forEach(p => wbDeliver(server, p, wbLoad(server)))
+  player.tell(Text.green(`Thank you! +${credited} points (${target.route}, ${plan.value} each). ${wbStatusLine(C, state, target.pid)}`))
+  if (wbComplete(C, state, target.pid)) server.players.forEach(p => wbDeliver(server, p, wbLoad(server)))
   return true
 }
 
@@ -541,14 +619,18 @@ try {
     let pid = null
     Object.keys(C.projects).forEach(k => { if (!pid && C.projects[k].status === 'implemented' && C.projects[k].questTask === id && tags.indexOf('winterbound_' + k) >= 0) pid = k })
     if (!pid) return
-    const goal = C.projects[pid].goal
     console.info(`[WinterBound ledger] questbook mirror bound to ${pid}`)
-    event.setMaxProgress(goal)
+    // Shown as a percentage, because the goal depends on the world's campaign profile.
+    const event_ = C.projects[pid].kind
+    const max = event_ === 'event' || event_ === 'fragments' ? null : 100
+    event.setMaxProgress(max || C.projects[pid].goal)
     event.setCheckTimer(40)
     event.setCheck((data, player) => {
       const state = wbLoad(player.server)
       if (!state) return
-      const shown = Math.min(goal, wbProject(state, pid).total)
+      const goal = wbGoal(C, state, pid)
+      const total = wbProject(state, pid).total
+      const shown = wbComplete(C, state, pid) ? (max || C.projects[pid].goal) : max ? Math.min(99, Math.floor(100 * total / goal)) : Math.min(C.projects[pid].goal, Math.round(total * C.projects[pid].goal / goal))
       if (Number(data.getProgress()) != shown) data.setProgress(shown)
     })
   })
@@ -607,7 +689,9 @@ global.wbLedgerApi = {
   grantKeyed: (state, uuid, key, reward) => wbGrantKeyed(state, uuid, key, reward, 'event'),
   extraFragments: state => wbExtraFragments(wbC(), state),
   isOpen: (state, pid) => wbIsOpen(wbC(), state, pid), unlocked: (state, pid) => wbIsUnlocked(wbC(), state, pid),
-  fragmentsApplied: state => Object.keys(state.fragments).filter(fid => state.fragments[fid].s === 'applied').length
+  fragmentsApplied: state => Object.keys(state.fragments).filter(fid => state.fragments[fid].s === 'applied').length,
+  goal: (state, pid) => wbGoal(wbC(), state, pid), complete: (state, pid) => wbComplete(wbC(), state, pid),
+  profile: state => state.flags.profile
 }
 
 ServerEvents.recipes(event => {
@@ -669,8 +753,8 @@ const wbSelfTest = () => {
   const round = wbMigrate(JSON.parse(JSON.stringify(s)))
   check('serialize round trip', round.projects.a.total === s.projects.a.total && wbEntStatus(round.ent.A.a_done) === 'delivered')
   const v1 = wbMigrate({ schema: 1, ops: 7, projects: { a: { total: 5, reached: {} } }, ent: { A: { a_done: 'pending' } } })
-  check('migrate v1 to v3 keeps data', v1.schema === 3 && v1.projects.a.total === 5 && v1.ent.A.a_done === 'pending' && !!v1.accomplished && !!v1.activities && v1.log[0].k === 'migrate')
-  check('migrate missing schema', wbMigrate({ projects: {} }).schema === 3)
+  check('migrate v1 to v4 keeps data', v1.schema === 4 && v1.projects.a.total === 5 && v1.ent.A.a_done === 'pending' && !!v1.accomplished && !!v1.activities && v1.log[0].k === 'migrate')
+  check('migrate missing schema', wbMigrate({ projects: {} }).schema === 4)
   let big = wbNewState()
   for (let i = 0; i < WB_LOG_LIMIT + 50; i++) give(big, 'U' + i, 'a', 'wood', 1, 0)
   check('audit log bounded', big.log.length === WB_LOG_LIMIT)
@@ -702,6 +786,24 @@ const wbSelfTest = () => {
   const f2 = wbMigrate(JSON.parse(JSON.stringify(f1)))
   check('fragments survive serialization', f2.fragments.frag_b.s === 'applied' && f2.projects.frag.total === 3)
   check('older ledgers gain an empty fragment map', !!wbMigrate({ schema: 3, projects: {} }).fragments)
+  // Campaign scale, effort values and route shares (0.9.0)
+  const P = {
+    projectOrder: ['p'], profiles: { small: { scale: 0.5 }, standard: { scale: 1 } },
+    values: { items: { 'x:log': 4 }, tags: [['#x:planks', 1]] },
+    projects: { p: { status: 'implemented', requires: [], goal: 1000, routes: { wood: { tag: 'w', points: 1, capPerDay: 1000, maxShare: 0.4 }, food: { tag: 'f', points: 2, capPerDay: 1000 } },
+      milestones: [{ id: 'p_half', at: 400, reward: { item: 'x', count: 1 } }, { id: 'p_done', at: 1000, reward: { item: 'y', count: 1 } }] } }
+  }
+  let ps = wbNewState()
+  ps.flags.profile = 'standard'
+  check('item value: exact item, then value tag, then route fallback', wbItemValue(P, P.projects.p.routes.wood, 'x:log', () => false) === 4 && wbItemValue(P, P.projects.p.routes.wood, 'x:plank', t => t === 'x:planks') === 1 && wbItemValue(P, P.projects.p.routes.food, 'x:bread', () => false) === 2)
+  let pp = wbPlan(P, ps, 'A', 'p', 'wood', 200, 0, 4)
+  check('a route supplies at most its share of the goal', pp.used === 100 && wbApply(P, ps, 'A', 'p', 'wood', pp, 0) === 400 && wbPlan(P, ps, 'B', 'p', 'wood', 10, 0, 1).used === 0)
+  check('other routes still accept after a route share is full', wbApply(P, ps, 'B', 'p', 'food', wbPlan(P, ps, 'B', 'p', 'food', 50, 0), 0) === 100 && ps.projects.p.total === 500 && !!ps.projects.p.reached.p_half)
+  check('profile scales goals and milestones', (() => { let t = wbNewState(); t.flags.profile = 'small'; return wbGoal(P, t, 'p') === 500 && wbAt(P, t, 'p', P.projects.p.milestones[0]) === 200 })())
+  check('lowering the profile completes a project without reissuing', wbSetProfile(P, ps, 'small', 1) === 'changed' && !!ps.projects.p.reached.p_done && ps.projects.p.total === 500 && wbComplete(P, ps, 'p'))
+  check('raising the profile keeps a completed project complete', wbSetProfile(P, ps, 'standard', 2) === 'changed' && wbComplete(P, ps, 'p') && !wbIsOpen(P, ps, 'p') && ps.projects.p.total === 500)
+  check('unknown profile refused', wbSetProfile(P, ps, 'huge', 2) === 'unknown' && ps.flags.profile === 'standard')
+  check('migration keeps totals and adds a profile', (() => { let m = wbMigrate({ schema: 3, projects: { p: { total: 7, reached: {} } } }); return m.schema === 4 && m.projects.p.total === 7 && !!m.flags.profile })())
   const R = wbC()
   let ok = true
   R.projectOrder.forEach(pid => { const d = R.projects[pid]; if (!d || d.status !== 'implemented' || !d.questTask || !(d.milestones || []).length) ok = false; (d.milestones || []).forEach(m => { if (m.at > d.goal) ok = false }) })
@@ -734,18 +836,41 @@ ServerEvents.commandRegistry(event => {
       player.tell(pid === 'auto' ? 'Automatic offers will ask before choosing between multiple eligible projects.' : `Offering boxes now target ${pid}; capped offers will not be redirected.`)
       return 1
     })))
+    .then(Commands.literal('scale').executes(ctx => {
+      const state = wbLoad(ctx.source.server)
+      if (!state) return 0
+      const C = wbC()
+      ctx.source.sendSuccess(Text.gold(`[WinterBound] Campaign scale: ${C.profiles[state.flags.profile] ? C.profiles[state.flags.profile].title : state.flags.profile}.`), false)
+      Object.keys(C.profiles).forEach(k => ctx.source.sendSuccess(Text.gray(`  ${k}: ${C.profiles[k].title}, project goals x${C.profiles[k].scale}`), false))
+      ctx.source.sendSuccess(Text.gray('The host chooses once, ideally before the first offering: /winterbound scale <profile>. Progress and rewards are kept if it changes later.'), false)
+      return 1
+    }).then(Commands.argument('profile', Strings.word()).executes(ctx => {
+      const src = ctx.source
+      const host = src.hasPermission(2) || (!src.server.isDedicated() && !!src.player && src.server.isSingleplayerOwner(src.player.gameProfile))
+      if (!host) { src.sendFailure(Text.of('Only the host or an operator chooses the campaign scale.')); return 0 }
+      const state = wbLoad(src.server)
+      if (!state) return 0
+      const C = wbC()
+      const r = wbSetProfile(C, state, Strings.getString(ctx, 'profile'), wbWindow(src.server))
+      if (r === 'unknown') { src.sendFailure(Text.of('Unknown profile. Choose solo, small, standard or large.')); return 0 }
+      wbSave(src.server, state)
+      src.server.players.forEach(p => p.tell(Text.gold(`[WinterBound] The campaign is now sized for: ${C.profiles[state.flags.profile].title}. Progress and rewards are kept.`)))
+      console.info(`[WinterBound ledger] campaign profile ${r}: ${state.flags.profile}`)
+      return 1
+    })))
     .then(Commands.literal('fragments').executes(ctx => {
       const state = wbLoad(ctx.source.server)
       if (!state) return 0
       const C = wbC()
       const pid = wbFragmentProject(C)
-      const total = pid ? Math.min(wbProject(state, pid).total, C.projects[pid].goal) : 0
-      ctx.source.sendSuccess(Text.gold(`[WinterBound] Star Fragments recovered: ${total}/${pid ? C.projects[pid].goal : '?'}${pid && !wbIsUnlocked(C, state, pid) ? ' (the Observatory must be established first; echoes found so far are kept)' : ''}`), false)
+      const fgoal = pid ? wbGoal(C, state, pid) : 12
+      const total = pid ? Math.min(wbProject(state, pid).total, fgoal) : 0
+      ctx.source.sendSuccess(Text.gold(`[WinterBound] Star Fragments recovered: ${total}/${pid ? fgoal : '?'}${pid && !wbIsUnlocked(C, state, pid) ? ' (the Observatory must be established first; echoes found so far are kept)' : ''}`), false)
       Object.keys(C.fragmentSources).forEach(fid => {
         const d = C.fragmentSources[fid]
         const rec = state.fragments[fid]
         const who = rec ? (rec.n ? ` (${rec.n})` : ' (the community)') : ''
-        const mark = !rec ? Text.gray(`  [ ] ${d.label} - ${d.category}${d.combat ? ', combat' : ''}`) : rec.s === 'applied' ? Text.green(`  [*] ${d.label}${who}`) : (total >= (pid ? C.projects[pid].goal : 12) ? Text.aqua(`  [+] ${d.label}${who}, extra: strengthens the Star Ward`) : Text.aqua(`  [~] ${d.label}${who}, echo waiting`))
+        const mark = !rec ? Text.gray(`  [ ] ${d.label} - ${d.category}${d.combat ? ', combat' : ''}`) : rec.s === 'applied' ? Text.green(`  [*] ${d.label}${who}`) : (total >= fgoal ? Text.aqua(`  [+] ${d.label}${who}, extra: strengthens the Star Ward`) : Text.aqua(`  [~] ${d.label}${who}, echo waiting`))
         ctx.source.sendSuccess(mark, false)
       })
       return 1

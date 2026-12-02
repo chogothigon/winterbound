@@ -18,7 +18,7 @@ export default [
       { key: 'c_workshop', scope: 'community', size: 1.6, x: 0, y: 0, title: "&6Restore Santa's Workshop", subtitle: 'Community: Act VI, part one', icon: 'winterbound:workshop_plaque',
         description: ["&6Community project.&r After the Longest Night, the astronomers find the old workshop at the edge of the settlement: cold benches, silent machines, empty shelves. Bring it back together.",
           'Nine ways to help: handmade toys, toy parts and springs, wrapping paper and ribbon, wrapped gifts and hampers, workshop machinery, ornaments, magical supplies, festive treats, and timber, bricks and lights for the building.',
-          'Offer at an Offering Box or with /winterbound contribute santas_workshop. Everyone receives a Wooden Rocking Horse when the workshop is tooled (400) and the Workshop Plaque when it is restored (900).'],
+          'Offer at an Offering Box or with /winterbound contribute santas_workshop. Everyone receives a Wooden Rocking Horse when the workshop is tooled and the Workshop Plaque when it is restored. Wrapped gifts and toys count most.'],
         tasks: [mirror('santas_workshop', 'Workshop restoration (all settlers)', 'winterbound:workshop_plaque')], deps: [SURVIVE] },
       { key: 'c_festival', scope: 'community', size: 1.6, x: 6, y: 0, title: '&6Prepare the Christmas Festival', subtitle: 'Community: Act VI, part two', icon: 'christmasfestivity:christmas_tree',
         description: ['&6Community project.&r With the workshop humming, the settlement plans a festival for the whole North.',

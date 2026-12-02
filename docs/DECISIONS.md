@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-049 — Effort-based contribution values, route shares and campaign profiles (accepted, 2026-12-02)
+
+Value every accepted item by the effort to make it (`26_contribution_values.js`), not by the route that accepts it. Give each route a `maxShare` so no single kind of help can finish a project and no mod or specialisation is mandatory. Rescale the Standard campaign to 29,000 EP. Add host-chosen campaign profiles (solo, small, standard, large) stored in campaign state schema 4; a profile change never erases contributions, reopens a completed project or re-offers a reward. Keep the Standard star-fragment requirement at 12 until enough noncombat sources exist (17 of 31 today). See [contribution values](balance/contribution-values.md).
+
 ## ADR-048 — Original title screen layered above ChristmasPack (accepted, 2026-12-02)
 
 The owner asked for whatever looks nicest. ChristmasPack stays enabled for its festive in-game textures, GUI and music, but its title-screen files (edition line, panorama, splash text including song titles) are shadowed by a new WinterBound resource pack, `resourcepacks/winterbound_title/`, ordered above it in `config/defaultoptions/options.txt`. The pack holds only original code-drawn art and original splash text. KubeJS assets cannot be used for this, because the KubeJS pack loads below file resource packs. `config/blue_skies-client.toml` turns off the Blue Skies title panorama, and `config/tips.json` hides the default Tips-mod tips. ChristmasPack's redistribution status remains unreviewed and must be settled before a public release.

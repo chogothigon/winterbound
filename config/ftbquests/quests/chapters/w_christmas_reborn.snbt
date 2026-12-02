@@ -15,7 +15,7 @@
 			description: [
 				"&6Community project.&r After the Longest Night, the astronomers find the old workshop at the edge of the settlement: cold benches, silent machines, empty shelves. Bring it back together."
 				"Nine ways to help: handmade toys, toy parts and springs, wrapping paper and ribbon, wrapped gifts and hampers, workshop machinery, ornaments, magical supplies, festive treats, and timber, bricks and lights for the building."
-				"Offer at an Offering Box or with /winterbound contribute santas_workshop. Everyone receives a Wooden Rocking Horse when the workshop is tooled (400) and the Workshop Plaque when it is restored (900)."
+				"Offer at an Offering Box or with /winterbound contribute santas_workshop. Everyone receives a Wooden Rocking Horse when the workshop is tooled and the Workshop Plaque when it is restored. Wrapped gifts and toys count most."
 			]
 			icon: "winterbound:workshop_plaque"
 			id: "5A27C4B2000B0001"

@@ -13,7 +13,7 @@ const context = vm.createContext({
   ItemEvents: { rightClicked: noop }, Item: { exists: () => true, of: () => ({}) },
   Text: new Proxy({}, { get: () => x => x })
 });
-for (const f of ['25_campaign_definitions.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js'])
+for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wnNew,wnMigrate,wnRefresh,wnProposeSite,wnConfirmSite,wnRemoveSite,wnAddStation,wnRemoveStation,wnPrepare,wnStart,wnEnemyGone,wnTick,wnDamage,wnRepair,
   wnInterrupt,wnAbandon,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment})`, context);

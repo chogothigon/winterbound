@@ -713,7 +713,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "64a9d0b3ed66b522999b5c9ba742f05e98847ac9990dcc18cd9ba8f97dd86396",
+      "sha256": "40257ab7f8e9c58ca4ddb7170e3ac28d1786a2e153b16f1fe441cb033e4a1e76",
       "targets": [
         "client",
         "server"
@@ -723,7 +723,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "d23e1c2bd4c41ba2f94176c1964701e2dfdff9ff87970ca0647385d949bd6e05",
+      "sha256": "471de52d1d30dab4e679a97988e9665010f2bcc30a3eff0c27bf867078568d2b",
       "targets": [
         "client",
         "server"
@@ -753,7 +753,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
-      "sha256": "1832eba0dcca622487357bd7c5a87dd8ba5d18ef4d5b6aff63f799041f990b52",
+      "sha256": "d74a5a8df7301019c628b4200232d0d16ffe3725e885c079ead3490e36cc51ba",
       "targets": [
         "client",
         "server"
@@ -1712,7 +1712,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/w_christmas_reborn.snbt",
-      "sha256": "fa4e5fd5a41447941cd09c0ae9f3a643f5e4fbba29bb23a60756774e9c45cc79",
+      "sha256": "a25c25d082c7202833f7d2a9e625c11b677d5c39c8e6f9eeaf7ef69e89488182",
       "targets": [
         "client",
         "server"
@@ -2100,6 +2100,16 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "WinterBound client setting: turns off the Blue Skies title panorama so the original WinterBound panorama shows."
+    },
+    {
+      "path": "kubejs/server_scripts/26_contribution_values.js",
+      "sha256": "a9cbb7c1a1d416f0aa4fde2224997dbe6642580bf41b5a4d1ebf31b19b4f1afd",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content (0.9.0 contribution values)"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."
