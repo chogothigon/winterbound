@@ -1,9 +1,15 @@
 # WinterBound project status
 
-Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balance** (feature freeze continues). Version in [pack.json](../pack.json). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Balance report: [docs/balance](balance/README.md). **Not ready for Beta.**
+Updated **2026-12-02**. Phase: **0.9.1-dev — The Player Experience** (feature freeze continues; 0.9.0 balance work below is unchanged). Version in [pack.json](../pack.json). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Balance report: [docs/balance](balance/README.md). **Not ready for Beta.**
 
 ## Current state
 
+- **0.9.1 player experience (static-validated; first client check partial):**
+  - every quest rewritten by hand to the new [style guide](QUESTBOOK-STYLE.md); five chapter groups; professions and Exploring the North in five stages (ADR-054 to 056);
+  - early progression rebuilt (The First Winter in four parallel lanes, no playtime quest, cocoa after the cooking pot);
+  - client defaults: GUI scale 3, FPS counter off, operator sidebar buttons hidden; welcome book rewritten;
+  - [progression journey review](../design/PROGRESSION-JOURNEY.md) with six shortcuts; the chocolate-bar share (`engineering_mixer`) needs a proof key before Beta;
+  - fresh import of the 0.9.1 export, new survival world and UI after-shots at GUI scales 2, 3 and 4 on 2026-12-02 ([playtest-091](testing/playtest-091.json), [screenshots](testing/ui-091/after/)). The timed intro and the engineering, casual and adventure paths were **not played**: Computer Use cannot turn the camera without cheats, and input stopped reaching the game after six minutes.
 - **0.9.0 balance work (static-validated, not yet played):**
   - effort-based contribution values with per-route shares, a Standard campaign of 29,000 points, and host-chosen campaign profiles (`/winterbound scale`; ADR-049);
   - Longest Night scaling for 1-10 players and the Frost Herald's escort (ADR-050);
@@ -26,6 +32,7 @@ Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balan
 
 ## Recommended next steps
 
+0. 0.9.1: play the first 30 to 60 minutes of a fresh world from the 0.9.1 export, then one engineering, one casual and one adventure path, and record times in `docs/testing/` (best done by a person; see [playtest-091](testing/playtest-091.json) for why agent play stalled). Check the loading tips show the new chapter names.
 1. With client access: a 0.9.0 smoke check covering:
    - an offering message and percentage;
    - `/winterbound scale`;

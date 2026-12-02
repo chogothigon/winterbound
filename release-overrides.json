@@ -1887,7 +1887,7 @@
     },
     {
       "path": "kubejs/assets/winterbound/lang/en_us.json",
-      "sha256": "15d93044ca73af92be81e0c5e14fd1a7e5a11dbf9550997c4afa7b7d643e28d6",
+      "sha256": "1d817f28925b073dce299a6ee161fe0646fc631c2469e59a493ca42976b634a7",
       "targets": [
         "client"
       ],

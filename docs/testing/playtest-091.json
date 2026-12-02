@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "version": "0.9.1-dev",
+  "branch": "claude/project-thread-nhqvuo",
+  "batch": "playtest-091",
+  "result": "partial: import, first launch, new world and UI after-shots passed; the gameplay paths were not played",
+  "observer": "agent via Computer Use (supported interface) on the owner's laptop",
+  "environment": { "os": "Windows", "display": "laptop, game window maximised (screenshots downscaled to 1456x819)", "minecraft": "1.20.1", "forge": "47.4.6", "launcher": "CurseForge app, My Modpacks > Import > Import Profile .zip", "profile": "WinterBound (3), 8192 MB recommended by the export", "mode": "integrated singleplayer", "world": "WB091 Playtest (new, disposable): Survival, Normal, cheats OFF, start 'Somewhere'", "players": 1 },
+  "artifact": { "file": "dist/WinterBound-0.9.1-dev.zip (not committed)", "sha256": "a8200054fe36358dde09e410f36f78918904a1e60dbe98153959762c30ebda81", "modReferences": 311, "overrideFiles": 221 },
+  "measured": [
+    { "id": "import", "observed": "CurseForge listed the 50 override files that aren't on CurseForge (quest .snbt, scripts, configs); the risk box was ticked and All Files chosen, as in export-01. All 311 mods downloaded in under a minute (13:35 to 13:36 local)." },
+    { "id": "first-launch", "observed": "Play at 13:36:16; title screen with 339 mods loaded (311 JARs plus embedded libraries) by about 13:38:48, roughly 2.5 minutes. 8 startup, 1 client and 16 server KubeJS scripts loaded with 0 errors and 0 warnings." },
+    { "id": "new-world", "observed": "Create New World at about 13:39:05; spawn preparation took 48.6 s ('Time elapsed: 48572 ms'); the player joined at 13:40:35. MCA identity, appearance and 'Where will your journey start?' screens followed, offering only Somewhere, Snowy Village and Taiga Village, then four MCA story cards. First control of the player at about 13:42, three minutes after pressing Create." },
+    { "id": "server-lag", "observed": "One 'Can't keep up' warning at 13:42:02, 6.5 s (130 ticks) behind, while the first chunks around spawn finished. None afterwards in this session." },
+    { "id": "starting-state", "observed": "Spawned in a snowy savanna at (-468, 64, -90) in snowfall. Hotbar holds the three starter books. A countdown badge (19:40 at spawn) sits top left; the temperature gauge sits between hearts and hunger." },
+    { "id": "first-quest", "observed": "The First Winter opens first. Snowfall (Act I: A Cold Beginning) reads cleanly at GUI scale 3, is a self-check, and paid 4 bread; the four lanes then lit up. 'Timber and a Workbench' completes from the vanilla root advancement, which the task tooltip shows as 'Advancement: Minecraft'." }
+  ],
+  "uiAfter": {
+    "folder": "docs/testing/ui-091/after/",
+    "fixed": [
+      "FPS counter off by default (Display FPS: Off) and absent from the HUD at every scale.",
+      "Operator sidebar buttons (gamemode, rain, day, night) gone from the inventory; only the questbook, MCA and map buttons remain.",
+      "GUI scale defaults to 3 on a fresh profile instead of auto (4 on this laptop).",
+      "Chapter list shows the five groups in order with the Chronicle in gold; every title fits the panel at scale 3.",
+      "Questbook opens centred on The First Winter; the whole chapter fits at scale 3.",
+      "Title screen at scale 3, maximised: no overlap between the version text and the buttons."
+    ],
+    "stillOpen": [
+      "Engineering, a five-stage chapter, fits whole at scale 2 but needs dragging at scale 3 (about three stages visible) and scale 4 (about two). Each stage fits on its own, which is the style guide's target.",
+      "The game-menu tip box (Tips mod) overlaps the hearts and hotbar at scale 4 and a HUD icon at scale 3; it no longer covers the hotbar at scale 3.",
+      "The loading-screen tips still used 0.9.0 chapter names ('Start Here', 'Hearth, Architecture, ...'); fixed in source after this run, not yet seen in game."
+    ]
+  },
+  "notRun": [
+    { "id": "intro-30-60-min", "reason": "Input stopped reaching the game about six minutes into play (keys and clicks had no effect; the log shows the game saved and paused at 13:48:07 and nothing after). Before that, movement worked but the camera could not be turned: mouse moves barely register, and turning with /tp needs cheats, which this world was created without on purpose." },
+    { "id": "engineering-path", "reason": "Not reached." },
+    { "id": "casual-path", "reason": "Not reached." },
+    { "id": "adventure-path", "reason": "Not reached." }
+  ],
+  "notes": [
+    "No playtime is claimed beyond what is listed above. No resources were granted; no commands were used in the world.",
+    "The client was left running on the pause menu because it stopped taking input; the owner can quit it with Save and Quit to Title."
+  ]
+}

@@ -1,4 +1,10 @@
-# WinterBound handoff — 2026-12-02 (0.9.0-dev, balance work static-validated)
+# WinterBound handoff — 2026-12-02 (0.9.1-dev, player experience)
+
+0.9.1 rewrote the questbook by hand (style guide in [QUESTBOOK-STYLE.md](QUESTBOOK-STYLE.md), ADR-054 to 056), rebuilt the first winter, added five profession stages and fixed the client defaults. Everything builds and validates (`node tools/Build-Questbook.mjs --check`, Test-Questbook, Test-Progression, validate). The 0.9.1 export imports and reaches a new survival world; UI after-shots are in `docs/testing/ui-091/after/`.
+
+Not done: the timed first hour and the engineering, casual and adventure paths ([playtest-091](testing/playtest-091.json)). Agent play stalls on camera control in a cheat-free world, so these are best played by the owner. Before Beta, give `engineering_mixer` a proof key (journey review, shortcut 1).
+
+## Earlier handoff — 2026-12-02 (0.9.0-dev, balance work static-validated)
 
 0.9.0 is the balance milestone (feature freeze). Start from the [balance report](balance/README.md) and [RELEASE-READINESS.md](RELEASE-READINESS.md). Everything in 0.9.0 is logic-tested only. The next session with Computer Use should run the smoke checks in PROJECT_STATUS "Recommended next steps" before anything else. Then fix the MCA onboarding (needs `config/mca*.json` from the instance) and do the jar checks.
 

@@ -1,6 +1,6 @@
 # WinterBound release-readiness checklist
 
-The single authoritative list. Updated **2026-12-02** at 0.9.0-dev. 0.9.0 balance changes are static-validated only; see the [balance report](balance/README.md). Historical evidence stays in `docs/testing/` with its own limits; this page states what is true now. Status words: **Passed**, **Partial**, **Failed**, **Unrun**, **Blocked** (needs client access: Computer Use), **Deferred** (multiplayer/server phase, ADR-017).
+The single authoritative list. Updated **2026-12-02** at 0.9.1-dev (questbook rewrite static-validated; first client check in [playtest-091](testing/playtest-091.json)). 0.9.0 balance changes are static-validated only; see the [balance report](balance/README.md). Historical evidence stays in `docs/testing/` with its own limits; this page states what is true now. Status words: **Passed**, **Partial**, **Failed**, **Unrun**, **Blocked** (needs client access: Computer Use), **Deferred** (multiplayer/server phase, ADR-017).
 
 **Verdict: not ready for Beta.** Acts V and VI passed singleplayer client acceptance on 2026-12-01; presentation, export and all multiplayer work remain.
 
@@ -9,9 +9,12 @@ The single authoritative list. Updated **2026-12-02** at 0.9.0-dev. 0.9.0 balanc
 | Area | Status | Evidence / what is missing |
 |---|---|---|
 | Fresh startup (dev launcher) | Passed (limited) | 0.8.0 sources: 8 startup + 18 server scripts load with 0 errors (2026-12-02, no UI interaction); earlier [christmas-reborn-01](testing/christmas-reborn-01.json). Not a fresh CurseForge import |
-| Fresh CurseForge import and first launch | Passed (smoke, experimental export) | [export-01](testing/export-01.json): 311 mods downloaded, title screen, new world, winter-only MCA starts, self-test 57/57. The first import ran out of memory at CurseForge's 4 GB default; the export now recommends 8 GB |
+| Fresh CurseForge import and first launch | Passed (smoke, experimental export) | 0.9.1 re-import passed 2026-12-02: title in about 2.5 min, scripts 0 errors, spawn 48.6 s ([playtest-091](testing/playtest-091.json)). [export-01](testing/export-01.json): 311 mods downloaded, title screen, new world, winter-only MCA starts, self-test 57/57. The first import ran out of memory at CurseForge's 4 GB default; the export now recommends 8 GB |
 | New survival world, warmth, shelter, farming | Partial | [winter-01](testing/winter-01.json); extended comfort and balance open |
-| Questbook onboarding | Partial | Chapters rendered in earlier passes; 0.7 chapters and 0.8 text edits not inspected |
+| Questbook onboarding | Partial | 0.9.1 rewrite: chapter list, The First Winter, Snowfall and Engineering checked in game at GUI scales 2, 3 and 4 ([ui-091/after](testing/ui-091/after/)). Other chapters not opened; the timed first hour unplayed |
+| 0.9.1 play paths (intro, engineering, casual, adventure) | Unrun | Need a person at the PC; agent play cannot turn the camera without cheats ([playtest-091](testing/playtest-091.json)) |
+| Chocolate-bar shortcut (`engineering_mixer`, 150 EP by possession) | Open | Add a proof key before Beta ([journey review](../design/PROGRESSION-JOURNEY.md), shortcut 1) |
+| HUD and menus at GUI scales 2 to 4 | Partial | FPS counter, sidebar and default scale fixed. Tips box still overlaps hearts at scale 4 |
 | Community offerings and projects | Passed (limited); 0.9.0 values and profiles unrun | Acts I–IV in [rebuilding-framework-01](testing/rebuilding-framework-01.json) and later; Act VI routes logic-tested only |
 | Skills | Passed (limited) | [skills-01](testing/skills-01.json); four trees not exercised live. 0.9.0 experience limits and reach trim unrun ([skills review](balance/skills.md)) |
 | Economy pilot | Passed (limited) | [economy-01](testing/economy-01.json); wallet/bank/auction screens unrun. 0.9.0 contract windows and pay cap unrun |

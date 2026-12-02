@@ -1,6 +1,17 @@
 # Development roadmap
 
-Updated **2026-12-02**. Current: **0.9.0-dev — Progression, Difficulty and Balance** (feature freeze). Balance work is static-validated; see the [balance report](balance/README.md) for its acceptance table.
+Updated **2026-12-02**. Current: **0.9.1-dev — The Player Experience** (feature freeze).
+
+| 0.9.1 exit criterion | State |
+|---|---|
+| Reference research, style guide, five groups, five stages | Done |
+| Every quest rewritten by hand; early progression rebuilt | Done (static-validated) |
+| Honest completion (advancements, event checks, self-checks) | Done (static-validated) |
+| Progression journey review and shortcuts | Done; chocolate-bar proof key open |
+| UI fixed and checked at several GUI scales, before and after | Partial: defaults fixed and checked at 2, 3 and 4; tips overlap at scale 4 |
+| Fresh-world playtest of intro, engineering, casual and adventure paths | Unrun (needs a person; [playtest-091](testing/playtest-091.json)) |
+
+Previous: 0.9.0-dev — Progression, Difficulty and Balance. Balance work is static-validated; see the [balance report](balance/README.md) for its acceptance table.
 
 | 0.9.0 exit criterion | State |
 |---|---|
