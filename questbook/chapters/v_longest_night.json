@@ -4,7 +4,7 @@
   "group": "start",
   "order": 3,
   "title": "&6The Longest Night",
-  "subtitle": "Raise the Star Ward, staff its stations and hold it until dawn. Every role has a station; Story difficulty can be played alone.",
+  "subtitle": "Raise the Star Ward, give everyone a station, and hold the light until dawn.",
   "icon": "winterbound:lantern_of_the_longest_night",
   "quests": [
     {
@@ -12,14 +12,14 @@
       "scope": "personal",
       "x": 0,
       "y": 0,
-      "size": 1.2,
+      "size": 1.5,
       "title": "The Observatory's Forecast",
-      "subtitle": "What is coming",
+      "subtitle": "Act V: The Longest Night",
       "icon": "minecraft:spyglass",
       "description": [
-        "With the Observatory watching, the Winter Guard ready and the fragments of the Northern Star gathered, the astronomers see it plainly: one night is coming that will not end on its own. The shadow that broke the Star will try to put out the last light.",
-        "The settlement will meet it at a place of its choosing, the Star Ward, not in anyone's home. Nothing begins until you decide.",
-        "Use /winterbound night at any time to see what is still needed."
+        "With the Observatory watching, the Winter Guard ready and the fragments gathered, the astronomers see it plainly: a night is coming that won't end on its own. The shadow that broke the Star will try to put out the last light.",
+        "",
+        "The settlement will meet it at a place of its own choosing, the Star Ward, never in anyone's home. Nothing starts until you decide. &f/winterbound night&r shows what's still needed."
       ],
       "tasks": [
         {
@@ -27,8 +27,7 @@
           "type": "checkmark",
           "title": "I have read the forecast"
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B2000A0002",
@@ -39,8 +38,9 @@
       "subtitle": "Build the core",
       "icon": "winterbound:star_ward",
       "description": [
-        "Craft a Star Ward from amethyst blocks, a hand-ground Star Lens, gold and the Star Shard keepsake everyone received when the fragments were found.",
-        "Choose open, fairly flat Overworld ground well away from homes and machines: enemies arrive 20 blocks out on every side and walk across the arena. Place the core; it reports what it found."
+        "Craft a Star Ward from amethyst blocks, a Star Lens, gold and the Star Shard keepsake everyone received when the fragments were found.",
+        "",
+        "Place it on open, fairly flat ground well away from homes and machines: enemies arrive 20 blocks out on every side and walk in across the arena. The core tells you what it found when you place it."
       ],
       "tasks": [
         {
@@ -59,11 +59,10 @@
       "x": 6,
       "y": 0,
       "title": "A Site Approved",
-      "subtitle": "Confirm the Star Ward",
+      "subtitle": "The host confirms it",
       "icon": "minecraft:bell",
       "description": [
-        "The host or an operator confirms the site (click the link the core shows, or /winterbound night site confirm). Confirmation is the promise that nobody's build is inside the arena.",
-        "Success: the Star Ward site is confirmed. The event never builds, breaks or resets terrain; only its own Ward Lanterns change."
+        "The host clicks the link the core shows (or runs &f/winterbound night site confirm&r). Confirming is a promise that nobody's build is inside the arena. The event never builds, breaks or resets terrain."
       ],
       "tasks": [
         {
@@ -89,9 +88,11 @@
       "subtitle": "Story, Standard or Hard",
       "icon": "minecraft:compass",
       "description": [
-        "&lStory&r: five waves, a sturdy ward, long respites; built to be played alone. &lStandard&r: six waves for a group of friends. &lHard&r: seven waves, a weaker ward and short respites.",
-        "Right-click the Star Ward and click a difficulty. Enemy numbers are set by how many players are at the ward when you prepare, and never rise when someone logs in later.",
-        "Every difficulty counts for the story. Extra Star Fragments beyond twelve strengthen the ward a little."
+        "&fStory&r: five waves, a sturdy ward and long rests. Made to be played alone.",
+        "&fStandard&r: six waves, for a group of friends.",
+        "&fHard&r: seven waves, a weaker ward and short rests.",
+        "",
+        "Right-click the Star Ward to pick one. Enemy numbers are set by how many players are at the ward when you start, and never rise if someone joins later. Any difficulty completes the story."
       ],
       "tasks": [
         {
@@ -111,11 +112,12 @@
       "y": 0,
       "size": 1.6,
       "title": "&6Survive the Longest Night",
-      "subtitle": "Community: Act V",
+      "subtitle": "Act V: The Longest Night",
       "icon": "winterbound:lantern_of_the_longest_night",
       "description": [
-        "&6Community milestone.&r Hold the Star Ward until dawn on any difficulty. Victory is permanent: it opens Christmas Reborn for everyone, and everyone (including later arrivals) receives the Lantern of the Longest Night.",
-        "Failing costs nothing the settlement has built: the ward rests, then you try again."
+        "Hold the Star Ward until dawn on any difficulty. Victory is permanent: it opens &6Christmas Reborn&r for everyone, and every player (including anyone who joins later) receives the Lantern of the Longest Night.",
+        "",
+        "Losing costs nothing the settlement has built. The ward rests, and you try again."
       ],
       "tasks": [
         {
@@ -137,14 +139,13 @@
     {
       "id": "5A27C4B2000A0006",
       "scope": "personal",
-      "x": 3,
-      "y": -3,
+      "x": 7.5,
+      "y": 3,
       "title": "Station: the Infirmary",
-      "subtitle": "Healing for everyone at the ward",
+      "subtitle": "Healing for everyone",
       "icon": "winterbound:ward_infirmary",
       "description": [
-        "Place a Ward Infirmary within 16 blocks of the Star Ward. During the night, use it with medicine (golden carrots, glistering melon, honey, golden apples, healing potions, broth or chicken soup).",
-        "Each delivery gives everyone at the ward regeneration. A healer keeps the defenders standing without ever drawing a sword."
+        "Place a Ward Infirmary within 16 blocks of the Star Ward. During the night, use it with medicine: golden carrots, glistering melon, honey, golden apples, healing potions, broth or chicken soup. Each delivery heals everyone at the ward."
       ],
       "tasks": [
         {
@@ -160,14 +161,13 @@
     {
       "id": "5A27C4B2000A0007",
       "scope": "personal",
-      "x": 6,
-      "y": -3,
+      "x": 10,
+      "y": 3,
       "title": "Station: the Workshop",
       "subtitle": "Repairs for the ward",
       "icon": "winterbound:ward_workshop",
       "description": [
-        "A Ward Workshop turns parts into repairs: iron, sheets, cogs, shafts, alloy, stone bricks, walls, bars or planks restore a little integrity; precision mechanisms, Star Lenses, electron tubes and clockwork springs restore much more.",
-        "Repairs per wave are limited, so a steady engineer matters more than a full chest."
+        "A Ward Workshop turns parts into repairs. Iron, sheets, cogs, alloy, stone bricks and planks restore a little; precision mechanisms, Star Lenses, electron tubes and clockwork springs restore much more. Repairs per wave are limited, so a steady engineer beats a full chest."
       ],
       "tasks": [
         {
@@ -183,14 +183,13 @@
     {
       "id": "5A27C4B2000A0008",
       "scope": "personal",
-      "x": 9,
-      "y": -3,
+      "x": 12.5,
+      "y": 3,
       "title": "Station: the Mess Hall",
       "subtitle": "Warm food for the watch",
       "icon": "winterbound:ward_mess",
       "description": [
-        "Serve meals, Railway Crew Rations, hot cocoa, eggnog, bread, cookies, pie or gingerbread at the Ward Mess Hall. Everyone at the ward is fed and gains resistance for a while.",
-        "Cooks are as important as fighters: a fed guard takes less damage."
+        "Serve meals, crew rations, hot cocoa, eggnog, bread, pie or gingerbread at the Ward Mess Hall. Everyone at the ward is fed and takes less damage for a while."
       ],
       "tasks": [
         {
@@ -206,14 +205,13 @@
     {
       "id": "5A27C4B2000A0009",
       "scope": "personal",
-      "x": 12,
-      "y": -3,
+      "x": 15,
+      "y": 3,
       "title": "Station: Ward Lanterns",
       "subtitle": "Keep the light",
       "icon": "winterbound:ward_lantern",
       "description": [
-        "Place up to eight Ward Lanterns around the Star Ward. Each wave the dark snuffs some of them, and every snuffed lantern slowly drains the ward.",
-        "Relight a snuffed lantern with a torch, lantern, candle, glowstone dust or festive lights. The simplest and one of the most useful jobs of the night."
+        "Place up to eight Ward Lanterns around the Star Ward. Each wave the dark snuffs some out, and every dark lantern slowly drains the ward. Relight them with a torch, lantern, candle, glowstone dust or festive lights. It's the simplest job of the night, and one of the most useful."
       ],
       "tasks": [
         {
@@ -230,13 +228,13 @@
     {
       "id": "5A27C4B2000A000A",
       "scope": "optional",
-      "x": 0,
-      "y": -6,
+      "x": 4.5,
+      "y": 5.5,
       "title": "Night Watch: Defender",
-      "subtitle": "Optional: hold the line",
+      "subtitle": "Hold the line",
       "icon": "minecraft:shield",
       "description": [
-        "&7Optional.&r Defeat event enemies or block their attacks with a raised shield. Blocks count only when a hit actually strikes your shield. Any weapon or spell counts."
+        "Earn 10 defence points by defeating the night's enemies or blocking their attacks with a shield. Any weapon or spell counts."
       ],
       "tasks": [
         {
@@ -250,19 +248,19 @@
         }
       ],
       "deps": [
-        "5A27C4B2000A0001"
+        "5A27C4B2000A0003"
       ]
     },
     {
       "id": "5A27C4B2000A000B",
       "scope": "optional",
-      "x": 3,
-      "y": -6,
+      "x": 7.5,
+      "y": 5.5,
       "title": "Night Watch: Healer",
-      "subtitle": "Optional: tend the wounded",
+      "subtitle": "Tend the wounded",
       "icon": "minecraft:golden_carrot",
       "description": [
-        "&7Optional.&r Deliver medicine at the Infirmary during the night."
+        "Earn six healer points by delivering medicine at the Infirmary during the night."
       ],
       "tasks": [
         {
@@ -282,13 +280,13 @@
     {
       "id": "5A27C4B2000A000C",
       "scope": "optional",
-      "x": 6,
-      "y": -6,
+      "x": 10,
+      "y": 5.5,
       "title": "Night Watch: Engineer",
-      "subtitle": "Optional: mend the ward",
+      "subtitle": "Mend the ward",
       "icon": "create:precision_mechanism",
       "description": [
-        "&7Optional.&r Repair the ward at the Workshop during the night."
+        "Earn six engineer points by repairing the ward at the Workshop during the night."
       ],
       "tasks": [
         {
@@ -308,13 +306,13 @@
     {
       "id": "5A27C4B2000A000D",
       "scope": "optional",
-      "x": 9,
-      "y": -6,
+      "x": 12.5,
+      "y": 5.5,
       "title": "Night Watch: Cook",
-      "subtitle": "Optional: feed the watch",
+      "subtitle": "Feed the watch",
       "icon": "farmersdelight:hot_cocoa",
       "description": [
-        "&7Optional.&r Serve food at the Mess Hall during the night."
+        "Earn six cook points by serving food at the Mess Hall during the night."
       ],
       "tasks": [
         {
@@ -334,13 +332,13 @@
     {
       "id": "5A27C4B2000A000E",
       "scope": "optional",
-      "x": 12,
-      "y": -6,
+      "x": 15,
+      "y": 5.5,
       "title": "Night Watch: Lantern Bearer",
-      "subtitle": "Optional: keep the lights on",
+      "subtitle": "Keep the lights on",
       "icon": "minecraft:lantern",
       "description": [
-        "&7Optional.&r Relight snuffed Ward Lanterns during the night. No equipment needed beyond a torch."
+        "Relight six snuffed Ward Lanterns during the night. A torch is all you need."
       ],
       "tasks": [
         {
@@ -360,14 +358,15 @@
     {
       "id": "5A27C4B2000A000F",
       "scope": "personal",
-      "x": 3,
-      "y": 3.5,
+      "x": 1.5,
+      "y": 3,
       "title": "If the Ward Falls",
-      "subtitle": "Failure and recovery",
+      "subtitle": "Nothing is lost",
       "icon": "minecraft:respawn_anchor",
       "description": [
-        "If the ward's integrity reaches zero, the night ends: enemies vanish, lanterns relight and the ward rests briefly before another attempt. No project, fragment or reward is lost.",
-        "If everyone leaves or the world closes mid-night, the attempt pauses and can resume from the last wave you cleared. A host or operator can also abandon an attempt with /winterbound night abandon."
+        "If the ward's strength reaches zero, the night ends: enemies vanish, lanterns relight and the ward rests before another attempt. No project, fragment or reward is lost.",
+        "",
+        "If everyone leaves or the world closes mid-night, the attempt pauses and resumes from the last wave you cleared. The host can also call it off with &f/winterbound night abandon&r."
       ],
       "tasks": [
         {
@@ -377,20 +376,19 @@
         }
       ],
       "deps": [
-        "5A27C4B2000A0003"
+        "5A27C4B2000A0001"
       ]
     },
     {
       "id": "5A27C4B2000A0010",
       "scope": "personal",
-      "x": 6,
-      "y": 3.5,
+      "x": 7.5,
+      "y": -3,
       "title": "The First Waves",
       "subtitle": "Hold through wave two",
       "icon": "minecraft:iron_sword",
       "description": [
-        "Begin the night and hold through the second wave. Enemies come from the arena edge and march on the ward; one that reaches it strikes it and is lost. Meet them out in the arena, not beside the core.",
-        "Zombies and strays come first: they test the defenders while the support stations learn their rhythm. Success: you were at the ward as wave two was cleared."
+        "Start the night and hold through the second wave. Enemies walk in from the edge of the arena, and any that reach the ward strike it. Meet them out in the open, not beside the core. Zombies and strays come first."
       ],
       "tasks": [
         {
@@ -410,13 +408,13 @@
     {
       "id": "5A27C4B2000A0011",
       "scope": "personal",
-      "x": 9,
-      "y": 3.5,
+      "x": 10,
+      "y": -3,
       "title": "The Middle of the Night",
       "subtitle": "Hold through wave four",
       "icon": "twilightforest:arctic_fur",
       "description": [
-        "Husks join the strays, and on harder nights armoured Rime Guards too. Keep the lanterns lit and the workshop busy. Success: wave four cleared."
+        "Husks join the strays, and on harder nights armoured Rime Guards too. Keep the lanterns lit and the workshop busy through wave four."
       ],
       "tasks": [
         {
@@ -437,13 +435,12 @@
       "id": "5A27C4B2000A0012",
       "scope": "personal",
       "x": 12.5,
-      "y": 3.5,
+      "y": -3,
       "title": "Dawn",
-      "subtitle": "Personal: you stood your watch",
+      "subtitle": "You stood your watch",
       "icon": "winterbound:night_watch_medal",
       "description": [
-        "Survive the night and earn at least six station or defence points. The Frost Herald leads the last wave.",
-        "Your Night Watch Medal and Frost Token arrive once, the first time; replays are for fun."
+        "Survive the night having earned at least six points at a station or in defence. The Frost Herald leads the last wave. Your Night Watch Medal and a Frost Token arrive the first time; after that, replays are for fun."
       ],
       "tasks": [
         {
@@ -463,14 +460,14 @@
     {
       "id": "5A27C4B2000A0013",
       "scope": "mastery",
-      "x": 15.5,
-      "y": 2,
-      "size": 1.4,
-      "title": "&5A Standard Night",
-      "subtitle": "Mastery: six waves",
+      "x": 15,
+      "y": -3,
+      "size": 1.2,
+      "title": "A Standard Night",
+      "subtitle": "Six waves",
       "icon": "minecraft:golden_sword",
       "description": [
-        "&5Optional mastery.&r Survive on Standard, meant for a group of friends. Two Frost Tokens the first time."
+        "Survive on Standard, made for a group of friends. Earns two Frost Tokens the first time."
       ],
       "tasks": [
         {
@@ -490,14 +487,14 @@
     {
       "id": "5A27C4B2000A0014",
       "scope": "mastery",
-      "x": 15.5,
-      "y": 5,
-      "size": 1.4,
-      "title": "&5The Hardest Night",
-      "subtitle": "Mastery: seven waves",
+      "x": 15,
+      "y": -5.5,
+      "size": 1.2,
+      "title": "The Hardest Night",
+      "subtitle": "Seven waves",
       "icon": "winterbound:star_ward_trophy",
       "description": [
-        "&5Optional mastery.&r Survive on Hard: a weaker ward, shorter respites and more enemies. Three Frost Tokens and the Star Ward Trophy the first time."
+        "Survive on Hard: a weaker ward, shorter rests and more enemies. Earns three Frost Tokens and the Star Ward Trophy the first time."
       ],
       "tasks": [
         {
@@ -517,14 +514,14 @@
     {
       "id": "5A27C4B2000A0015",
       "scope": "mastery",
-      "x": 18.5,
-      "y": 2,
-      "size": 1.4,
-      "title": "&5An Unbroken Ward",
-      "subtitle": "Mastery: three-quarters strong",
+      "x": 17.5,
+      "y": -3,
+      "size": 1.2,
+      "title": "An Unbroken Ward",
+      "subtitle": "Three-quarters strong",
       "icon": "minecraft:amethyst_cluster",
       "description": [
-        "&5Optional mastery.&r Reach dawn with the ward at three-quarters of its integrity or more."
+        "Reach dawn with the ward still at three-quarters of its strength or more."
       ],
       "tasks": [
         {
@@ -544,14 +541,14 @@
     {
       "id": "5A27C4B2000A0016",
       "scope": "mastery",
-      "x": 18.5,
-      "y": 5,
-      "size": 1.4,
-      "title": "&5Every Station Manned",
-      "subtitle": "Mastery: all five roles",
+      "x": 17.5,
+      "y": -5.5,
+      "size": 1.2,
+      "title": "Every Station Manned",
+      "subtitle": "All five roles",
       "icon": "minecraft:bell",
       "description": [
-        "&5Optional mastery.&r In one victorious night, earn points as a defender, healer, engineer, cook and lantern bearer yourself."
+        "In a single winning night, earn points yourself as a defender, healer, engineer, cook and lantern bearer."
       ],
       "tasks": [
         {
@@ -571,13 +568,13 @@
     {
       "id": "5A27C4B2000A0017",
       "scope": "optional",
-      "x": 0,
-      "y": 3.5,
+      "x": 1.5,
+      "y": 5.5,
       "title": "A Watch Without a Blade",
-      "subtitle": "Optional: carry the light to dawn",
+      "subtitle": "Carry the light to dawn",
       "icon": "minecraft:lantern",
       "description": [
-        "&7Optional.&r Reach dawn with at least six support points and no defence points in that attempt. Feed the watch, tend the wounded, repair damage or relight the ward. Any difficulty counts; you never have to defeat an enemy to earn your medal."
+        "Reach dawn with at least six support points and no defence points in that night. Feed the watch, tend the wounded, repair the ward or relight lanterns. You never have to defeat an enemy to earn your medal."
       ],
       "tasks": [
         {
@@ -594,5 +591,6 @@
         "5A27C4B2000A000F"
       ]
     }
-  ]
+  ],
+  "style": 2
 }

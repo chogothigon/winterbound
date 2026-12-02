@@ -10,8 +10,7 @@
 	quests: [
 		{
 			description: [
-				"Craft an Advent Calendar and use it. From December 1 to 24 one small door opens each day; missed doors stay open until the end of December. There are no streaks and nothing to lose."
-				"Outside December the calendar sleeps. The story never depends on it."
+				"Craft an advent calendar and use it. From 1 to 24 December, one small door opens each day, and any you miss stay open until the end of the month. No streaks, nothing to lose. Outside December the calendar sleeps."
 			]
 			icon: "winterbound:advent_calendar"
 			id: "5A27C4B2000C0001"
@@ -33,7 +32,7 @@
 				"5A27C4B2000C0001"
 			]
 			description: [
-				"Open any advent door. Each door is yours once per season; full inventories keep the gift waiting (/winterbound claim)."
+				"Open any advent door. Each one is yours once per season. If your inventory is full, the gift waits: make space and run &f/winterbound claim&r."
 			]
 			icon: "minecraft:cookie"
 			id: "5A27C4B2000C0002"
@@ -59,13 +58,13 @@
 				"5A27C4B2000C0002"
 			]
 			description: [
-				"&7Optional.&r Open twelve doors in total, in any season."
+				"Open twelve advent doors in total, over as many Decembers as it takes."
 			]
 			icon: "winterbound:festive_ornament"
 			id: "5A27C4B2000C0003"
 			optional: true
 			shape: "circle"
-			subtitle: "Optional"
+			subtitle: "Across any seasons"
 			tasks: [
 				{
 					icon: "winterbound:advent_calendar"
@@ -83,8 +82,9 @@
 		}
 		{
 			description: [
-				"The host opens an exchange (/winterbound santa start); anyone who wants to take part joins. With at least three members the host assigns partners privately: only you can see who you are giving to (/winterbound santa)."
-				"Hand-wrap a toy and give it to your recipient. It counts when they unwrap it. Leaving later is fine: your Santa simply gives to your recipient instead."
+				"The host opens an exchange with &f/winterbound santa start&r, and anyone who wants to take part joins. With three or more people, partners are assigned in secret: &f/winterbound santa&r shows only you who you're giving to."
+				""
+				"Hand-wrap a toy and give it to them. It counts when they unwrap it."
 			]
 			icon: "winterbound:wrapped_gift"
 			id: "5A27C4B2000C0004"
@@ -99,20 +99,20 @@
 			]
 			title: "Secret Santa"
 			x: 0.0d
-			y: 3.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B2000C0004"
 			]
 			description: [
-				"&7Optional.&r Your Secret Santa gift reached the right person. Gifts to anyone else are lovely, but do not count here."
+				"Get your Secret Santa gift to the right person. Gifts to anyone else are lovely, but don't count here."
 			]
 			icon: "winterbound:ribbon"
 			id: "5A27C4B2000C0005"
 			optional: true
 			shape: "circle"
-			subtitle: "Optional: needs friends"
+			subtitle: "Needs friends"
 			tasks: [
 				{
 					icon: "winterbound:wrapped_gift"
@@ -126,14 +126,14 @@
 			]
 			title: "Santa's Secret Delivered"
 			x: 3.0d
-			y: 3.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B2000C0004"
 			]
 			description: [
-				"Give five gifts: to friends who unwrap them, or to villagers (one per villager per day). Playing alone works just as well."
+				"Give five gifts, to friends who unwrap them or to villagers (one per villager per day). It works just as well when you play alone."
 			]
 			icon: "winterbound:gift_hamper"
 			id: "5A27C4B2000C0006"
@@ -152,12 +152,11 @@
 			]
 			title: "Gifts for Five"
 			x: 3.0d
-			y: 5.5d
+			y: 5.0d
 		}
 		{
 			description: [
-				"A host marks a snowball arena and opens a round; players inside the arena join it. Snowballs only score between players in the round, nobody gets hurt, and bystanders are never involved."
-				"Rounds last two minutes. Each season's winners receive a Snowball Cup once."
+				"A host marks out a snowball arena and opens a round, and everyone inside joins in. Snowballs only score between players in the round, nobody gets hurt, and bystanders are never involved. Rounds last two minutes, and each season's winners receive a Snowball Cup."
 			]
 			icon: "minecraft:snowball"
 			id: "5A27C4B2000C0007"
@@ -172,20 +171,20 @@
 			]
 			title: "Snowball Season"
 			x: 0.0d
-			y: 8.0d
+			y: 7.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B2000C0007"
 			]
 			description: [
-				"&7Optional.&r Score five hits in snowball rounds."
+				"Score five hits in snowball rounds."
 			]
 			icon: "winterbound:snowball_cup"
 			id: "5A27C4B2000C0008"
 			optional: true
 			shape: "circle"
-			subtitle: "Optional: needs friends"
+			subtitle: "Needs friends"
 			tasks: [
 				{
 					icon: "minecraft:snowball"
@@ -199,20 +198,19 @@
 			]
 			title: "Five Good Throws"
 			x: 3.0d
-			y: 8.0d
+			y: 7.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B2000C0007"
 			]
 			description: [
-				"When a host opens a building competition (for example \"Best Christmas cottage\"), stand at your build and enter it with /winterbound build submit. Friends can vote (never for themselves); the host judges and awards Builder's Rosettes."
-				"Nobody can measure good architecture automatically, so people decide."
+				"When the host opens a building competition (say, Best Christmas Cottage), stand at your build and enter it with &f/winterbound build submit&r. Friends vote (never for themselves), and the host awards Builder's Rosettes."
 			]
 			icon: "winterbound:builders_rosette"
 			id: "5A27C4B2000C0009"
 			shape: "rsquare"
-			subtitle: "Cottages, trees, stalls"
+			subtitle: "Cottages, trees and stalls"
 			tasks: [
 				{
 					icon: "winterbound:builders_rosette"
@@ -226,16 +224,16 @@
 			]
 			title: "Enter a Building Competition"
 			x: 3.0d
-			y: 10.5d
+			y: 10.0d
 		}
 		{
 			description: [
-				"Gingerbread, cookies and candy canes, delivered with /winterbound feast. Once per season. This checks that you supplied the food, not who cooked it."
+				"Deliver gingerbread, cookies and candy canes with &f/winterbound feast&r. Once per season."
 			]
 			icon: "minecraft:cookie"
 			id: "5A27C4B2000C000A"
 			shape: "rsquare"
-			subtitle: "Easy: cookies and candy"
+			subtitle: "Cookies and candy"
 			tasks: [
 				{
 					icon: "minecraft:cookie"
@@ -249,19 +247,19 @@
 			]
 			title: "A Small Festive Basket"
 			x: 0.0d
-			y: 13.0d
+			y: 12.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B2000C000A"
 			]
 			description: [
-				"Bread, pies, cake and panettone for the bakery window. Once per season."
+				"Deliver bread, pies, cake and panettone for the bakery window. Once per season."
 			]
 			icon: "minecraft:pumpkin_pie"
 			id: "5A27C4B2000C000B"
 			shape: "rsquare"
-			subtitle: "Medium: bread, pies and cake"
+			subtitle: "Bread, pies and cake"
 			tasks: [
 				{
 					icon: "minecraft:pumpkin_pie"
@@ -275,19 +273,19 @@
 			]
 			title: "A Bakery Showcase"
 			x: 3.0d
-			y: 13.0d
+			y: 12.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B2000C000B"
 			]
 			description: [
-				"Twelve hearty meals, Christmas pudding, yule logs and hot cocoa. A cook's showpiece, no machines required. Once per season."
+				"Deliver twelve hearty meals, a Christmas pudding, yule logs and hot cocoa. A cook's showpiece, and no machines required. Once per season."
 			]
 			icon: "farmersdelight:roast_chicken_block"
 			id: "5A27C4B2000C000C"
 			shape: "rsquare"
-			subtitle: "Larger: meals for everyone"
+			subtitle: "Meals for everyone"
 			tasks: [
 				{
 					icon: "farmersdelight:hot_cocoa"
@@ -301,11 +299,11 @@
 			]
 			title: "A Communal Feast"
 			x: 6.0d
-			y: 13.0d
+			y: 12.5d
 		}
 	]
 	subtitle: [
-		"The advent calendar, gift exchanges, friendly contests and festive food. All optional, all year round except where December says otherwise."
+		"Open the advent calendar, swap Secret Santa gifts, hold contests and share festive baskets."
 	]
 	title: "&cChristmas Traditions"
 }

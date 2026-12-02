@@ -4,7 +4,7 @@
   "group": "start",
   "order": 5,
   "title": "&6Beyond the Star",
-  "subtitle": "The story is told. These are long, optional goals for anyone who wants more; none of them is required.",
+  "subtitle": "Long goals for after the story, for anyone who wants a bigger challenge.",
   "icon": "winterbound:northern_star_topper",
   "quests": [
     {
@@ -14,11 +14,12 @@
       "y": 0,
       "size": 1.6,
       "title": "&bThe North Restored",
-      "subtitle": "Storyline complete",
+      "subtitle": "The story is complete",
       "icon": "winterbound:northern_star_keepsake",
       "description": [
-        "The Northern Star shines. This mark shows the storyline is complete, separately from how much of the questbook you have done.",
-        "Everything here is optional mastery for players who want a longer road."
+        "The Northern Star shines again. This marks the end of the story, however much of the questbook you've done.",
+        "",
+        "Everything else here is for people who want a longer road."
       ],
       "tasks": [
         {
@@ -30,19 +31,18 @@
           "title": "The Northern Star restored",
           "icon": "winterbound:northern_star_keepsake"
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B2000D0002",
       "scope": "mastery",
       "x": 3,
       "y": -5,
-      "title": "&5Dawn on Hard",
+      "title": "Dawn on Hard",
       "subtitle": "The Longest Night, Hard",
       "icon": "winterbound:star_ward_trophy",
       "description": [
-        "&5Mastery.&r Hold the Star Ward until dawn on Hard. Bring your best defenders, healers and engineers."
+        "Hold the Star Ward until dawn on Hard. Bring your best defenders, healers and engineers."
       ],
       "tasks": [
         {
@@ -57,18 +57,19 @@
       ],
       "deps": [
         "5A27C4B2000D0001"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D0003",
       "scope": "mastery",
       "x": 3,
       "y": -2.5,
-      "title": "&5Full Steam",
-      "subtitle": "Advanced factories",
+      "title": "Full Steam",
+      "subtitle": "A boiler at full power",
       "icon": "create:steam_engine",
       "description": [
-        "&5Mastery.&r Run a boiler at its maximum level."
+        "Run a Create boiler at its maximum level. That takes plenty of water, plenty of heat and a lot of tanks."
       ],
       "tasks": [
         {
@@ -80,18 +81,19 @@
       ],
       "deps": [
         "5A27C4B2000D0001"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D0004",
       "scope": "mastery",
       "x": 3,
       "y": 0,
-      "title": "&5A Balanced Diet",
+      "title": "A Balanced Diet",
       "subtitle": "Every food there is",
       "icon": "minecraft:golden_carrot",
       "description": [
-        "&5Mastery.&r Eat every vanilla food at least once. Chefs, this one is yours."
+        "Eat every vanilla food at least once. Your advancements screen shows what's left. Cooks, this one's yours."
       ],
       "tasks": [
         {
@@ -103,18 +105,19 @@
       ],
       "deps": [
         "5A27C4B2000D0001"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D0005",
       "scope": "mastery",
       "x": 3,
       "y": 2.5,
-      "title": "&5Two of Everything",
-      "subtitle": "Wildlife collection",
+      "title": "Two of Everything",
+      "subtitle": "Every breedable animal",
       "icon": "minecraft:wheat",
       "description": [
-        "&5Mastery.&r Breed every breedable vanilla animal."
+        "Breed every kind of vanilla animal that can be bred. Some of them live a very long way from the snow."
       ],
       "tasks": [
         {
@@ -126,18 +129,19 @@
       ],
       "deps": [
         "5A27C4B2000D0001"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D0006",
       "scope": "mastery",
       "x": 3,
       "y": 5,
-      "title": "&5The Complete Toy Box",
+      "title": "The Complete Toy Box",
       "subtitle": "Every toy, wrapped",
       "icon": "winterbound:wrapped_gift",
       "description": [
-        "&5Mastery.&r Two of every WinterBound toy and a snow globe, plus four wrapped gifts to share."
+        "Collect two of every WinterBound toy and a snow globe, plus four wrapped gifts to give away."
       ],
       "tasks": [
         {
@@ -178,18 +182,19 @@
       ],
       "deps": [
         "5A27C4B2000D0001"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D0007",
       "scope": "mastery",
       "x": 6,
       "y": -5,
-      "title": "&5Legendary Hunts",
-      "subtitle": "Every Cataclysm boss",
+      "title": "Every Cataclysm Boss",
+      "subtitle": "The hardest road",
       "icon": "minecraft:netherite_sword",
       "description": [
-        "&5Mastery.&r Defeat every Cataclysm boss. The hardest road in the North, and entirely optional."
+        "Defeat every Cataclysm boss. The hardest challenge in the North."
       ],
       "tasks": [
         {
@@ -201,18 +206,19 @@
       ],
       "deps": [
         "5A27C4B2000D0002"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D0008",
       "scope": "mastery",
       "x": 6,
       "y": -2.5,
-      "title": "&5Every Corner of the World",
+      "title": "Every Corner of the World",
       "subtitle": "All Overworld biomes",
       "icon": "minecraft:filled_map",
       "description": [
-        "&5Mastery.&r Visit every Overworld biome. Explorers and railway builders welcome."
+        "Visit every Overworld biome. Explorers and railway builders welcome."
       ],
       "tasks": [
         {
@@ -224,18 +230,19 @@
       ],
       "deps": [
         "5A27C4B2000D0003"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D0009",
       "scope": "mastery",
       "x": 6,
       "y": 0,
-      "title": "&5Master of Many Crafts",
-      "subtitle": "Cook, engineer, mage",
+      "title": "Master of Many Crafts",
+      "subtitle": "Cook, engineer and mage",
       "icon": "minecraft:enchanted_book",
       "description": [
-        "&5Mastery.&r Earn the Master Chef, Long Haul Express and Keeper of the Rituals masteries, then tick this to celebrate."
+        "Earn Master Chef, The Long Haul Express and Keeper of the Rituals, then tick the box to celebrate."
       ],
       "tasks": [
         {
@@ -249,19 +256,19 @@
         "5A27C4B18E937012",
         "5A27C4B18E938017",
         "5A27C4B18E934013"
-      ]
+      ],
+      "size": 1.2
     },
     {
       "id": "5A27C4B2000D000A",
       "scope": "mastery",
       "x": 6,
       "y": 2.5,
-      "title": "&5A Festival City",
-      "subtitle": "Self-guided build",
+      "title": "A Festival City",
+      "subtitle": "A whole winter town",
       "icon": "winterbound:festival_star",
       "description": [
-        "&5Mastery.&r Grow the festival square into a whole winter town: streets of lit cottages, a railway station, a market and a skating pond.",
-        "&7Self-guided: the book cannot see your build, so tick it honestly. No reward or community credit."
+        "Grow the festival square into a whole winter town: streets of lit cottages, a station, a market and a skating pond. Tick the box when you're proud of it."
       ],
       "tasks": [
         {
@@ -272,7 +279,9 @@
       ],
       "deps": [
         "5A27C4B2000D0005"
-      ]
+      ],
+      "size": 1.2
     }
-  ]
+  ],
+  "style": 2
 }

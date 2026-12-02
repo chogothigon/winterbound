@@ -4,7 +4,7 @@
   "group": "our_winter",
   "order": 0,
   "title": "&cChristmas Spirit",
-  "subtitle": "Baking, decorating, sled races and gifts. Christmas is part of every day in the North.",
+  "subtitle": "Bake, decorate, make toys and give gifts: Christmas is part of every day in the North.",
   "icon": "christmasfestivity:christmas_present_red",
   "quests": [
     {
@@ -13,13 +13,10 @@
       "x": 0,
       "y": 0,
       "title": "Wild Ginger",
-      "subtitle": "The root of every gingerbread",
+      "subtitle": "It grows where it snows",
       "icon": "snowyspirit:ginger",
       "description": [
-        "&lWhy:&r ginger is the base of gingerbread, cookies and festive dough.",
-        "&lDo:&r find wild ginger growing in snowy grass and plant it in your covered garden.",
-        "&lExpected:&r ginger roots to harvest and replant.",
-        "&lCommon mistake:&r looking in warm biomes. Wild ginger grows where it snows."
+        "Find wild ginger in snowy grass and plant some in your covered garden. It's the root of every gingerbread recipe."
       ],
       "tasks": [
         {
@@ -32,18 +29,16 @@
     {
       "id": "5A27C4B18E939002",
       "scope": "personal",
-      "x": 3,
+      "x": 2.5,
       "y": 0,
       "deps": [
         "5A27C4B18E939001"
       ],
       "title": "Gingerbread Cookies",
-      "subtitle": "Festive baking",
+      "subtitle": "Cheap, filling, festive",
       "icon": "snowyspirit:gingerbread_cookie",
       "description": [
-        "&lWhy:&r gingerbread cookies are cheap, filling and welcome at the Winter Market.",
-        "&lDo:&r bake gingerbread cookies (see JEI for the recipe).",
-        "&lNext:&r the &3Hearth&r chapter goes further with cookie cutters and frosting."
+        "Bake 8 gingerbread cookies (&fU&r on a cookie shows how). They're welcome at the Winter Market and the bakery alike. &bFarming and Cooking&r has shaped gingerbread too."
       ],
       "tasks": [
         {
@@ -65,18 +60,13 @@
     {
       "id": "5A27C4B18E939003",
       "scope": "personal",
-      "x": 6,
-      "y": 0,
-      "deps": [
-        "5A27C4B18E939002"
-      ],
+      "x": 0,
+      "y": 2.5,
       "title": "Wreaths and Garlands",
-      "subtitle": "Decorate your home",
+      "subtitle": "Dress the house",
       "icon": "snowyspirit:wreath",
       "description": [
-        "&lWhy:&r decorations make a house feel like home, and wreaths are welcome at the market.",
-        "&lDo:&r craft a wreath and a garland, and hang them where neighbours can see them.",
-        "&7Nothing checks where you hung them; that part is up to you."
+        "Craft a wreath and a garland and hang them where the neighbours can see them."
       ],
       "tasks": [
         {
@@ -94,19 +84,13 @@
     {
       "id": "5A27C4B18E939004",
       "scope": "personal",
-      "x": 0,
+      "x": 5,
       "y": 2.5,
-      "deps": [
-        "5A27C4B18E939001"
-      ],
       "title": "Downhill!",
-      "subtitle": "Ride a sled fast",
+      "subtitle": "A sled and a long slope",
       "icon": "snowyspirit:sled_spruce",
       "description": [
-        "&lWhy:&r sleds are the quickest way across open snow, and racing them is half the fun of winter.",
-        "&lDo:&r craft any sled, find a long snowy slope and get up to speed.",
-        "&lExpected:&r this completes when Snowy Spirit's own fast-sled advancement triggers.",
-        "&lTip:&r a sled can be pulled by a wolf on a lead."
+        "Craft a sled, find a long snowy slope and get up some real speed. A wolf on a lead can pull it on the flat."
       ],
       "tasks": [
         {
@@ -120,18 +104,16 @@
     {
       "id": "5A27C4B18E939005",
       "scope": "personal",
-      "x": 3,
-      "y": 2.5,
+      "x": 5,
+      "y": 0,
       "deps": [
         "5A27C4B18E939002"
       ],
       "title": "Christmas Pudding",
-      "subtitle": "A proper festive dessert",
+      "subtitle": "The centre of the table",
       "icon": "christmasfestivity:christmas_pudding",
       "description": [
-        "&lWhy:&r a proper pudding is the centrepiece of a Christmas table.",
-        "&lDo:&r make a Christmas pudding (see JEI).",
-        "&lNext:&r bring treats to the Great Bakery or the Winter Market."
+        "Make a Christmas pudding. Every proper Christmas table needs one."
       ],
       "tasks": [
         {
@@ -144,18 +126,13 @@
     {
       "id": "5A27C4B18E939006",
       "scope": "personal",
-      "x": 6,
+      "x": 10,
       "y": 2.5,
-      "deps": [
-        "5A27C4B18E939003"
-      ],
-      "title": "Wrapping Paper",
-      "subtitle": "Make presents",
+      "title": "Presents Under the Tree",
+      "subtitle": "Three wrapped boxes",
       "icon": "christmasfestivity:christmas_present_red",
       "description": [
-        "&lWhy:&r presents are how settlers say thank you.",
-        "&lDo:&r craft three wrapped presents in any colours.",
-        "&lNext:&r give them away."
+        "Craft three decorative presents in any colours and put them under your tree."
       ],
       "tasks": [
         {
@@ -168,19 +145,19 @@
     },
     {
       "id": "5A27C4B18E939007",
-      "scope": "mastery",
-      "size": 1.4,
-      "x": 6,
-      "y": 5,
+      "scope": "personal",
+      "x": 12.5,
+      "y": 8,
       "deps": [
-        "5A27C4B18E939006"
+        "5A27C4B18E93900F"
       ],
-      "title": "&5Gift Giver",
-      "subtitle": "Give three gifts",
+      "title": "Gift Giver",
+      "subtitle": "Three gifts given",
       "icon": "christmasfestivity:christmas_present_tall_red",
       "description": [
-        "&5Optional.&r Give three wrapped gifts. A gift counts when someone else unwraps a gift you hand-wrapped, or when you hand a gift to a villager (one per villager per game day).",
-        "Progress comes from real gifts, so completing this adds a small one-time share to the community projects. See the Field Guide for the details."
+        "Give three wrapped gifts. A gift counts when someone else unwraps one you wrapped, or when you hand one to a villager (one per villager per day).",
+        "",
+        "The first time you finish it, every community project gets a small boost."
       ],
       "tasks": [
         {
@@ -198,17 +175,16 @@
       "id": "5A27C4B18E939008",
       "scope": "optional",
       "size": 0.85,
-      "x": 3,
-      "y": 5,
+      "x": 2.5,
+      "y": 2.5,
       "deps": [
-        "5A27C4B18E939005"
+        "5A27C4B18E939003"
       ],
-      "title": "Snow Globe Collector",
-      "subtitle": "Optional: a keepsake",
+      "title": "Snow Globe",
+      "subtitle": "A little winter for the shelf",
       "icon": "snowyspirit:snow_globe",
       "description": [
-        "&7Optional.&r A snow globe is pure decoration, a little winter you can put on a shelf.",
-        "&lDo:&r craft one and find it a home."
+        "Craft a snow globe and find it a home on a shelf. It also counts as a toy for wrapping."
       ],
       "tasks": [
         {
@@ -222,14 +198,12 @@
       "id": "5A27C4B18E939009",
       "scope": "personal",
       "x": 0,
-      "y": 7.5,
+      "y": 5.5,
       "title": "The Toy Workshop",
-      "subtitle": "Carved Toy Parts",
+      "subtitle": "Carved toy parts",
       "icon": "winterbound:toy_parts",
       "description": [
-        "WinterBound's toy workshop turns ordinary planks into toys for the festival, the market and the community projects.",
-        "Craft Carved Toy Parts from two planks and a stick. A saw (Create) cuts more parts from the same planks if you later automate.",
-        "Next: springs, soldiers, bears and trains."
+        "Craft 6 carved toy parts from planks and sticks. Every WinterBound toy starts here. Later, a Create saw cuts more parts from the same wood."
       ],
       "tasks": [
         {
@@ -238,20 +212,18 @@
           "item": "winterbound:toy_parts",
           "count": 6
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B18E93900A",
       "scope": "personal",
-      "x": 3,
-      "y": 7.5,
+      "x": 2.5,
+      "y": 5.5,
       "title": "Wound Up",
-      "subtitle": "Clockwork Spring",
+      "subtitle": "A clockwork spring",
       "icon": "winterbound:clockwork_spring",
       "description": [
-        "A Clockwork Spring makes a toy move by itself. Four iron nuggets make one by hand; a Create press turns one iron sheet into three.",
-        "Success is one spring. Keep a few: the toy train needs one each."
+        "Make a clockwork spring from four iron nuggets. It makes a toy move on its own. A Create press turns one iron sheet into three springs."
       ],
       "tasks": [
         {
@@ -267,14 +239,13 @@
     {
       "id": "5A27C4B18E93900B",
       "scope": "personal",
-      "x": 0,
-      "y": 10,
+      "x": 2.5,
+      "y": 8,
       "title": "A Nutcracker Soldier",
-      "subtitle": "First toy",
+      "subtitle": "Red coat, black hat",
       "icon": "winterbound:toy_soldier",
       "description": [
-        "Red coat, black hat, wooden legs: craft a Nutcracker Soldier from toy parts and dyes.",
-        "Toys stack to 16. Wrap them as gifts, offer them to the Winter Market's festive route, or sell them at a stall."
+        "Craft a nutcracker soldier from toy parts and dyes. Wrap it as a gift, give it to the market, or sell it at a stall."
       ],
       "tasks": [
         {
@@ -290,14 +261,13 @@
     {
       "id": "5A27C4B18E93900C",
       "scope": "personal",
-      "x": 1.5,
-      "y": 12.5,
+      "x": 5,
+      "y": 8,
       "title": "A Plush for Someone Small",
-      "subtitle": "Plush Bear",
+      "subtitle": "Wool and string",
       "icon": "winterbound:plush_bear",
       "description": [
-        "Brown wool and a little string make a Plush Bear. Shepherds and farmers can make toys too; no workshop machinery is required.",
-        "Success is one bear. A mechanical crafter makes two from the same pattern if you automate later."
+        "Brown wool and a little string make a plush bear. No machines needed: shepherds make wonderful toymakers."
       ],
       "tasks": [
         {
@@ -313,14 +283,13 @@
     {
       "id": "5A27C4B18E93900D",
       "scope": "personal",
-      "x": 3,
-      "y": 10,
+      "x": 5,
+      "y": 5.5,
       "title": "Wind-up Toy Train",
-      "subtitle": "Springs and parts",
+      "subtitle": "The festival favourite",
       "icon": "winterbound:toy_train",
       "description": [
-        "The festival favourite: toy parts, a spring and iron nuggets. By hand it is one crafting step.",
-        "Engineers can build it on a Create sequenced assembly line (deploy a spring, deploy a part, press). JEI shows both routes."
+        "Toy parts, a spring and iron nuggets make a wind-up toy train. Engineers can build them on a sequenced assembly line instead; JEI shows both."
       ],
       "tasks": [
         {
@@ -336,14 +305,13 @@
     {
       "id": "5A27C4B18E93900E",
       "scope": "personal",
-      "x": 6,
-      "y": 7.5,
+      "x": 7.5,
+      "y": 8,
       "title": "Paper and Ribbon",
-      "subtitle": "Gift materials",
+      "subtitle": "Everything for wrapping",
       "icon": "winterbound:wrapping_paper",
       "description": [
-        "Festive Wrapping Paper is paper with red and green dye; Gift Ribbon is string with red dye. A mixer makes a little more of each.",
-        "Success is holding both. Next: wrap a toy."
+        "Make 3 wrapping paper (paper with red and green dye) and 2 ribbons (string with red dye). A Create mixer makes a little more of each."
       ],
       "tasks": [
         {
@@ -358,23 +326,18 @@
           "item": "winterbound:ribbon",
           "count": 2
         }
-      ],
-      "deps": [
-        "5A27C4B18E93900A"
       ]
     },
     {
       "id": "5A27C4B18E93900F",
       "scope": "personal",
-      "x": 6,
-      "y": 10,
+      "x": 10,
+      "y": 8,
       "title": "Wrapped with Care",
       "subtitle": "Your first wrapped gift",
       "icon": "winterbound:wrapped_gift",
       "description": [
-        "Combine any toy (a snow globe counts) with wrapping paper and ribbon. Hand-wrapped gifts remember who wrapped them and what is inside.",
-        "Give it to a friend, who opens it with use, or hand it to a villager (one gift per villager per day). Sneak and use to unwrap your own.",
-        "Next: Gift Giver records gifts you actually give."
+        "Combine any toy (a snow globe counts) with wrapping paper and ribbon. A hand-wrapped gift remembers who wrapped it and what's inside. Sneak and use it to unwrap your own."
       ],
       "tasks": [
         {
@@ -390,14 +353,13 @@
     {
       "id": "5A27C4B18E939010",
       "scope": "optional",
-      "x": 4.5,
-      "y": 12.5,
+      "x": 12.5,
+      "y": 10.5,
       "title": "An Automated Toy Line",
-      "subtitle": "Optional • Create route",
+      "subtitle": "The Create route",
       "icon": "create:mechanical_crafter",
       "description": [
-        "&7Optional.&r Santa's helpers have machines. Mechanical crafters wrap two gifts per pattern, saws cut toy parts and a sequenced assembly line builds trains.",
-        "Success is a mechanical crafter and 16 wrapped gifts, however you made them. Manual wrapping remains just as valid; automation only saves time."
+        "Santa's helpers have machines. Build a mechanical crafter and bring 16 wrapped gifts, however you made them. Mechanical crafters wrap two gifts per pattern, saws cut toy parts and a sequenced line builds trains. Wrapping by hand is just as good; machines only save time."
       ],
       "tasks": [
         {
@@ -413,21 +375,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93900F",
-        "5A27C4B18E93900D"
+        "5A27C4B18E93900F"
       ]
     },
     {
       "id": "5A27C4B18E939011",
       "scope": "personal",
-      "x": 9,
+      "x": 7.5,
       "y": 0,
       "title": "Candy Canes",
       "subtitle": "Peppermint and sugar",
       "icon": "snowyspirit:candy_cane",
       "description": [
-        "Candy canes decorate trees, fill stockings and count toward festive community routes.",
-        "Any candy cane recipe works; JEI lists several mods' versions, which WinterBound treats as interchangeable in recipes."
+        "Make 4 candy canes. They go on the tree, in stockings and into the festive community projects. JEI lists several recipes; any of them works."
       ],
       "tasks": [
         {
@@ -438,20 +398,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E939003"
+        "5A27C4B18E939005"
       ]
     },
     {
       "id": "5A27C4B18E939012",
       "scope": "personal",
-      "x": 9,
-      "y": 5,
+      "x": 7.5,
+      "y": 2.5,
       "title": "Carols by the Fire",
-      "subtitle": "Play an instrument",
+      "subtitle": "Any instrument",
       "icon": "immersive_melodies:lute",
       "description": [
-        "Music makes a settlement feel like home. Craft any Immersive Melodies instrument and play a tune.",
-        "The advancement fires when you obtain an instrument. Gather friends to play together at the festival."
+        "Craft any instrument, then right-click to play. Gather friends to play carols together at the festival."
       ],
       "tasks": [
         {
@@ -460,23 +419,19 @@
           "advancement": "immersive_melodies:misc/instruments",
           "criterion": ""
         }
-      ],
-      "deps": [
-        "5A27C4B18E939011"
       ]
     },
     {
       "id": "5A27C4B18E939013",
       "scope": "mastery",
-      "x": 9,
-      "y": 8.5,
-      "size": 1.4,
-      "title": "&5A Festive Village",
-      "subtitle": "Decorate the settlement",
+      "x": 12.5,
+      "y": 0,
+      "size": 1.2,
+      "title": "A Festive Village",
+      "subtitle": "Ready for Christmas",
       "icon": "christmasfestivity:christmas_tree_star_topper_one",
       "description": [
-        "&5Mastery.&r Lights on every roof, a tree in the square, wreaths on doors and somewhere to sled.",
-        "Success is a village you would be proud to show a newcomer. &7Self-guided: the book cannot see this, so tick it honestly. It gives no reward and no community credit."
+        "Lights on every roof, a tree in the square, wreaths on the doors and somewhere to sled. Tick the box when your village is one you'd be proud to show a newcomer."
       ],
       "tasks": [
         {
@@ -493,15 +448,16 @@
     {
       "id": "5A27C4B18E939014",
       "scope": "mastery",
-      "x": 11.5,
-      "y": 2.5,
-      "size": 1.4,
-      "title": "&5Gifts for the Whole Village",
-      "subtitle": "Mastery: ten gifts given",
+      "x": 17.5,
+      "y": 8,
+      "size": 1.2,
+      "title": "Gifts for the Whole Village",
+      "subtitle": "Ten gifts given",
       "icon": "winterbound:wrapped_gift",
       "description": [
-        "&5Optional mastery.&r Give ten wrapped gifts: hand-wrapped gifts unwrapped by friends, or any gift handed to a villager (one per villager per day).",
-        "Automated factories may wrap; giving is still personal. The first generous soul on the server recovers a Star Fragment. Recognised with a Frost Token."
+        "Give ten wrapped gifts. Factories may wrap them, but giving is always personal.",
+        "",
+        "The first generous soul on the server recovers a Star Fragment. Earns a Frost Token."
       ],
       "tasks": [
         {
@@ -515,19 +471,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E939007"
+        "5A27C4B18E939015"
       ]
     },
     {
       "id": "5A27C4B18E939015",
       "scope": "personal",
-      "x": 14.5,
-      "y": 2.5,
+      "x": 15,
+      "y": 8,
       "title": "Gifts for the Night Watch",
       "subtitle": "Five gifts given",
       "icon": "winterbound:wrapped_gift",
       "description": [
-        "Give five gifts before the Longest Night: to friends who unwrap them, or to villagers. A warm reminder of what the ward protects."
+        "Give five gifts before the Longest Night, to friends or to villagers: a warm reminder of what the ward protects."
       ],
       "tasks": [
         {
@@ -544,5 +500,6 @@
         "5A27C4B18E939007"
       ]
     }
-  ]
+  ],
+  "style": 2
 }

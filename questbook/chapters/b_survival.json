@@ -261,8 +261,8 @@
       "description": [
         "You have a home that stays warm, armour, a full pantry and a place in the settlement. From here, play the way you enjoy.",
         "",
-        "&3Professions&r: farming and cooking, building, engineering, storage, magic, arms and armour, firearms, trade, and animals. Each one runs from a first step to mastery. Try one, several or none.",
-        "&3Expeditions&r: the wider world, other dimensions and the bosses waiting there.",
+        "&bProfessions&r: farming and cooking, building, engineering, storage, magic, arms and armour, firearms, trade, and animals. Each one runs from a first step to mastery. Try one, several or none.",
+        "&aExpeditions&r: the wider world, other dimensions and the bosses waiting there.",
         "&6The Northern Chronicle&r: the settlement's story continues in &6Rebuilding the North&r.",
         "",
         "Press &fK&r for the skill trees: small perks that grow with whatever you do."

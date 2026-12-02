@@ -4,22 +4,23 @@
   "group": "start",
   "order": 2,
   "title": "&6Rebuilding the North",
-  "subtitle": "The Endless Winter: shared projects the whole settlement fills together. Every kind of help counts.",
+  "subtitle": "Rebuild the settlement together, one shared project at a time, until the search for the Northern Star can begin.",
   "icon": "minecraft:campfire",
   "quests": [
     {
       "id": "5A27C4B18E933004",
       "scope": "personal",
-      "x": -3.5,
+      "x": -3,
       "y": 0,
       "title": "The Endless Winter",
       "subtitle": "Act I: A Cold Beginning",
       "icon": "minecraft:snowball",
       "description": [
-        "Long ago the Northern Star shattered over the mountains, and with it went the turning of the seasons. Now snow never melts and Christmas lights burn all year to keep spirits up.",
+        "Long ago the Northern Star shattered over the mountains, and the seasons stopped turning. Snow never melts now, and Christmas lights burn all year to keep spirits up.",
         "",
-        "The settlers' plan is simple: keep one fire burning together, then rebuild what the winter took, one shared project at a time.",
-        "&7Community projects (diamonds) show a bar that is the same for every player. Personal quests count only for you."
+        "The settlers have a simple plan: keep one fire burning together, then rebuild what the winter took, one project at a time.",
+        "",
+        "The big diamonds in this chapter are shared. Their bars are the same for every player, and anything anyone gives counts."
       ],
       "tasks": [
         {
@@ -39,11 +40,15 @@
       "subtitle": "Act II: The Last Hearth",
       "icon": "minecraft:campfire",
       "description": [
-        "Everyone on the server feeds the same hearth. Your share counts no matter how you help.",
+        "Everyone on the server feeds the same hearth. Bring a mix:",
         "",
-        "&lHow to help:&r use a &eHearth Offering Box&r with what you are holding, or &e/winterbound contribute&r.",
-        "&7Baked goods&r, &7building materials&r (logs, planks, stone bricks, bricks, glass) and &7made goods&r (Create parts, lanterns, source gems). Each item is worth what it takes to make: a log counts four planks, a lantern more than a plank. No single kind can light the whole hearth, so bring a mix.",
-        "&lWhen it is lit:&r every player receives 4 lanterns once, including players who join later."
+        "&7Baked goods&r, such as bread, pies and cookies.",
+        "&7Building materials&r: logs, planks, stone bricks, bricks and glass.",
+        "&7Made goods&r: Create parts, lanterns and Source gems.",
+        "",
+        "Things that take more work count for more: a lantern is worth far more than a plank. No single kind can light the hearth alone. Offer at any Hearth Offering Box or with &f/winterbound contribute&r.",
+        "",
+        "When it's lit, every player gets 4 lanterns, including anyone who joins later."
       ],
       "tasks": [
         {
@@ -61,13 +66,12 @@
       "id": "5A27C4B18E933002",
       "scope": "personal",
       "x": 0,
-      "y": -2.8,
+      "y": -3,
       "title": "A Place to Give",
-      "subtitle": "Build an offering box",
+      "subtitle": "A Hearth Offering Box",
       "icon": "winterbound:hearth_offering",
       "description": [
-        "Craft a Hearth Offering Box (planks around a barrel, a campfire on top) so your corner of the settlement has a place to give.",
-        "Every box feeds the same projects, wherever it stands. Sneak-use it to see all the totals."
+        "Craft a Hearth Offering Box (planks around a barrel, with a campfire on top) and put it somewhere handy. Right-click it while holding something to offer it. Every box feeds the same projects, and sneaking and right-clicking shows how they're all doing."
       ],
       "tasks": [
         {
@@ -82,7 +86,7 @@
       "scope": "community",
       "size": 1.6,
       "x": 3.5,
-      "y": -1.6,
+      "y": -2,
       "deps": [
         "5A27C4B18E933001"
       ],
@@ -90,9 +94,13 @@
       "subtitle": "Act III: Rebuilding the North",
       "icon": "minecraft:bell",
       "description": [
-        "With the hearth lit, neighbours trade what they make best. Fill the market together.",
-        "&7Festive treats&r (candy canes, gingerbread, eggnog, chocolate, cookies, cake, wreaths), &7timber&r and &7ironwork&r (chains, lanterns, iron bars, iron sheets, shafts). Items count by the effort they take; each kind can supply only part of the market, and each player's daily help per kind is capped.",
-        "&lWhen it is raised:&r every player receives a market bell once."
+        "With the hearth lit, neighbours start trading what they make best. The market wants:",
+        "",
+        "&7Festive treats&r: candy canes, gingerbread, eggnog, chocolate, cookies, cake and wreaths.",
+        "&7Timber&r.",
+        "&7Ironwork&r: chains, lanterns, iron bars, iron sheets and shafts.",
+        "",
+        "Each kind can fill only part of the market, and each player's daily help per kind is limited, so many hands finish it fastest. When it's raised, everyone gets a market bell."
       ],
       "tasks": [
         {
@@ -111,7 +119,7 @@
       "scope": "community",
       "size": 1.6,
       "x": 3.5,
-      "y": 1.6,
+      "y": 2,
       "deps": [
         "5A27C4B18E933001"
       ],
@@ -119,10 +127,13 @@
       "subtitle": "Act III: Rebuilding the North",
       "icon": "minecraft:bread",
       "description": [
-        "Ovens that never go cold feed the settlement through the long nights. Open at the same time as the market, so the community can choose.",
-        "&7Baked goods&r, &7pantry ingredients&r (wheat, sugar, eggs, dough, ginger, cocoa powder), &7kitchen fixtures&r (cooking pot, skillet, cutting board, smoker) and &7feast dishes&r (meals, cakes, puddings). A cake counts far more than a cookie; no single kind can fill the bakery.",
-        "Major specialisation milestones (a working ritual, a production line, a feast, range day, a gift exchange) also add shared credit once per player.",
-        "&lWhen it opens:&r every player receives a cake once."
+        "Ovens that never go cold feed the settlement through the long nights. It opens alongside the market, so the settlement can choose where to start. The bakery wants:",
+        "",
+        "&7Baked goods&r and &7feast dishes&r (a cake counts far more than a cookie).",
+        "&7Pantry ingredients&r: wheat, sugar, eggs, dough, ginger and cocoa powder.",
+        "&7Kitchen fixtures&r: cooking pots, skillets, cutting boards and smokers.",
+        "",
+        "Big moments in a profession (a first feast, a working ritual, a production line) also add a one-time share. When it opens, everyone gets a cake."
       ],
       "tasks": [
         {
@@ -143,12 +154,17 @@
       "y": 0,
       "size": 1.6,
       "title": "&6Build the Northern Railway",
-      "subtitle": "Community project • several routes",
+      "subtitle": "Act III: Rebuilding the North",
       "icon": "create:track",
       "description": [
-        "Tracks between homesteads carry food, coal and friends through the snow. Everyone can help, and no single craft is required.",
-        "Routes: railway parts (track, girders, train parts), building stone and timber, crew food (railway rations and cooked meals), station lighting and arcane supplies (Source gems). Each kind of help can supply only part of the line, so mix them.",
-        "Opens once both the Winter Market and the Great Bakery are complete. Contribute with an Offering Box or /winterbound contribute northern_railway. The bar shows the shared total; it is not a personal checklist."
+        "Track between the homesteads carries food, coal and friends through the snow. It opens once both the market and the bakery are finished. The railway wants:",
+        "",
+        "&7Railway parts&r: track, girders and train parts.",
+        "&7Building stone and timber&r.",
+        "&7Crew food&r: rations and cooked meals.",
+        "&7Station lighting&r and &7arcane supplies&r such as Source gems.",
+        "",
+        "No single craft is required, and each kind of help fills only part of the line."
       ],
       "tasks": [
         {
@@ -170,13 +186,12 @@
       "id": "5A27C4B18E933007",
       "scope": "personal",
       "x": 7,
-      "y": -2.8,
+      "y": -3,
       "title": "Crew Rations",
       "subtitle": "Feeding the line",
       "icon": "winterbound:railway_ration",
       "description": [
-        "Railway crews need hearty food. Railway Crew Rations combine bread, cooked meat, a baked potato and an iron tin.",
-        "Cooks can support the railway without touching a single track. Make four rations."
+        "Make 4 Railway Crew Rations: bread, cooked meat, a baked potato and an iron tin. Cooks can help build the railway without laying a single track."
       ],
       "tasks": [
         {
@@ -187,21 +202,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E933002"
+        "5A27C4B18E933003"
       ]
     },
     {
       "id": "5A27C4B18E933008",
       "scope": "personal",
       "x": 10.5,
-      "y": -2.8,
+      "y": -3,
       "title": "All Aboard",
       "subtitle": "Ride a real train",
       "icon": "create:controls",
       "description": [
-        "Board any assembled Create train, as a passenger or the driver, and stay aboard while it travels at least 48 blocks in one trip.",
-        "You do not need to build the train; ride a friend's. Sitting in a parked carriage does not count: the trip is measured from where you boarded.",
-        "Longer journeys: the Long Haul Express in Engineering."
+        "Board any Create train, as driver or passenger, and stay aboard while it travels at least 48 blocks. It doesn't have to be your train: ride a friend's. The distance counts from where you got on, so a parked carriage won't do."
       ],
       "tasks": [
         {
@@ -225,12 +238,14 @@
       "y": 0,
       "size": 1.6,
       "title": "&6Establish the Northern Observatory",
-      "subtitle": "Community: Act IV begins",
+      "subtitle": "Act IV: Echoes of the Star",
       "icon": "minecraft:spyglass",
       "description": [
-        "&6Community project.&r With the railway joining the homesteads, the settlers can finally study the strange sky. Somewhere out there lie the shards of the Northern Star.",
-        "Offer at any Hearth Offering Box: building stone, glass, hand-ground lenses and instruments, books and maps, arcane supplies, finds from other lands, or copper coins. Every route has a small daily limit, so many hands finish it faster than one.",
-        "Part way, everyone receives Star Charts; when it is complete the Observatory is established and the search for the fragments begins. Instruments and expedition finds count for much more than glass and stone."
+        "With the railway joining the homesteads, the settlers can finally study the strange sky. Somewhere out there lie the shards of the Northern Star.",
+        "",
+        "The Observatory wants building stone and glass, &fStar Lenses&r and instruments, books and maps, arcane supplies, finds from other lands, and copper coins. Lenses, instruments and expedition finds count for far more than stone. Every route has a small daily limit.",
+        "",
+        "Part way, everyone receives Star Charts. When it's finished, the search for the fragments begins."
       ],
       "tasks": [
         {
@@ -251,15 +266,15 @@
       "id": "5A27C4B18E93300A",
       "scope": "community",
       "x": 14,
-      "y": -1.6,
+      "y": -2,
       "size": 1.6,
       "title": "&6Prepare the Winter Guard",
-      "subtitle": "Community: ready for the Longest Night",
+      "subtitle": "Act IV: Echoes of the Star",
       "icon": "minecraft:shield",
       "description": [
-        "&6Community project.&r The Observatory sees something coming with the Longest Night. The settlement prepares: arms and armour, arrows and ammunition, healing, provisions, warm clothing and wall stone.",
-        "Nobody has to fight. A cook's rations and a tailor's furs count as much as a smith's blades. No raid will strike your homes: this is preparation.",
-        "Part way the guard is mustered; when it is complete it is ready. Arms, healing, provisions, warm clothes and fortifications each supply only part."
+        "The Observatory has seen something coming with the Longest Night. The settlement gets ready: arms and armour, arrows and ammunition, healing, provisions, warm clothing and wall stone.",
+        "",
+        "Nobody has to fight. A cook's rations and a tailor's furs count as much as a smith's blades, and each kind of help fills only part of the guard. No raid will ever hit your homes: this is preparation."
       ],
       "tasks": [
         {
@@ -280,15 +295,15 @@
       "id": "5A27C4B18E93300B",
       "scope": "community",
       "x": 14,
-      "y": 1.6,
+      "y": 2,
       "size": 1.6,
       "title": "&6Recover the Star Fragments",
-      "subtitle": "Community: shards of light",
+      "subtitle": "Act IV: Echoes of the Star",
       "icon": "winterbound:star_shard",
       "description": [
-        "&6Community project.&r Each shard returns when someone on the server first completes one of many remarkable deeds: a Twilight guardian, a skyland discovery, a far journey, a sky survey, a long rail run, ten gifts given, or the Observatory and Winter Guard themselves.",
-        "Fragments cannot be offered or crafted. Over half the deeds need no fighting at all, and no single land, boss or role is required.",
-        "Use /winterbound fragments to see which shards are found, who found them, and which remain."
+        "Each shard of the Northern Star comes back the first time anyone on the server does something remarkable: beats a Twilight guardian, finds a strange cave, rides a long line, surveys the sky, gives ten gifts, and many more.",
+        "",
+        "Fragments can't be offered or crafted. More than half of the deeds need no fighting, and no single land, boss or profession is required. &f/winterbound fragments&r shows which are found, who found them, and which remain."
       ],
       "tasks": [
         {
@@ -308,15 +323,13 @@
     {
       "id": "5A27C4B18E93300C",
       "scope": "personal",
-      "x": 9,
-      "y": 3.6,
+      "x": 8.5,
+      "y": 3.5,
       "title": "A Lens Ground by Hand",
-      "subtitle": "Optics for the Observatory",
+      "subtitle": "Glass around amethyst",
       "icon": "winterbound:star_lens",
       "description": [
-        "Surround an amethyst shard with four glass to grind a Star Lens by hand. Engineers can polish tinted glass with sandpaper instead; mages can imbue glass with source.",
-        "Lenses are the richest Observatory offering (instruments route).",
-        "Next: chart the sky yourself."
+        "Surround an amethyst shard with four glass to grind a Star Lens. Engineers can polish tinted glass with sandpaper instead, and mages can imbue glass with Source. Lenses are the Observatory's most valuable offering."
       ],
       "tasks": [
         {
@@ -324,21 +337,20 @@
           "type": "item",
           "item": "winterbound:star_lens"
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B18E93300D",
       "scope": "personal",
-      "x": 11.5,
-      "y": 3.6,
+      "x": 11,
+      "y": 3.5,
       "title": "Charting the Winter Sky",
-      "subtitle": "Your first sky survey",
+      "subtitle": "Your first survey",
       "icon": "winterbound:star_chart",
       "description": [
-        "Make Star Charts from paper, ink and glowstone (or receive them from the Observatory). At night, outdoors in the Overworld with open sky above, use a chart to survey that part of the sky.",
-        "Each region of about 512 by 512 blocks can be surveyed once per person; the chart is used up. Success: one survey.",
-        "Common mistake: trying under a roof or during the day. The chart is not used if the sky is hidden."
+        "Make a Star Chart from paper, ink and glowstone (or wait for the Observatory to hand them out). At night, outdoors under open sky, use it to survey that part of the sky. Each area of about 512 by 512 blocks can be surveyed once per person.",
+        "",
+        "Indoors or in daylight, nothing happens and you keep the chart."
       ],
       "tasks": [
         {
@@ -359,14 +371,15 @@
       "id": "5A27C4B18E93300E",
       "scope": "mastery",
       "x": 14,
-      "y": 4.8,
-      "size": 1.4,
-      "title": "&5The Survey Network",
-      "subtitle": "Mastery: five corners of the sky",
+      "y": 5,
+      "size": 1.2,
+      "title": "The Survey Network",
+      "subtitle": "Five corners of the sky",
       "icon": "minecraft:spyglass",
       "description": [
-        "&5Optional mastery.&r Survey the night sky from five different regions of the world. A traveller, a sled and a waystone network make this a pleasant winter journey.",
-        "The first surveyor on the server recovers a Star Fragment. Recognised with a Frost Token."
+        "Survey the night sky from five different areas of the world. A sled and a few waystones make it a pleasant winter journey.",
+        "",
+        "The first surveyor on the server recovers a Star Fragment. Earns a Frost Token."
       ],
       "tasks": [
         {
@@ -386,14 +399,13 @@
     {
       "id": "5A27C4B18E93300F",
       "scope": "personal",
-      "x": 12.25,
-      "y": -4.2,
+      "x": 12.5,
+      "y": -4.5,
       "title": "Help Raise the Observatory",
       "subtitle": "Make one offering",
       "icon": "winterbound:hearth_offering",
       "description": [
-        "Offer anything the Observatory accepts at a Hearth Offering Box: a stack of stone bricks or glass is enough. Shift-use the box to see every project's progress.",
-        "Success: the settlement's record book notes your offering to the Observatory."
+        "Offer anything the Observatory accepts at a Hearth Offering Box. A stack of stone bricks or glass is plenty. The quest finishes when your offering is recorded."
       ],
       "tasks": [
         {
@@ -413,14 +425,13 @@
     {
       "id": "5A27C4B18E933010",
       "scope": "personal",
-      "x": 15.75,
-      "y": -4.2,
+      "x": 16,
+      "y": -4.5,
       "title": "Supplies for the Guard",
       "subtitle": "Make one offering",
       "icon": "minecraft:golden_carrot",
       "description": [
-        "Offer anything the Winter Guard accepts: rations, golden carrots, wool, arrows, an iron sword or wall stone. Each route has its own daily limit.",
-        "Success: the settlement's record book notes your offering to the Winter Guard."
+        "Offer anything the Winter Guard accepts: rations, golden carrots, wool, arrows, an iron sword or wall stone. The quest finishes when your offering is recorded."
       ],
       "tasks": [
         {
@@ -441,13 +452,12 @@
       "id": "5A27C4B18E933011",
       "scope": "personal",
       "x": 17.5,
-      "y": 1.6,
+      "y": 2,
       "title": "A Shard of Light",
-      "subtitle": "Recover a fragment yourself",
+      "subtitle": "Find one yourself",
       "icon": "winterbound:star_shard",
       "description": [
-        "Be the first on the server to complete one of the fragment deeds. Your name is recorded beside the shard and you receive a Star Shard Keepsake.",
-        "If friends already found the easy ones, look at /winterbound fragments: there are always more than the community needs."
+        "Be the first on the server to complete one of the fragment deeds. Your name is recorded beside the shard, and you receive a Star Shard Keepsake. If friends have found the easy ones, &f/winterbound fragments&r lists plenty more."
       ],
       "tasks": [
         {
@@ -468,13 +478,12 @@
       "id": "5A27C4B18E933012",
       "scope": "optional",
       "x": 8.5,
-      "y": -5.4,
+      "y": -5.5,
       "title": "An Observatory of Our Own",
-      "subtitle": "Optional: a building challenge",
+      "subtitle": "A building challenge",
       "icon": "minecraft:copper_block",
       "description": [
-        "&7Optional, self-guided.&r Offerings fund the Observatory in the story; this is your chance to build one. A dome or tower on high ground, a telescope of copper and glass, a library of charts.",
-        "The book cannot check a building, so this is honour-system and carries no reward beyond pride."
+        "Offerings fund the Observatory in the story; this is your chance to actually build one. A dome or tower on high ground, a telescope of copper and glass, a library of charts. Tick the box when you're proud of it."
       ],
       "tasks": [
         {
@@ -482,10 +491,8 @@
           "type": "checkmark",
           "title": "We built an observatory we are proud of"
         }
-      ],
-      "deps": [
-        "5A27C4B18E933009"
       ]
     }
-  ]
+  ],
+  "style": 2
 }

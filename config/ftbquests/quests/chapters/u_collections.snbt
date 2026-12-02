@@ -10,7 +10,7 @@
 	quests: [
 		{
 			description: [
-				"&7Optional collection.&r Six Christmas baubles in red, green, blue, yellow, white and purple. Hang them on the village tree when you are done."
+				"Collect Christmas baubles in red, green, blue, yellow, white and purple, then hang them on the village tree."
 			]
 			icon: "christmasfestivity:christmas_ball_red"
 			id: "5A27C4B200090001"
@@ -24,7 +24,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Six coloured ornaments"
+			subtitle: "Six colours"
 			tasks: [
 				{
 					id: "5A27C4B200091000"
@@ -63,7 +63,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r A Nutcracker Soldier, a Wind-up Toy Train, a Plush Bear and a Snow Globe. Keep them on a shelf, or wrap them for someone."
+				"A nutcracker soldier, a wind-up toy train, a plush bear and a snow globe. Keep them on a shelf, or wrap them for someone."
 			]
 			icon: "winterbound:toy_train"
 			id: "5A27C4B200090002"
@@ -77,7 +77,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "One of every workshop toy"
+			subtitle: "One of each"
 			tasks: [
 				{
 					id: "5A27C4B200091006"
@@ -106,7 +106,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r Gingerbread cookies, eggnog, a candy cane, Christmas pudding, a baked gingerbread star and hot cocoa: a table worth gathering around."
+				"Gingerbread cookies, eggnog, a candy cane, Christmas pudding, a gingerbread star and hot cocoa: a table worth gathering around."
 			]
 			icon: "christmasfestivity:christmas_pudding"
 			id: "5A27C4B200090003"
@@ -159,7 +159,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r Pyrope, aquite, diopside, charoite and a moonstone shard from Everbright and Everdawn."
+				"Pyrope, aquite, diopside, charoite and a moonstone shard, from Everbright and Everdawn."
 			]
 			icon: "blue_skies:pyrope_gem"
 			id: "5A27C4B200090004"
@@ -207,7 +207,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r Four music discs hidden in Twilight Forest treasure: Wayfarer, Radiance, Steps and Home. Play them by the fire."
+				"Four music discs hidden in Twilight Forest treasure: Wayfarer, Radiance, Steps and Home. Play them by the fire."
 			]
 			icon: "twilightforest:music_disc_wayfarer"
 			id: "5A27C4B200090005"
@@ -250,7 +250,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r The Naga, Lich, Minoshroom and Hydra trophies on display. Trophies can be shared, so this celebrates the hall, not who won each fight (that is in the Twilight chapter)."
+				"The Naga, Lich, Minoshroom and Hydra trophies on display. Trophies can be shared, so this one celebrates the hall rather than who won each fight."
 			]
 			icon: "twilightforest:naga_trophy"
 			id: "5A27C4B200090006"
@@ -293,7 +293,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r Snowshoes, a Cloud in a Bottle and a Lucky Scarf, found in ruins, dungeons and the occasional mimic. Useful, and a little strange."
+				"Snowshoes, a cloud in a bottle and a lucky scarf, found in ruins, dungeons and the occasional mimic. Useful, and a little strange."
 			]
 			icon: "artifacts:snowshoes"
 			id: "5A27C4B200090007"
@@ -307,7 +307,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Three oddities from old chests"
+			subtitle: "Oddities from old chests"
 			tasks: [
 				{
 					id: "5A27C4B20009101D"
@@ -331,7 +331,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r Frostfall is one of the rare unique blades found deep in dungeons. Owning one is luck as much as skill."
+				"Frostfall is one of the rare unique swords found deep in dungeons. Owning one is luck as much as skill."
 			]
 			icon: "simplyswords:frostfall"
 			id: "5A27C4B200090008"
@@ -345,7 +345,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "A rare unique sword"
+			subtitle: "Frostfall"
 			tasks: [
 				{
 					id: "5A27C4B200091020"
@@ -359,7 +359,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r Packed ice, blue ice, aurora block from the Twilight glacier and crystal glass from the skylands: a builder's palette for a palace of winter."
+				"Packed ice, blue ice, aurora block from the Twilight glacier and crystal glass from the skylands: a builder's palette for a winter palace."
 			]
 			icon: "twilightforest:aurora_block"
 			id: "5A27C4B200090009"
@@ -373,7 +373,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Four cold building blocks"
+			subtitle: "Four cold blocks"
 			tasks: [
 				{
 					id: "5A27C4B200091021"
@@ -402,7 +402,7 @@
 		}
 		{
 			description: [
-				"&7Optional collection.&r The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf."
+				"The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf."
 			]
 			icon: "winterbound:night_watch_medal"
 			id: "5A27C4B20009000A"
@@ -435,7 +435,7 @@
 		}
 	]
 	subtitle: [
-		"Optional sets to gather, display and share. Owning a set is the goal; how you came by it is your own story."
+		"Gather sets of festive, rare and beautiful things to display and share."
 	]
 	title: "&cCollections of the North"
 }

@@ -4,7 +4,7 @@
   "group": "our_winter",
   "order": 2,
   "title": "&cCollections of the North",
-  "subtitle": "Optional sets to gather, display and share. Owning a set is the goal; how you came by it is your own story.",
+  "subtitle": "Gather sets of festive, rare and beautiful things to display and share.",
   "icon": "christmasfestivity:christmas_ball_red",
   "quests": [
     {
@@ -13,10 +13,10 @@
       "x": 0,
       "y": 0,
       "title": "Baubles for the Tree",
-      "subtitle": "Six coloured ornaments",
+      "subtitle": "Six colours",
       "icon": "christmasfestivity:christmas_ball_red",
       "description": [
-        "&7Optional collection.&r Six Christmas baubles in red, green, blue, yellow, white and purple. Hang them on the village tree when you are done."
+        "Collect Christmas baubles in red, green, blue, yellow, white and purple, then hang them on the village tree."
       ],
       "tasks": [
         {
@@ -57,8 +57,7 @@
           "item": "christmasfestivity:christmas_tree_star_topper_two",
           "count": 1
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090002",
@@ -66,10 +65,10 @@
       "x": 3,
       "y": 0,
       "title": "A Shelf of Toys",
-      "subtitle": "One of every workshop toy",
+      "subtitle": "One of each",
       "icon": "winterbound:toy_train",
       "description": [
-        "&7Optional collection.&r A Nutcracker Soldier, a Wind-up Toy Train, a Plush Bear and a Snow Globe. Keep them on a shelf, or wrap them for someone."
+        "A nutcracker soldier, a wind-up toy train, a plush bear and a snow globe. Keep them on a shelf, or wrap them for someone."
       ],
       "tasks": [
         {
@@ -100,8 +99,7 @@
           "item": "winterbound:wrapping_paper",
           "count": 4
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090003",
@@ -112,7 +110,7 @@
       "subtitle": "Six festive foods",
       "icon": "christmasfestivity:christmas_pudding",
       "description": [
-        "&7Optional collection.&r Gingerbread cookies, eggnog, a candy cane, Christmas pudding, a baked gingerbread star and hot cocoa: a table worth gathering around."
+        "Gingerbread cookies, eggnog, a candy cane, Christmas pudding, a gingerbread star and hot cocoa: a table worth gathering around."
       ],
       "tasks": [
         {
@@ -153,8 +151,7 @@
           "item": "minecraft:cake",
           "count": 1
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090004",
@@ -165,7 +162,7 @@
       "subtitle": "Five skyland gems",
       "icon": "blue_skies:pyrope_gem",
       "description": [
-        "&7Optional collection.&r Pyrope, aquite, diopside, charoite and a moonstone shard from Everbright and Everdawn."
+        "Pyrope, aquite, diopside, charoite and a moonstone shard, from Everbright and Everdawn."
       ],
       "tasks": [
         {
@@ -201,8 +198,7 @@
           "item": "blue_skies:moonstone_lantern",
           "count": 2
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090005",
@@ -213,7 +209,7 @@
       "subtitle": "Four music discs",
       "icon": "twilightforest:music_disc_wayfarer",
       "description": [
-        "&7Optional collection.&r Four music discs hidden in Twilight Forest treasure: Wayfarer, Radiance, Steps and Home. Play them by the fire."
+        "Four music discs hidden in Twilight Forest treasure: Wayfarer, Radiance, Steps and Home. Play them by the fire."
       ],
       "tasks": [
         {
@@ -244,8 +240,7 @@
           "item": "minecraft:jukebox",
           "count": 1
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090006",
@@ -256,7 +251,7 @@
       "subtitle": "Four guardian trophies",
       "icon": "twilightforest:naga_trophy",
       "description": [
-        "&7Optional collection.&r The Naga, Lich, Minoshroom and Hydra trophies on display. Trophies can be shared, so this celebrates the hall, not who won each fight (that is in the Twilight chapter)."
+        "The Naga, Lich, Minoshroom and Hydra trophies on display. Trophies can be shared, so this one celebrates the hall rather than who won each fight."
       ],
       "tasks": [
         {
@@ -287,8 +282,7 @@
           "item": "twilightforest:trophy_pedestal",
           "count": 1
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090007",
@@ -296,10 +290,10 @@
       "x": 0,
       "y": 6,
       "title": "Curious Artifacts",
-      "subtitle": "Three oddities from old chests",
+      "subtitle": "Oddities from old chests",
       "icon": "artifacts:snowshoes",
       "description": [
-        "&7Optional collection.&r Snowshoes, a Cloud in a Bottle and a Lucky Scarf, found in ruins, dungeons and the occasional mimic. Useful, and a little strange."
+        "Snowshoes, a cloud in a bottle and a lucky scarf, found in ruins, dungeons and the occasional mimic. Useful, and a little strange."
       ],
       "tasks": [
         {
@@ -325,8 +319,7 @@
           "item": "minecraft:item_frame",
           "count": 3
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090008",
@@ -334,10 +327,10 @@
       "x": 3,
       "y": 6,
       "title": "A Blade of Winter",
-      "subtitle": "A rare unique sword",
+      "subtitle": "Frostfall",
       "icon": "simplyswords:frostfall",
       "description": [
-        "&7Optional collection.&r Frostfall is one of the rare unique blades found deep in dungeons. Owning one is luck as much as skill."
+        "Frostfall is one of the rare unique swords found deep in dungeons. Owning one is luck as much as skill."
       ],
       "tasks": [
         {
@@ -353,8 +346,7 @@
           "item": "minecraft:armor_stand",
           "count": 1
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B200090009",
@@ -362,10 +354,10 @@
       "x": 6,
       "y": 6,
       "title": "A Winter Palette",
-      "subtitle": "Four cold building blocks",
+      "subtitle": "Four cold blocks",
       "icon": "twilightforest:aurora_block",
       "description": [
-        "&7Optional collection.&r Packed ice, blue ice, aurora block from the Twilight glacier and crystal glass from the skylands: a builder's palette for a palace of winter."
+        "Packed ice, blue ice, aurora block from the Twilight glacier and crystal glass from the skylands: a builder's palette for a winter palace."
       ],
       "tasks": [
         {
@@ -396,8 +388,7 @@
           "item": "snowyspirit:glow_lights_white",
           "count": 8
         }
-      ],
-      "deps": []
+      ]
     },
     {
       "id": "5A27C4B20009000A",
@@ -408,7 +399,7 @@
       "subtitle": "Lantern and medal",
       "icon": "winterbound:night_watch_medal",
       "description": [
-        "&7Optional collection.&r The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf."
+        "The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf."
       ],
       "tasks": [
         {
@@ -429,8 +420,8 @@
           "item": "minecraft:item_frame",
           "count": 2
         }
-      ],
-      "deps": []
+      ]
     }
-  ]
+  ],
+  "style": 2
 }

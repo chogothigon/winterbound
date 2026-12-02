@@ -566,7 +566,7 @@
 			description: [
 				"Build a line at least 600 blocks long and ride a train the whole way in one trip. Signals at each station let a second train share the line safely. The quest finishes when you arrive."
 				""
-				"The first long run on the server recovers a Star Fragment."
+				"The first long run on the server recovers a Star Fragment. Earns a Frost Token."
 			]
 			icon: "create:controls"
 			id: "5A27C4B18E938017"
