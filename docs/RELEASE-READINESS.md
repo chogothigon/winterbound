@@ -8,7 +8,7 @@ The single authoritative list. Updated **2026-12-02** at 0.8.0-dev. Historical e
 
 | Area | Status | Evidence / what is missing |
 |---|---|---|
-| Fresh startup (dev launcher) | Passed (limited) | 9 startup + 19 server scripts load cleanly ([christmas-reborn-01](testing/christmas-reborn-01.json)); not a fresh CurseForge import |
+| Fresh startup (dev launcher) | Passed (limited) | 0.8.0 sources: 8 startup + 18 server scripts load with 0 errors (2026-12-02, no UI interaction); earlier [christmas-reborn-01](testing/christmas-reborn-01.json). Not a fresh CurseForge import |
 | Fresh CurseForge import and first launch | Unrun | Needs a clean export (see Packaging) |
 | New survival world, warmth, shelter, farming | Partial | [winter-01](testing/winter-01.json); extended comfort and balance open |
 | Questbook onboarding | Partial | Chapters rendered in earlier passes; 0.7 chapters and 0.8 text edits not inspected |
