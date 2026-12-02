@@ -62,23 +62,36 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
  for(const [id,p] of Object.entries(projects))if(p.status==='implemented'&&!ordered.has(id))err(`${id}: implemented project missing from active order`);
  for(const [id,c] of Object.entries(campaign.contracts||{})){resource(c.item,'item',`contract ${id}`);resource(c.reward?.item,'item',`contract ${id} reward`);if(!/^[a-z][a-z0-9_]*$/.test(id)||![c.count,c.perWindow,c.reward?.count,c.windowDays||1].every(n=>Number.isInteger(n)&&n>0)||c.reward.count>64)err(`Invalid bounded contract ${id}`);}
  for(const [id,a] of Object.entries(campaign.activities||{}))if(!/^[a-z][a-z0-9_]*$/.test(id)||!projects[a.project]||!(a.points>0))err(`Invalid activity ${id}`);
+
+ // 0.9.1 style and layout rules (docs/QUESTBOOK-STYLE.md). Chapters opt in with "style": 2.
+ const BANNED=[/&l?Why:/i,/(^|\s|&l)Do:/,/&l?Expected:/i,/common mistake/i,/&l?Next:/,/custom task/i,/\bledger\b/i,/\bdetector\b/i,/\bcheckmark\b/i,/this quest is optional/i,/optional quest/i];
+ const STAGES=['introduction','apprentice','specialist','expert','mastery'];
+ const groupWords=/^(&[0-9a-fk-or])*(your craft|expedition|field guide)\s*:/i;
+ const styleChecks=(q,qw)=>{
+  const text=(q.description||[]).join('\n');
+  for(const b of BANNED)if(b.test(text))err(`${qw}: description uses retired template/implementation wording ${b}`);
+  if(/•/.test(q.subtitle||'')&&!q.stage)err(`${qw}: subtitle is a label list; write a hint or a place`);
+  if(q.stage&&!STAGES.includes(q.stage))err(`${qw}: unknown stage ${q.stage}`);
+ };
  const taskOwners=new Map(),mirrorCounts=new Map();
  for(const ch of chapters){
-  const where=`chapter ${ch.file}`;claim(ch.id,'chapter',ch.range,where);
+  const where=`chapter ${ch.file}`;claim(ch.id,'chapter',ch.range,where);const style2=ch.style===2;
+  if(style2&&groupWords.test(ch.title||''))err(`${where}: chapter title repeats a group prefix`);
   // FTB text: '&' must start a formatting code (&0-9, &a-f, &k-o, &r) or be escaped as \&.
   const fmt=(t,w)=>{if(typeof t==='string'&&/(^|[^\\])&(?![0-9a-fk-orA-FK-OR])/.test(t))err(`${w}: unescaped '&' is not a formatting code`);};
   [ch.title,ch.subtitle].forEach(t=>fmt(t,where));for(const q of ch.quests||[])[q.title,q.subtitle,...(q.description||[]),...(q.tasks||[]).map(t=>t.title)].forEach(t=>fmt(t,`${ch.file} quest ${q.id}`));if(!groupKeys.has(ch.group))err(`${where}: unknown group`);if(ch.icon)resource(ch.icon,'item',where);
   for(const q of ch.quests||[]){
-   const qw=`${ch.file} quest ${q.id} "${q.title}"`;claim(q.id,'quest',ch.range,qw);allQuests.set(q.id,{...q,chapter:ch.file});
+   const qw=`${ch.file} quest ${q.id} "${q.title}"`;const qr=q.range||ch.range;claim(q.id,'quest',qr,qw);allQuests.set(q.id,{...q,chapter:ch.file});
    if(!QUEST_SHAPES[q.scope]||(q.shape&&q.shape!==QUEST_SHAPES[q.scope]))err(`${qw}: invalid scope/shape`);
-   {const lead=String(q.subtitle||'').match(/^(optional|mastery)\b/i);if(lead&&lead[1].toLowerCase()!==q.scope)err(`${qw}: subtitle says ${lead[1]} but the shape says ${q.scope}`);}
+   {const lead=String(q.subtitle||'').match(/^(optional|mastery)\b/i);if(lead&&(style2||lead[1].toLowerCase()!==q.scope))err(style2?`${qw}: subtitle starts with "${lead[1]}"; the shape already says it`:`${qw}: subtitle says ${lead[1]} but the shape says ${q.scope}`);}
+   if(style2)styleChecks(q,qw);
    if(!q.description?.length||!q.tasks?.length)err(`${qw}: descriptions/tasks required`);
    if(q.dependencies!==undefined)err(`${qw}: use deps in authored JSON; dependencies is generated SNBT only`);
    if(!Number.isFinite(q.x)||!Number.isFinite(q.y)||q.size!==undefined&&!(q.size>0))err(`${qw}: invalid layout`);
    if(q.icon)resource(q.icon,'item',qw);
    let mirrors=0;
    for(const t of q.tasks||[]){
-    claim(t.id,'task',ch.range,qw+' task');taskOwners.set(t.id,{quest:q,task:t});
+    claim(t.id,'task',qr,qw+' task');taskOwners.set(t.id,{quest:q,task:t});
     if(!['item','checkmark','custom','advancement','kill','dimension','biome','stat','location','observation','xp','structure'].includes(t.type))err(`${qw}: unsupported task type ${t.type}`);
     if(t.type==='item')resource(t.item,'item',qw);
     if(t.type==='advancement')resource(t.advancement,'advancement',qw);
@@ -97,14 +110,24 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
     }
    }
    if(q.scope==='community'&&(mirrors!==1||q.tasks.length!==1||(q.rewards||[]).length))err(`${qw}: community quest must contain one ledger mirror and no quest rewards`);
-   for(const r of q.rewards||[]){claim(r.id,'reward',ch.range,qw+' reward');if(r.type==='item')resource(r.item,'item',qw);else err(`${qw}: unsupported reward ${r.type}`);if(!(r.count>0&&r.count<=64))err(`${qw}: reward count must be 1..64`);}
+   for(const r of q.rewards||[]){claim(r.id,'reward',qr,qw+' reward');if(r.type==='item')resource(r.item,'item',qw);else err(`${qw}: unsupported reward ${r.type}`);if(!(r.count>0&&r.count<=64))err(`${qw}: reward count must be 1..64`);}
   }
   for(let i=0;i<ch.quests.length;i++)for(let j=i+1;j<ch.quests.length;j++){const a=ch.quests[i],b=ch.quests[j];if(Math.hypot(a.x-b.x,a.y-b.y)<((a.size||1)+(b.size||1))/2*0.9)err(`${ch.file}: overlapping nodes ${a.id}/${b.id}`);}
+  if(style2){
+   const box=(a,b)=>Math.max(Math.abs(a.x-b.x)-((a.size||1)+(b.size||1))/2,Math.abs(a.y-b.y)-((a.size||1)+(b.size||1))/2);
+   for(let i=0;i<ch.quests.length;i++)for(let j=i+1;j<ch.quests.length;j++){const a=ch.quests[i],b=ch.quests[j],need=(a.stage||b.stage)?0.9:0.5;if(box(a,b)<need-1e-9)err(`${ch.file}: nodes too close (${box(a,b).toFixed(2)} < ${need}) ${a.id} "${a.title}" / ${b.id} "${b.title}"`);}
+   const xs=ch.quests.map(q=>q.x),ys=ch.quests.map(q=>q.y);if(Math.max(...xs)-Math.min(...xs)>26||Math.max(...ys)-Math.min(...ys)>14)warnings.push(`${ch.file}: layout spans more than 26 x 14 units`);
+   if(ch.stages){const st=ch.quests.filter(q=>q.stage);for(const name of STAGES){const n=st.filter(q=>q.stage===name);if(n.length!==1)err(`${ch.file}: needs exactly one ${name} milestone, found ${n.length}`);else if(!((n[0].size||1)>=1.5))err(`${ch.file}: ${name} milestone must be size 1.5 or larger`);}
+    const order=STAGES.map(n=>st.find(q=>q.stage===n)).filter(Boolean);for(let k=1;k<order.length;k++)if(!(order[k].x>order[k-1].x))err(`${ch.file}: stage milestones must run left to right`);}
+  }
   // A dependency line must not run through another quest node (it reads as a false prerequisite).
   {const by=new Map(ch.quests.map(q=>[q.id,q]));for(const q of ch.quests)for(const d of q.deps||[]){const a=by.get(d);if(!a)continue;const dx=q.x-a.x,dy=q.y-a.y,L=dx*dx+dy*dy;if(!L)continue;for(const m of ch.quests){if(m===q||m===a)continue;const t=((m.x-a.x)*dx+(m.y-a.y)*dy)/L;if(t<=0||t>=1)continue;if(Math.hypot(m.x-(a.x+t*dx),m.y-(a.y+t*dy))<0.7)err(`${ch.file}: dependency ${a.id}->${q.id} passes through ${m.id}`);}}}
  }
  for(const [id,q] of allQuests)for(const dep of q.deps||[]){if(!allQuests.has(dep))err(`${q.chapter}: missing dependency ${dep}`);else if(q.scope==='community'&&allQuests.get(dep).scope!=='community')err(`${q.chapter}: community progress cannot depend on personal quests`);}
  cycles(new Set(allQuests.keys()),id=>allQuests.get(id).deps||[],'quest');
+ {const anc=new Map();const up=id=>{if(anc.has(id))return anc.get(id);anc.set(id,new Set());const out=new Set();for(const d of allQuests.get(id)?.deps||[]){out.add(d);for(const x of up(d))out.add(x);}anc.set(id,out);return out;};
+  for(const [id,q] of allQuests){const ds=q.deps||[];if(new Set(ds).size!==ds.length)err(`${q.chapter}: quest ${id} lists a dependency twice`);
+   if(q.scope!=='community')for(const d of ds)if(ds.some(e=>e!==d&&allQuests.has(e)&&up(e).has(d)))err(`${q.chapter}: quest ${id} lists ${d}, which it already inherits through another dependency`);}}
  for(const [pid,p] of Object.entries(projects))if(p.status==='implemented'){
   if(mirrorCounts.get(pid)!==1)err(`${pid}: implemented project needs exactly one community mirror`);
   const own=taskOwners.get(p.questTask);if(!own)err(`${pid}: campaign task ID is absent`);

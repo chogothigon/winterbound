@@ -1,36 +1,84 @@
-# Questbook direction — proposal
+# Questbook style guide (0.9.1)
 
-Reviewed 2026-11-30. This is a visual/design proposal, not production quests or a progression-state implementation. [Original mockup](assets/questbook-proposal.svg) uses only authored vector shapes and text.
+This is how WinterBound's questbook is organised, laid out and written. It replaces the 0.3–0.9 template (Why / Do / Expected / Common mistake / Next), which made every quest read the same. The research behind these rules is in [the reference review](../design/REFERENCE-REVIEW.md). `node tools/Build-Questbook.mjs --check` enforces the mechanical rules marked ✔.
 
-## Player-facing observations
+## Navigation
 
-| Inspected primary source | Observed behavior/layout | WinterBound adaptation |
+Five chapter groups, in this order:
+
+| Group | Holds | Chapters |
 |---|---|---|
-| [ATM9 welcome chapter](https://github.com/AllTheMods/ATM-9/blob/main/config/ftbquests/quests/chapters/welcome.snbt), blob `94f2f221d8a61ac0456e957231e9ae70c9fbaf4e` | A large central diamond (size 3), smaller rounded-square onboarding nodes (mostly 1.5), and positioned branches establish a clear hub | One visually dominant welcome node; short branches for warmth, food, navigation and finding friends. Keep a concise next-action subtitle |
-| [Enigmatica 9 groups](https://github.com/EnigmaticaModpacks/Enigmatica9/blob/master/config/ftbquests/quests/chapter_groups.snbt), blob `19c6b4d5d2e38a7d4d3f34ba1f543cf20e7c9506` | Discovery and technology/magic learning groups are distinct from expert progression | Separate Field Guide from specialization mastery; no expectation to complete every learning chapter |
-| [Above and Beyond overview](https://github.com/simibubi/Above-and-Beyond/blob/main/config/ftbquests/quests/chapters/overview.snbt), blob `2d191fc104d5395cdbd16644c9768835d3a21f4a`, and [stage 1](https://github.com/simibubi/Above-and-Beyond/blob/main/config/ftbquests/quests/chapters/stage_1.snbt), blob `28474a5b48f84dedbb66c3034566f515e5bc3c25` | Large hexagonal milestones and regularly spaced overview nodes show the route; detailed chapters branch recipes at separate positions | A compact campaign overview, with small readable role chapters rather than a single giant dependency graph. Our campaign accepts alternate contributions instead of requiring every factory path |
-| [Astral groups](https://github.com/Laskyyy/Create-Astral/blob/Astral-Experimental/config/ftbquests/quests/chapter_groups.snbt), blob `a317751bdc82164d6878dc1c6d661f60c29c3b8e` | Side quests have an explicit navigation group | Optional discovery and challenges have clear labels and never masquerade as compulsory campaign gates |
-| [Arcane Engineering groups](https://github.com/CoolerGangster/Create-Arcane-Engineering/blob/dev/overrides/config/ftbquests/quests/chapter_groups.snbt), blob `4386aa263bf2400ff8de2aff55efd74fe5484123`, and [author's design description](https://www.curseforge.com/minecraft/modpacks/create-arcane-engineering) | Tech, magic, cooperative integration and optional automation groups; the author explains initially independent routes that later exchange outputs | Teach one practical capability at a time, then offer cooperative projects where different roles exchange useful outputs. Do not adopt its eventual requirement that one player master both routes |
-| [FTB Skies official presentation](https://www.feed-the-beast.com/modpacks/103-ftb-skies) | An airship onboarding location, island choice and custom trading orient the player in a physical place | A welcoming village/workshop and concrete examples should complement the book. This is onboarding research, not a complete audit of Skies' node art |
-| [Java StoneBlock 3 changelog](https://www.feed-the-beast.com/modpacks/100/changelog/2280) | An optional command disables quest rewards | Keep tutorial rewards modest and consider a reward opt-out. Its reward amounts, detailed chapter layout and artwork were not audited |
+| **The Northern Chronicle** | the story from the first night to the restored star | The First Winter · Settling In · Rebuilding the North · The Longest Night · Christmas Reborn · Beyond the Star |
+| **Professions** | independent specialisations, each in five stages | Farming and Cooking · Building · Engineering · Storage and Logistics · Magic · Arms and Armour · Firearms · Trade · Animals and Companions |
+| **Expeditions** | exploration, dimensions and bosses | Exploring the North · The Twilight Forest · The Skylands · Legendary Hunts |
+| **Christmas** | festive crafting, traditions and collections | Christmas Spirit · Christmas Traditions · Collections of the North |
+| **Field Guide** | answers to real questions | Field Guide |
 
-Source inspection establishes the listed fields, not an in-game visual audit of every reference. FTB promotional galleries and current docs can differ from our 1.20.1 Quests release. No borrowed quest prose, artwork, layouts, scripts or branding enters the pack; ATM9's explicit quest redistribution restriction is respected.
+- Chapter titles name a place, an activity or a goal. No "Your Craft:" or "Expedition:" prefixes: the group already says that. ✔ (no title may start with a group name)
+- Chronicle chapters are gold, so the story stands out in the chapter list.
+- Each chapter subtitle is one sentence that says what you will be able to do by the end.
 
-## Original WinterBound interface
+## Stages
 
-Use warm parchment over pine-green navigation, charcoal text, restrained cranberry and brass accents, and a faint original snowflake border outside the graph. Never put detailed artwork behind text or dependency lines. Keep icons centered and recognisable at normal GUI scale; prefer installed item icons before commissioning original chapter art.
+Every profession, and Exploring the North, runs through five stages:
 
-Navigation groups: **Start Here**, **Our Winter** (shared campaign overview), **Your Craft** (independent roles), **Field Guide**, **Optional Expeditions**. A chapter opens with a two-sentence purpose, an expected outcome and a legend. Pin the next useful action rather than filling the screen with unavailable nodes. Titles describe accomplishments, not lists of mod names.
+| Stage | Meaning |
+|---|---|
+| **Introduction** | the first useful thing, in under ten minutes |
+| **Apprentice** | a working setup you rely on every day |
+| **Specialist** | the profession's own trick: something other players come to you for |
+| **Expert** | a system that runs without you, or a hard place you can handle |
+| **Mastery** | long, optional goals for people who love this profession |
 
-| Node | Meaning | Relative size |
+- Each stage has one **milestone quest**: larger (size 1.5, or 1.7 for Mastery) and subtitled with the stage name. ✔ (every profession has exactly one milestone per stage)
+- Stages run left to right. The milestone sits on the middle row, and its supporting quests sit above and below it, inside that stage's column.
+- Stages are questbook signposts, not locks. Nothing outside the chapter requires them.
+
+## Shapes and sizes
+
+| Shape | Meaning | Size |
 |---|---|---|
-| Rounded square | Ordinary personal task/tutorial | 1.0 |
-| Circle, labelled Optional | Useful side path/discovery | 0.85 |
-| Diamond, labelled Community | Shared project milestone | 1.6 |
-| Hexagon, labelled Mastery | Optional advanced capability | 1.4 |
+| Rounded square | a step for you | 1.0 (1.5 for a stage milestone) |
+| Circle | a side trip worth knowing about | 1.0 |
+| Diamond | a community project: the whole server fills it | 1.6–1.8 |
+| Hexagon | mastery: long and demanding | 1.2 (1.7 for a Mastery milestone) |
 
-Shape and text carry meaning; color alone does not. Reserve muted green/check marks for completed tasks, brass outlines for milestones and cranberry for a selected quest. Use consistent spacing, thin dependency lines behind nodes, few crossings, and visible prerequisite lines only when they convey a real gate. Personal/shared labels describe intended scope; actual state separation must pass the progression prototype before these nodes become authoritative.
+Shape carries the meaning, so the text never needs to say "this is optional". ✔ (subtitles may not begin with "Optional" or "Mastery")
 
-Tutorial descriptions follow **why → exact setup → expected result → common mistake → next option**, usually 60–120 original words plus a small diagram or linked working example. A slicer tutorial must show a powered slicer, matching tool and matching basin recipe; a train tutorial needs an assembled train and a station. Item detection alone must not claim that a machine works.
+## Layout
 
-Rewards: small consumables for onboarding, attractive decorations/trophies for mastery, and capped entitlements for future community contracts. Do not pay large quantities of farmable currency for repeatable introductions. Building, food and companionship contributions receive the same campaign importance as combat/engineering. Review the first five original quests at actual GUI scales before expanding; no bulk quest generation is authorized here.
+- Leave at least half a unit of space between node edges, and a full unit between a milestone and anything else. ✔
+- Dependency lines run left to right or top to bottom. A line may not pass through another node ✔, and a quest may not list the same dependency twice ✔ or a dependency it already inherits through another ✔.
+- Keep chapters within about 24 × 12 units, so a laptop at GUI scale 3 can read a whole stage without scrolling.
+- Only draw a dependency when it is a real need or the natural next step. Unrelated side trips hang off the hub they belong to, not off the previous quest.
+
+## Writing
+
+Write like a good game's tutorial: friendly, concrete and brief. The player is in the middle of a game and wants to get back to it.
+
+1. **Lead with what to do,** then the one fact that makes it work. "Put a cooking pot on a lit campfire or stove, then add the ingredients" beats "Cooking is an important part of survival".
+2. **Match the length to the job.** A craft needs one or two sentences. A machine gets short numbered steps. Nothing needs a heading.
+3. **Use story for places and turning points:** arriving, the first hearth, the Observatory, the Longest Night, Santa's Workshop. Ordinary crafting gets no lore.
+4. **Explain unfamiliar mods in practical terms:** which block, which key, and what you should see when it works. Mention JEI (`U` and `R`) or Ponder (`W`) only when they show something the text can't.
+5. **Say what completes the quest only when it isn't obvious.** For example: "The quest finishes when a train you assembled carries you 48 blocks", or "Tick the box once your press is stamping sheets on its own." Never name internal detectors, ledgers, tags or custom tasks. ✔ (banned words list)
+6. **Don't keep saying things are optional.** The shape already says it.
+7. **Titles are short and specific:** an action or a result, such as "Iron Sheets by the Stack" or "Bread for the Village". Avoid puns that hide what the quest is.
+8. **Subtitles are a hint or a place,** never a label like "Introduction • upgradable storage". Stage milestones are the exception: their subtitle is the stage name.
+9. Use British spelling, the second person and the present tense. Colour codes only for item names you want to stand out (`&e`), never whole paragraphs.
+
+Banned in descriptions ✔: `Why:`, `Do:`, `Expected:`, `Common mistake`, `Next:`, `custom task`, `ledger`, `detector`, `checkmark`, `this quest is optional`, `optional quest`.
+
+## Honest completion
+
+Owning a machine doesn't prove you can use it. In order of preference:
+
+1. **An advancement that proves the activity,** such as Create's *Bonk!* (sheets made in a press), *Mixing It Up*, *All Aboard!*, *Conductor Instructor*, or Farmer's Delight's *A Glorious Feast*.
+2. **An existing WinterBound event check:** rode a train 48 blocks, operated your own ritual brazier, blocked attacks with a shield, made an offering, gave a gift.
+3. **The item that only the activity produces,** for example 16 chocolate bars from a production line.
+4. **An honest self-check** whose title states the real requirement: "My press stamps iron sheets from a belt without me".
+
+Never pretend that possession proves a skill, and never build a fragile detector just to avoid a self-check.
+
+## Rewards
+
+Small and useful: a stack of the material you'll need next, a few coins at milestones, decorations for mastery. No large stacks of farmable currency for tutorial steps. Community diamonds carry no quest rewards ✔; their milestone rewards come from the campaign.

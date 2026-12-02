@@ -43,5 +43,13 @@ check('one quest cannot yield two fragments',i=>{const a=i.campaign.fragmentSour
 check('boss participation tags must name a listed boss',i=>{i.chapters.find(c=>c.range==='twilight').quests.find(q=>q.tasks[0].type==='custom').tasks[0].tags=['winterbound_boss_unknown_beast'];},/unknown custom-task tag/);
 check('a subtitle label must match the quest shape',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.scope==='personal');q.subtitle='Optional: a side trip';},/subtitle says Optional/);
 check('combat-gated prerequisites cannot be labelled noncombat',i=>{i.campaign.fragmentSources.frag_bs_alchemy.combat=false;},/labelled noncombat/);
+const v2=i=>{const c=i.chapters.find(c=>c.quests.length>=4);c.style=2;return c;};
+check('style 2: nodes need half a unit of clear space',i=>{const c=v2(i);const [a,b]=c.quests;b.x=a.x+1.3;b.y=a.y;delete a.size;delete b.size;},/nodes too close/);
+check('a dependency may not be listed twice',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.scope!=='community'&&(q.deps||[]).length);q.deps.push(q.deps[0]);},/dependency twice/);
+check('a dependency already inherited is redundant',i=>{const all=i.chapters.flatMap(c=>c.quests);const by=new Map(all.map(q=>[q.id,q]));const q=all.find(q=>q.scope!=='community'&&(q.deps||[]).some(d=>(by.get(d)?.deps||[]).length));const parent=by.get(q.deps.find(d=>(by.get(d)?.deps||[]).length));q.deps.push(parent.deps[0]);},/already inherits/);
+check('style 2: retired template headings fail',i=>{const c=v2(i);c.quests[0].description=['&lWhy:&r because.'];},/retired template/);
+check('style 2: implementation words fail',i=>{const c=v2(i);c.quests[0].description=['The ledger records it.'];},/retired template/);
+check('style 2: chapter titles drop group prefixes',i=>{const c=v2(i);c.title='&6Your Craft: Test';},/group prefix/);
+check('style 2: staged chapters need all five milestones',i=>{const c=v2(i);c.stages=true;},/introduction milestone/);
 assert.deepEqual(obsoleteChapters(base.chapters,['orphaned.snbt',base.chapters[0].file.replace('.json','.snbt'),'README.md']),['orphaned.snbt']);results.push('obsolete output files are reported');
 console.log(`PASS: ${results.length} quest/campaign validation fixtures; original and expanded ID spaces remain separate.`);
