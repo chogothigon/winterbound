@@ -16,7 +16,7 @@ const context = vm.createContext({
 for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wnNew,wnMigrate,wnRefresh,wnProposeSite,wnConfirmSite,wnRemoveSite,wnAddStation,wnRemoveStation,wnPrepare,wnStart,wnEnemyGone,wnTick,wnDamage,wnRepair,
-  wnInterrupt,wnAbandon,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment})`, context);
+  wnInterrupt,wnAbandon,wnScale,wnMaxActive,wnHeraldHealth,wnHeraldPhase,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment})`, context);
 const D = JSON.parse(JSON.stringify(context.global.WB_NIGHT));
 const C = context.global.WB_CAMPAIGN;
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -50,9 +50,38 @@ test('stations register within radius, per-type limits and no duplicates', () =>
 });
 test('preparation snapshots difficulty, participant scale and bounded fragment bonus', () => {
   const n = ready(); assert.equal(api.wnPrepare(D, n, 'nightmare', 1, 0, 0), 'difficulty');
-  assert.equal(api.wnPrepare(D, n, 'story', 3, 9, 0), 'prepared'); assert.equal(n.attemptId, 'night1'); assert.equal(n.scale, 2); assert.equal(n.maxIntegrity, 125); assert.equal(n.integrity, 125);
+  assert.equal(api.wnPrepare(D, n, 'story', 3, 9, 0), 'prepared'); assert.equal(n.attemptId, 'night1'); assert.equal(n.scale, 1.9); assert.equal(n.maxIntegrity, 125); assert.equal(n.integrity, 125);
   assert.equal(api.wnPrepare(D, n, 'hard', 1, 0, 0), 'busy');
-  api.wnStart(D, n, 0); assert.equal(n.queue.length, 8); assert.equal(n.scale, 2);
+  api.wnStart(D, n, 0); assert.equal(n.queue.length, 8); assert.equal(n.scale, 1.9); assert.equal(n.maxActive, 10); assert.equal(n.heraldHealth, 128);
+});
+test('scaling covers one to ten players with diminishing returns, bounded field and Herald health', () => {
+  const s = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(p => api.wnScale(D, p));
+  assert.deepEqual(s, [1, 1.5, 1.9, 2.3, 2.6, 2.9, 3.2, 3.4, 3.6, 3.8]); assert.equal(api.wnScale(D, 40), 3.8); assert.equal(api.wnScale(D, 0), 1);
+  for (let i = 2; i < s.length; i++) assert(s[i] - s[i - 1] <= s[i - 1] - s[i - 2] + 1e-9, 'each extra player adds no more than the last');
+  assert.equal(api.wnMaxActive(D, 'story', 1), 8); assert.equal(api.wnMaxActive(D, 'hard', 10), 24); assert.equal(api.wnMaxActive(D, 'standard', 10), 23);
+  assert.equal(api.wnHeraldHealth(D, 'standard', 1), 160); assert.equal(api.wnHeraldHealth(D, 'hard', 10), 962); assert(api.wnHeraldHealth(D, 'hard', 99) <= 1000);
+});
+test('the Frost Herald calls its escort once per final wave, keeping the enemy count exact', () => {
+  const n = ready(); api.wnPrepare(D, n, 'standard', 4, 0, 0); api.wnStart(D, n, 0);
+  assert.equal(api.wnHeraldPhase(D, n), 0, 'no escort before the final wave');
+  const fresh = ready(); api.wnPrepare(D, fresh, 'standard', 4, 0, 0); api.wnStart(D, fresh, 0);
+  let t = 1000; for (let w = 1; w < 6; w++) { clearWave(fresh, t); t += 1000; api.wnTick(D, fresh, t + 30 * 20); t += 30 * 20 + 1; }
+  assert.equal(fresh.wave, 6); const before = fresh.remaining, queued = fresh.queue.length;
+  const added = api.wnHeraldPhase(D, fresh); assert.equal(added, Math.round(2 * 2.3) * 2); assert.equal(added, 10);
+  assert.equal(fresh.remaining, before + added); assert.equal(fresh.queue.length, queued + added);
+  assert.equal(api.wnHeraldPhase(D, fresh), 0, 'only once');
+  assert.equal(clearWave(fresh, t), 'completed');
+  const interrupted = ready(); api.wnPrepare(D, interrupted, 'story', 1, 0, 0); api.wnStart(D, interrupted, 0); interrupted.heraldCalled = true; api.wnInterrupt(interrupted, 'test'); api.wnPrepare(D, interrupted, 'story', 1, 0, 0); api.wnStart(D, interrupted, 10);
+  assert.equal(interrupted.heraldCalled, false, 'a restarted wave has a fresh Herald phase');
+});
+test('fragment bonus is capped lower on Hard so it never exceeds Standard base integrity', () => {
+  const n = ready(); api.wnPrepare(D, n, 'hard', 1, 9, 0); assert.equal(n.maxIntegrity, 95);
+  const m = ready(); api.wnPrepare(D, m, 'standard', 1, 9, 0); assert.equal(m.maxIntegrity, 125);
+});
+test('every scaled wave, including the Herald escort, stays within 60 enemies; bad escorts are rejected', () => {
+  const bad = clone(D); bad.difficulties.story.escort = [['herald', 1]]; bad.scaleByPlayers = [1, 0.5]; bad.difficulties.hard.fragmentCap = 40;
+  const e = api.wnValidate(bad).join('|'); assert.match(e, /bad escort/); assert.match(e, /scaleByPlayers/); assert.match(e, /fragmentCap/);
+  const big = clone(D); big.difficulties.hard.escort = [['guard', 10]]; assert.match(api.wnValidate(big).join('|'), /exceeds 60/);
 });
 test('story night runs five waves to dawn with respites', () => {
   const n = ready(); api.wnPrepare(D, n, 'story', 1, 0, 0); assert.equal(api.wnStart(D, n, 0), 'started'); assert.equal(n.wave, 1); assert.equal(n.remaining, 4);

@@ -2,12 +2,14 @@
 
 ## 0.9.0-dev — Progression, Difficulty and Balance (in progress, 2026-12-02)
 
-Feature freeze continues. ADR-049.
+Feature freeze continues. ADR-049, ADR-050.
 
 - **Static-validated:** community contributions now count effort points by item (a log is worth four planks; a precision mechanism forty cogwheel-grade parts). See [contribution values](docs/balance/contribution-values.md).
 - Each kind of help can supply only part of a project, so every project needs a mix and no mod is mandatory.
 - Community goals rescaled (Standard total 29,000 points); the questbook shows project progress as a percentage.
 - New host command `/winterbound scale <solo|small|standard|large>` sets the campaign size; changing it never erases progress or repeats rewards.
+- **Static-validated:** the Longest Night now scales smoothly from one to ten players (more enemies, a bigger field and a tougher Herald, all fixed when the night is prepared). At half health the Frost Herald calls a small escort once. Hard's spare-fragment bonus is capped at +15. See [Longest Night scaling](docs/balance/longest-night-scaling.md).
+- New balance model `tools/Simulate-Campaign.mjs` ([results](docs/balance/campaign-simulation.md)); [Star Fragments review](docs/balance/star-fragments.md).
 - Railway crews no longer accept plain bread; a seventeenth noncombat star-fragment source (three hidden worlds).
 
 ## 0.8.0-dev — The Christmas Edition (in progress, 2026-12-02)

@@ -1,4 +1,4 @@
-// WinterBound: The Longest Night event definitions (0.6.0, original). Data only; runtime in 61_longest_night.js.
+// WinterBound: The Longest Night event definitions (0.6.0, original; 0.9.0 scaling for 1-10 players and the Herald's escort). Data only; runtime in 61_longest_night.js.
 // Stable IDs: event 'longest_night', milestone 'longest_night_survived', reward keys night:medal,
 // night:victory:<difficulty>, night:trophy. Enemy roster limited to mobs verified not to break blocks or explode:
 // zombies and husks (reinforcements and door breaking disabled), strays (arrows only), armoured husk guards (no modded terrain attacks).
@@ -17,15 +17,19 @@ global.WB_NIGHT = {
   startNeedsHost: false,    // true: only the host or an operator may begin (recommended on a dedicated server)
   minPoints: 6,             // personal recognition needs real station or defence actions, never presence alone
   actionsPerWave: 6,        // each player's station actions per wave (preparation counts as wave 0)
-  extraFragmentBonus: 5, extraFragmentCap: 25, // starting integrity per unique fragment beyond 12
+  extraFragmentBonus: 5, extraFragmentCap: 25, // starting integrity per unique fragment beyond the profile's goal (difficulty fragmentCap may lower the cap)
   lanternDrainSeconds: 10,  // every N seconds each snuffed lantern drains 1 integrity
   absentGraceSeconds: 60,   // an active night with nobody at the ward suspends (interrupted) after this
-  maxScale: 2.5, scalePerPlayer: 0.5, // enemy counts scale with participants present at preparation, never later
+  // Enemy counts scale with the participants present at preparation, never later (0.9.0: 1-10 players with
+  // diminishing returns; index = players - 1, more than ten uses the last entry). maxScale bounds the table.
+  scaleByPlayers: [1, 1.5, 1.9, 2.3, 2.6, 2.9, 3.2, 3.4, 3.6, 3.8], maxScale: 3.8,
+  activePerPlayer: 1,       // each extra participant allows one more enemy on the field (never above 24)
+  heraldPerPlayer: 0.3,     // the Frost Herald's health grows by this fraction of its base per extra participant (max 1000)
 
   difficulties: {
     story: {
       title: 'Story', integrity: 100, maxActive: 8, breakSeconds: 45, cooldownTicks: 2400, breachDamage: 5,
-      repairCap: 30, snuffPerWave: 2, tokens: 1, heraldHealth: 80,
+      repairCap: 30, snuffPerWave: 2, tokens: 1, heraldHealth: 80, escort: [['stray', 2]],
       waves: [
         [['zombie', 4]],
         [['zombie', 3], ['stray', 2]],
@@ -36,7 +40,7 @@ global.WB_NIGHT = {
     },
     standard: {
       title: 'Standard', integrity: 100, maxActive: 14, breakSeconds: 30, cooldownTicks: 6000, breachDamage: 8,
-      repairCap: 30, snuffPerWave: 3, tokens: 2, heraldHealth: 160,
+      repairCap: 30, snuffPerWave: 3, tokens: 2, heraldHealth: 160, escort: [['guard', 2], ['stray', 2]],
       waves: [
         [['zombie', 5], ['stray', 2]],
         [['husk', 3], ['stray', 4]],
@@ -48,7 +52,8 @@ global.WB_NIGHT = {
     },
     hard: {
       title: 'Hard', integrity: 80, maxActive: 20, breakSeconds: 20, cooldownTicks: 12000, breachDamage: 10,
-      repairCap: 25, snuffPerWave: 4, tokens: 3, heraldHealth: 260, trophy: true,
+      repairCap: 25, snuffPerWave: 4, tokens: 3, heraldHealth: 260, trophy: true, escort: [['guard', 3], ['stray', 3]],
+      fragmentCap: 15,      // Hard's fragment bonus stays below Standard's base integrity (80 + 15 < 100)
       waves: [
         [['zombie', 6], ['stray', 4]],
         [['husk', 4], ['stray', 5], ['husk', 2]],
@@ -60,6 +65,8 @@ global.WB_NIGHT = {
       ]
     }
   },
+
+  // escort: when the Frost Herald first falls to half health it calls these (scaled like a wave), once per attempt.
 
   // Summon templates. Every event enemy also receives the tags wb_night and wb_night_<attempt>, persistence and an
   // empty loot table (added by the controller). Helmets stop daylight burning; drop chances are zero.

@@ -1605,7 +1605,7 @@
     },
     {
       "path": "kubejs/server_scripts/60_longest_night_definitions.js",
-      "sha256": "30ee3815e456da836cc90ec2655be11c15980c50c19be631a38de4a5abd5b15d",
+      "sha256": "5b17df547bd42bd92a33f2fb71b8808c6be092a23adaa7ea22d3834373d598d4",
       "targets": [
         "client",
         "server"
@@ -1615,7 +1615,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "75c30c749a12b68354da5877291b726766f9cada0e66f5105446cddae1661dc9",
+      "sha256": "2e42545dea2862790c582b61d89876707b8dc66404618f680f4f5b62ba73f416",
       "targets": [
         "client",
         "server"

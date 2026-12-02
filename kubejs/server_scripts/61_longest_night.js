@@ -82,7 +82,31 @@ const wnAddStation = (D, n, type, pos) => {
 }
 const wnRemoveStation = (n, pos) => { const key = wnPosKey(pos); if (!n.stations[key]) return 'none'; delete n.stations[key]; return 'removed' }
 
-const wnScale = (D, players) => Math.min(D.maxScale, 1 + D.scalePerPlayer * Math.max(0, players - 1))
+const wnScale = (D, players) => {
+  const n = Math.max(1, Math.floor(players) || 1)
+  const table = D.scaleByPlayers
+  if (Array.isArray(table) && table.length) return Math.min(D.maxScale, table[Math.min(n, table.length) - 1])
+  return Math.min(D.maxScale, 1 + (D.scalePerPlayer || 0) * (n - 1))
+}
+// Field size and Herald health also follow the preparation snapshot.
+const wnMaxActive = (D, diff, players) => Math.min(24, D.difficulties[diff].maxActive + (D.activePerPlayer || 0) * Math.max(0, Math.min(10, players) - 1))
+const wnHeraldHealth = (D, diff, players) => Math.min(1000, Math.round(D.difficulties[diff].heraldHealth * (1 + (D.heraldPerPlayer || 0) * Math.max(0, Math.min(10, players) - 1))))
+const wnEscortQueue = (D, diff, scale) => {
+  let out = []
+  ;(D.difficulties[diff].escort || []).forEach(entry => { for (let i = 0, c = Math.max(1, Math.round(entry[1] * scale)); i < c; i++) out.push(entry[0]) })
+  return out
+}
+// The Frost Herald's second phase: at half health, once per attempt, it calls its escort. Queue and remaining grow
+// together, so the enemy-count invariant holds. Returns the number of enemies added.
+const wnHeraldPhase = (D, n) => {
+  if (n.phase !== 'active' || n.heraldCalled || n.wave < D.difficulties[n.difficulty].waves.length) return 0
+  n.heraldCalled = true
+  const add = wnEscortQueue(D, n.difficulty, n.scale)
+  add.forEach(k => n.queue.push(k))
+  n.remaining += add.length
+  wnLog(n, { k: 'herald_phase', a: n.attemptId, add: add.length })
+  return add.length
+}
 const wnWaveQueue = (D, diff, wave, scale) => {
   let out = []
   ;(D.difficulties[diff].waves[wave - 1] || []).forEach(entry => {
@@ -108,9 +132,12 @@ const wnPrepare = (D, n, diff, players, extraFragments, now) => {
   n.attemptId = `night${n.attempt}`
   n.difficulty = diff
   n.scale = wnScale(D, players)
+  n.maxActive = wnMaxActive(D, diff, players)
+  n.heraldHealth = wnHeraldHealth(D, diff, players)
+  n.heraldCalled = false
   n.wave = 0
   n.checkpoint = 0
-  n.maxIntegrity = def.integrity + Math.min(D.extraFragmentCap, D.extraFragmentBonus * Math.max(0, extraFragments))
+  n.maxIntegrity = def.integrity + Math.min(def.fragmentCap >= 0 ? Math.min(def.fragmentCap, D.extraFragmentCap) : D.extraFragmentCap, D.extraFragmentBonus * Math.max(0, extraFragments))
   n.integrity = n.maxIntegrity
   n.queue = []
   n.remaining = 0
@@ -128,6 +155,7 @@ const wnBeginWave = (D, n, wave, now) => {
   n.phase = 'active'
   n.wave = wave
   n.queue = wnWaveQueue(D, n.difficulty, wave, n.scale)
+  n.heraldCalled = false
   n.remaining = n.queue.length
   n.repaired = 0
   n.drainAt = now + D.lanternDrainSeconds * 20
@@ -259,11 +287,15 @@ const wnValidate = D => {
     if (!last.some(e => (D.enemies[e[0]] || {}).finale)) errors.push(`${k}: last wave needs the finale`)
     if (!whole(d.tokens, 1, 3)) errors.push(`${k}: tokens 1-3`)
     let biggest = 0
-    d.waves.forEach(w => { let t = 0; w.forEach(e => { t += (D.enemies[e[0]] || {}).finale ? e[1] : Math.round(e[1] * D.maxScale) }); biggest = Math.max(biggest, t) })
+    d.waves.forEach((w, i) => { let t = 0; w.forEach(e => { t += (D.enemies[e[0]] || {}).finale ? e[1] : Math.round(e[1] * D.maxScale) }); if (i === d.waves.length - 1) (d.escort || []).forEach(e => { t += Math.round(e[1] * D.maxScale) }); biggest = Math.max(biggest, t) })
+    ;(d.escort || []).forEach(e => { if (!D.enemies[e[0]] || D.enemies[e[0]].finale || !Number.isInteger(e[1]) || !(e[1] > 0)) errors.push(`${k}: bad escort ${e[0]}`) })
+    if (d.fragmentCap !== undefined && !whole(d.fragmentCap, 0, 25)) errors.push(`${k}: fragmentCap 0-25`)
     if (biggest > 60) errors.push(`${k}: a scaled wave exceeds 60 enemies`)
   })
   if (!(D.leashRadius > D.arenaRadius && D.breachRadius < D.stationRadius && D.minPoints > 0)) errors.push('radii/minPoints inconsistent')
-  if (!(D.maxScale >= 1 && D.maxScale <= 3 && D.scalePerPlayer >= 0 && D.actionsPerWave > 0 && D.actionsPerWave <= 12 && D.lanternDrainSeconds >= 2 && D.absentGraceSeconds >= 5)) errors.push('invalid scaling/action/timer limits')
+  if (D.scaleByPlayers !== undefined && !(Array.isArray(D.scaleByPlayers) && D.scaleByPlayers.length >= 1 && D.scaleByPlayers.length <= 10 && D.scaleByPlayers.every((v, i, a) => v >= 1 && v <= D.maxScale && (i === 0 || v >= a[i - 1])))) errors.push('scaleByPlayers must rise from 1 within maxScale')
+  if (!((D.activePerPlayer || 0) >= 0 && (D.activePerPlayer || 0) <= 2 && (D.heraldPerPlayer || 0) >= 0 && (D.heraldPerPlayer || 0) <= 0.5)) errors.push('invalid per-player limits')
+  if (!(D.maxScale >= 1 && D.maxScale <= 4 && (D.scalePerPlayer === undefined || D.scalePerPlayer >= 0) && D.actionsPerWave > 0 && D.actionsPerWave <= 12 && D.lanternDrainSeconds >= 2 && D.absentGraceSeconds >= 5)) errors.push('invalid scaling/action/timer limits')
   if (!whole(D.minPoints, 1, 1000) || !whole(D.extraFragmentCap, 0, 25) || !whole(D.extraFragmentBonus, 0, 5)) errors.push('invalid reward/fragment limits')
   Object.keys(D.enemies).forEach(k => { if (['minecraft:zombie', 'minecraft:husk', 'minecraft:stray'].indexOf(D.enemies[k].id) < 0) errors.push('unreviewed enemy: ' + k) })
   } catch (e) { errors.push('malformed definitions: ' + e) }
@@ -330,9 +362,10 @@ const wnSpawn = (server, n, kind, index) => {
   let def = D.enemies[kind]
   let p = n.site.arrivals[index % n.site.arrivals.length]
   let extra = def.nbt ? def.nbt + ',' : ''
-  if (def.finale) extra += `Health:${D.difficulties[n.difficulty].heraldHealth}f,Attributes:[{Name:"generic.max_health",Base:${D.difficulties[n.difficulty].heraldHealth}d}],`
+  let hp = n.heraldHealth > 0 ? n.heraldHealth : D.difficulties[n.difficulty].heraldHealth
+  if (def.finale) extra += `Health:${hp}f,Attributes:[{Name:"generic.max_health",Base:${hp}d}],`
   if (!wnArrivalSafe(wnLevel(server, n), p)) return false
-  let nbt = `{${extra}Tags:["wb_night","winterbound_night_owned","wb_night_${n.attemptId}","${wnMarker(n)}"],CanPickUpLoot:0b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`
+  let nbt = `{${extra}Tags:["wb_night","winterbound_night_owned","wb_night_${n.attemptId}","${wnMarker(n)}"${def.finale ? ',"wb_night_herald"' : ''}],CanPickUpLoot:0b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`
   if (wnCmd(server, `execute in ${n.site.dim} run summon ${def.id} ${p.x + 0.5} ${p.y} ${p.z + 0.5} ${nbt}`) < 1) return false
   if (def.finale) wnTell(server, n, Text.aqua('[Longest Night] The Frost Herald strides out of the dark. Hold the ward!'))
   return true
@@ -468,6 +501,11 @@ const wnSecond = server => {
       if (!e.isAlive()) return
       n.live[String(e.uuid)] = true
       live++
+      if (!n.heraldCalled && e.tags.contains('wb_night_herald')) {
+        try {
+          if (e.health <= e.maxHealth / 2 && wnHeraldPhase(D, n) > 0) wnTell(server, n, Text.aqua('[Longest Night] The Frost Herald raises its bow to the sky and calls the frost to its side!'))
+        } catch (err) { /* health unreadable: no second phase */ }
+      }
       let d = Math.hypot(e.x - center.x, e.z - center.z)
       if (d <= D.breachRadius) {
         let r = wnDamage(D, n, D.difficulties[n.difficulty].breachDamage, now, 'the ward was breached')
@@ -493,7 +531,7 @@ const wnSecond = server => {
     })
     if (n.phase === 'active') {
       let index = n.queue.length
-      while (n.queue.length && live < D.difficulties[n.difficulty].maxActive) {
+      while (n.queue.length && live < (n.maxActive > 0 ? n.maxActive : D.difficulties[n.difficulty].maxActive)) {
         if (!wnSpawn(server, n, n.queue[0], index++)) { wnInterrupt(n, 'arrival blocked or summon failed'); wnClearEnemies(server, n); break }
         n.queue.shift(); live++
       }

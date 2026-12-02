@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-050 — Longest Night scaling for 1-10 players and the Frost Herald's escort (accepted, 2026-12-02)
+
+Replace the linear multiplier capped at 2.5 (reached at four players) with a diminishing-returns table for one to ten players (up to 3.8). Let the enemy field grow by one per extra player (at most 24) and the Herald's health by 30% of base per extra player (at most 1,000). Everything is still snapshotted at preparation. Give the Herald a bounded second phase: at half health, once per final wave, it calls a small escort that is scaled like the wave and counted in the wave's enemy total. Keep per-wave repair caps fixed. Cap Hard's spare-fragment bonus at +15. Keep the Standard star-fragment requirement at 12 (17 noncombat sources). Wave lists stay unchanged until a client run is timed. See [Longest Night scaling](balance/longest-night-scaling.md) and [Star Fragments](balance/star-fragments.md).
+
 ## ADR-049 — Effort-based contribution values, route shares and campaign profiles (accepted, 2026-12-02)
 
 Value every accepted item by the effort to make it (`26_contribution_values.js`), not by the route that accepts it. Give each route a `maxShare` so no single kind of help can finish a project and no mod or specialisation is mandatory. Rescale the Standard campaign to 29,000 EP. Add host-chosen campaign profiles (solo, small, standard, large) stored in campaign state schema 4; a profile change never erases contributions, reopens a completed project or re-offers a reward. Keep the Standard star-fragment requirement at 12 until enough noncombat sources exist (17 of 31 today). See [contribution values](balance/contribution-values.md).
