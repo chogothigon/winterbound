@@ -2,7 +2,7 @@
 
 ## 0.9.1-dev — The Player Experience (in progress, 2026-12-02)
 
-Feature freeze continues. ADR-054 to ADR-056. 311 JARs; 368 quests in 23 chapters (12 new since 0.8.0, mostly early-game steps in the first two chapters).
+Feature freeze continues. ADR-054 to ADR-057. 311 JARs; 368 quests in 23 chapters (12 new since 0.8.0, mostly early-game steps in the first two chapters).
 
 - **Static-validated:** every quest rewritten by hand in a plain, game-tutorial voice. The Why/Do/Expected template is gone. See [QUESTBOOK-STYLE](docs/QUESTBOOK-STYLE.md).
 - Chapters are grouped as the Northern Chronicle, Professions, Expeditions, Christmas and Field Guide, without "Your Craft:" or "Expedition:" prefixes.
@@ -17,6 +17,7 @@ Feature freeze continues. ADR-054 to ADR-056. 311 JARs; 368 quests in 23 chapter
 - New players get 30 minutes of cold immunity; a death in that time gives the rest back, and every later respawn gives five minutes. Each new player finds four sheep nearby after their first minute, and cold biomes spawn more sheep.
 - Firearms quest icons show a real gun, ammunition and sight instead of blank items.
 - The export now lists Complementary Reimagined r5.6.1, and shaders (Complementary + Euphoria Patches) are on by default.
+- **The Longest Night is now a siege (static-validated, ADR-057):** a 48-block arena to fortify, up to eight arrival points, rushers that go for the ward, monsters that break walls from Standard up (the damage stays), creepers that blow holes and spiders that climb. Players can build any time; a walkable path to the ward must stay open. New Nightmare (8 waves) and Legendary (10 waves) difficulties with their own questbook mastery quests. See [Longest Night siege](docs/balance/longest-night-siege.md).
 - **Runtime-tested (partial, 2026-12-02):** the 0.9.1 export imports fresh, loads with 0 script errors, and reaches a new survival world; after screenshots at GUI scales 2, 3 and 4 in `docs/testing/ui-091/after/` ([playtest-091](docs/testing/playtest-091.json)). The timed first hour and the engineering, casual and adventure paths have not been played yet.
 
 ## 0.9.0-dev — Progression, Difficulty and Balance (in progress, 2026-12-02)

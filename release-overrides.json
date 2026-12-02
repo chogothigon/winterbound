@@ -853,7 +853,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "803595767865d7b7176196bbdc3f8f57961bf0ea4417100b66b4fac85a6fd45e",
+      "sha256": "4a7e0ff4889ecf94cf6b9af4235c9271f7b26d1c29e517b152806f9f81cf8230",
       "targets": [
         "client",
         "server"
@@ -1605,7 +1605,7 @@
     },
     {
       "path": "kubejs/server_scripts/60_longest_night_definitions.js",
-      "sha256": "5b17df547bd42bd92a33f2fb71b8808c6be092a23adaa7ea22d3834373d598d4",
+      "sha256": "14d937ac18d7720c52646dbf255ed907a0a81255864a19820e2baeef27214ce4",
       "targets": [
         "client",
         "server"
@@ -1615,7 +1615,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "2e42545dea2862790c582b61d89876707b8dc66404618f680f4f5b62ba73f416",
+      "sha256": "49f2b350d3d834fd935b8f34f49a4c038411711715aa8ad3819dcfe04b4bab5c",
       "targets": [
         "client",
         "server"
@@ -1625,7 +1625,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/v_longest_night.snbt",
-      "sha256": "1c64447be051b257b1d14861b5b3d0fba937884b127794bec2479206f1dab642",
+      "sha256": "2c1f54fe5a138d5cc2ad7a91d4a87e6252ed5f29063b6c7ca1fa8d192eae4b51",
       "targets": [
         "client",
         "server"

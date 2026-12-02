@@ -37,7 +37,7 @@
 			description: [
 				"Craft a Star Ward from amethyst blocks, a Star Lens, gold and the Star Shard keepsake everyone received when the fragments were found."
 				""
-				"Place it on open, fairly flat ground well away from homes and machines: enemies arrive 20 blocks out on every side and walk in across the arena. The core tells you what it found when you place it."
+				"Place it on open ground well away from homes: the arena is 48 blocks across in every direction, and enemies arrive at up to eight points on its edge. The core tells you what it found when you place it."
 			]
 			icon: "winterbound:star_ward"
 			id: "5A27C4B2000A0002"
@@ -59,7 +59,11 @@
 				"5A27C4B2000A0002"
 			]
 			description: [
-				"The host clicks the link the core shows (or runs &f/winterbound night site confirm&r). Confirming is a promise that nobody's build is inside the arena. The event never builds, breaks or resets terrain."
+				"The host clicks the link the core shows (or runs &f/winterbound night site confirm&r). Confirming is a promise that nobody's home is inside the arena."
+				""
+				"Everything inside is yours to fortify: walls, ditches, towers, before the night or between waves. The one rule is that monsters must always have at least one walkable path to the ward (1 wide, 2 tall). The night will not start without one, a wave waits for one, and a walled-in ward weakens."
+				""
+				"From Standard up, monsters break walls they are stuck against, and that damage stays."
 			]
 			icon: "minecraft:bell"
 			id: "5A27C4B2000A0003"
@@ -85,16 +89,18 @@
 				"5A27C4B2000A0003"
 			]
 			description: [
-				"&fStory&r: five waves, a sturdy ward and long rests. Made to be played alone."
-				"&fStandard&r: six waves, for a group of friends."
-				"&fHard&r: seven waves, a weaker ward and short rests."
+				"&fStory&r: five waves, a sturdy ward and long rests. Monsters never break blocks. Made to be played alone."
+				"&fStandard&r: six waves, for a group of friends. Monsters break wood, dirt, glass and other soft blocks."
+				"&fHard&r: seven waves with spiders and creepers. Monsters break stone."
+				"&fNightmare&r: eight waves, vindicators and witches. Monsters break anything an iron pickaxe can."
+				"&fLegendary&r: ten waves, ravagers and evokers, and monsters that break anything short of the ward itself. Built to be lost."
 				""
-				"Right-click the Star Ward to pick one. Enemy numbers are set by how many players are at the ward when you start, and never rise if someone joins later. Any difficulty completes the story."
+				"Rushers run straight for the ward and ignore you unless you stand in their way; the rest hunt defenders. Right-click the Star Ward to pick a difficulty. Enemy numbers are set by how many players are at the ward when you start. Any difficulty completes the story."
 			]
 			icon: "minecraft:compass"
 			id: "5A27C4B2000A0004"
 			shape: "rsquare"
-			subtitle: "Story, Standard or Hard"
+			subtitle: "Five nights, from Story to Legendary"
 			tasks: [
 				{
 					id: "5A27C4B2000A1003"
@@ -390,7 +396,7 @@
 				"5A27C4B2000A0003"
 			]
 			description: [
-				"Start the night and hold through the second wave. Enemies walk in from the edge of the arena, and any that reach the ward strike it. Meet them out in the open, not beside the core. Zombies and strays come first."
+				"Start the night and hold through the second wave. Enemies walk in from the edge of the arena, and any that reach the ward strike it. Zombies and strays come first; a fort that funnels them through one gate does a lot of the work."
 			]
 			icon: "minecraft:iron_sword"
 			id: "5A27C4B2000A0010"
@@ -416,7 +422,7 @@
 				"5A27C4B2000A0010"
 			]
 			description: [
-				"Husks join the strays, and on harder nights armoured Rime Guards too. Keep the lanterns lit and the workshop busy through wave four."
+				"Husks join the strays, and on harder nights armoured Rime Guards, spiders that climb your walls and creepers that blow holes in them. Keep the lanterns lit, the workshop busy and the walls patched through wave four."
 			]
 			icon: "twilightforest:arctic_fur"
 			id: "5A27C4B2000A0011"
@@ -496,7 +502,7 @@
 				"5A27C4B2000A0012"
 			]
 			description: [
-				"Survive on Hard: a weaker ward, shorter rests and more enemies. Earns three Frost Tokens and the Star Ward Trophy the first time."
+				"Survive on Hard: spiders, creepers, monsters that dig through stone and short rests. Earns three Frost Tokens and the Star Ward Trophy the first time."
 			]
 			icon: "winterbound:star_ward_trophy"
 			id: "5A27C4B2000A0014"
@@ -601,6 +607,62 @@
 			title: "A Watch Without a Blade"
 			x: 1.5d
 			y: 5.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000A0014"
+			]
+			description: [
+				"Survive on Nightmare: eight waves, vindicators with axes, and monsters that tear through anything an iron pickaxe can. Build in obsidian or build twice. Earns three more Frost Tokens the first time."
+			]
+			icon: "minecraft:netherite_sword"
+			id: "5A27C4B2000A0018"
+			optional: true
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "Eight waves"
+			tasks: [
+				{
+					icon: "minecraft:netherite_sword"
+					id: "5A27C4B2000A1017"
+					tags: [
+						"winterbound_night_victory_nightmare"
+					]
+					title: "Survive a Nightmare night"
+					type: "custom"
+				}
+			]
+			title: "A Nightmare Night"
+			x: 15.0d
+			y: -8.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000A0018"
+			]
+			description: [
+				"Survive on Legendary: ten waves, ravagers, evokers and a Frost Herald with over a thousand hit points, against monsters that break everything but the ward. It is meant to be nearly impossible. Earns three more Frost Tokens the first time, and bragging rights."
+			]
+			icon: "minecraft:dragon_head"
+			id: "5A27C4B2000A0019"
+			optional: true
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "Ten waves"
+			tasks: [
+				{
+					icon: "minecraft:dragon_head"
+					id: "5A27C4B2000A1018"
+					tags: [
+						"winterbound_night_victory_legendary"
+					]
+					title: "Survive a Legendary night"
+					type: "custom"
+				}
+			]
+			title: "A Legendary Night"
+			x: 17.5d
+			y: -8.0d
 		}
 	]
 	subtitle: [

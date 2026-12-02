@@ -887,6 +887,10 @@
     "5A27C4B200031008": "task:market",
     "5A27C4B200031009": "task:market",
     "5A27C4B20003100A": "task:market",
-    "5A27C4B20003100B": "task:market"
+    "5A27C4B20003100B": "task:market",
+    "5A27C4B2000A0018": "quest:night",
+    "5A27C4B2000A1017": "task:night",
+    "5A27C4B2000A0019": "quest:night",
+    "5A27C4B2000A1018": "task:night"
   }
 }

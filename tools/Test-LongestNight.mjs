@@ -16,7 +16,7 @@ const context = vm.createContext({
 for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wnNew,wnMigrate,wnRefresh,wnProposeSite,wnConfirmSite,wnRemoveSite,wnAddStation,wnRemoveStation,wnPrepare,wnStart,wnEnemyGone,wnTick,wnDamage,wnRepair,
-  wnInterrupt,wnAbandon,wnScale,wnMaxActive,wnHeraldHealth,wnHeraldPhase,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment})`, context);
+  wnInterrupt,wnAbandon,wnScale,wnMaxActive,wnHeraldHealth,wnHeraldPhase,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment,wnRouteOpen,wnCanBreak})`, context);
 const D = JSON.parse(JSON.stringify(context.global.WB_NIGHT));
 const C = context.global.WB_CAMPAIGN;
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -49,7 +49,7 @@ test('stations register within radius, per-type limits and no duplicates', () =>
   assert.equal(api.wnRemoveStation(n, { x: 105, y: 64, z: 100 }), 'removed');
 });
 test('preparation snapshots difficulty, participant scale and bounded fragment bonus', () => {
-  const n = ready(); assert.equal(api.wnPrepare(D, n, 'nightmare', 1, 0, 0), 'difficulty');
+  const n = ready(); assert.equal(api.wnPrepare(D, n, 'impossible', 1, 0, 0), 'difficulty');
   assert.equal(api.wnPrepare(D, n, 'story', 3, 9, 0), 'prepared'); assert.equal(n.attemptId, 'night1'); assert.equal(n.scale, 1.9); assert.equal(n.maxIntegrity, 125); assert.equal(n.integrity, 125);
   assert.equal(api.wnPrepare(D, n, 'hard', 1, 0, 0), 'busy');
   api.wnStart(D, n, 0); assert.equal(n.queue.length, 8); assert.equal(n.scale, 1.9); assert.equal(n.maxActive, 10); assert.equal(n.heraldHealth, 128);
@@ -59,7 +59,7 @@ test('scaling covers one to ten players with diminishing returns, bounded field 
   assert.deepEqual(s, [1, 1.5, 1.9, 2.3, 2.6, 2.9, 3.2, 3.4, 3.6, 3.8]); assert.equal(api.wnScale(D, 40), 3.8); assert.equal(api.wnScale(D, 0), 1);
   for (let i = 2; i < s.length; i++) assert(s[i] - s[i - 1] <= s[i - 1] - s[i - 2] + 1e-9, 'each extra player adds no more than the last');
   assert.equal(api.wnMaxActive(D, 'story', 1), 8); assert.equal(api.wnMaxActive(D, 'hard', 10), 24); assert.equal(api.wnMaxActive(D, 'standard', 10), 23);
-  assert.equal(api.wnHeraldHealth(D, 'standard', 1), 160); assert.equal(api.wnHeraldHealth(D, 'hard', 10), 962); assert(api.wnHeraldHealth(D, 'hard', 99) <= 1000);
+  assert.equal(api.wnHeraldHealth(D, 'standard', 1), 160); assert.equal(api.wnHeraldHealth(D, 'hard', 10), 962); assert(api.wnHeraldHealth(D, 'hard', 99) <= 4000); assert(api.wnHeraldHealth(D, 'legendary', 99) <= 4000);
 });
 test('the Frost Herald calls its escort once per final wave, keeping the enemy count exact', () => {
   const n = ready(); api.wnPrepare(D, n, 'standard', 4, 0, 0); api.wnStart(D, n, 0);
@@ -179,8 +179,8 @@ test('cleanup discards only owned enemies of this attempt; never kills unrelated
   api.wnClearEnemies({getLevel:()=>({getEntities:()=>entities})},n);
   assert.deepEqual(removed,['own']); assert.equal(n.remaining,4); assert.deepEqual(Object.keys(n.live),[]);
 });
-test('unsafe configuration cannot silently admit terrain-changing enemies or invalid timing',()=>{
-  const bad=clone(D); bad.enemies.zombie.id='minecraft:creeper'; bad.maxScale=Infinity; bad.actionsPerWave=999; bad.lanternDrainSeconds=0;
+test('unsafe configuration cannot silently admit unreviewed (flying) enemies or invalid timing',()=>{
+  const bad=clone(D); bad.enemies.zombie.id='minecraft:ghast'; bad.maxScale=Infinity; bad.actionsPerWave=999; bad.lanternDrainSeconds=0;
   const errors=api.wnValidate(bad).join('|'); assert.match(errors,/unreviewed enemy/); assert.match(errors,/scaling\/action\/timer/);
   for(const value of [null, {}, {...D,difficulties:{story:{waves:null}}}, {...D,difficulties:{story:{waves:[null]}}}]) assert(api.wnValidate(value).length > 0);
   const nonfinite=clone(D);nonfinite.difficulties.story.integrity=Infinity;assert.match(api.wnValidate(nonfinite).join('|'),/invalid limits/);
@@ -191,5 +191,40 @@ test('offline recognition survives a later attempt through stable ledger entitle
   const player={uuid:'offline',persistentData:{getCompound:()=>best,put:()=>{}}};
   loginHandlers.at(-1)({server:{persistentData:{getString:()=>''}},player});
   assert.equal(best.victory_standard,true);assert.equal(best.wave,6);assert.equal(best.victory_hard,undefined);
+});
+// ---- 0.9.1 siege -------------------------------------------------------------------------------------------------
+test('siege: five difficulties, digging rises with difficulty, Story never digs, caps hold', () => {
+  assert.deepEqual(Object.keys(D.difficulties), ['story', 'standard', 'hard', 'nightmare', 'legendary']);
+  assert.deepEqual(Object.keys(D.difficulties).map(k => D.difficulties[k].dig), ['none', 'soft', 'stone', 'iron', 'any']);
+  assert.equal(D.arenaRadius, 48); assert(D.stationRadius < D.arenaRadius && D.participantRadius > D.leashRadius);
+  assert(api.wnMaxActive(D, 'legendary', 10) <= 40); assert(api.wnMaxActive(D, 'hard', 10) <= 24);
+  assert(D.difficulties.legendary.waves.length > D.difficulties.nightmare.waves.length && D.difficulties.nightmare.waves.length > D.difficulties.hard.waves.length);
+  Object.keys(D.enemies).forEach(k => assert(['digger', 'rusher', 'ranged', 'climber', 'sapper'].includes(D.enemies[k].role), k + ' has a role'));
+  const bad = clone(D); bad.difficulties.standard.dig = 'diamond'; bad.difficulties.hard.digSeconds = 0; bad.difficulties.legendary.activeCap = 99;
+  const e = api.wnValidate(bad).join('|'); assert.match(e, /standard: invalid dig tier/); assert.match(e, /hard: invalid dig tier/); assert.match(e, /activeCap/);
+});
+test('siege: dig tiers break only what each difficulty allows; never block entities, fluids, ward blocks or bedrock', () => {
+  const planks = { id: 'minecraft:oak_planks', hardness: 2, axe: true }, dirt = { id: 'minecraft:dirt', hardness: 0.5, shovel: true };
+  const cobble = { id: 'minecraft:cobblestone', hardness: 2, pickaxe: true }, iron = { id: 'minecraft:iron_block', hardness: 5, pickaxe: true, needsIron: false };
+  const diamondOre = { id: 'minecraft:diamond_ore', hardness: 3, pickaxe: true, needsIron: true }, obsidian = { id: 'minecraft:obsidian', hardness: 50, pickaxe: true, needsDiamond: true };
+  const row = b => ['soft', 'stone', 'iron', 'any', 'none'].map(t => api.wnCanBreak(t, b));
+  assert.deepEqual(row(planks), [true, true, true, true, false]); assert.deepEqual(row(dirt), [true, true, true, true, false]);
+  assert.deepEqual(row(cobble), [false, true, true, true, false]); assert.deepEqual(row(iron), [false, true, true, true, false]);
+  assert.deepEqual(row(diamondOre), [false, false, true, true, false]); assert.deepEqual(row(obsidian), [false, false, false, true, false]);
+  for (const never of [{ ...planks, entity: true }, { ...cobble, id: 'winterbound:star_ward' }, { id: 'minecraft:bedrock', hardness: -1, pickaxe: true }, { id: 'minecraft:water', hardness: 100, fluid: true }, { id: 'minecraft:air', hardness: 0, open: true }])
+    assert.deepEqual(row(never), [false, false, false, false, false], never.id);
+});
+test('siege: the route check finds a walkable gap and refuses a fully walled ward', () => {
+  const s = { x: 0, y: 64, z: 0 }, arr = [{ x: 48, y: 64, z: 0 }];
+  const flat = (walls) => [(x, y, z) => y >= 64 && !walls(x, y, z), (x, y, z) => y < 64 || walls(x, y, z)];
+  const ring = gap => (x, y, z) => { const d = Math.hypot(x, z); return d >= 9.5 && d < 10.5 && y >= 64 && y <= 66 && !(gap && z === 0 && x > 0); };
+  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(() => false)), true, 'open field');
+  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(ring(false))), false, 'closed ring of walls');
+  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(ring(true))), true, 'one gap 1 wide, 2+ tall');
+  const lowGap = (x, y, z) => ring(false)(x, y, z) && !(z === 0 && x > 0 && y === 64); // a 1-high hole is not walkable
+  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(lowGap)), false);
+  const step = (x, y, z) => ring(false)(x, y, z) && !(z === 0 && x > 0 && y >= 65); // a one-block step up through the wall
+  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(step)), true);
+  assert.equal(api.wnRouteOpen(D, s, [], ...flat(() => false)), false, 'no arrivals, no route');
 });
 console.log(`PASS: ${results.length} Longest Night logic scenarios. Client playthrough and multiplayer acceptance remain separate.`);

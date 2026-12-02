@@ -4,8 +4,10 @@
 //
 // Phases: locked -> available -> preparing -> active <-> between -> completed
 //         active/between -> failed (cooldown) | interrupted (save/quit, nobody present) -> preparing (resume)
-// One attempt at a time, each with a stable attempt ID. The controller never places or breaks blocks other than
-// swapping its own Ward Lanterns between lit and snuffed, and only spawns enemies at the confirmed site.
+// One attempt at a time, each with a stable attempt ID. Enemies spawn only at the confirmed site's arrival points.
+// 0.9.1 siege: players fortify the arena; a night starts only if monsters can still walk to the ward, and from
+// Standard up a stuck digger breaks the block in its way (permanent, owner decision; never block entities, the ward
+// or its stations). The controller itself only swaps its own Ward Lanterns between lit and snuffed.
 //
 // Player commands:   /winterbound night [status|prepare <difficulty>|start]
 // Host/operator:     /winterbound night site confirm | abandon
@@ -89,8 +91,8 @@ const wnScale = (D, players) => {
   return Math.min(D.maxScale, 1 + (D.scalePerPlayer || 0) * (n - 1))
 }
 // Field size and Herald health also follow the preparation snapshot.
-const wnMaxActive = (D, diff, players) => Math.min(24, D.difficulties[diff].maxActive + (D.activePerPlayer || 0) * Math.max(0, Math.min(10, players) - 1))
-const wnHeraldHealth = (D, diff, players) => Math.min(1000, Math.round(D.difficulties[diff].heraldHealth * (1 + (D.heraldPerPlayer || 0) * Math.max(0, Math.min(10, players) - 1))))
+const wnMaxActive = (D, diff, players) => Math.min(D.difficulties[diff].activeCap || 24, D.difficulties[diff].maxActive + (D.activePerPlayer || 0) * Math.max(0, Math.min(10, players) - 1))
+const wnHeraldHealth = (D, diff, players) => Math.min(4000, Math.round(D.difficulties[diff].heraldHealth * (1 + (D.heraldPerPlayer || 0) * Math.max(0, Math.min(10, players) - 1))))
 const wnEscortQueue = (D, diff, scale) => {
   let out = []
   ;(D.difficulties[diff].escort || []).forEach(entry => { for (let i = 0, c = Math.max(1, Math.round(entry[1] * scale)); i < c; i++) out.push(entry[0]) })
@@ -272,6 +274,48 @@ const wnRewardsFor = (D, n, uuid) => {
   return out
 }
 
+// Route check (0.9.1): can a walking monster get from any arrival point to the ward? Pure breadth-first search over
+// feet positions; the world binding supplies open(x,y,z) (no collision) and floor(x,y,z) (something to stand on).
+// Moves: four directions, up one block (with head room to jump) or down up to three. Bounded by the arena.
+const wnRouteOpen = (D, site, arrivals, open, floor, limit) => {
+  let R = D.arenaRadius + 2, H = D.pathHeight || 12, goal = D.breachRadius + 1.5, cap = limit || 80000
+  let stand = (x, y, z) => open(x, y, z) && open(x, y + 1, z) && floor(x, y - 1, z)
+  let seen = {}
+  let queue = []
+  ;(arrivals || []).forEach(p => { if (stand(p.x, p.y, p.z)) { seen[`${p.x},${p.y},${p.z}`] = 1; queue.push([p.x, p.y, p.z]) } })
+  let head = 0
+  while (head < queue.length) {
+    if (head > cap) return false
+    let c = queue[head++]
+    if (Math.hypot(c[0] - site.x, c[2] - site.z) <= goal && Math.abs(c[1] - site.y) <= 3) return true
+    for (let d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      let x = c[0] + d[0], z = c[2] + d[1]
+      if (Math.hypot(x - site.x, z - site.z) > R) continue
+      for (let dy of [0, 1, -1, -2, -3]) {
+        let y = c[1] + dy
+        if (Math.abs(y - site.y) > H) continue
+        if (dy === 1 && !open(c[0], c[1] + 2, c[2])) continue
+        if (dy < 0 && !(open(x, c[1], z) && open(x, c[1] + 1, z))) continue // step off the edge first
+        if (!stand(x, y, z)) continue
+        let key = `${x},${y},${z}`
+        if (!seen[key]) { seen[key] = 1; queue.push([x, y, z]) }
+        break
+      }
+    }
+  }
+  return false
+}
+
+// Dig tiers (0.9.1). b describes one block: hardness, open (no collision), entity, fluid, id and tool tags.
+// Never breakable at any tier: block entities (chests, machines), fluids, unbreakable blocks and WinterBound blocks.
+let wnCanBreak = (tier, b) => {
+  if (!b || b.open || b.entity || b.fluid || !(b.hardness >= 0) || String(b.id).indexOf('winterbound:') === 0) return false
+  let soft = b.hardness <= 3 && (b.hardness <= 0.8 || !!b.axe || !!b.shovel || !!b.leaves || !!b.wool)
+  let stone = soft || (!!b.pickaxe && !b.needsIron && !b.needsDiamond && b.hardness <= 6)
+  let iron = stone || (!!b.pickaxe && !b.needsDiamond && b.hardness <= 25)
+  return tier === 'soft' ? soft : tier === 'stone' ? stone : tier === 'iron' ? iron : tier === 'any' ? b.hardness <= 50 : false
+}
+
 // Configuration check (also run by tools/Test-LongestNight.mjs).
 const wnValidate = D => {
   let errors = []
@@ -280,8 +324,10 @@ const wnValidate = D => {
   let whole = (v, low, high) => Number.isInteger(v) && v >= low && v <= high
   Object.keys(D.difficulties).forEach(k => {
     let d = D.difficulties[k]
-    if (!whole(d.integrity, 1, 1000) || !whole(d.maxActive, 1, 24) || !whole(d.breakSeconds, 10, 300) || !whole(d.cooldownTicks, 0, 120000) || !whole(d.repairCap, 1, 100) || !whole(d.breachDamage, 1, 100) || !whole(d.heraldHealth, 1, 1000) || !whole(d.snuffPerWave, 0, 8)) errors.push(`${k}: invalid limits`)
-    if (!Array.isArray(d.waves) || !d.waves.length || d.waves.length > 8) { errors.push(`${k}: 1-8 waves`); return }
+    if (!whole(d.integrity, 1, 1000) || !whole(d.maxActive, 1, d.activeCap || 24) || !whole(d.breakSeconds, 10, 300) || !whole(d.cooldownTicks, 0, 120000) || !whole(d.repairCap, 1, 100) || !whole(d.breachDamage, 1, 100) || !whole(d.heraldHealth, 1, 4000) || !whole(d.snuffPerWave, 0, 8)) errors.push(`${k}: invalid limits`)
+    if (d.activeCap !== undefined && !whole(d.activeCap, 24, 40)) errors.push(`${k}: activeCap 24-40`)
+    if ((D.digTiers || ['none']).indexOf(d.dig || 'none') < 0 || !(d.digSeconds === undefined || whole(d.digSeconds, 0, 30)) || (d.dig && d.dig !== 'none' && !(d.digSeconds > 0))) errors.push(`${k}: invalid dig tier`)
+    if (!Array.isArray(d.waves) || !d.waves.length || d.waves.length > 10) { errors.push(`${k}: 1-10 waves`); return }
     d.waves.forEach((w, i) => w.forEach(e => { if (!D.enemies[e[0]] || !Number.isInteger(e[1]) || !(e[1] > 0)) errors.push(`${k} wave ${i + 1}: bad enemy ${e[0]}`) }))
     let last = d.waves[d.waves.length - 1]
     if (!last.some(e => (D.enemies[e[0]] || {}).finale)) errors.push(`${k}: last wave needs the finale`)
@@ -290,14 +336,15 @@ const wnValidate = D => {
     d.waves.forEach((w, i) => { let t = 0; w.forEach(e => { t += (D.enemies[e[0]] || {}).finale ? e[1] : Math.round(e[1] * D.maxScale) }); if (i === d.waves.length - 1) (d.escort || []).forEach(e => { t += Math.round(e[1] * D.maxScale) }); biggest = Math.max(biggest, t) })
     ;(d.escort || []).forEach(e => { if (!D.enemies[e[0]] || D.enemies[e[0]].finale || !Number.isInteger(e[1]) || !(e[1] > 0)) errors.push(`${k}: bad escort ${e[0]}`) })
     if (d.fragmentCap !== undefined && !whole(d.fragmentCap, 0, 25)) errors.push(`${k}: fragmentCap 0-25`)
-    if (biggest > 60) errors.push(`${k}: a scaled wave exceeds 60 enemies`)
+    if (biggest > ((d.activeCap || 24) > 24 ? 160 : 60)) errors.push(`${k}: a scaled wave exceeds ${(d.activeCap || 24) > 24 ? 160 : 60} enemies`)
   })
-  if (!(D.leashRadius > D.arenaRadius && D.breachRadius < D.stationRadius && D.minPoints > 0)) errors.push('radii/minPoints inconsistent')
+  if (!(D.leashRadius > D.arenaRadius && D.breachRadius < D.stationRadius && D.stationRadius < D.arenaRadius && D.participantRadius > D.arenaRadius && D.minPoints > 0)) errors.push('radii/minPoints inconsistent')
   if (D.scaleByPlayers !== undefined && !(Array.isArray(D.scaleByPlayers) && D.scaleByPlayers.length >= 1 && D.scaleByPlayers.length <= 10 && D.scaleByPlayers.every((v, i, a) => v >= 1 && v <= D.maxScale && (i === 0 || v >= a[i - 1])))) errors.push('scaleByPlayers must rise from 1 within maxScale')
   if (!((D.activePerPlayer || 0) >= 0 && (D.activePerPlayer || 0) <= 2 && (D.heraldPerPlayer || 0) >= 0 && (D.heraldPerPlayer || 0) <= 0.5)) errors.push('invalid per-player limits')
   if (!(D.maxScale >= 1 && D.maxScale <= 4 && (D.scalePerPlayer === undefined || D.scalePerPlayer >= 0) && D.actionsPerWave > 0 && D.actionsPerWave <= 12 && D.lanternDrainSeconds >= 2 && D.absentGraceSeconds >= 5)) errors.push('invalid scaling/action/timer limits')
   if (!whole(D.minPoints, 1, 1000) || !whole(D.extraFragmentCap, 0, 25) || !whole(D.extraFragmentBonus, 0, 5)) errors.push('invalid reward/fragment limits')
-  Object.keys(D.enemies).forEach(k => { if (['minecraft:zombie', 'minecraft:husk', 'minecraft:stray'].indexOf(D.enemies[k].id) < 0) errors.push('unreviewed enemy: ' + k) })
+  // Reviewed vanilla roster (0.9.1): no flying or block-placing enemies; creepers and ravagers are siege tools.
+  Object.keys(D.enemies).forEach(k => { if (['minecraft:zombie', 'minecraft:husk', 'minecraft:stray', 'minecraft:spider', 'minecraft:creeper', 'minecraft:witch', 'minecraft:vindicator', 'minecraft:evoker', 'minecraft:ravager'].indexOf(D.enemies[k].id) < 0) errors.push('unreviewed enemy: ' + k) })
   } catch (e) { errors.push('malformed definitions: ' + e) }
   return errors
 }
@@ -307,6 +354,8 @@ const wnValidate = D => {
 // during a breach) update the same object instead of overwriting each other's saves. Reset on world load and /reload.
 let wnCache = null
 let wnReloadRecovery = false
+let wnStuck = {}       // enemy uuid -> { x, z, t }: seconds without progress (siege digging)
+let wnRouteState = {}  // last route check: { ok, at }
 const wnLoad = server => {
   if (wnCache) return wnCache
   try { let raw = server.persistentData.getString(WN_KEY); wnCache = wnMigrate(raw && raw.length ? JSON.parse(raw) : null); wnReloadRecovery = wnBusy(wnCache); return wnCache } catch (e) { console.error('[WinterBound night] unreadable state: ' + e); return null }
@@ -355,17 +404,21 @@ const wnEventEnemies = (server, n, all) => {
 const wnClearEnemies = (server, n) => {
   wnEventEnemies(server, n, true).forEach(e => { if (e.tags.contains('wb_night_' + n.attemptId)) e.discard() })
   n.live = {}
+  wnStuck = {}
 }
 
 const wnSpawn = (server, n, kind, index) => {
   let D = wnD()
   let def = D.enemies[kind]
-  let p = n.site.arrivals[index % n.site.arrivals.length]
+  let level = wnLevel(server, n)
+  let list = n.site.arrivals
+  let p = null
+  for (let i = 0; i < list.length && !p; i++) { let c = list[(index + i) % list.length]; if (wnArrivalSafe(level, c)) p = c } // a fort over one arrival closes only that one
+  if (!p) return false
   let extra = def.nbt ? def.nbt + ',' : ''
   let hp = n.heraldHealth > 0 ? n.heraldHealth : D.difficulties[n.difficulty].heraldHealth
-  if (def.finale) extra += `Health:${hp}f,Attributes:[{Name:"generic.max_health",Base:${hp}d}],`
-  if (!wnArrivalSafe(wnLevel(server, n), p)) return false
-  let nbt = `{${extra}Tags:["wb_night","winterbound_night_owned","wb_night_${n.attemptId}","${wnMarker(n)}"${def.finale ? ',"wb_night_herald"' : ''}],CanPickUpLoot:0b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`
+  if (def.finale) extra += `Health:${hp}f,Attributes:[{Name:"generic.max_health",Base:${hp}d},{Name:"generic.follow_range",Base:64d}],`
+  let nbt = `{${extra}Tags:["wb_night","winterbound_night_owned","wb_night_${n.attemptId}","${wnMarker(n)}","wb_night_k_${kind}"${def.finale ? ',"wb_night_herald"' : ''}],CanPickUpLoot:0b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`
   if (wnCmd(server, `execute in ${n.site.dim} run summon ${def.id} ${p.x + 0.5} ${p.y} ${p.z + 0.5} ${nbt}`) < 1) return false
   if (def.finale) wnTell(server, n, Text.aqua('[Longest Night] The Frost Herald strides out of the dark. Hold the ward!'))
   return true
@@ -458,7 +511,110 @@ const wnArrivalSafe = (level, p) => {
   let standing = feet.blockState.isAir() || String(feet.id) === 'minecraft:snow'
   return ground.blockState.isCollisionShapeFullBlock(level, ground.pos) && standing && level.getBlock(p.x, p.y + 1, p.z).blockState.isAir() && level.getBlock(p.x, p.y + 2, p.z).blockState.isAir()
 }
-const wnSiteSafe = (server, n) => n.site && n.site.confirmed && wnLevel(server, n) && wnLevel(server, n).hasChunk(Math.floor(n.site.x / 16), Math.floor(n.site.z / 16)) && String(wnLevel(server, n).getBlock(n.site.x, n.site.y, n.site.z).id) === 'winterbound:star_ward' && n.site.arrivals.length >= 2 && n.site.arrivals.every(p => wnArrivalSafe(wnLevel(server, n), p))
+const wnSiteSafe = (server, n) => n.site && n.site.confirmed && wnLevel(server, n) && wnLevel(server, n).hasChunk(Math.floor(n.site.x / 16), Math.floor(n.site.z / 16)) && String(wnLevel(server, n).getBlock(n.site.x, n.site.y, n.site.z).id) === 'winterbound:star_ward' && n.site.arrivals.length >= 2 && n.site.arrivals.some(p => wnArrivalSafe(wnLevel(server, n), p))
+
+// ---- Siege (0.9.1) ---------------------------------------------------------------------------------------------
+const WN_POS = Java.loadClass('net.minecraft.core.BlockPos')
+const WN_BLOCK_TAGS = Java.loadClass('net.minecraft.tags.BlockTags')
+const WN_FLUID_TAGS = Java.loadClass('net.minecraft.tags.FluidTags')
+// Route check against the world. Unloaded chunks count as open ground (never a false "walled in"); water is
+// swimmable; lava blocks the way. Bounded by the arena and the BFS node cap.
+const wnWorldRoute = (server, n) => {
+  let level = wnLevel(server, n)
+  if (!level || !n.site) return true
+  let memo = {}
+  let kind = (x, y, z) => {
+    let k = x + ',' + y + ',' + z
+    let v = memo[k]
+    if (v !== undefined) return v
+    if (!level.hasChunk(x >> 4, z >> 4)) v = 2
+    else {
+      let pos = new WN_POS(x, y, z)
+      let st = level.getBlockState(pos)
+      let fluid = st.getFluidState()
+      if (fluid.is(WN_FLUID_TAGS.LAVA)) v = 3
+      else if (fluid.is(WN_FLUID_TAGS.WATER)) v = 2
+      else v = st.getCollisionShape(level, pos).isEmpty() ? 0 : 1
+    }
+    memo[k] = v
+    return v
+  }
+  let arrivals = n.site.arrivals.filter(p => wnArrivalSafe(level, p))
+  if (!arrivals.length) return false
+  return wnRouteOpen(wnD(), n.site, arrivals, (x, y, z) => { let v = kind(x, y, z); return v === 0 || v === 2 }, (x, y, z) => { let v = kind(x, y, z); return v === 1 || v === 2 })
+}
+const wnRouteNow = (server, n) => {
+  let ok = true
+  try { ok = wnWorldRoute(server, n) } catch (err) { console.error('[WinterBound night] route check failed: ' + err) }
+  wnRouteState = { ok: ok, at: wnNow(server) }
+  return ok
+}
+const wnBlockInfo = (level, x, y, z) => {
+  let pos = new WN_POS(x, y, z)
+  let st = level.getBlockState(pos)
+  return {
+    pos: pos, id: String(level.getBlock(x, y, z).id), open: st.getCollisionShape(level, pos).isEmpty(), entity: st.hasBlockEntity(),
+    fluid: !st.getFluidState().isEmpty(), hardness: Number(st.getDestroySpeed(level, pos)),
+    axe: st.is(WN_BLOCK_TAGS.MINEABLE_WITH_AXE), shovel: st.is(WN_BLOCK_TAGS.MINEABLE_WITH_SHOVEL), pickaxe: st.is(WN_BLOCK_TAGS.MINEABLE_WITH_PICKAXE),
+    leaves: st.is(WN_BLOCK_TAGS.LEAVES), wool: st.is(WN_BLOCK_TAGS.WOOL), needsIron: st.is(WN_BLOCK_TAGS.NEEDS_IRON_TOOL), needsDiamond: st.is(WN_BLOCK_TAGS.NEEDS_DIAMOND_TOOL)
+  }
+}
+const wnRole = (D, e) => { for (let k in D.enemies) if (e.tags.contains('wb_night_k_' + k)) return D.enemies[k].role || 'digger'; return 'digger' }
+// The cells in front of an enemy, toward its goal: the dominant axis, so a wall is always met square on.
+const wnFront = (e, goal) => {
+  let dx = goal.x - e.x, dz = goal.z - e.z
+  let bx = Math.floor(e.x), bz = Math.floor(e.z)
+  return Math.abs(dx) >= Math.abs(dz) ? { x: bx + (dx > 0 ? 1 : -1), z: bz } : { x: bx, z: bz + (dz > 0 ? 1 : -1) }
+}
+const wnDig = (level, tier, e, goal) => {
+  let f = wnFront(e, goal)
+  let fy = Math.floor(e.y)
+  for (let y of [fy + 1, fy]) {
+    let b = wnBlockInfo(level, f.x, y, f.z)
+    if (wnCanBreak(tier, b)) { level.destroyBlock(b.pos, true, e); return true }
+  }
+  return false
+}
+// Per enemy, once a second: rushers keep going for the ward unless a defender is close; anything without a target
+// marches on the ward; an enemy that makes no progress digs (by tier), ignites (creepers) or is walked back.
+const wnSiege = (server, n, D, level, e, center, now) => {
+  let def = D.difficulties[n.difficulty]
+  let role = wnRole(D, e)
+  let id = String(e.uuid)
+  let target = null
+  try { target = e.getTarget() } catch (err) { target = null }
+  if (target != null && !target.isAlive()) target = null
+  let gap = target != null ? Math.hypot(target.x - e.x, target.z - e.z) : 999
+  if (now % 40 < 20) {
+    try {
+      if (role === 'rusher' && gap > 6) { if (target != null) e.setTarget(null); target = null; e.getNavigation().moveTo(center.x, n.site.y, center.z, 1.1) }
+      else if (target == null) e.getNavigation().moveTo(center.x, n.site.y, center.z, 1.0)
+    } catch (err) { /* not a pathing mob */ }
+  }
+  let s = wnStuck[id]
+  if (!s) { wnStuck[id] = { x: e.x, z: e.z, t: 0 }; return }
+  let moved = Math.hypot(e.x - s.x, e.z - s.z)
+  s.x = e.x; s.z = e.z
+  let busy = target != null && (role === 'ranged' || gap <= 3) // fighting or shooting is progress
+  if (moved > 0.4 || busy) { s.t = 0; return }
+  s.t++
+  if (s.t >= (D.stuckTeleportSeconds || 30)) {
+    let safe = n.site.arrivals.filter(p => wnArrivalSafe(level, p))
+    if (safe.length) { let p = safe[Math.floor(Math.random() * safe.length)]; e.teleportTo(p.x + 0.5, p.y, p.z + 0.5) }
+    s.t = 0
+    return
+  }
+  if (role === 'ranged') return
+  let goal = target != null ? target : center
+  if (role === 'sapper') {
+    if (s.t >= 2) {
+      let f = wnFront(e, goal)
+      if (!wnBlockInfo(level, f.x, Math.floor(e.y), f.z).open || !wnBlockInfo(level, f.x, Math.floor(e.y) + 1, f.z).open) { try { e.ignite() } catch (err) { /* not a creeper */ } }
+    }
+    return
+  }
+  if (def.dig && def.dig !== 'none' && def.digSeconds > 0 && s.t % def.digSeconds === 0) wnDig(level, def.dig, e, goal)
+}
 
 // One-second controller loop: only does work while a night is running.
 const wnSecond = server => {
@@ -494,6 +650,7 @@ const wnSecond = server => {
   } else n.absentSince = 0
   if (n.phase === 'active') {
     let enemies = wnEventEnemies(server, n)
+    let level = wnLevel(server, n)
     let center = { x: n.site.x + 0.5, z: n.site.z + 0.5 }
     let live = 0
     enemies.forEach(e => {
@@ -521,14 +678,9 @@ const wnSecond = server => {
         e.teleportTo(p.x + 0.5, p.y, p.z + 0.5)
         return
       }
-      // Enemies without a target march on the ward (every 2 s), so a wave cannot stall at the arena edge.
-      if (now % 40 < 20) {
-        try {
-          let target = e.getTarget()
-          if (target == null || !target.isAlive()) e.getNavigation().moveTo(center.x, n.site.y, center.z, 1.0)
-        } catch (err) { /* not a pathing mob */ }
-      }
+      try { wnSiege(server, n, D, level, e, center, now) } catch (err) { console.error('[WinterBound night] siege error: ' + err) }
     })
+    Object.keys(wnStuck).forEach(k => { if (!n.live[k]) delete wnStuck[k] })
     if (n.phase === 'active') {
       let index = n.queue.length
       while (n.queue.length && live < (n.maxActive > 0 ? n.maxActive : D.difficulties[n.difficulty].maxActive)) {
@@ -540,14 +692,26 @@ const wnSecond = server => {
       if (now >= n.drainAt) {
         let snuffed = wnSnuffedCount(server, n)
         if (snuffed > 0) wnDamage(D, n, snuffed, now, 'darkness took the lanterns')
+        // The one rule of the siege: at least one walkable path to the ward. A walled-in ward weakens instead.
+        if (!wnRouteNow(server, n)) {
+          wnDamage(D, n, D.walledDamage || 2, now, 'the ward was walled in')
+          wnActionBar(server, n, 'No walkable path to the ward: it weakens until one is open (1 wide, 2 tall)')
+        }
         n.drainAt = now + D.lanternDrainSeconds * 20
       }
     }
   }
   if (n.phase === 'failed') {
     wnFinish(server, n, 'failed')
-    wnTell(server, n, Text.red(`[Longest Night] The Star Ward went dark on wave ${n.wave}. Nothing the settlement has built is lost. Rest, resupply and try again (/winterbound night).`))
+    wnTell(server, n, Text.red(`[Longest Night] The Star Ward went dark on wave ${n.wave}. Campaign progress is safe; walls the monsters broke stay broken. Rest, rebuild and try again (/winterbound night).`))
     present.forEach(p => wnPlayerRecord(p, n, false))
+    wnSave(server, n)
+    return
+  }
+  if (n.phase === 'between' && now >= n.breakUntil && !wnRouteNow(server, n)) {
+    n.breakUntil = now + 100
+    wnActionBar(server, n, 'The next wave waits: open a walkable path to the ward (1 wide, 2 tall)')
+    wnBar(server, n)
     wnSave(server, n)
     return
   }
@@ -674,23 +838,23 @@ global.wbNightDamage = (target, player, amount) => {
 }
 
 // ---- Site and stations -----------------------------------------------------------------------------------------
-// Arrival points: four on the arena circle with standing room. Report: non-WinterBound block entities in the arena.
+// Arrival points: up to eight on the arena circle with standing room. Report: other block entities near the core.
 const wnSurvey = (level, x, y, z) => {
   let D = wnD()
   let arrivals = []
-  ;[[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(dir => {
-    let ax = x + dir[0] * D.arenaRadius
-    let az = z + dir[1] * D.arenaRadius
-    for (let dy = 6; dy >= -6; dy--) {
-      let ground = level.getBlock(ax, y + dy - 1, az)
-      let feet = level.getBlock(ax, y + dy, az)
-      let head = level.getBlock(ax, y + dy + 1, az)
+  let count = D.arrivalDirections || 4
+  for (let i = 0; i < count; i++) {
+    let a = 2 * Math.PI * i / count
+    let ax = x + Math.round(Math.cos(a) * D.arenaRadius)
+    let az = z + Math.round(Math.sin(a) * D.arenaRadius)
+    for (let dy = 10; dy >= -10; dy--) {
       if (wnArrivalSafe(level, { x: ax, y: y + dy, z: az })) { arrivals.push({ x: ax, y: y + dy, z: az }); break }
     }
-  })
+  }
   let containers = 0
-  for (let dx = -D.arenaRadius; dx <= D.arenaRadius; dx += 1) for (let dz = -D.arenaRadius; dz <= D.arenaRadius; dz += 1) {
-    if (dx * dx + dz * dz > D.arenaRadius * D.arenaRadius) continue
+  let r = D.stationRadius
+  for (let dx = -r; dx <= r; dx += 1) for (let dz = -r; dz <= r; dz += 1) {
+    if (dx * dx + dz * dz > r * r) continue
     for (let dy = -4; dy <= 8; dy++) { let b = level.getBlock(x + dx, y + dy, z + dz); if (b.entity && String(b.id).indexOf('winterbound:') !== 0) containers++ }
   }
   return { arrivals: arrivals, report: { blockEntities: containers } }
@@ -709,8 +873,8 @@ BlockEvents.placed('winterbound:star_ward', event => {
   else if (r === 'dimension') player.tell(Text.red('The Star Ward can only be raised in the Overworld.'))
   else if (r === 'exists') player.tell(Text.red('A Star Ward site is already confirmed elsewhere. Break that core first.'))
   else {
-    player.tell(Text.gold(`[Star Ward] Site proposed. ${survey.arrivals.length}/4 enemy arrival points found ${wnD().arenaRadius} blocks out; ${survey.report.blockEntities} other block entit${survey.report.blockEntities === 1 ? 'y' : 'ies'} (chests, machines) inside the arena.`))
-    player.tell(Text.gray('Enemies spawn only at the arrival points and stay inside the arena, but they will walk over it. Choose open ground away from homes.'))
+    player.tell(Text.gold(`[Star Ward] Site proposed. ${survey.arrivals.length}/${wnD().arrivalDirections || 4} enemy arrival points found ${wnD().arenaRadius} blocks out; ${survey.report.blockEntities} other block entit${survey.report.blockEntities === 1 ? 'y' : 'ies'} (chests, machines) within ${wnD().stationRadius} blocks.`))
+    player.tell(Text.gray(`Build your fort anywhere inside the ${wnD().arenaRadius}-block arena, before or during the night. Keep at least one walkable path (1 wide, 2 tall) to the ward. From Standard up, monsters break walls and the damage stays: choose ground away from homes.`))
     player.tell(Text.yellow('A host or operator confirms the site: ').append(Text.of('[/winterbound night site confirm]').aqua().clickRunCommand('/winterbound night site confirm')))
   }
 })
@@ -877,7 +1041,7 @@ ServerEvents.commandRegistry(event => {
       wnSave(server, n)
       let msg = { prepared: `The ${diff} night is being prepared (${n.maxIntegrity} ward integrity). Stock the stations, then begin.`, resumed: `Resuming the ${n.difficulty} night from wave ${n.checkpoint + 1}.`,
         nosite: 'No confirmed Star Ward site.', locked: 'The Observatory, the Winter Guard and the Star Fragments must all be complete first.', busy: 'A night is already under way.',
-        cooldown: 'The ward is still recovering. Try again shortly.', difficulty: 'Choose story, standard or hard.' }[r] || r
+        cooldown: 'The ward is still recovering. Try again shortly.', difficulty: 'Choose ' + Object.keys(wnD().difficulties).join(', ') + '.' }[r] || r
       player.tell((r === 'prepared' || r === 'resumed' ? Text.gold : Text.red)('[Longest Night] ' + msg))
       if (r === 'prepared' || r === 'resumed') { wnBar(server, n); wnStatus(server, player) }
       return 1
@@ -891,6 +1055,7 @@ ServerEvents.commandRegistry(event => {
       let ledger = wnApi().load(server)
       if (!ledger || !wnPrereqs(server, ledger)) { player.tell(Text.red('Act IV prerequisites are required.')); return 0 }
       if (wnD().startNeedsHost && !wnCanHost(ctx.source)) { player.tell(Text.red('A host or operator begins the night on this server.')); return 0 }
+      if (n.phase === 'preparing' && !wnRouteNow(server, n)) { player.tell(Text.red('[Longest Night] No walkable path reaches the ward from the arena edge. Open a gap at least 1 wide and 2 tall, then begin.')); return 0 }
       let r = wnStart(wnD(), n, wnNow(server))
       if (r !== 'started') { player.tell(Text.red('[Longest Night] ' + (r === 'running' ? 'The night is already under way.' : 'Prepare the night first.'))); return 0 }
       let snuffed = wnSetLanterns(server, n, false, wnD().difficulties[n.difficulty].snuffPerWave)

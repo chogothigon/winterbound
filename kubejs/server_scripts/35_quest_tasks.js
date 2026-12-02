@@ -169,7 +169,7 @@ try {
           let best = player.persistentData.getCompound('winterbound_night')
           if (m[2]) have = Number(best.getInt('role_' + m[2]))
           else if (m[4]) have = Number(best.getInt('wave'))
-          else if (m[5]) have = (m[5] === 'any' ? ['story', 'standard', 'hard'].some(d => best.getBoolean('victory_' + d)) : best.getBoolean('victory_' + m[5])) ? 1 : 0
+          else if (m[5]) have = (m[5] === 'any' ? Object.keys(global.WB_NIGHT.difficulties).some(d => best.getBoolean('victory_' + d)) : best.getBoolean('victory_' + m[5])) ? 1 : 0
           else have = best.getBoolean(m[1]) ? 1 : 0
         }
         have = Math.min(need, have)

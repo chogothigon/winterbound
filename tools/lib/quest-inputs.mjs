@@ -14,7 +14,7 @@ export function loadQuestInputs(root){
   if(fixed.has(tag))return true;
   let m;
   if((m=/^winterbound_(sky_survey|gifts|rituals|shield_blocks|gun_kills)_([1-9][0-9]{0,2})$/.exec(tag)))return true;
-  if(/^winterbound_night_(site|flawless|all_roles|support_victory|role_(defense|medicine|repair|meals|light)_[1-9][0-9]{0,2}|wave_[1-7]|victory_(any|story|standard|hard))$/.test(tag))return true;
+  if(/^winterbound_night_(site|flawless|all_roles|support_victory|role_(defense|medicine|repair|meals|light)_[1-9][0-9]{0,2}|wave_([1-9]|10)|victory_(any|story|standard|hard|nightmare|legendary))$/.test(tag))return true;
   if((m=/^winterbound_boss_([a-z_]+)$/.exec(tag)))return !!campaign.bosses?.[m[1]];
   if((m=/^winterbound_contributed_([a-z_]+)$/.exec(tag)))return campaign.projects?.[m[1]]?.status==='implemented';
   if((m=/^winterbound_contract_([a-z_]+)$/.exec(tag)))return !!campaign.contracts?.[m[1]];
