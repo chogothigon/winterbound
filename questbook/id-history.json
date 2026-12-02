@@ -879,6 +879,14 @@
     "5A27C4B18E93411B": "task:sorcery",
     "5A27C4B18E93411C": "task:sorcery",
     "5A27C4B18E93411D": "task:sorcery",
-    "5A27C4B18E93411E": "task:sorcery"
+    "5A27C4B18E93411E": "task:sorcery",
+    "5A27C4B20002000E": "quest:wildlife",
+    "5A27C4B20002100D": "task:wildlife",
+    "5A27C4B20002100E": "task:wildlife",
+    "5A27C4B200031000": "task:market",
+    "5A27C4B200031008": "task:market",
+    "5A27C4B200031009": "task:market",
+    "5A27C4B20003100A": "task:market",
+    "5A27C4B20003100B": "task:market"
   }
 }

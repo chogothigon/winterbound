@@ -10,14 +10,15 @@
 	quests: [
 		{
 			description: [
-				"A meal, a roof, a spell and a machine can all support the village. Hearth Coins let you trade that useful work with friends."
-				"The copper coin is 1 HC. Iron is 10, gold 100, emerald 1,000, diamond 10,000 and netherite 100,000. Existing Lightman denominations and exchange mechanics are retained."
-				"Obtain a copper coin through player trade or an optional contract. No coin is consumed by this task. Frost Tokens are planned achievement/cosmetic rewards; Star Fragments are future story progress, not ordinary money."
+				"Get a copper Hearth Coin by trading with another player or filling a settlement contract. Coins let you swap useful work with friends: a meal for a roof, a spell for a machine."
+				""
+				"Copper is 1, iron 10, gold 100, emerald 1,000 and diamond 10,000. Nothing you need to survive or build ever costs money."
 			]
 			icon: "lightmanscurrency:coin_copper"
 			id: "5A27C4B200030001"
 			shape: "rsquare"
-			subtitle: "Introduction • Hearth Coins"
+			size: 1.5d
+			subtitle: "Introduction"
 			tasks: [
 				{
 					count: 1
@@ -27,7 +28,7 @@
 				}
 			]
 			title: "A Coin for Useful Work"
-			x: 0.0d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
@@ -35,39 +36,37 @@
 				"5A27C4B200030001"
 			]
 			description: [
-				"Use /winterbound contracts to read the delivery list, then /winterbound contract <contract_id> while carrying the exact goods. Example: daily_bread takes 16 bread for 2 HC."
-				"Short contracts reopen every three loaded game days (about an hour of play), and you can fill two different ones in that time. Weekly contracts reopen every seven. Contract pay is limited to 18 Hearth Coins per seven game days per player. These are opportunities, not real-calendar chores. Missing a window loses nothing and leaves no debt."
-				"Bring a full requested batch. Insufficient goods and a completed window consume nothing. Rewards wait when inventory is full: make a free slot and /winterbound claim."
-				"Self-confirm after completing a delivery or inspecting these rules. A checkmark does not prove a payment; the settlement's record book tracks actual deliveries."
+				"Run &f/winterbound contracts&r to see what the settlement is buying. Carry the exact goods and run &f/winterbound contract <name>&r to deliver. For example, &fdaily_bread&r takes 16 bread for 2 coins."
+				""
+				"Short contracts reopen every three in-game days (about an hour of play). Missing one costs nothing. If your inventory is full, your pay waits for you: make space and run &f/winterbound claim&r."
 			]
 			icon: "minecraft:bread"
 			id: "5A27C4B200030002"
 			shape: "rsquare"
-			subtitle: "Apprentice • optional contracts"
+			subtitle: "Settlement contracts"
 			tasks: [
 				{
 					id: "5A27C4B200031002"
-					title: "I completed a delivery or reviewed its exact rules"
+					title: "I know how contracts work"
 					type: "checkmark"
 				}
 			]
 			title: "A Delivery, on Your Terms"
-			x: 2.5d
-			y: -1.5d
+			x: 6.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B200030001"
 			]
 			description: [
-				"Craft a Leather Wallet using its JEI recipe. Put it in Lightman’s dedicated wallet slot and open its wallet control to manage coins; higher tiers increase convenience, not your importance."
-				"A shop cannot automatically spend loose coins in your ordinary inventory. Move them into the shop screen’s coin-input slots, or use the supported wallet/bank controls."
-				"You can use a shop’s payment slots without a wallet. Banking and wallet upgrades are optional. Never put campaign fragments in your everyday cash budget."
+				"Craft a leather wallet and put it in its own slot. Shops can take payment from a worn wallet directly, so you don't have to count coins into each one. Better wallets hold more and add banking."
 			]
 			icon: "lightmanscurrency:wallet_leather"
 			id: "5A27C4B200030003"
 			shape: "rsquare"
-			subtitle: "Apprentice • wallets"
+			size: 1.5d
+			subtitle: "Apprentice"
 			tasks: [
 				{
 					count: 1
@@ -77,57 +76,6 @@
 				}
 			]
 			title: "A Place for Your Coins"
-			x: 2.5d
-			y: 1.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B200030002"
-				"5A27C4B200030003"
-			]
-			description: [
-				"Craft a Lightman Oak Shelf from JEI, place it in your own stall and give it a readable name. This task checks owning the shelf item; it does not prove a finished building or stocked shop."
-				"Normal use opens the customer screen; sneak-use opens management for its owner. Configure a sale such as 2 bread for 1 HC, then add real bread to storage."
-				"A purchase offer buys goods from customers and needs an actual coin budget in the trader. A sale offer sells your stock. Read the arrow direction before publishing a price."
-			]
-			icon: "lightmanscurrency:shelf_oak"
-			id: "5A27C4B200030004"
-			shape: "rsquare"
-			subtitle: "Specialist • player-owned shop"
-			tasks: [
-				{
-					count: 1
-					id: "5A27C4B200031004"
-					item: "lightmanscurrency:shelf_oak"
-					type: "item"
-				}
-			]
-			title: "Build a Stall, Keep a Trade"
-			x: 5.0d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"5A27C4B200030004"
-			]
-			description: [
-				"Choose something you enjoy supplying: meals, building palettes, sheets, spell ingredients or pet supplies. Compare the resources and time with a neighbour’s offer; there is no universal price list."
-				"Set a finite stock, verify the customer view, buy one batch through the payment slots, and confirm the expected goods and coin change. Restock through owner management."
-				"For buy orders, deposit only the amount you intend to spend. The example pays 1 HC for 8 planks from an 8-HC budget; it is a funded player order, not an infinite NPC buyback."
-				"Self-confirm your test. This cannot automatically judge whether a price is fair; no campaign points or repeatable coins come from this checkmark."
-			]
-			icon: "minecraft:chest"
-			id: "5A27C4B200030005"
-			shape: "rsquare"
-			subtitle: "Expert • honest shopkeeping"
-			tasks: [
-				{
-					id: "5A27C4B200031005"
-					title: "I tested a funded trade and checked the remaining stock"
-					type: "checkmark"
-				}
-			]
-			title: "Price the Work, Check the Stock"
 			x: 7.5d
 			y: 0.0d
 		}
@@ -136,55 +84,114 @@
 				"5A27C4B200030003"
 			]
 			description: [
-				"Coins are a convenience. A builder can exchange a roof for a feast, a chef can gift a neighbour a hamper, and a mage can provide useful transport."
-				"Lightman traders also support barter offers with item inputs and outputs. Try a small reversible exchange or agree a direct gift. Normal survival, decoration and campaign participation never require coins."
-				"Self-confirm after planning or making a useful exchange. Keep Christmas presents generous; a companion’s favourite treat need not become a mandatory fee."
+				"Open a shop of your own."
+				""
+				"1. Craft a shelf and place it in your stall."
+				"2. Sneak and right-click it to manage it. Name it and set up a sale, such as 2 bread for 1 coin."
+				"3. Put the bread in its storage."
+				"4. Right-click normally to see it the way customers will."
+				""
+				"A sale sells your goods; a purchase buys other people's goods with coins you've put in. Check the arrow. Tick the box once your sale works."
+			]
+			icon: "lightmanscurrency:shelf_oak"
+			id: "5A27C4B200030004"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Specialist"
+			tasks: [
+				{
+					count: 1
+					id: "5A27C4B200031004"
+					item: "lightmanscurrency:shelf_oak"
+					type: "item"
+				}
+				{
+					id: "5A27C4B200031008"
+					title: "My stall has a working sale"
+					type: "checkmark"
+				}
+			]
+			title: "Build a Stall, Keep a Trade"
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200030004"
+			]
+			description: [
+				"Make your shop run without you. Pick something you enjoy making (meals, roof tiles, iron sheets, spell ingredients) and price it fairly against what it costs you and what neighbours charge."
+				""
+				"Set a limited stock, buy one batch yourself from the customer side, check the coins and goods moved correctly, then restock. Tick the box once it all works."
+			]
+			icon: "minecraft:chest"
+			id: "5A27C4B200030005"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Expert"
+			tasks: [
+				{
+					id: "5A27C4B200031005"
+					title: "I tested a trade from the customer side and restocked"
+					type: "checkmark"
+				}
+			]
+			title: "Price the Work, Check the Stock"
+			x: 18.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200030004"
+			]
+			description: [
+				"Coins are only a convenience. A builder can swap a roof for a feast, and a chef can send a neighbour a hamper. Shops can do item-for-item barters too. Try a small swap or simply give something useful away."
 			]
 			icon: "minecraft:bundle"
 			id: "5A27C4B200030006"
 			optional: true
 			shape: "circle"
-			subtitle: "Discovery • barter and gifts"
+			subtitle: "Barter and gifts"
 			tasks: [
 				{
 					id: "5A27C4B200031006"
-					title: "I planned or made a useful barter or gift"
+					title: "I made a useful barter or gift"
 					type: "checkmark"
 				}
 			]
 			title: "Trade Without a Price Tag"
-			x: 5.0d
-			y: 3.0d
+			x: 14.5d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B200030005"
-				"5A27C4B200030006"
 			]
 			description: [
-				"Open a distinctive stall: a winter bakery, roof-and-window supplier, engineering counter, apothecary or pet-care shop. Add a sign that explains the offer and one festive detail."
-				"Complete a funded test trade, check that exhausted stock refuses another sale, and invite a friend when multiplayer testing is available. You can check your own stall in singleplayer first."
-				"Self-confirm the build and service. The game cannot judge its beauty or community value. No coin reward is generated, so resetting this quest never prints money."
+				"Build a stall with a purpose: a winter bakery, a roof-and-window supplier, an engineering counter, an apothecary or a pet shop. Add a sign that explains the offer and one festive touch."
+				""
+				"Check that an empty stock refuses a sale, then invite a friend to shop. Tick the box when it's open for business."
 			]
 			icon: "minecraft:bell"
 			id: "5A27C4B200030007"
 			optional: true
 			shape: "hexagon"
-			subtitle: "Mastery • a shop with a purpose"
+			size: 1.7d
+			subtitle: "Mastery"
 			tasks: [
 				{
 					id: "5A27C4B200031007"
-					title: "I built and tested my own useful stall"
+					title: "I built and tested a stall I'm proud of"
 					type: "checkmark"
 				}
 			]
-			title: "A Neighbourhood Worth Visiting"
-			x: 10.0d
+			title: "&5A Neighbourhood Worth Visiting"
+			x: 24.0d
 			y: 0.0d
 		}
 	]
 	subtitle: [
-		"Trade useful work, stock a stall and help your neighbours. Entirely optional; basic crafting never costs money."
+		"Earn Hearth Coins for useful work and run a stall your neighbours want to visit."
 	]
 	title: "&bTrade"
 }

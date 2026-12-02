@@ -733,7 +733,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/a_welcome.snbt",
-      "sha256": "4e77646dfda589b7b58883c20690bfae8e6b8d8e7953b7f25f06f27af5ec9ac9",
+      "sha256": "f622ff97d6c46e608d52dd7dbc286b5e8338c1f21d4520cc41d7e1bd4a512f7e",
       "targets": [
         "client",
         "server"
@@ -813,7 +813,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/i_craft_steel.snbt",
-      "sha256": "5ce7cc188794db18860b584e9164d32d83737a5683ba1162b2c9b20a699a4940",
+      "sha256": "1f9c2f552f6b4bd4eaa186d51ca55e2a5092580b726b104d916f311759c68495",
       "targets": [
         "client",
         "server"
@@ -823,7 +823,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
-      "sha256": "730d526efaa47e8dea96660429b5cf48d304899949e2918ec500852c31daa91b",
+      "sha256": "d34f8232555e318c2ce949078e40c5f61a9fc95228e6cb7a89c1653cb61da5da",
       "targets": [
         "client",
         "server"
@@ -921,7 +921,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
-      "sha256": "9904d30af6b69ddfb3e835109e2e7bff0c05e9547053677428234defb03b9323",
+      "sha256": "68c450723e27ee39853feed5633744ab86eea5d472d2f51aed64b22d23817b4c",
       "targets": [
         "client",
         "server"
@@ -991,7 +991,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/q_wildlife.snbt",
-      "sha256": "7c35bed95614833719fd4418a9cd00fc3e73b1132a03f6bcda36b755144dc78e",
+      "sha256": "4ba915d87b3b2ff968131a1209b58a04c795902f09c92b1ca928bac4e6643f53",
       "targets": [
         "client",
         "server"

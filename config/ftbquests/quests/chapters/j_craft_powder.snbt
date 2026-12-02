@@ -10,8 +10,7 @@
 	quests: [
 		{
 			description: [
-				"&lWhy:&r every gun in WinterBound is built from Create parts, not just raw iron."
-				"&lDo:&r press eight iron sheets with a mechanical press (see &eEngineering&r) or trade for them with an engineer."
+				"Every gun here is built from Create parts. Press eight iron sheets (see &bEngineering&r), or trade for them with an engineer."
 			]
 			icon: "create:iron_sheet"
 			id: "5A27C4B18E936001"
@@ -26,22 +25,21 @@
 				}
 			]
 			title: "Workshop Parts"
-			x: 0.0d
-			y: 0.0d
+			x: 0.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936001"
 			]
 			description: [
-				"&lWhy:&r the table lists every firearm you can build and what it costs."
-				"&lDo:&r craft it from logs, iron sheets, an andesite casing and iron."
-				"&lExpected:&r frontier pistols and lever or bolt rifles need iron sheets; modern rifles need a precision mechanism; heavy weapons need sturdy sheets."
+				"Craft a gun smith table from logs, iron sheets, an andesite casing and iron. Open it to see every firearm you can build and what each one costs. Simple pistols and rifles need iron sheets; modern guns need precision mechanisms."
 			]
 			icon: "tacz:gun_smith_table"
 			id: "5A27C4B18E936002"
 			shape: "rsquare"
-			subtitle: "Gun smith table"
+			size: 1.5d
+			subtitle: "Introduction"
 			tasks: [
 				{
 					id: "5A27C4B18E936102"
@@ -50,7 +48,7 @@
 				}
 			]
 			title: "The Gunsmith's Bench"
-			x: 3.0d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
@@ -58,15 +56,15 @@
 				"5A27C4B18E936002"
 			]
 			description: [
-				"&lWhy:&r a reliable sidearm makes travel safer for players who prefer range."
-				"&lDo:&r build any firearm and 16 matching rounds at the gun smith table."
-				"&lControls:&r R reload, G fire mode, Z attachments (scopes, grips, extended magazines), H inspect."
-				"&lCommon mistake:&r the wrong calibre. The table shows which ammunition each gun takes."
+				"Build any firearm and 16 rounds that fit it. The table shows which ammunition each gun takes."
+				""
+				"&fR&r reloads, &fG&r changes fire mode, &fZ&r opens attachments and &fH&r inspects the gun."
 			]
 			icon: "tacz:modern_kinetic_gun"
 			id: "5A27C4B18E936003"
 			shape: "rsquare"
-			subtitle: "A first firearm and ammunition"
+			size: 1.5d
+			subtitle: "Apprentice"
 			tasks: [
 				{
 					id: "5A27C4B18E936103"
@@ -81,25 +79,23 @@
 				}
 			]
 			title: "Frontier Arms"
-			x: 6.0d
+			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E936003"
+				"5A27C4B18E936009"
 			]
 			description: [
-				"&5Optional mastery.&r Build a range away from homes (bullets no longer break blocks, but be polite) with a few tacz targets."
-				"&lDo:&r defeat five hostile mobs with firearms. Only firearm kills count."
-				"Completing it once adds a small one-time share to the community projects."
-				"&lNext:&r more advanced manufacturing unlocks modern and heavy weapons at the same table."
+				"Defeat five hostile creatures with firearms. Only kills with a gun count."
+				""
+				"The first time you finish it, every community project gets a small boost."
 			]
 			icon: "tacz:target"
 			id: "5A27C4B18E936004"
-			optional: true
-			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Mastery: safe target practice"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Specialist"
 			tasks: [
 				{
 					icon: "tacz:target"
@@ -111,22 +107,21 @@
 					type: "custom"
 				}
 			]
-			title: "&5Range Day"
-			x: 3.0d
-			y: 2.5d
+			title: "Range Day"
+			x: 13.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936002"
 			]
 			description: [
-				"TaCZ separates gun, ammunition and attachment benches. WinterBound recipes use Create sheets and mechanisms, so engineers supply gunsmiths."
-				"Place the ammunition workbench."
+				"Place an ammunition workbench. It's where rounds are made, from Create sheets and gunpowder."
 			]
 			icon: "tacz:workbench_b"
 			id: "5A27C4B18E936005"
 			shape: "rsquare"
-			subtitle: "TaCZ workbench"
+			subtitle: "Rounds by the box"
 			tasks: [
 				{
 					advancement: "tacz:ammo_workbench"
@@ -136,21 +131,20 @@
 				}
 			]
 			title: "The Ammunition Bench"
-			x: 0.0d
-			y: 5.0d
+			x: 6.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936005"
 			]
 			description: [
-				"An ammo box keeps rounds tidy and out of your hotbar."
-				"Fill an ammo box past the reserve advancement threshold."
+				"Fill an ammo box. It keeps your rounds tidy and out of your hotbar, and your gun reloads straight from it."
 			]
 			icon: "tacz:ammo_box"
 			id: "5A27C4B18E936006"
 			shape: "rsquare"
-			subtitle: "Ammo box"
+			subtitle: "An ammo box"
 			tasks: [
 				{
 					advancement: "tacz:ammo_reserve"
@@ -160,16 +154,15 @@
 				}
 			]
 			title: "Ammo Discipline"
-			x: 3.0d
-			y: 5.0d
+			x: 9.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936002"
 			]
 			description: [
-				"Attachments change handling: scopes, grips, stocks and suppressors."
-				"Place the attachment workbench."
+				"Place an attachment workbench. Scopes, grips, stocks and suppressors are made here."
 			]
 			icon: "tacz:workbench_c"
 			id: "5A27C4B18E936007"
@@ -184,21 +177,20 @@
 				}
 			]
 			title: "The Attachment Bench"
-			x: 0.0d
-			y: 7.5d
+			x: 6.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936007"
 			]
 			description: [
-				"Craft an attachment and fit it in the gun refit screen."
-				"Success is your first crafted attachment."
+				"Craft an attachment and fit it to your gun with &fZ&r."
 			]
 			icon: "tacz:attachment"
 			id: "5A27C4B18E936008"
 			shape: "rsquare"
-			subtitle: "Customise a weapon"
+			subtitle: "Fit it to your gun"
 			tasks: [
 				{
 					advancement: "tacz:craft_first_attachment"
@@ -208,21 +200,20 @@
 				}
 			]
 			title: "First Attachment"
-			x: 3.0d
-			y: 7.5d
+			x: 9.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936003"
 			]
 			description: [
-				"Practice on targets, not neighbours. Hit a TaCZ target block."
-				"Build a range away from homes and livestock."
+				"Build a firing range away from homes and animals and hit a target block. Practise on targets, not on neighbours."
 			]
 			icon: "tacz:target"
 			id: "5A27C4B18E936009"
 			shape: "rsquare"
-			subtitle: "The firing range"
+			subtitle: "A range away from homes"
 			tasks: [
 				{
 					advancement: "tacz:target_hit"
@@ -232,16 +223,15 @@
 				}
 			]
 			title: "On Target"
-			x: 6.0d
-			y: 5.0d
+			x: 11.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936009"
 			]
 			description: [
-				"Hit a target from long range. Recoil and bullet drop reward patience."
-				"Complete TaCZ's range advancement."
+				"Hit a target from long range. Recoil and bullet drop reward patience: brace, breathe, fire."
 			]
 			icon: "tacz:target_minecart"
 			id: "5A27C4B18E93600A"
@@ -256,22 +246,21 @@
 				}
 			]
 			title: "Range Time"
-			x: 9.0d
-			y: 5.0d
+			x: 14.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E936008"
 			]
 			description: [
-				"&7Optional.&r Hang a gun on a pegboard. A tidy armoury is part of the Winter Guard's future preparations."
-				"Place a gun on a pegboard."
+				"Hang a gun on a pegboard. A tidy armoury is part of preparing the Winter Guard."
 			]
 			icon: "tacz:gun_pegboard"
 			id: "5A27C4B18E93600B"
 			optional: true
 			shape: "circle"
-			subtitle: "Optional • display"
+			subtitle: "A tidy armoury"
 			tasks: [
 				{
 					advancement: "tacz:pegboard_place_gun"
@@ -281,21 +270,21 @@
 				}
 			]
 			title: "The Gun Rack"
-			x: 6.0d
-			y: 7.5d
+			x: 11.5d
+			y: 2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E93600A"
+				"5A27C4B18E936004"
 			]
 			description: [
-				"Better guns need brass and precision mechanisms from Create. Partner with an engineer or build the line yourself."
-				"Bring eight brass ingots and a precision mechanism."
+				"Modern rifles need brass and precision mechanisms. Bring 8 brass ingots and a precision mechanism, built yourself or bought from an engineer, and the next tier at the table opens up."
 			]
 			icon: "create:brass_ingot"
 			id: "5A27C4B18E93600C"
 			shape: "rsquare"
-			subtitle: "Create manufacturing"
+			size: 1.5d
+			subtitle: "Expert"
 			tasks: [
 				{
 					count: 8
@@ -310,23 +299,24 @@
 				}
 			]
 			title: "Brass-Tier Arms"
-			x: 9.0d
-			y: 7.5d
+			x: 18.5d
+			y: 0.0d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E93600C"
 			]
 			description: [
-				"&5Optional mastery.&r Defeat 25 hostile creatures with firearms. Count your ammunition: every round was manufactured."
-				"Firearms are always optional. Some foes resist them (Ignis), and the skylands weaken imported weapons."
+				"Defeat 25 hostile creatures with firearms. Every round was manufactured, so count them."
+				""
+				"Some foes shrug off bullets, and weapons work less well in the Skylands. Guns are a choice, never a requirement."
 			]
 			icon: "tacz:ammo"
 			id: "5A27C4B18E93600D"
 			optional: true
 			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Mastery: 25 hostile creatures"
+			size: 1.7d
+			subtitle: "Mastery"
 			tasks: [
 				{
 					icon: "tacz:ammo"
@@ -339,12 +329,12 @@
 				}
 			]
 			title: "&5Marksman of the North"
-			x: 12.0d
-			y: 7.5d
+			x: 24.0d
+			y: 0.0d
 		}
 	]
 	subtitle: [
-		"Gunsmithing built on Create manufacturing. Entirely optional; nothing else depends on it."
+		"Build firearms from Create parts, practise safely, and arm the Winter Guard."
 	]
 	title: "&bFirearms"
 }

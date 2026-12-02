@@ -4,20 +4,19 @@
   "group": "your_craft",
   "order": 8,
   "title": "&bAnimals and Companions",
-  "subtitle": "Animals, pets and the creatures of the North. Gentle, optional and good company for any other craft.",
+  "subtitle": "Tame companions, raise a healthy farm and befriend the creatures of the North.",
   "icon": "minecraft:bone",
   "quests": [
     {
       "id": "5A27C4B200020001",
       "scope": "personal",
-      "x": 0,
+      "x": 2,
       "y": 0,
       "title": "A Loyal Friend",
-      "subtitle": "Introduction • tame an animal",
+      "subtitle": "Introduction",
       "icon": "minecraft:bone",
       "description": [
-        "Wolves, cats, parrots and many modded creatures can be tamed. A companion makes long winters less lonely.",
-        "Tame any animal. Most accept a favourite food; JEI's information tab often says which."
+        "Tame any animal. Wolves take bones, cats take raw fish and parrots take seeds; most modded creatures have a favourite food too (JEI's information tab often says which). A companion makes a long winter much less lonely."
       ],
       "tasks": [
         {
@@ -27,19 +26,19 @@
           "criterion": ""
         }
       ],
-      "deps": []
+      "size": 1.5,
+      "stage": "introduction"
     },
     {
       "id": "5A27C4B200020002",
       "scope": "personal",
-      "x": 3,
+      "x": 7.5,
       "y": 0,
       "title": "Two by Two",
-      "subtitle": "Breeding",
+      "subtitle": "Apprentice",
       "icon": "minecraft:wheat",
       "description": [
-        "Breeding keeps a farm stocked without hunting the wild herds empty.",
-        "Breed any two animals."
+        "Fence in a pair of animals and breed them with their favourite food: wheat for cows and sheep, carrots for pigs, seeds for chickens. A small farm keeps you in wool, leather and meat without emptying the wild herds."
       ],
       "tasks": [
         {
@@ -51,19 +50,20 @@
       ],
       "deps": [
         "5A27C4B200020001"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "apprentice"
     },
     {
       "id": "5A27C4B200020003",
       "scope": "personal",
-      "x": 6,
-      "y": -1.2,
+      "x": 9,
+      "y": -2.5,
       "title": "Snuffle Fluff",
-      "subtitle": "Shear a Snuffle",
+      "subtitle": "Brush, never hurt",
       "icon": "snuffles:snuffle_fluff",
       "description": [
-        "Snuffles roam snowy biomes. Brush or shear them for fluff; they are harmless and do not need to be hurt.",
-        "Collect snuffle fluff."
+        "Snuffles roam the snowy biomes. Brush or shear one for fluff. They're harmless and never need to be hurt."
       ],
       "tasks": [
         {
@@ -79,14 +79,13 @@
     {
       "id": "5A27C4B200020004",
       "scope": "personal",
-      "x": 6,
-      "y": 1.2,
+      "x": 9,
+      "y": 2.5,
       "title": "Penguin Pairs",
-      "subtitle": "Ecologics penguins",
+      "subtitle": "They love fish",
       "icon": "minecraft:cod",
       "description": [
-        "Penguins waddle along icy shores and love fish. Breed a pair.",
-        "Feed two penguins raw fish."
+        "Penguins waddle along icy shores. Feed two of them raw fish and they'll breed."
       ],
       "tasks": [
         {
@@ -103,14 +102,13 @@
     {
       "id": "5A27C4B200020005",
       "scope": "personal",
-      "x": 9,
-      "y": 0,
+      "x": 14.5,
+      "y": -2.5,
       "title": "A Bear with a Sweet Tooth",
-      "subtitle": "Naturalist bears",
+      "subtitle": "Honeycomb",
       "icon": "minecraft:honeycomb",
       "description": [
-        "Naturalist bears are calm when fed. Offer a honeycomb to make a friend instead of an enemy.",
-        "Feed a bear a honeycomb."
+        "Feed a bear a honeycomb. Fed bears are calm, and a calm bear is a friend rather than a problem."
       ],
       "tasks": [
         {
@@ -121,20 +119,21 @@
         }
       ],
       "deps": [
-        "5A27C4B200020004"
+        "5A27C4B200020006"
       ]
     },
     {
       "id": "5A27C4B200020006",
       "scope": "personal",
-      "x": 3,
-      "y": 2.5,
+      "x": 13,
+      "y": 0,
       "title": "Honey Without Stings",
-      "subtitle": "Beekeeping",
+      "subtitle": "Specialist",
       "icon": "minecraft:honey_bottle",
       "description": [
-        "A campfire beneath a hive calms the bees while you collect honey for bakers and bears.",
-        "Harvest honey safely."
+        "Put a campfire under a beehive, then use a glass bottle on the hive. The smoke calms the bees and you walk away with honey and no stings.",
+        "",
+        "Bakers, bears and hummingbirds all want what you're collecting."
       ],
       "tasks": [
         {
@@ -146,19 +145,20 @@
       ],
       "deps": [
         "5A27C4B200020002"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "specialist"
     },
     {
       "id": "5A27C4B200020007",
       "scope": "personal",
-      "x": 0,
+      "x": 3.5,
       "y": 2.5,
       "title": "A Koi Pond",
-      "subtitle": "Critters and Companions",
+      "subtitle": "Peaceful fish",
       "icon": "crittersandcompanions:koi_fish_bucket",
       "description": [
-        "Koi make a peaceful pond for a village square or garden.",
-        "Catch a koi in a bucket."
+        "Catch a koi in a bucket and give it a pond. Koi make a quiet corner of any garden or village square."
       ],
       "tasks": [
         {
@@ -174,14 +174,13 @@
     {
       "id": "5A27C4B200020008",
       "scope": "personal",
-      "x": 0,
-      "y": 5,
+      "x": 6,
+      "y": 2.5,
       "title": "Ice Fishing",
       "subtitle": "Food from frozen water",
       "icon": "minecraft:fishing_rod",
       "description": [
-        "Cut a hole in the ice and fish. Aquaculture adds many catches, some for cooking, some for curiosity.",
-        "Catch ten fish."
+        "Break a hole in the ice and catch ten fish. Some are for cooking, some are just curious."
       ],
       "tasks": [
         {
@@ -198,14 +197,13 @@
     {
       "id": "5A27C4B200020009",
       "scope": "personal",
-      "x": 6,
-      "y": 3.5,
+      "x": 11.5,
+      "y": -2.5,
       "title": "A Snowman Friend",
       "subtitle": "Snowmancy",
       "icon": "minecraft:carved_pumpkin",
       "description": [
-        "Snowmancy snowmen can become companions that follow and help you.",
-        "Make a snowman companion."
+        "Build a snowman companion with Snowmancy. It follows you and helps out, and it's very happy in this climate."
       ],
       "tasks": [
         {
@@ -222,14 +220,13 @@
     {
       "id": "5A27C4B20002000A",
       "scope": "personal",
-      "x": 9,
+      "x": 14.5,
       "y": 2.5,
       "title": "A Hummingbird Feeder",
-      "subtitle": "Alex's Mobs",
+      "subtitle": "Sugar water",
       "icon": "alexsmobs:hummingbird_feeder",
       "description": [
-        "Hummingbirds pollinate flowers and crops near a feeder filled with sugar water.",
-        "Place and fill a hummingbird feeder."
+        "Place a hummingbird feeder and fill it with sugar water. Hummingbirds visit and pollinate nearby flowers and crops."
       ],
       "tasks": [
         {
@@ -245,17 +242,17 @@
     },
     {
       "id": "5A27C4B20002000B",
-      "scope": "mastery",
-      "x": 6,
-      "y": 6,
-      "size": 1.4,
-      "title": "&5Shepherd of the North",
-      "subtitle": "A thriving farm",
+      "scope": "personal",
+      "x": 18.5,
+      "y": 0,
+      "size": 1.5,
+      "title": "Shepherd of the North",
+      "subtitle": "Expert",
       "icon": "minecraft:white_wool",
       "description": [
-        "&5Mastery.&r Raise a real herd: breed 25 animals over time.",
-        "Counts actual breeding from your statistics.",
-        "The first shepherd of the North on the server recovers a Star Fragment."
+        "Raise a real herd: breed 25 animals. Pens with a feeding trough, a gate you can shut behind you and a roof against the snow make it easy. It counts over time, so there's no rush.",
+        "",
+        "The first shepherd on the server recovers a Star Fragment."
       ],
       "tasks": [
         {
@@ -266,22 +263,20 @@
         }
       ],
       "deps": [
-        "5A27C4B200020009",
-        "5A27C4B20002000A",
-        "5A27C4B200020008"
-      ]
+        "5A27C4B200020006"
+      ],
+      "stage": "expert"
     },
     {
       "id": "5A27C4B20002000C",
       "scope": "optional",
-      "x": 12,
-      "y": 0,
+      "x": 17,
+      "y": -2.5,
       "title": "Falconry",
-      "subtitle": "Optional: a bald eagle",
+      "subtitle": "A bald eagle",
       "icon": "alexsmobs:falconry_glove",
       "description": [
-        "&7Optional.&r Tame a bald eagle with fish, then use a falconry glove and hood to send it scouting.",
-        "A companion for explorers who map the North."
+        "Tame a bald eagle with fish. Give it a hood and wear a falconry glove, and you can send it out scouting. A good friend for explorers."
       ],
       "tasks": [
         {
@@ -292,20 +287,19 @@
         }
       ],
       "deps": [
-        "5A27C4B200020005"
+        "5A27C4B200020006"
       ]
     },
     {
       "id": "5A27C4B20002000D",
       "scope": "optional",
-      "x": 12,
+      "x": 17,
       "y": 2.5,
       "title": "A Bear of Your Own",
-      "subtitle": "Optional: a grizzly friend",
+      "subtitle": "Patience and salmon",
       "icon": "minecraft:salmon",
       "description": [
-        "&7Optional.&r Grizzly bears can be befriended with patience and salmon. A great companion for a cold cabin.",
-        "Success: tame a grizzly bear."
+        "Grizzly bears can be befriended with patience and salmon. Tame one: there's no better companion for a cold cabin."
       ],
       "tasks": [
         {
@@ -316,8 +310,37 @@
         }
       ],
       "deps": [
-        "5A27C4B20002000A"
+        "5A27C4B200020006"
+      ]
+    },
+    {
+      "id": "5A27C4B20002000E",
+      "scope": "mastery",
+      "title": "&5A Farm for Generations",
+      "x": 24,
+      "y": 0,
+      "description": [
+        "Breed 150 animals over the life of your farm. Keep a mix: sheep for wool, cows for milk and leather, pigs for ham, chickens for eggs, and something purely because you like it.",
+        "",
+        "It's a long, gentle goal for people who love looking after animals."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20002100E",
+          "type": "stat",
+          "stat": "minecraft:animals_bred",
+          "value": 150
+        }
+      ],
+      "icon": "minecraft:golden_carrot",
+      "subtitle": "Mastery",
+      "size": 1.7,
+      "stage": "mastery",
+      "deps": [
+        "5A27C4B20002000B"
       ]
     }
-  ]
+  ],
+  "style": 2,
+  "stages": true
 }

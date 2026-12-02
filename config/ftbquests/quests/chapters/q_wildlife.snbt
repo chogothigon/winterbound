@@ -10,13 +10,13 @@
 	quests: [
 		{
 			description: [
-				"Wolves, cats, parrots and many modded creatures can be tamed. A companion makes long winters less lonely."
-				"Tame any animal. Most accept a favourite food; JEI's information tab often says which."
+				"Tame any animal. Wolves take bones, cats take raw fish and parrots take seeds; most modded creatures have a favourite food too (JEI's information tab often says which). A companion makes a long winter much less lonely."
 			]
 			icon: "minecraft:bone"
 			id: "5A27C4B200020001"
 			shape: "rsquare"
-			subtitle: "Introduction • tame an animal"
+			size: 1.5d
+			subtitle: "Introduction"
 			tasks: [
 				{
 					advancement: "minecraft:husbandry/tame_an_animal"
@@ -26,7 +26,7 @@
 				}
 			]
 			title: "A Loyal Friend"
-			x: 0.0d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
@@ -34,13 +34,13 @@
 				"5A27C4B200020001"
 			]
 			description: [
-				"Breeding keeps a farm stocked without hunting the wild herds empty."
-				"Breed any two animals."
+				"Fence in a pair of animals and breed them with their favourite food: wheat for cows and sheep, carrots for pigs, seeds for chickens. A small farm keeps you in wool, leather and meat without emptying the wild herds."
 			]
 			icon: "minecraft:wheat"
 			id: "5A27C4B200020002"
 			shape: "rsquare"
-			subtitle: "Breeding"
+			size: 1.5d
+			subtitle: "Apprentice"
 			tasks: [
 				{
 					advancement: "minecraft:husbandry/breed_an_animal"
@@ -50,7 +50,7 @@
 				}
 			]
 			title: "Two by Two"
-			x: 3.0d
+			x: 7.5d
 			y: 0.0d
 		}
 		{
@@ -58,13 +58,12 @@
 				"5A27C4B200020002"
 			]
 			description: [
-				"Snuffles roam snowy biomes. Brush or shear them for fluff; they are harmless and do not need to be hurt."
-				"Collect snuffle fluff."
+				"Snuffles roam the snowy biomes. Brush or shear one for fluff. They're harmless and never need to be hurt."
 			]
 			icon: "snuffles:snuffle_fluff"
 			id: "5A27C4B200020003"
 			shape: "rsquare"
-			subtitle: "Shear a Snuffle"
+			subtitle: "Brush, never hurt"
 			tasks: [
 				{
 					id: "5A27C4B200021002"
@@ -73,21 +72,20 @@
 				}
 			]
 			title: "Snuffle Fluff"
-			x: 6.0d
-			y: -1.2d
+			x: 9.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B200020002"
 			]
 			description: [
-				"Penguins waddle along icy shores and love fish. Breed a pair."
-				"Feed two penguins raw fish."
+				"Penguins waddle along icy shores. Feed two of them raw fish and they'll breed."
 			]
 			icon: "minecraft:cod"
 			id: "5A27C4B200020004"
 			shape: "rsquare"
-			subtitle: "Ecologics penguins"
+			subtitle: "They love fish"
 			tasks: [
 				{
 					advancement: "ecologics:husbandry/breed_penguin"
@@ -97,21 +95,20 @@
 				}
 			]
 			title: "Penguin Pairs"
-			x: 6.0d
-			y: 1.2d
+			x: 9.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B200020004"
+				"5A27C4B200020006"
 			]
 			description: [
-				"Naturalist bears are calm when fed. Offer a honeycomb to make a friend instead of an enemy."
-				"Feed a bear a honeycomb."
+				"Feed a bear a honeycomb. Fed bears are calm, and a calm bear is a friend rather than a problem."
 			]
 			icon: "minecraft:honeycomb"
 			id: "5A27C4B200020005"
 			shape: "rsquare"
-			subtitle: "Naturalist bears"
+			subtitle: "Honeycomb"
 			tasks: [
 				{
 					advancement: "naturalist:husbandry/feed_bear_honeycomb"
@@ -121,21 +118,23 @@
 				}
 			]
 			title: "A Bear with a Sweet Tooth"
-			x: 9.0d
-			y: 0.0d
+			x: 14.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B200020002"
 			]
 			description: [
-				"A campfire beneath a hive calms the bees while you collect honey for bakers and bears."
-				"Harvest honey safely."
+				"Put a campfire under a beehive, then use a glass bottle on the hive. The smoke calms the bees and you walk away with honey and no stings."
+				""
+				"Bakers, bears and hummingbirds all want what you're collecting."
 			]
 			icon: "minecraft:honey_bottle"
 			id: "5A27C4B200020006"
 			shape: "rsquare"
-			subtitle: "Beekeeping"
+			size: 1.5d
+			subtitle: "Specialist"
 			tasks: [
 				{
 					advancement: "minecraft:husbandry/safely_harvest_honey"
@@ -145,21 +144,20 @@
 				}
 			]
 			title: "Honey Without Stings"
-			x: 3.0d
-			y: 2.5d
+			x: 13.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
 				"5A27C4B200020001"
 			]
 			description: [
-				"Koi make a peaceful pond for a village square or garden."
-				"Catch a koi in a bucket."
+				"Catch a koi in a bucket and give it a pond. Koi make a quiet corner of any garden or village square."
 			]
 			icon: "crittersandcompanions:koi_fish_bucket"
 			id: "5A27C4B200020007"
 			shape: "rsquare"
-			subtitle: "Critters and Companions"
+			subtitle: "Peaceful fish"
 			tasks: [
 				{
 					id: "5A27C4B200021006"
@@ -168,7 +166,7 @@
 				}
 			]
 			title: "A Koi Pond"
-			x: 0.0d
+			x: 3.5d
 			y: 2.5d
 		}
 		{
@@ -176,8 +174,7 @@
 				"5A27C4B200020007"
 			]
 			description: [
-				"Cut a hole in the ice and fish. Aquaculture adds many catches, some for cooking, some for curiosity."
-				"Catch ten fish."
+				"Break a hole in the ice and catch ten fish. Some are for cooking, some are just curious."
 			]
 			icon: "minecraft:fishing_rod"
 			id: "5A27C4B200020008"
@@ -192,16 +189,15 @@
 				}
 			]
 			title: "Ice Fishing"
-			x: 0.0d
-			y: 5.0d
+			x: 6.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B200020004"
 			]
 			description: [
-				"Snowmancy snowmen can become companions that follow and help you."
-				"Make a snowman companion."
+				"Build a snowman companion with Snowmancy. It follows you and helps out, and it's very happy in this climate."
 			]
 			icon: "minecraft:carved_pumpkin"
 			id: "5A27C4B200020009"
@@ -216,21 +212,20 @@
 				}
 			]
 			title: "A Snowman Friend"
-			x: 6.0d
-			y: 3.5d
+			x: 11.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B200020006"
 			]
 			description: [
-				"Hummingbirds pollinate flowers and crops near a feeder filled with sugar water."
-				"Place and fill a hummingbird feeder."
+				"Place a hummingbird feeder and fill it with sugar water. Hummingbirds visit and pollinate nearby flowers and crops."
 			]
 			icon: "alexsmobs:hummingbird_feeder"
 			id: "5A27C4B20002000A"
 			shape: "rsquare"
-			subtitle: "Alex's Mobs"
+			subtitle: "Sugar water"
 			tasks: [
 				{
 					advancement: "alexsmobs:alexsmobs/hummingbird_feeder"
@@ -240,26 +235,23 @@
 				}
 			]
 			title: "A Hummingbird Feeder"
-			x: 9.0d
+			x: 14.5d
 			y: 2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B200020009"
-				"5A27C4B20002000A"
-				"5A27C4B200020008"
+				"5A27C4B200020006"
 			]
 			description: [
-				"&5Mastery.&r Raise a real herd: breed 25 animals over time."
-				"Counts actual breeding from your statistics."
-				"The first shepherd of the North on the server recovers a Star Fragment."
+				"Raise a real herd: breed 25 animals. Pens with a feeding trough, a gate you can shut behind you and a roof against the snow make it easy. It counts over time, so there's no rush."
+				""
+				"The first shepherd on the server recovers a Star Fragment."
 			]
 			icon: "minecraft:white_wool"
 			id: "5A27C4B20002000B"
-			optional: true
-			shape: "hexagon"
-			size: 1.4d
-			subtitle: "A thriving farm"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Expert"
 			tasks: [
 				{
 					id: "5A27C4B20002100A"
@@ -268,23 +260,22 @@
 					value: 25
 				}
 			]
-			title: "&5Shepherd of the North"
-			x: 6.0d
-			y: 6.0d
+			title: "Shepherd of the North"
+			x: 18.5d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B200020005"
+				"5A27C4B200020006"
 			]
 			description: [
-				"&7Optional.&r Tame a bald eagle with fish, then use a falconry glove and hood to send it scouting."
-				"A companion for explorers who map the North."
+				"Tame a bald eagle with fish. Give it a hood and wear a falconry glove, and you can send it out scouting. A good friend for explorers."
 			]
 			icon: "alexsmobs:falconry_glove"
 			id: "5A27C4B20002000C"
 			optional: true
 			shape: "circle"
-			subtitle: "Optional: a bald eagle"
+			subtitle: "A bald eagle"
 			tasks: [
 				{
 					advancement: "alexsmobs:alexsmobs/tame_bald_eagle"
@@ -294,22 +285,21 @@
 				}
 			]
 			title: "Falconry"
-			x: 12.0d
-			y: 0.0d
+			x: 17.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
-				"5A27C4B20002000A"
+				"5A27C4B200020006"
 			]
 			description: [
-				"&7Optional.&r Grizzly bears can be befriended with patience and salmon. A great companion for a cold cabin."
-				"Success: tame a grizzly bear."
+				"Grizzly bears can be befriended with patience and salmon. Tame one: there's no better companion for a cold cabin."
 			]
 			icon: "minecraft:salmon"
 			id: "5A27C4B20002000D"
 			optional: true
 			shape: "circle"
-			subtitle: "Optional: a grizzly friend"
+			subtitle: "Patience and salmon"
 			tasks: [
 				{
 					advancement: "alexsmobs:alexsmobs/tame_grizzly_bear"
@@ -319,12 +309,39 @@
 				}
 			]
 			title: "A Bear of Your Own"
-			x: 12.0d
+			x: 17.0d
 			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B20002000B"
+			]
+			description: [
+				"Breed 150 animals over the life of your farm. Keep a mix: sheep for wool, cows for milk and leather, pigs for ham, chickens for eggs, and something purely because you like it."
+				""
+				"It's a long, gentle goal for people who love looking after animals."
+			]
+			icon: "minecraft:golden_carrot"
+			id: "5A27C4B20002000E"
+			optional: true
+			shape: "hexagon"
+			size: 1.7d
+			subtitle: "Mastery"
+			tasks: [
+				{
+					id: "5A27C4B20002100E"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 150
+				}
+			]
+			title: "&5A Farm for Generations"
+			x: 24.0d
+			y: 0.0d
 		}
 	]
 	subtitle: [
-		"Animals, pets and the creatures of the North. Gentle, optional and good company for any other craft."
+		"Tame companions, raise a healthy farm and befriend the creatures of the North."
 	]
 	title: "&bAnimals and Companions"
 }

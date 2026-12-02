@@ -4,21 +4,21 @@
   "group": "your_craft",
   "order": 5,
   "title": "&bArms and Armour",
-  "subtitle": "Medieval melee: blades, shields and the road ahead. Optional for everyone.",
+  "subtitle": "Learn to swing, block and smith steel until you can hold the line against the North's worst.",
   "icon": "simplyswords:iron_longsword",
   "quests": [
     {
       "id": "5A27C4B18E935001",
       "scope": "personal",
-      "x": 0,
+      "x": 2,
       "y": 0,
       "title": "Choose a Blade",
-      "subtitle": "Every weapon swings differently",
+      "subtitle": "Introduction",
       "icon": "simplyswords:iron_longsword",
       "description": [
-        "&lWhy:&r with Better Combat each weapon type has its own swing: sweeping axes, thrusting spears, fast twin blades, heavy two-handers.",
-        "&lDo:&r craft any iron longsword (Simply Swords). Try others too: the arena demo in the Field Guide shows them side by side.",
-        "&lCommon mistake:&r clicking as fast as possible. Let each swing finish for full damage."
+        "Craft an iron longsword. Every weapon type swings differently here: axes sweep, spears thrust, twin blades are quick and two-handers are slow and heavy. Try a few and keep the one that suits you.",
+        "",
+        "Let each swing finish before the next. Mashing the button does far less damage."
       ],
       "tasks": [
         {
@@ -26,23 +26,23 @@
           "type": "item",
           "item": "simplyswords:iron_longsword"
         }
-      ]
+      ],
+      "size": 1.5,
+      "stage": "introduction"
     },
     {
       "id": "5A27C4B18E935002",
       "scope": "personal",
-      "x": 3,
-      "y": 0,
+      "x": 6,
+      "y": -2.5,
       "deps": [
         "5A27C4B18E935001"
       ],
       "title": "Learn the Swing",
-      "subtitle": "Defeat a few zombies",
+      "subtitle": "Five zombies",
       "icon": "minecraft:zombie_head",
       "description": [
-        "&lWhy:&r practise reach and timing on something that hits back gently.",
-        "&lDo:&r defeat five zombies. Any weapon counts.",
-        "&lTip:&r stepping back between swings avoids most hits."
+        "Defeat five zombies with any weapon. Step back between swings and you'll avoid most of their hits."
       ],
       "tasks": [
         {
@@ -57,18 +57,15 @@
       "id": "5A27C4B18E935003",
       "scope": "personal",
       "x": 6,
-      "y": 0,
+      "y": 2.5,
       "deps": [
-        "5A27C4B18E935002"
+        "5A27C4B18E935001"
       ],
       "title": "Raise a Shield",
-      "subtitle": "Block instead of trading hits",
+      "subtitle": "Off hand, hold to block",
       "icon": "magistuarmory:iron_heatershield",
       "description": [
-        "&lWhy:&r a raised shield stops almost any frontal hit; one-handed blades leave your off hand free for it.",
-        "&lDo:&r craft an Epic Knights heater shield, hold it in your off hand and hold the use key as an enemy swings.",
-        "&lCommon mistake:&r two-handed weapons. They cannot be used with a shield.",
-        "&7Blocking itself is not detected; this completes when you own the shield."
+        "Craft a heater shield and put it in your off hand. Hold right-click as an enemy swings and the hit stops dead. One-handed weapons leave room for a shield; two-handers don't."
       ],
       "tasks": [
         {
@@ -80,20 +77,24 @@
     },
     {
       "id": "5A27C4B18E935004",
-      "scope": "mastery",
-      "size": 1.4,
-      "x": 3,
-      "y": 2.5,
+      "scope": "personal",
+      "size": 1.5,
+      "x": 18.5,
+      "y": 0,
       "deps": [
-        "5A27C4B18E935003"
+        "5A27C4B18E935007"
       ],
-      "title": "&5Ready for the Road",
-      "subtitle": "Mastery: steel for an expedition",
+      "title": "Ready for the Road",
+      "subtitle": "Expert",
       "icon": "magistuarmory:steel_ingot",
       "description": [
-        "&5Optional mastery.&r Steel arms and armour are the step before the Twilight Forest and other expeditions.",
-        "&lDo:&r smelt eight steel ingots, block a hostile attack with a raised shield, and defeat a stray, the frost-hardened skeleton of the northern wilds.",
-        "Completing it once adds a small one-time share to the community projects. The shield block is recorded by the server, so traded ingots alone are not enough."
+        "Get ready to travel somewhere dangerous.",
+        "",
+        "1. Smelt 8 steel ingots for repairs.",
+        "2. Block a hostile attack with your shield.",
+        "3. Defeat a stray, the frost-hardened skeleton of the northern wilds.",
+        "",
+        "This is the step before the Twilight Forest and other expeditions. The first time you finish it, every community project gets a small boost."
       ],
       "tasks": [
         {
@@ -117,20 +118,19 @@
           "title": "Block a hostile attack with a shield",
           "icon": "minecraft:shield"
         }
-      ]
+      ],
+      "stage": "expert"
     },
     {
       "id": "5A27C4B18E935005",
       "scope": "personal",
-      "x": 0,
-      "y": 5,
+      "x": 11.5,
+      "y": -2.5,
       "title": "Steel from the Blast Furnace",
-      "subtitle": "Epic Knights steel",
+      "subtitle": "Iron, blasted",
       "icon": "magistuarmory:steel_plate",
       "description": [
-        "Epic Knights steel comes from blasting iron ingots. Steel plates and rings are its armour components.",
-        "WinterBound removed the tin, bronze and silver weapon tiers because the pack has no tin or silver ore; steel, iron and the vanilla metals are the supported tiers.",
-        "Craft a steel plate."
+        "Smelt iron ingots in a blast furnace to make steel, then craft a steel plate. Plates and rings are what knightly armour is made from."
       ],
       "tasks": [
         {
@@ -140,20 +140,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E935001"
+        "5A27C4B18E935009"
       ]
     },
     {
       "id": "5A27C4B18E935006",
       "scope": "personal",
-      "x": 3,
-      "y": 5,
+      "x": 11.5,
+      "y": 2.5,
       "title": "The Smith's Hammer",
-      "subtitle": "Armour decoration",
+      "subtitle": "Repair and decorate",
       "icon": "magistuarmory:blacksmith_hammer",
       "description": [
-        "The blacksmith hammer decorates and repairs Epic Knights armour.",
-        "Craft one."
+        "Craft a blacksmith's hammer. It repairs and decorates knightly armour, so a smith can keep the whole Guard in good shape."
       ],
       "tasks": [
         {
@@ -169,14 +168,13 @@
     {
       "id": "5A27C4B18E935007",
       "scope": "personal",
-      "x": 6,
-      "y": 5,
-      "title": "Chainmail",
-      "subtitle": "Steel rings",
+      "x": 13,
+      "y": 0,
+      "title": "Steel Chainmail",
+      "subtitle": "Specialist",
       "icon": "magistuarmory:steel_chainmail",
       "description": [
-        "Chainmail is the bridge between leather and plate. Make steel chainmail from steel rings.",
-        "Craft steel chainmail."
+        "Make steel rings and craft a set of steel chainmail. It's the step between leather and full plate, and the armour other players will come to you for once they've seen it."
       ],
       "tasks": [
         {
@@ -187,19 +185,20 @@
       ],
       "deps": [
         "5A27C4B18E935006"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "specialist"
     },
     {
       "id": "5A27C4B18E935008",
       "scope": "personal",
-      "x": 9,
-      "y": 5,
+      "x": 14.5,
+      "y": 2.5,
       "title": "A Knight's Helm",
-      "subtitle": "Armet",
+      "subtitle": "A full steel armet",
       "icon": "magistuarmory:armet",
       "description": [
-        "An armet is a full steel helm. Pair it with an insulated lining (Winter Survival) to stay warm under it.",
-        "Craft an armet."
+        "Craft an armet, a full steel helm. Line it with wool (see &6Settling In&r) or the cold gets in."
       ],
       "tasks": [
         {
@@ -215,14 +214,13 @@
     {
       "id": "5A27C4B18E935009",
       "scope": "personal",
-      "x": 0,
-      "y": 7.5,
+      "x": 7.5,
+      "y": 0,
       "title": "Shield Discipline",
-      "subtitle": "Block real attacks",
+      "subtitle": "Apprentice",
       "icon": "magistuarmory:steel_heatershield",
       "description": [
-        "A shield only matters if you raise it in time. Block five real attacks from hostile creatures with any shield.",
-        "Blocks are counted from actual blocked hits, not from owning a shield."
+        "A shield only matters if it's up in time. Block five real attacks from hostile creatures. Watch for the wind-up, raise the shield, then strike back while they recover."
       ],
       "tasks": [
         {
@@ -237,19 +235,20 @@
       ],
       "deps": [
         "5A27C4B18E935003"
-      ]
+      ],
+      "size": 1.5,
+      "stage": "apprentice"
     },
     {
       "id": "5A27C4B18E93500A",
       "scope": "optional",
-      "x": 3,
-      "y": 7.5,
+      "x": 9,
+      "y": -2.5,
       "title": "Keep the Road Clear",
-      "subtitle": "Optional patrol duty",
+      "subtitle": "Pillager patrols",
       "icon": "minecraft:crossbow",
       "description": [
-        "Pillager patrols raid roads between settlements. Clearing them is a service to everyone travelling the North.",
-        "Defeat five pillagers."
+        "Pillager patrols raid the roads between settlements. Defeat five pillagers and the road is safer for everyone."
       ],
       "tasks": [
         {
@@ -266,15 +265,14 @@
     {
       "id": "5A27C4B18E93500B",
       "scope": "mastery",
-      "x": 6,
-      "y": 8.5,
-      "size": 1.4,
-      "title": "&5The Ferrous Wroughtnaut",
-      "subtitle": "An armoured guardian",
+      "x": 22.5,
+      "y": 2.5,
+      "size": 1.2,
+      "title": "The Ferrous Wroughtnaut",
+      "subtitle": "An armoured giant underground",
       "icon": "minecraft:iron_axe",
       "description": [
-        "&5Mastery.&r A slow, armoured giant in its underground hall. Attack its exposed back after it swings.",
-        "Defeat the Ferrous Wroughtnaut."
+        "A slow, armoured giant waits in its underground hall. Its front is nearly impossible to hurt: dodge the swing, then strike its exposed back."
       ],
       "tasks": [
         {
@@ -285,22 +283,20 @@
         }
       ],
       "deps": [
-        "5A27C4B18E93500A",
-        "5A27C4B18E935008"
+        "5A27C4B18E935004"
       ]
     },
     {
       "id": "5A27C4B18E93500C",
       "scope": "mastery",
-      "x": 9,
-      "y": 8.5,
-      "size": 1.4,
+      "x": 24,
+      "y": 0,
+      "size": 1.7,
       "title": "&5The Frostmaw",
-      "subtitle": "The cold's own beast",
+      "subtitle": "Mastery",
       "icon": "minecraft:blue_ice",
       "description": [
-        "&5Mastery.&r A sleeping frost beast guards an ice crystal in the snowy wilds. Wake it only when prepared and warm.",
-        "Defeat the Frostmaw."
+        "A frost beast sleeps beside an ice crystal somewhere in the snowy wilds. Wake it only when you're warm, armoured and well fed: it breathes ice and hits like an avalanche."
       ],
       "tasks": [
         {
@@ -312,20 +308,20 @@
       ],
       "deps": [
         "5A27C4B18E93500B"
-      ]
+      ],
+      "stage": "mastery"
     },
     {
       "id": "5A27C4B18E93500D",
       "scope": "mastery",
-      "x": 0,
-      "y": 10,
-      "size": 1.4,
-      "title": "&5Shield Wall Veteran",
-      "subtitle": "Mastery: 25 blocked attacks",
+      "x": 20,
+      "y": -2.5,
+      "size": 1.2,
+      "title": "Shield Wall Veteran",
+      "subtitle": "25 blocked attacks",
       "icon": "magistuarmory:iron_heatershield",
       "description": [
-        "&5Optional mastery.&r Block 25 hostile attacks with a raised shield. The Winter Guard will need people who can hold a line.",
-        "Counted by the server only when a real hostile creature strikes your shield."
+        "Block 25 attacks from hostile creatures with a raised shield. The Winter Guard needs people who can hold a line."
       ],
       "tasks": [
         {
@@ -339,20 +335,19 @@
         }
       ],
       "deps": [
-        "5A27C4B18E935009"
+        "5A27C4B18E935004"
       ]
     },
     {
       "id": "5A27C4B18E93500E",
       "scope": "optional",
-      "x": 12,
-      "y": 5,
+      "x": 14.5,
+      "y": -2.5,
       "title": "Knightmetal",
-      "subtitle": "Optional: armour from the stronghold",
+      "subtitle": "From the Knight Stronghold",
       "icon": "twilightforest:knightmetal_chestplate",
       "description": [
-        "&7Optional.&r Armour shards from the Knight Stronghold in the Twilight Forest forge into knightmetal, heavy armour that rewards a defender.",
-        "A smith's expedition upgrade. Possession shows the craft."
+        "Armour shards from the Twilight Forest's Knight Stronghold forge into knightmetal. Craft a knightmetal chestplate: heavy armour that rewards a defender."
       ],
       "tasks": [
         {
@@ -362,8 +357,10 @@
         }
       ],
       "deps": [
-        "5A27C4B18E935008"
+        "5A27C4B18E935007"
       ]
     }
-  ]
+  ],
+  "style": 2,
+  "stages": true
 }
