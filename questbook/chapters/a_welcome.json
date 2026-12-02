@@ -114,15 +114,22 @@
       "subtitle": "Wool is the safe route",
       "icon": "minecraft:leather_chestplate",
       "description": [
-        "Clothing slows how fast the cold reaches you. Craft a winter coat from wool and string: shear sheep for wool, and spiders drop string. Press &eU&r on a leather chestplate to see the recipe.",
+        "Cold is the first thing that will kill you here. Any piece of leather armour helps: boots, trousers, a tunic or a cap. Leather comes from cows and horses, which means hunting in the snow at night, so it is the risky route.",
         "",
-        "Leather works too, but hunting for it out here is at your own risk. Boots, trousers and a hood use the same wool recipe, and a full set makes a real difference outdoors."
+        "Wool is the safe one: shear the sheep near the village and line your clothes at a sewing table later. Press &eU&r on any item to see how it is made."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93A105",
+          "id": "5A27C4B18E93A116",
           "type": "item",
-          "item": "minecraft:leather_chestplate"
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:armor/leather"
+            }
+          },
+          "title": "Any piece of leather armour"
         }
       ]
     },
@@ -264,7 +271,7 @@
         "5A27C4B18E93A003",
         "5A27C4B18E93A00E",
         "5A27C4B18E93A00F",
-        "5A27C4B18E93A00B"
+        "5A27C4B18E93A011"
       ],
       "description": [
         "A roof, a fire, warm clothes, bread from your own garden. That's more than most travellers manage on their first night in the North.",
@@ -286,6 +293,36 @@
           "count": 2
         }
       ]
+    },
+    {
+      "id": "5A27C4B18E93A011",
+      "scope": "personal",
+      "title": "Fuel for the Night",
+      "x": 9,
+      "y": -4.5,
+      "description": [
+        "A campfire burns logs, but a furnace and the heaters you'll build soon want coal. Dig the black-speckled stone near the surface, or burn logs in a furnace to make charcoal."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A115",
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "minecraft:coals"
+            }
+          },
+          "count": 8,
+          "title": "Any 8 coal or charcoal"
+        }
+      ],
+      "subtitle": "Coal or charcoal",
+      "deps": [
+        "5A27C4B18E93A00B"
+      ],
+      "icon": "minecraft:charcoal"
     }
   ],
   "style": 2

@@ -1,8 +1,9 @@
-// Progression prototype: a placeable community offering block for the Last Hearth project (original).
+// The Northern Commission (0.10; formerly the Hearth Offering Box, same ID and recipe): where settlers see and supply
+// the shared projects (original).
 // Uses vanilla textures only; behaviour lives in server_scripts/30_progression_ledger.js.
 StartupEvents.registry('block', event => {
   event.create('winterbound:hearth_offering')
-    .displayName('Hearth Offering Box')
+    .displayName('Northern Commission')
     .soundType('wood')
     .hardness(2.0)
     .resistance(6.0)

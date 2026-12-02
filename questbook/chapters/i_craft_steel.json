@@ -347,13 +347,20 @@
       "subtitle": "From the Knight Stronghold",
       "icon": "twilightforest:knightmetal_chestplate",
       "description": [
-        "Armour shards from the Twilight Forest's Knight Stronghold forge into knightmetal. Craft a knightmetal chestplate: heavy armour that rewards a defender."
+        "Armour shards from the Twilight Forest's Knight Stronghold forge into knightmetal. Any piece of knightmetal armour counts: heavy armour that rewards a defender."
       ],
       "tasks": [
         {
           "id": "5A27C4B18E93510E",
           "type": "item",
-          "item": "twilightforest:knightmetal_chestplate"
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:armor/knightmetal"
+            }
+          },
+          "title": "Any piece of knightmetal armour"
         }
       ],
       "deps": [

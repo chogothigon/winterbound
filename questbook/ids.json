@@ -239,6 +239,74 @@
         32768,
         49151
       ]
+    },
+    "home": {
+      "prefix": "5A27C4B2000E",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "land": {
+      "prefix": "5A27C4B2000F",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "settlement": {
+      "prefix": "5A27C4B20010",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "hearthstory": {
+      "prefix": "5A27C4B20011",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
     }
   },
   "retiredPrefixes": [
@@ -280,6 +348,9 @@
     "5A27C4B200031009",
     "5A27C4B20003100B",
     "5A27C4B18E93A00C",
-    "5A27C4B18E93A00D"
+    "5A27C4B18E93A00D",
+    "5A27C4B18E93A105",
+    "5A27C4B18E93A109",
+    "5A27C4B18E93A209"
   ]
 }

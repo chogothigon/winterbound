@@ -402,7 +402,7 @@
 				"5A27C4B18E93E006"
 			]
 			description: [
-				"Yetis in the snowy forest's caves drop arctic fur. Craft an arctic chestplate: warm, dyeable, and a very fine Christmas jumper."
+				"Yetis in the snowy forest's caves drop arctic fur. Any piece of arctic armour counts, though the chestplate makes a very fine Christmas jumper."
 			]
 			icon: "twilightforest:arctic_chestplate"
 			id: "5A27C4B20006000F"
@@ -412,7 +412,14 @@
 			tasks: [
 				{
 					id: "5A27C4B200061012"
-					item: "twilightforest:arctic_chestplate"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:armor/arctic"
+						}
+					}
+					title: "Any piece of arctic fur armour"
 					type: "item"
 				}
 			]

@@ -2,85 +2,11 @@
   "id": "5A27C4B18E933000",
   "range": "community",
   "group": "start",
-  "order": 2,
+  "order": 6,
   "title": "&6Rebuilding the North",
   "subtitle": "Rebuild the settlement together, one shared project at a time, until the search for the Northern Star can begin.",
   "icon": "minecraft:campfire",
   "quests": [
-    {
-      "id": "5A27C4B18E933004",
-      "scope": "personal",
-      "x": -3,
-      "y": 0,
-      "title": "The Endless Winter",
-      "subtitle": "Act I: A Cold Beginning",
-      "icon": "minecraft:snowball",
-      "description": [
-        "Long ago the Northern Star shattered over the mountains, and the seasons stopped turning. Snow never melts now, and Christmas lights burn all year to keep spirits up.",
-        "",
-        "The settlers have a simple plan: keep one fire burning together, then rebuild what the winter took, one project at a time.",
-        "",
-        "The big diamonds in this chapter are shared. Their bars are the same for every player, and anything anyone gives counts."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933104",
-          "type": "checkmark",
-          "title": "I've read the settlers' story"
-        }
-      ]
-    },
-    {
-      "id": "5A27C4B18E933001",
-      "scope": "community",
-      "size": 1.6,
-      "x": 0,
-      "y": 0,
-      "title": "&6Light the Last Hearth",
-      "subtitle": "Act II: The Last Hearth",
-      "icon": "minecraft:campfire",
-      "description": [
-        "Everyone on the server feeds the same hearth. Bring a mix:",
-        "",
-        "&7Baked goods&r, such as bread, pies and cookies.",
-        "&7Building materials&r: logs, planks, stone bricks, bricks and glass.",
-        "&7Made goods&r: Create parts, lanterns and Source gems.",
-        "",
-        "Things that take more work count for more: a lantern is worth far more than a plank. No single kind can light the hearth alone. Offer at any Hearth Offering Box or with &f/winterbound contribute&r.",
-        "",
-        "When it's lit, every player gets 4 lanterns, including anyone who joins later."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933101",
-          "type": "custom",
-          "tags": [
-            "winterbound_last_hearth"
-          ],
-          "title": "Last Hearth points (shared)",
-          "icon": "minecraft:campfire"
-        }
-      ]
-    },
-    {
-      "id": "5A27C4B18E933002",
-      "scope": "personal",
-      "x": 0,
-      "y": -3,
-      "title": "A Place to Give",
-      "subtitle": "A Hearth Offering Box",
-      "icon": "winterbound:hearth_offering",
-      "description": [
-        "Craft a Hearth Offering Box (planks around a barrel, with a campfire on top) and put it somewhere handy. Right-click it while holding something to offer it. Every box feeds the same projects, and sneaking and right-clicking shows how they're all doing."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933102",
-          "type": "item",
-          "item": "winterbound:hearth_offering"
-        }
-      ]
-    },
     {
       "id": "5A27C4B18E933003",
       "scope": "community",
@@ -405,7 +331,7 @@
       "subtitle": "Make one offering",
       "icon": "winterbound:hearth_offering",
       "description": [
-        "Offer anything the Observatory accepts at a Hearth Offering Box. A stack of stone bricks or glass is plenty. The quest finishes when your offering is recorded."
+        "Offer anything the Observatory accepts at a Northern Commission desk. A stack of stone bricks or glass is plenty. The quest finishes when your offering is recorded."
       ],
       "tasks": [
         {

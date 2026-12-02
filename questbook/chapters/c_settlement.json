@@ -1,0 +1,204 @@
+{
+  "id": "5A27C4B200100000",
+  "range": "settlement",
+  "group": "start",
+  "order": 4,
+  "title": "&6A Forgotten Settlement",
+  "subtitle": "Find the old hall, meet the people who stayed, and open the Commission register again.",
+  "icon": "minecraft:bell",
+  "style": 2,
+  "quests": [
+    {
+      "id": "5A27C4B200100001",
+      "scope": "personal",
+      "title": "&6The Warden's Page",
+      "x": 0,
+      "y": 0,
+      "description": [
+        "The page is signed by someone called I. Marrow, Warden. It talks about a hall, a hearth that must not go out, and a star that went missing from the sky.",
+        "",
+        "The villagers know the old hall: it stood in the middle of town, where the oldest stones are. Nobody has kept a fire there for years."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200101000",
+          "type": "checkmark",
+          "title": "Let's find the hall"
+        }
+      ],
+      "subtitle": "Act II: The Last Hearth",
+      "size": 1.5,
+      "deps": [
+        "5A27C4B18E93B012"
+      ],
+      "icon": "minecraft:paper"
+    },
+    {
+      "id": "5A27C4B200100002",
+      "scope": "personal",
+      "title": "The Old Road",
+      "x": 3,
+      "y": -3,
+      "description": [
+        "Walk the village and look for what's older than the houses: worn cobblestone under the snow, a well, a bell, foundations with nothing on them. That is where the hall stood."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200101001",
+          "type": "checkmark",
+          "title": "I found where the old hall stood"
+        }
+      ],
+      "subtitle": "Follow the oldest stones",
+      "deps": [
+        "5A27C4B200100001"
+      ],
+      "icon": "minecraft:cobblestone"
+    },
+    {
+      "id": "5A27C4B200100003",
+      "scope": "personal",
+      "title": "Faces in the Snow",
+      "x": 3,
+      "y": 0,
+      "description": [
+        "The villagers here have names, families and long memories. Right-click one to talk; ask about the town, give them a small gift, and see who remembers the Warden. Some will trade, some will work for you, and a few might become friends."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200101002",
+          "type": "checkmark",
+          "title": "I've talked with three villagers"
+        }
+      ],
+      "subtitle": "Talk to the villagers",
+      "deps": [
+        "5A27C4B200100001"
+      ],
+      "icon": "minecraft:emerald"
+    },
+    {
+      "id": "5A27C4B200100004",
+      "scope": "personal",
+      "title": "A Fair Trade",
+      "x": 6,
+      "y": 0,
+      "description": [
+        "Villagers with a job trade at their workstation. Emeralds buy tools, food and maps, and they'll pay you for things you have plenty of."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200101003",
+          "type": "advancement",
+          "advancement": "minecraft:adventure/trade"
+        }
+      ],
+      "subtitle": "Your first deal",
+      "deps": [
+        "5A27C4B200100003"
+      ],
+      "icon": "minecraft:emerald"
+    },
+    {
+      "id": "5A27C4B18E933002",
+      "scope": "personal",
+      "x": 6,
+      "y": -3,
+      "title": "The Commission Desk",
+      "subtitle": "Rebuild it in the hall",
+      "icon": "winterbound:hearth_offering",
+      "description": [
+        "Under the hall's broken stairs, wrapped in oilcloth, is the Commission register: lists of what each town needed and who brought it. Build a desk for it (planks, a barrel and a campfire) and set it up where the hall used to be.",
+        "",
+        "Right-click the desk with an empty hand to read it. Every desk anywhere in the world opens the same register, so a far-off homestead can have its own."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933102",
+          "type": "item",
+          "item": "winterbound:hearth_offering"
+        }
+      ],
+      "deps": [
+        "5A27C4B200100002"
+      ],
+      "range": "community"
+    },
+    {
+      "id": "5A27C4B200100005",
+      "scope": "personal",
+      "title": "Reading the Register",
+      "x": 9,
+      "y": -3,
+      "description": [
+        "The register lists every shared project the North can take on, what each one needs and what it gives back when it's done. Click a project's name to read its page."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200101004",
+          "type": "custom",
+          "tags": [
+            "winterbound_commission_opened"
+          ],
+          "title": "Open a Northern Commission desk",
+          "icon": "winterbound:hearth_offering"
+        }
+      ],
+      "subtitle": "Open the Commission",
+      "deps": [
+        "5A27C4B18E933002"
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "5A27C4B18E93A009",
+      "scope": "personal",
+      "x": 12,
+      "y": -1.5,
+      "deps": [
+        "5A27C4B200100005",
+        "5A27C4B200100004"
+      ],
+      "title": "&6The Commission Meets Again",
+      "subtitle": "Your first delivery",
+      "icon": "winterbound:hearth_offering",
+      "description": [
+        "Hold what you want to give, right-click the desk and it shows how much it's worth before anything is taken. Click &aConfirm&r to deliver it. Bread, planks, stone bricks and lanterns all help the first project.",
+        "",
+        "On the last page of the register, someone has pinned another sheet of the Warden's journal."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93A10A",
+          "type": "custom",
+          "tags": [
+            "winterbound_first_offering"
+          ],
+          "title": "Deliver something at the Commission"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B18E93A203",
+          "type": "item",
+          "item": {
+            "id": "minecraft:written_book",
+            "Count": 1,
+            "tag": {
+              "title": "Warden's Journal, Page Two",
+              "author": "I. Marrow",
+              "generation": 0,
+              "pages": [
+                "{\"text\": \"The Commission has stopped sending riders. Nobody comes up the line any more. The register is in the hall, under the stairs, with every town's work written in it.\"}",
+                "{\"text\": \"Keep it. When there are hands enough again, open it, and the towns can do together what none of them can do alone.\\n\\n- I. Marrow\"}"
+              ]
+            }
+          },
+          "count": 1
+        }
+      ],
+      "range": "start",
+      "size": 1.5
+    }
+  ]
+}

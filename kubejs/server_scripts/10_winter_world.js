@@ -48,7 +48,21 @@ ServerEvents.tags('item', event => {
   // Any cooked meat counts for the First Winter's campfire supper.
   event.add('winterbound:campfire_meat', ['minecraft:cooked_beef', 'minecraft:cooked_porkchop', 'minecraft:cooked_mutton',
     'minecraft:cooked_chicken', 'minecraft:cooked_rabbit', '#forge:cooked_beef', '#forge:cooked_pork',
-    '#forge:cooked_mutton', '#forge:cooked_chicken'])
+    '#forge:cooked_mutton', '#forge:cooked_chicken', 'minecraft:cooked_cod', 'minecraft:cooked_salmon', '#forge:cooked_fishes'])
+  // 0.10 Act I: any vegetable for Living off the Land, and any hot soup or stew.
+  event.add('winterbound:winter_vegetables', ['minecraft:carrot', 'minecraft:potato', 'minecraft:beetroot', 'farmersdelight:cabbage', 'farmersdelight:onion'])
+  event.add('winterbound:warm_bowls', ['minecraft:mushroom_stew', 'minecraft:rabbit_stew', 'minecraft:beetroot_soup', 'farmersdelight:vegetable_soup',
+    'farmersdelight:beef_stew', 'farmersdelight:chicken_soup', 'farmersdelight:pumpkin_soup', 'farmersdelight:fish_stew', 'farmersdelight:baked_cod_stew',
+    'farmersdelight:noodle_soup', 'farmersdelight:bone_broth'])
+  // Introductory armour quests accept any single piece of a tier (owner brief 0.10). Full sets are asked for only by name.
+  const pieces = (ns, mat, slots) => (slots || ['helmet', 'chestplate', 'leggings', 'boots']).map(s => `${ns}:${mat}_${s}`)
+  event.add('winterbound:armor/leather', pieces('minecraft', 'leather'))
+  event.add('winterbound:armor/iron', pieces('minecraft', 'iron'))
+  event.add('winterbound:armor/diamond', pieces('minecraft', 'diamond'))
+  event.add('winterbound:armor/netherite', pieces('minecraft', 'netherite'))
+  event.add('winterbound:armor/naga', pieces('twilightforest', 'naga', ['chestplate', 'leggings']))
+  event.add('winterbound:armor/knightmetal', pieces('twilightforest', 'knightmetal'))
+  event.add('winterbound:armor/arctic', pieces('twilightforest', 'arctic'))
 })
 
 // ---- First-winter grace (0.9.1, owner request) --------------------------------------------------------------

@@ -3,60 +3,14 @@
 	default_quest_shape: "rsquare"
 	filename: "b_survival"
 	group: "5A27C4B18E931001"
-	icon: "cold_sweat:boiler"
+	icon: "minecraft:anvil"
 	id: "5A27C4B18E93B000"
-	order_index: 1
+	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: [
-				"5A27C4B18E93A010"
-			]
-			description: [
-				"Craft a thermometer. Hold it, or hang it in an item frame, to read the temperature where you stand. Valleys and coasts are milder than peaks, and caves are steady."
-				""
-				"It's worth carrying on long trips: when the number drops, head home before the cold reaches you."
-			]
-			icon: "cold_sweat:thermometer"
-			id: "5A27C4B18E93B001"
-			shape: "rsquare"
-			subtitle: "Know when to head indoors"
-			tasks: [
-				{
-					id: "5A27C4B18E93B101"
-					item: "cold_sweat:thermometer"
-					type: "item"
-				}
-			]
-			title: "Read the Weather"
-			x: 0.0d
-			y: -1.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93B001"
-			]
-			description: [
-				"Craft a waterskin and fill it at open water (break any ice first). Warm it beside a fire or boiler, and a warm waterskin in your hotbar takes the edge off a cold trip. Pour it over yourself for a quick burst of heat."
-			]
-			icon: "cold_sweat:waterskin"
-			id: "5A27C4B18E93B002"
-			shape: "rsquare"
-			subtitle: "A waterskin"
-			tasks: [
-				{
-					id: "5A27C4B18E93B102"
-					item: "cold_sweat:filled_waterskin"
-					type: "item"
-				}
-			]
-			title: "Water on the Road"
-			x: 3.0d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93B001"
+				"5A27C4B18E93B00C"
 			]
 			description: [
 				"Craft a sewing table. It sews insulation into armour you already wear, so you don't have to choose between protection and warmth."
@@ -74,59 +28,7 @@
 			]
 			title: "Fur-Lined"
 			x: 3.0d
-			y: -1.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93A010"
-			]
-			description: [
-				"A fire only warms the air near it. A boiler warms a whole closed building."
-				""
-				"1. Craft a boiler: a furnace surrounded by cobblestone."
-				"2. Place it inside your house and put a smokestack on top."
-				"3. Give it fuel."
-				""
-				"Rooms connected to it stay warm. Gaps and open doors let heat out."
-			]
-			icon: "cold_sweat:boiler"
-			id: "5A27C4B18E93B004"
-			shape: "rsquare"
-			subtitle: "A boiler with a smokestack"
-			tasks: [
-				{
-					advancement: "cold_sweat:use_smokestack"
-					criterion: ""
-					id: "5A27C4B18E93B10B"
-					type: "advancement"
-				}
-			]
-			title: "Heat for the Whole House"
-			x: 0.0d
-			y: 1.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93B004"
-			]
-			description: [
-				"Skis turn deep snow into a fast road between homesteads. Craft a pair and try a gentle slope first."
-			]
-			icon: "minecraft:leather_boots"
-			id: "5A27C4B18E93B005"
-			optional: true
-			shape: "circle"
-			subtitle: "Skis and poles"
-			tasks: [
-				{
-					id: "5A27C4B18E93B105"
-					item: "skiing:ski"
-					type: "item"
-				}
-			]
-			title: "Glide Over Snow"
-			x: 1.5d
-			y: 4.5d
+			y: 3.0d
 		}
 		{
 			dependencies: [
@@ -151,115 +53,18 @@
 			]
 			title: "Lined for the Long Night"
 			x: 6.0d
-			y: -1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E93B004"
+				"5A27C4B18E93B012"
+				"5A27C4B2000E0005"
+				"5A27C4B2000F000A"
 			]
 			description: [
-				"A hearth does the boiler's job for a larger, sealed home, and it can cool a room as well as heat it. It's worth having once friends move in or your house grows wings."
-			]
-			icon: "cold_sweat:hearth"
-			id: "5A27C4B18E93B007"
-			shape: "rsquare"
-			subtitle: "Warmth for a bigger home"
-			tasks: [
-				{
-					advancement: "cold_sweat:use_hearth"
-					criterion: ""
-					id: "5A27C4B18E93B106"
-					type: "advancement"
-				}
-			]
-			title: "A Hearth That Heats"
-			x: 6.0d
-			y: 1.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93B005"
-			]
-			description: [
-				"Powder snow swallows anyone who walks into it. Leather boots, including the wool ones, let you walk across it instead of sinking."
-			]
-			icon: "minecraft:powder_snow_bucket"
-			id: "5A27C4B18E93B008"
-			optional: true
-			shape: "circle"
-			subtitle: "Leather or wool boots"
-			tasks: [
-				{
-					advancement: "minecraft:adventure/walk_on_powder_snow_with_leather_boots"
-					criterion: ""
-					id: "5A27C4B18E93B107"
-					type: "advancement"
-				}
-			]
-			title: "Light on Powder Snow"
-			x: 4.5d
-			y: 4.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93A010"
-			]
-			description: [
-				"The settlers rebuild the North together through community projects, which everyone on the server fills. Food, timber, machines, magic and festive goods all count."
+				"You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the &bProfessions&r and &aExpeditions&r chapters and try the first step of anything that looks fun."
 				""
-				"1. Craft a &eHearth Offering Box&r (planks, a barrel and a campfire) and place it."
-				"2. Hold something the current project needs and use the box."
-				"3. Sneak-use the box to see what each project still needs."
-				""
-				"Offerings only count in Survival."
-			]
-			icon: "winterbound:hearth_offering"
-			id: "5A27C4B18E93A009"
-			rewards: [
-				{
-					count: 1
-					id: "5A27C4B18E93A209"
-					item: "minecraft:lantern"
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			subtitle: "Meet the settlement"
-			tasks: [
-				{
-					id: "5A27C4B18E93A109"
-					item: "winterbound:hearth_offering"
-					type: "item"
-				}
-				{
-					icon: "winterbound:hearth_offering"
-					id: "5A27C4B18E93A10A"
-					tags: [
-						"winterbound_first_offering"
-					]
-					title: "Make one offering"
-					type: "custom"
-				}
-			]
-			title: "Your First Offering"
-			x: 7.5d
-			y: 4.5d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93B006"
-				"5A27C4B18E93B007"
-				"5A27C4B18E93A009"
-				"5A27C4B18E93B00A"
-			]
-			description: [
-				"You have a home that stays warm, armour, a full pantry and a place in the settlement. From here, play the way you enjoy."
-				""
-				"&bProfessions&r: farming and cooking, building, engineering, storage, magic, arms and armour, firearms, trade, and animals. Each one runs from a first step to mastery. Try one, several or none."
-				"&aExpeditions&r: the wider world, other dimensions and the bosses waiting there."
-				"&6The Northern Chronicle&r: the settlement's story continues in &6Rebuilding the North&r."
-				""
-				"Press &fK&r for the skill trees: small perks that grow with whatever you do."
+				"The journal page talks about a hall and a hearth. When you're ready, the story continues in &6A Forgotten Settlement&r."
 			]
 			icon: "minecraft:compass"
 			id: "5A27C4B18E93A00A"
@@ -274,12 +79,12 @@
 				}
 			]
 			title: "&6Find Your Calling"
-			x: 10.5d
+			x: 18.0d
 			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E93A010"
+				"5A27C4B18E93B00C"
 			]
 			description: [
 				"Iron ore is common in caves and cliffs. Smelt it in a furnace. Iron tools mine faster, and iron opens up buckets, shields and most of the machines in the North."
@@ -297,15 +102,15 @@
 				}
 			]
 			title: "Iron"
-			x: 0.0d
-			y: -4.5d
+			x: 3.0d
+			y: -1.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B18E93B009"
 			]
 			description: [
-				"Strays and wolves get bolder as you wander further. Any armour helps. An iron chestplate is the biggest single step, and you can still line it with fur later."
+				"Any piece of armour counts: an iron helmet is a good first one, because it is cheap and stops a skeleton's arrow from hurting so much. Iron boots, leggings or a chestplate work just as well."
 			]
 			icon: "minecraft:iron_chestplate"
 			id: "5A27C4B18E93B00A"
@@ -320,35 +125,12 @@
 				}
 			]
 			title: "Suit Up"
-			x: 3.0d
-			y: -6.0d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5A27C4B18E93B009"
-			]
-			description: [
-				"Snow, logs, ore and food pile up fast. Build a small storage room. When chests stop being enough, the &bStorage and Logistics&r profession has upgradable barrels, backpacks and sorting machines."
-			]
-			icon: "minecraft:chest"
-			id: "5A27C4B18E93B00B"
-			shape: "rsquare"
-			subtitle: "Four chests and a little order"
-			tasks: [
-				{
-					count: 4
-					id: "5A27C4B18E93B10A"
-					item: "minecraft:chest"
-					type: "item"
-				}
-			]
-			title: "A Place for Everything"
-			x: 3.0d
-			y: -3.0d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93B009"
+				"5A27C4B18E93B00D"
 			]
 			description: [
 				"Hang a string of glow lights in your home. They need amethyst, so they wait until you're mining underground."
@@ -367,12 +149,195 @@
 				}
 			]
 			title: "A Festive Touch"
+			x: 9.0d
+			y: -6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A010"
+			]
+			description: [
+				"Digging out a cellar, you hit worked stone: an old floor under the snow, and in the middle of it a flat hearthstone carved with a seal you don't recognise, a star over three peaks."
+				""
+				"Someone lived here long before the village. To dig deeper you'll need better tools than stone."
+			]
+			icon: "minecraft:cracked_stone_bricks"
+			id: "5A27C4B18E93B00C"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act I: A Cold Beginning"
+			tasks: [
+				{
+					id: "5A27C4B18E93B10C"
+					title: "Let's find out what's down there"
+					type: "checkmark"
+				}
+			]
+			title: "&6The Ruined Cellar"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B009"
+			]
+			description: [
+				"Iron tools mine faster and last much longer. An iron pickaxe can also mine gold, redstone and diamonds, which stone can't."
+			]
+			icon: "minecraft:iron_pickaxe"
+			id: "5A27C4B18E93B00D"
+			shape: "rsquare"
+			subtitle: "An iron pickaxe"
+			tasks: [
+				{
+					advancement: "minecraft:story/iron_tools"
+					id: "5A27C4B18E93B10D"
+					type: "advancement"
+				}
+			]
+			title: "Tools That Last"
 			x: 6.0d
-			y: -4.5d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B00A"
+			]
+			description: [
+				"A shield is planks and one iron ingot. Hold it in your off hand (&eF&r swaps hands) and hold right-click to block arrows and blows."
+			]
+			icon: "minecraft:shield"
+			id: "5A27C4B18E93B00E"
+			shape: "rsquare"
+			subtitle: "Hold right-click to block"
+			tasks: [
+				{
+					id: "5A27C4B18E93B10E"
+					item: "minecraft:shield"
+					type: "item"
+				}
+			]
+			title: "Raise a Shield"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B00D"
+			]
+			description: [
+				"Three iron ingots make a bucket. Water puts out fires, makes farmland and, poured on lava, makes obsidian and stone."
+			]
+			icon: "minecraft:water_bucket"
+			id: "5A27C4B18E93B00F"
+			shape: "rsquare"
+			subtitle: "A bucket"
+			tasks: [
+				{
+					id: "5A27C4B18E93B10F"
+					item: "minecraft:water_bucket"
+					type: "item"
+				}
+			]
+			title: "Carry Water"
+			x: 9.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B00F"
+			]
+			description: [
+				"An anvil takes three iron blocks and four ingots. It repairs tools, combines enchantments and renames items. Put it in your workshop: it's the heart of a smithy."
+			]
+			icon: "minecraft:anvil"
+			id: "5A27C4B18E93B010"
+			shape: "rsquare"
+			subtitle: "Repair, rename, combine"
+			tasks: [
+				{
+					id: "5A27C4B18E93B110"
+					item: "minecraft:anvil"
+					type: "item"
+				}
+			]
+			title: "An Anvil"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B010"
+			]
+			description: [
+				"A blast furnace smelts ores and metal tools twice as fast as a furnace. It needs smooth stone, a furnace and five iron."
+			]
+			icon: "minecraft:blast_furnace"
+			id: "5A27C4B18E93B011"
+			shape: "rsquare"
+			subtitle: "A blast furnace"
+			tasks: [
+				{
+					id: "5A27C4B18E93B111"
+					item: "minecraft:blast_furnace"
+					type: "item"
+				}
+			]
+			title: "Hotter Fires"
+			x: 12.0d
+			y: -6.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93B010"
+				"5A27C4B18E93B00E"
+				"5A27C4B18E93B006"
+			]
+			description: [
+				"Set up a proper workshop: a furnace and a blast furnace, an anvil, a crafting table and chests for your metals."
+				""
+				"With iron tools you finally break through the old hearthstone. Under it, wrapped in oilcloth, is a single page of a journal."
+			]
+			icon: "minecraft:smithing_table"
+			id: "5A27C4B18E93B012"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B18E93B200"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "I. Marrow"
+							generation: 0
+							pages: [
+								"{\"text\": \"Third week of the long snow. The south road is gone under the drifts. We keep the hearth in the hall burning day and night, as the Commission asked us to.\"}"
+								"{\"text\": \"The children ask where the star went. I tell them it is behind the clouds. I do not know if that is true.\"}"
+								"{\"text\": \"If anyone finds this page: the hearth must not go out. Find the hall. Find the others.\\n\\n- I. Marrow, Warden\"}"
+							]
+							title: "Warden's Journal, Page One"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "A smithy of your own"
+			tasks: [
+				{
+					id: "5A27C4B18E93B112"
+					title: "My workshop has furnaces, an anvil, a crafting table and storage"
+					type: "checkmark"
+				}
+			]
+			title: "&6The First Workshop"
+			x: 15.0d
+			y: -1.5d
 		}
 	]
 	subtitle: [
-		"Turn a shelter into a homestead: iron, storage, a heated house, and your first steps into the settlement and its professions."
+		"Iron, real tools and a smithy of your own, and something buried under the old cellar."
 	]
-	title: "&6Settling In"
+	title: "&6The First Workshop"
 }

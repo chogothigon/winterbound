@@ -17,6 +17,9 @@ export function loadQuestInputs(root){
   if(/^winterbound_night_(site|flawless|all_roles|support_victory|role_(defense|medicine|repair|meals|light)_[1-9][0-9]{0,2}|wave_([1-9]|10)|victory_(any|story|standard|hard|nightmare|legendary))$/.test(tag))return true;
   if((m=/^winterbound_boss_([a-z_]+)$/.exec(tag)))return !!campaign.bosses?.[m[1]];
   if((m=/^winterbound_contributed_([a-z_]+)$/.exec(tag)))return campaign.projects?.[m[1]]?.status==='implemented';
+  if((m=/^winterbound_project_gift_([a-z_]+)$/.exec(tag)))return !!campaign.projects?.[m[1]]?.gift;
+  if((m=/^winterbound_project_supplies_([a-z_]+)$/.exec(tag)))return !!campaign.projects?.[m[1]]?.delivery;
+  if(tag==='winterbound_commission_opened')return true;
   if((m=/^winterbound_contract_([a-z_]+)$/.exec(tag)))return !!campaign.contracts?.[m[1]];
   return false;
  }};

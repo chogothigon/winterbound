@@ -1,3 +1,9 @@
+# WinterBound handoff — 2026-12-02 (0.10.0-dev, Northern Chronicle slice)
+
+Read [the outline](../design/NORTHERN-CHRONICLE.md) first. The slice is in: Act I as four chapters (`a_welcome`, `a_home`, `a_land`, `b_survival` now *The First Workshop*), Act II's first two chapters (`c_settlement`, `c_hearth`), the Commission menu (`kubejs/server_scripts/32_commission.js`), Last Hearth delivery and gift (definitions in `25_campaign_definitions.js`, logic in `30_progression_ledger.js`), armour tags in `10_winter_world.js`. Quest edits used a scratch helper; IDs follow `questbook/ids.json` allocations `home`, `land`, `settlement`, `hearthstory`.
+
+**Client test still to do** (fresh world from the export): every Act I quest completes as described (vegetable, bowl, armour and coal tags; the books render); the Commission menu, project page, preview, confirm, wrong-item and full-allowance refusals; collecting the delivery into a chest (and refusals: no chest, too few slots, non-helper); the gift with a full inventory, after relog, and for a late joiner; the three new custom tasks; save/reload. Refresh registry evidence afterwards (`92_registry_autodump.js` dump, then `node tools/Update-QuestRegistryEvidence.mjs`): new item IDs (blast furnace, spruce log, written books) are not in the committed evidence yet. Then Acts II-VI in the same pattern.
+
 # WinterBound handoff — 2026-12-02 (0.9.1-dev, player experience)
 
 0.9.1 rewrote the questbook by hand (style guide in [QUESTBOOK-STYLE.md](QUESTBOOK-STYLE.md), ADR-054 to 056), rebuilt the first winter, added five profession stages and fixed the client defaults. Everything builds and validates (`node tools/Build-Questbook.mjs --check`, Test-Questbook, Test-Progression, validate). The 0.9.1 export imports and reaches a new survival world; UI after-shots are in `docs/testing/ui-091/after/`.

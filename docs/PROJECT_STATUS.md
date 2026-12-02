@@ -1,6 +1,6 @@
 # WinterBound project status
 
-Updated **2026-12-02**. Phase: **0.9.1-dev — The Player Experience** (feature freeze continues; 0.9.0 balance work below is unchanged). Version in [pack.json](../pack.json). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Balance report: [docs/balance](balance/README.md). **Not ready for Beta.**
+Updated **2026-12-02**. Phase: **0.10.0-dev — The Northern Chronicle** (feature freeze relaxed for story and quest expansion only; plan in [design/NORTHERN-CHRONICLE.md](../design/NORTHERN-CHRONICLE.md)). The vertical slice (Act I in four chapters, the Last Hearth storyline, the Northern Commission, the first construction delivery and gift, armour filters) is static-validated and waits for a client test. 0.9.x notes below are unchanged. Version in [pack.json](../pack.json). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Balance report: [docs/balance](balance/README.md). **Not ready for Beta.**
 
 ## Current state
 

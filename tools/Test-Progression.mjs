@@ -12,7 +12,7 @@ const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('Fak
  FTBQuestsEvents:{customTask(){},completed:f=>handlers.completed=f},Item:{exists:()=>true,of:(id,n=1)=>stack(id,n)},
  Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x,aqua:x=>x},console:{info(){},error(){}}});
 for(const file of ['25_campaign_definitions.js','26_contribution_values.js','30_progression_ledger.js'])vm.runInContext(fs.readFileSync('kubejs/server_scripts/'+file,'utf8'),context,{filename:file});
-const api=vm.runInContext('({wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish})',context);
+const api=vm.runInContext('({wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbMarkCollected,wbSeen,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
 const results=[];
 function test(name,fn){fn();results.push(name);}
 const world=()=>({tickCount:20,day:0,persistentData:memory(),scoreboard:{getObjective:()=>null},overworld(){return {time:this.day*24000};},players:[]});
@@ -196,5 +196,36 @@ test('echoes found before the Observatory wait and apply in discovery order when
  fillObservatory(s,player(s));
  L=api.wbLoad(s);assert.equal(L.projects.star_fragments.total,3);assert.equal(L.fragments.frag_bs_two_skies.s,'applied');assert.equal(L.fragments.frag_ow_deep_dark.s,'applied');
  assert(L.ent[a.uuid]['fragment:frag_bs_two_skies']);
+});
+// ---- 0.10: construction deliveries and personal gifts -------------------------------------------------------------
+test('Last Hearth delivery returns 25-40% of its value, scales with the profile, and is collected once by a helper or the host',()=>{
+ const st=api.wbNewState(),C=api.C,V=context.global.WB_VALUES;
+ const value=items=>items.reduce((t,e)=>t+e.count*(V.items[e.item]||(e.item.endsWith('_log')?4:e.item==='minecraft:campfire'?6:1)),0);
+ const std=api.wbDeliveryItems(st,'last_hearth');const share=value(std)/C.projects.last_hearth.goal;
+ assert(share>=0.25&&share<=0.40,'share '+share);
+ st.flags.profile='solo';const solo=api.wbDeliveryItems(st,'last_hearth');assert(solo.every((e,i)=>e.count>=1&&e.count<=std[i].count));st.flags.profile='standard';
+ assert.equal(api.wbDeliveryState(st,'last_hearth'),'waiting');assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'waiting');
+ api.wbAddPoints(st,'A','last_hearth',600);assert.equal(api.wbDeliveryState(st,'last_hearth'),'ready');
+ assert.equal(api.wbCollectRefusal(st,'B','last_hearth',false),'helpers');assert.equal(api.wbCollectRefusal(st,'B','last_hearth',true),null);assert.equal(api.wbCollectRefusal(st,'A','last_hearth',false),null);
+ api.wbMarkCollected(st,'last_hearth','A');assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'collected');assert.equal(api.wbDeliveryState(st,'winter_market'),'none');
+});
+test('personal gifts: 24 points to the project, once ever; a non-helper present at the time gets none; a late joiner catches up by helping anything',()=>{
+ const st=api.wbNewState();
+ st.ent.EARLY={};api.wbSeen(st,'EARLY');st.ent.HELPER={};api.wbSeen(st,'HELPER');st.ent.SMALL={};api.wbSeen(st,'SMALL');
+ api.wbAddPoints(st,'SMALL','last_hearth',23);api.wbAddPoints(st,'HELPER','last_hearth',577);
+ assert.equal(api.wbGiftEligible(st,'HELPER','last_hearth'),true);assert.equal(api.wbGiftEligible(st,'SMALL','last_hearth'),false);assert.equal(api.wbGiftEligible(st,'EARLY','last_hearth'),false);
+ assert.equal(api.wbReconcile(api.C,st,'HELPER',0)>=2,true);const keys=Object.keys(st.ent.HELPER).filter(k=>k.startsWith('gift:last_hearth:'));assert.equal(keys.length,2);
+ assert.equal(api.wbGrantGifts(st,'HELPER'),0,'never twice');
+ st.ent.LATE={};api.wbSeen(st,'LATE');assert.equal(api.wbGiftEligible(st,'LATE','last_hearth'),false,'arriving is not enough');
+ api.wbAddPoints(st,'LATE','winter_market',24);assert.equal(api.wbGiftEligible(st,'LATE','last_hearth'),true);
+ api.wbAddPoints(st,'EARLY','winter_market',24);assert.equal(api.wbGiftEligible(st,'EARLY','last_hearth'),false,'present but did not help');
+ const legacy=api.wbNewState();legacy.contrib.OLD={last_hearth:1};legacy.ops=50;assert.equal(api.wbSeen(legacy,'OLD'),0,'existing settlers are never late joiners');
+});
+test('gift rewards keep their name through delivery and wait in a full inventory',()=>{
+ const s=world(),p=player(s);const st=api.wbNewState();st.ent[p.uuid]={};api.wbSeen(st,p.uuid);api.wbAddPoints(st,p.uuid,'last_hearth',600);api.wbSave(s,st);
+ for(let i=0;i<36;i++)p.slots[i]=stack('minecraft:dirt',64);
+ api.wbDeliver(s,p,api.wbLoad(s));let L=api.wbLoad(s);assert.equal(L.ent[p.uuid]['gift:last_hearth:keepsake'].s,'pending');
+ for(let i=0;i<4;i++)p.slots[i]=stack();api.wbDeliver(s,p,api.wbLoad(s));L=api.wbLoad(s);
+ assert.equal(L.ent[p.uuid]['gift:last_hearth:keepsake'].s,'delivered');assert.match(L.ent[p.uuid]['gift:last_hearth:keepsake'].reward.nbt,/Ember of the Last Hearth/);
 });
 console.log(`PASS: ${results.length} progression scenarios plus 57 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);

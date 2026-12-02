@@ -1,0 +1,303 @@
+{
+  "id": "5A27C4B2000E0000",
+  "range": "home",
+  "group": "start",
+  "order": 1,
+  "title": "&6A Place to Call Home",
+  "subtitle": "Turn a camp into a house that holds its heat: stone, glass, a door, storage and a proper heater.",
+  "icon": "minecraft:oak_door",
+  "style": 2,
+  "quests": [
+    {
+      "id": "5A27C4B2000E0001",
+      "scope": "personal",
+      "title": "&6A Camp Is Not a Home",
+      "x": 0,
+      "y": 0,
+      "description": [
+        "You made it through the first night. A campfire under a roof will keep you alive, but it won't keep you warm through a blizzard, and it won't keep anything you own safe.",
+        "",
+        "The village has people in it, and none of them seem surprised by the cold. You'll want walls of your own before you start asking questions."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000E1000",
+          "type": "checkmark",
+          "title": "Let's build something that lasts"
+        }
+      ],
+      "subtitle": "Act I: A Cold Beginning",
+      "size": 1.5,
+      "deps": [
+        "5A27C4B18E93A010"
+      ],
+      "icon": "minecraft:campfire"
+    },
+    {
+      "id": "5A27C4B2000E0002",
+      "scope": "personal",
+      "title": "Stone Walls",
+      "x": 3,
+      "y": -3,
+      "description": [
+        "Wood burns and lets the wind through. Smelt cobblestone into smooth stone in a furnace, then craft four stone into four stone bricks. Thirty-two is enough for the walls of a small room."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000E1001",
+          "type": "item",
+          "item": "minecraft:stone_bricks",
+          "count": 32
+        }
+      ],
+      "subtitle": "Cobblestone, smelted, then cut",
+      "deps": [
+        "5A27C4B2000E0001"
+      ],
+      "icon": "minecraft:stone_bricks"
+    },
+    {
+      "id": "5A27C4B2000E0003",
+      "scope": "personal",
+      "title": "Windows That Keep the Heat In",
+      "x": 6,
+      "y": -3,
+      "description": [
+        "Smelt sand into glass, then craft six glass into sixteen panes. Sand is rare in the snow: look along rivers and frozen beaches."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000E1002",
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "forge:glass_panes"
+            }
+          },
+          "count": 8,
+          "title": "Any 8 glass panes"
+        }
+      ],
+      "subtitle": "Sand, smelted",
+      "deps": [
+        "5A27C4B2000E0002"
+      ],
+      "icon": "minecraft:glass_pane"
+    },
+    {
+      "id": "5A27C4B2000E0004",
+      "scope": "personal",
+      "title": "A Door That Shuts",
+      "x": 3,
+      "y": 0,
+      "description": [
+        "An open doorway lets the heat out as fast as you make it. Any door will do."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000E1003",
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "minecraft:doors"
+            }
+          },
+          "title": "Any door"
+        }
+      ],
+      "subtitle": "Keep the wind outside",
+      "deps": [
+        "5A27C4B2000E0001"
+      ],
+      "icon": "minecraft:spruce_door"
+    },
+    {
+      "id": "5A27C4B18E93B001",
+      "scope": "personal",
+      "x": 6,
+      "y": 3,
+      "title": "Read the Weather",
+      "subtitle": "Know when to head indoors",
+      "icon": "cold_sweat:thermometer",
+      "description": [
+        "Craft a thermometer. Hold it, or hang it in an item frame, to read the temperature where you stand. Valleys and coasts are milder than peaks, and caves are steady.",
+        "",
+        "It's worth carrying on long trips: when the number drops, head home before the cold reaches you."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B101",
+          "type": "item",
+          "item": "cold_sweat:thermometer"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000E0001"
+      ],
+      "range": "survival"
+    },
+    {
+      "id": "5A27C4B18E93B00B",
+      "scope": "personal",
+      "x": 3,
+      "y": 3,
+      "title": "A Place for Everything",
+      "subtitle": "Four chests and a little order",
+      "icon": "minecraft:chest",
+      "deps": [
+        "5A27C4B2000E0001"
+      ],
+      "description": [
+        "Four chests: one for food, one for building blocks, one for ores and one for everything else. Sort them now and you'll thank yourself in a week."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B10A",
+          "type": "item",
+          "item": "minecraft:chest",
+          "count": 4
+        }
+      ],
+      "range": "survival"
+    },
+    {
+      "id": "5A27C4B18E93B004",
+      "scope": "personal",
+      "x": 9,
+      "y": 0,
+      "deps": [
+        "5A27C4B2000E0004"
+      ],
+      "title": "Heat for the Whole House",
+      "subtitle": "A boiler with a smokestack",
+      "icon": "cold_sweat:boiler",
+      "description": [
+        "A fire only warms the air near it. A boiler warms a whole closed building.",
+        "",
+        "1. Craft a boiler: a furnace surrounded by cobblestone.",
+        "2. Place it inside your house and put a smokestack on top.",
+        "3. Give it fuel.",
+        "",
+        "Rooms connected to it stay warm. Gaps and open doors let heat out."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B10B",
+          "type": "advancement",
+          "advancement": "cold_sweat:use_smokestack",
+          "criterion": ""
+        }
+      ],
+      "range": "survival"
+    },
+    {
+      "id": "5A27C4B18E93B007",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "title": "A Hearth That Heats",
+      "subtitle": "Warmth for a bigger home",
+      "icon": "cold_sweat:hearth",
+      "description": [
+        "A hearth does the boiler's job for a larger, sealed home, and it can cool a room as well as heat it. It's worth having once friends move in or your house grows wings."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B106",
+          "type": "advancement",
+          "advancement": "cold_sweat:use_hearth",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93B004"
+      ],
+      "range": "survival"
+    },
+    {
+      "id": "5A27C4B18E93B005",
+      "scope": "optional",
+      "x": 9,
+      "y": 4.5,
+      "deps": [
+        "5A27C4B18E93B004"
+      ],
+      "title": "Glide Over Snow",
+      "subtitle": "Skis and poles",
+      "icon": "minecraft:leather_boots",
+      "description": [
+        "Skis turn deep snow into a fast road between homesteads. Craft a pair and try a gentle slope first."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B105",
+          "type": "item",
+          "item": "skiing:ski"
+        }
+      ],
+      "range": "survival"
+    },
+    {
+      "id": "5A27C4B18E93B008",
+      "scope": "optional",
+      "x": 12,
+      "y": 4.5,
+      "title": "Light on Powder Snow",
+      "subtitle": "Leather or wool boots",
+      "icon": "minecraft:powder_snow_bucket",
+      "description": [
+        "Powder snow swallows anyone who walks into it. Leather boots, including the wool ones, let you walk across it instead of sinking."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B107",
+          "type": "advancement",
+          "advancement": "minecraft:adventure/walk_on_powder_snow_with_leather_boots",
+          "criterion": ""
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93B005"
+      ],
+      "range": "survival"
+    },
+    {
+      "id": "5A27C4B2000E0005",
+      "scope": "personal",
+      "title": "&6A Home in the Snow",
+      "x": 15,
+      "y": 0,
+      "description": [
+        "Stand inside with the door shut. If the walls are stone, the windows are glass and the heater keeps the room warm through the night, you have a home.",
+        "",
+        "A good first house is about seven by nine blocks inside, with the heater in the middle wall, beds on one side and chests on the other. Leave room to grow: you'll want a workshop next door soon."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000E1004",
+          "type": "checkmark",
+          "title": "My home has stone walls, glass windows, a door and steady heat"
+        }
+      ],
+      "subtitle": "Walls, windows, a door and steady heat",
+      "size": 1.5,
+      "deps": [
+        "5A27C4B2000E0003",
+        "5A27C4B18E93B007"
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B2000E8000",
+          "type": "item",
+          "item": "minecraft:lantern",
+          "count": 2
+        }
+      ],
+      "icon": "minecraft:lantern"
+    }
+  ]
+}

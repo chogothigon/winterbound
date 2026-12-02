@@ -14,6 +14,9 @@
 //   winterbound_fragment_finder personal: the ledger names you as the finder of a Star Fragment
 //   winterbound_shield_block    personal: hostile attacks you blocked with a shield (counts to 5)
 //   winterbound_contract_<id>   personal: the world ledger records at least one delivery of that contract by you
+//   winterbound_commission_opened  personal: you opened a Northern Commission desk (0.10)
+//   winterbound_project_gift_<project>  personal: your gift from that finished project is waiting or delivered (0.10)
+//   winterbound_project_supplies_<project>  shared: the project's construction delivery has been collected (0.10)
 // Each check runs on the server for the viewing player only, so progress stays personal.
 
 const wbTaskTags = task => String(task.getTags ? task.getTags() : '')
@@ -140,6 +143,24 @@ try {
       event.setCheck((data, player) => {
         let have = Math.min(need, Number(player.persistentData.getCompound('winterbound_bosses').getInt(key)))
         if (Number(data.getProgress()) < have) data.setProgress(have)
+      })
+    } else if (/winterbound_commission_opened/.test(tags)) {
+      // 0.10: you opened a Northern Commission desk (32_commission.js sets the flag).
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => { if (Number(data.getProgress()) < 1 && player.persistentData.getBoolean('winterbound_commission_opened')) data.setProgress(1) })
+    } else if (/winterbound_project_(gift|supplies)_([a-z_]+)/.test(tags)) {
+      // 0.10: your personal gift from a finished project exists (pending or delivered), or the world's construction
+      // delivery for it has been collected by anyone.
+      let m = /winterbound_project_(gift|supplies)_([a-z_]+)/.exec(tags)
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        if (Number(data.getProgress()) >= 1 || !global.wbLedgerApi) return
+        let state = global.wbLedgerApi.load(player.server)
+        if (!state) return
+        let ok = m[1] === 'gift' ? global.wbLedgerApi.hasGift(state, String(player.uuid), m[2]) : global.wbLedgerApi.deliveryState(state, m[2]) === 'collected'
+        if (ok) data.setProgress(1)
       })
     } else if (/winterbound_contributed_([a-z_]+)/.test(tags)) {
       let pid = /winterbound_contributed_([a-z_]+)/.exec(tags)[1]

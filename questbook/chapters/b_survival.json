@@ -2,64 +2,18 @@
   "id": "5A27C4B18E93B000",
   "range": "survival",
   "group": "start",
-  "order": 1,
-  "title": "&6Settling In",
-  "subtitle": "Turn a shelter into a homestead: iron, storage, a heated house, and your first steps into the settlement and its professions.",
-  "icon": "cold_sweat:boiler",
+  "order": 3,
+  "title": "&6The First Workshop",
+  "subtitle": "Iron, real tools and a smithy of your own, and something buried under the old cellar.",
+  "icon": "minecraft:anvil",
   "quests": [
-    {
-      "id": "5A27C4B18E93B001",
-      "scope": "personal",
-      "x": 0,
-      "y": -1.5,
-      "title": "Read the Weather",
-      "subtitle": "Know when to head indoors",
-      "icon": "cold_sweat:thermometer",
-      "description": [
-        "Craft a thermometer. Hold it, or hang it in an item frame, to read the temperature where you stand. Valleys and coasts are milder than peaks, and caves are steady.",
-        "",
-        "It's worth carrying on long trips: when the number drops, head home before the cold reaches you."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B101",
-          "type": "item",
-          "item": "cold_sweat:thermometer"
-        }
-      ],
-      "deps": [
-        "5A27C4B18E93A010"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93B002",
-      "scope": "personal",
-      "x": 3,
-      "y": 0,
-      "deps": [
-        "5A27C4B18E93B001"
-      ],
-      "title": "Water on the Road",
-      "subtitle": "A waterskin",
-      "icon": "cold_sweat:waterskin",
-      "description": [
-        "Craft a waterskin and fill it at open water (break any ice first). Warm it beside a fire or boiler, and a warm waterskin in your hotbar takes the edge off a cold trip. Pour it over yourself for a quick burst of heat."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B102",
-          "type": "item",
-          "item": "cold_sweat:filled_waterskin"
-        }
-      ]
-    },
     {
       "id": "5A27C4B18E93B003",
       "scope": "personal",
       "x": 3,
-      "y": -1.5,
+      "y": 3,
       "deps": [
-        "5A27C4B18E93B001"
+        "5A27C4B18E93B00C"
       ],
       "title": "Fur-Lined",
       "subtitle": "The sewing table",
@@ -76,61 +30,10 @@
       ]
     },
     {
-      "id": "5A27C4B18E93B004",
-      "scope": "personal",
-      "x": 0,
-      "y": 1.5,
-      "deps": [
-        "5A27C4B18E93A010"
-      ],
-      "title": "Heat for the Whole House",
-      "subtitle": "A boiler with a smokestack",
-      "icon": "cold_sweat:boiler",
-      "description": [
-        "A fire only warms the air near it. A boiler warms a whole closed building.",
-        "",
-        "1. Craft a boiler: a furnace surrounded by cobblestone.",
-        "2. Place it inside your house and put a smokestack on top.",
-        "3. Give it fuel.",
-        "",
-        "Rooms connected to it stay warm. Gaps and open doors let heat out."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B10B",
-          "type": "advancement",
-          "advancement": "cold_sweat:use_smokestack",
-          "criterion": ""
-        }
-      ]
-    },
-    {
-      "id": "5A27C4B18E93B005",
-      "scope": "optional",
-      "x": 1.5,
-      "y": 4.5,
-      "deps": [
-        "5A27C4B18E93B004"
-      ],
-      "title": "Glide Over Snow",
-      "subtitle": "Skis and poles",
-      "icon": "minecraft:leather_boots",
-      "description": [
-        "Skis turn deep snow into a fast road between homesteads. Craft a pair and try a gentle slope first."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B105",
-          "type": "item",
-          "item": "skiing:ski"
-        }
-      ]
-    },
-    {
       "id": "5A27C4B18E93B006",
       "scope": "personal",
       "x": 6,
-      "y": -1.5,
+      "y": 3,
       "title": "Lined for the Long Night",
       "subtitle": "Wool, fur or feathers",
       "icon": "minecraft:leather_chestplate",
@@ -152,120 +55,23 @@
       ]
     },
     {
-      "id": "5A27C4B18E93B007",
-      "scope": "personal",
-      "x": 6,
-      "y": 1.5,
-      "title": "A Hearth That Heats",
-      "subtitle": "Warmth for a bigger home",
-      "icon": "cold_sweat:hearth",
-      "description": [
-        "A hearth does the boiler's job for a larger, sealed home, and it can cool a room as well as heat it. It's worth having once friends move in or your house grows wings."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B106",
-          "type": "advancement",
-          "advancement": "cold_sweat:use_hearth",
-          "criterion": ""
-        }
-      ],
-      "deps": [
-        "5A27C4B18E93B004"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93B008",
-      "scope": "optional",
-      "x": 4.5,
-      "y": 4.5,
-      "title": "Light on Powder Snow",
-      "subtitle": "Leather or wool boots",
-      "icon": "minecraft:powder_snow_bucket",
-      "description": [
-        "Powder snow swallows anyone who walks into it. Leather boots, including the wool ones, let you walk across it instead of sinking."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B107",
-          "type": "advancement",
-          "advancement": "minecraft:adventure/walk_on_powder_snow_with_leather_boots",
-          "criterion": ""
-        }
-      ],
-      "deps": [
-        "5A27C4B18E93B005"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93A009",
-      "scope": "personal",
-      "x": 7.5,
-      "y": 4.5,
-      "deps": [
-        "5A27C4B18E93A010"
-      ],
-      "title": "Your First Offering",
-      "subtitle": "Meet the settlement",
-      "icon": "winterbound:hearth_offering",
-      "description": [
-        "The settlers rebuild the North together through community projects, which everyone on the server fills. Food, timber, machines, magic and festive goods all count.",
-        "",
-        "1. Craft a &eHearth Offering Box&r (planks, a barrel and a campfire) and place it.",
-        "2. Hold something the current project needs and use the box.",
-        "3. Sneak-use the box to see what each project still needs.",
-        "",
-        "Offerings only count in Survival."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93A109",
-          "type": "item",
-          "item": "winterbound:hearth_offering"
-        },
-        {
-          "id": "5A27C4B18E93A10A",
-          "type": "custom",
-          "tags": [
-            "winterbound_first_offering"
-          ],
-          "title": "Make one offering",
-          "icon": "winterbound:hearth_offering"
-        }
-      ],
-      "rewards": [
-        {
-          "id": "5A27C4B18E93A209",
-          "type": "item",
-          "item": "minecraft:lantern",
-          "count": 1
-        }
-      ],
-      "range": "start"
-    },
-    {
       "id": "5A27C4B18E93A00A",
       "scope": "personal",
       "size": 1.6,
-      "x": 10.5,
+      "x": 18,
       "y": 0,
       "deps": [
-        "5A27C4B18E93B006",
-        "5A27C4B18E93B007",
-        "5A27C4B18E93A009",
-        "5A27C4B18E93B00A"
+        "5A27C4B18E93B012",
+        "5A27C4B2000E0005",
+        "5A27C4B2000F000A"
       ],
       "title": "&6Find Your Calling",
       "subtitle": "Where to go from here",
       "icon": "minecraft:compass",
       "description": [
-        "You have a home that stays warm, armour, a full pantry and a place in the settlement. From here, play the way you enjoy.",
+        "You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the &bProfessions&r and &aExpeditions&r chapters and try the first step of anything that looks fun.",
         "",
-        "&bProfessions&r: farming and cooking, building, engineering, storage, magic, arms and armour, firearms, trade, and animals. Each one runs from a first step to mastery. Try one, several or none.",
-        "&aExpeditions&r: the wider world, other dimensions and the bosses waiting there.",
-        "&6The Northern Chronicle&r: the settlement's story continues in &6Rebuilding the North&r.",
-        "",
-        "Press &fK&r for the skill trees: small perks that grow with whatever you do."
+        "The journal page talks about a hall and a hearth. When you're ready, the story continues in &6A Forgotten Settlement&r."
       ],
       "tasks": [
         {
@@ -279,13 +85,13 @@
     {
       "id": "5A27C4B18E93B009",
       "scope": "personal",
-      "x": 0,
-      "y": -4.5,
+      "x": 3,
+      "y": -1.5,
       "title": "Iron",
       "subtitle": "Caves, ravines and a furnace",
       "icon": "minecraft:iron_ingot",
       "deps": [
-        "5A27C4B18E93A010"
+        "5A27C4B18E93B00C"
       ],
       "description": [
         "Iron ore is common in caves and cliffs. Smelt it in a furnace. Iron tools mine faster, and iron opens up buckets, shields and most of the machines in the North."
@@ -302,8 +108,8 @@
     {
       "id": "5A27C4B18E93B00A",
       "scope": "personal",
-      "x": 3,
-      "y": -6,
+      "x": 6,
+      "y": 0,
       "title": "Suit Up",
       "subtitle": "Any piece of armour",
       "icon": "minecraft:iron_chestplate",
@@ -311,7 +117,7 @@
         "5A27C4B18E93B009"
       ],
       "description": [
-        "Strays and wolves get bolder as you wander further. Any armour helps. An iron chestplate is the biggest single step, and you can still line it with fur later."
+        "Any piece of armour counts: an iron helmet is a good first one, because it is cheap and stops a skeleton's arrow from hurting so much. Iron boots, leggings or a chestplate work just as well."
       ],
       "tasks": [
         {
@@ -323,35 +129,12 @@
       ]
     },
     {
-      "id": "5A27C4B18E93B00B",
-      "scope": "personal",
-      "x": 3,
-      "y": -3,
-      "title": "A Place for Everything",
-      "subtitle": "Four chests and a little order",
-      "icon": "minecraft:chest",
-      "deps": [
-        "5A27C4B18E93B009"
-      ],
-      "description": [
-        "Snow, logs, ore and food pile up fast. Build a small storage room. When chests stop being enough, the &bStorage and Logistics&r profession has upgradable barrels, backpacks and sorting machines."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B10A",
-          "type": "item",
-          "item": "minecraft:chest",
-          "count": 4
-        }
-      ]
-    },
-    {
       "id": "5A27C4B18E93A008",
       "scope": "personal",
-      "x": 6,
-      "y": -4.5,
+      "x": 9,
+      "y": -6,
       "deps": [
-        "5A27C4B18E93B009"
+        "5A27C4B18E93B00D"
       ],
       "title": "A Festive Touch",
       "subtitle": "Christmas never leaves the North",
@@ -369,6 +152,189 @@
         }
       ],
       "range": "start"
+    },
+    {
+      "id": "5A27C4B18E93B00C",
+      "scope": "personal",
+      "title": "&6The Ruined Cellar",
+      "x": 0,
+      "y": 0,
+      "description": [
+        "Digging out a cellar, you hit worked stone: an old floor under the snow, and in the middle of it a flat hearthstone carved with a seal you don't recognise, a star over three peaks.",
+        "",
+        "Someone lived here long before the village. To dig deeper you'll need better tools than stone."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B10C",
+          "type": "checkmark",
+          "title": "Let's find out what's down there"
+        }
+      ],
+      "subtitle": "Act I: A Cold Beginning",
+      "size": 1.5,
+      "deps": [
+        "5A27C4B18E93A010"
+      ],
+      "icon": "minecraft:cracked_stone_bricks"
+    },
+    {
+      "id": "5A27C4B18E93B00D",
+      "scope": "personal",
+      "title": "Tools That Last",
+      "x": 6,
+      "y": -3,
+      "description": [
+        "Iron tools mine faster and last much longer. An iron pickaxe can also mine gold, redstone and diamonds, which stone can't."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B10D",
+          "type": "advancement",
+          "advancement": "minecraft:story/iron_tools"
+        }
+      ],
+      "subtitle": "An iron pickaxe",
+      "deps": [
+        "5A27C4B18E93B009"
+      ],
+      "icon": "minecraft:iron_pickaxe"
+    },
+    {
+      "id": "5A27C4B18E93B00E",
+      "scope": "personal",
+      "title": "Raise a Shield",
+      "x": 9,
+      "y": 0,
+      "description": [
+        "A shield is planks and one iron ingot. Hold it in your off hand (&eF&r swaps hands) and hold right-click to block arrows and blows."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B10E",
+          "type": "item",
+          "item": "minecraft:shield"
+        }
+      ],
+      "subtitle": "Hold right-click to block",
+      "deps": [
+        "5A27C4B18E93B00A"
+      ],
+      "icon": "minecraft:shield"
+    },
+    {
+      "id": "5A27C4B18E93B00F",
+      "scope": "personal",
+      "title": "Carry Water",
+      "x": 9,
+      "y": -3,
+      "description": [
+        "Three iron ingots make a bucket. Water puts out fires, makes farmland and, poured on lava, makes obsidian and stone."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B10F",
+          "type": "item",
+          "item": "minecraft:water_bucket"
+        }
+      ],
+      "subtitle": "A bucket",
+      "deps": [
+        "5A27C4B18E93B00D"
+      ],
+      "icon": "minecraft:water_bucket"
+    },
+    {
+      "id": "5A27C4B18E93B010",
+      "scope": "personal",
+      "title": "An Anvil",
+      "x": 12,
+      "y": -3,
+      "description": [
+        "An anvil takes three iron blocks and four ingots. It repairs tools, combines enchantments and renames items. Put it in your workshop: it's the heart of a smithy."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B110",
+          "type": "item",
+          "item": "minecraft:anvil"
+        }
+      ],
+      "subtitle": "Repair, rename, combine",
+      "deps": [
+        "5A27C4B18E93B00F"
+      ],
+      "icon": "minecraft:anvil"
+    },
+    {
+      "id": "5A27C4B18E93B011",
+      "scope": "personal",
+      "title": "Hotter Fires",
+      "x": 12,
+      "y": -6,
+      "description": [
+        "A blast furnace smelts ores and metal tools twice as fast as a furnace. It needs smooth stone, a furnace and five iron."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B111",
+          "type": "item",
+          "item": "minecraft:blast_furnace"
+        }
+      ],
+      "subtitle": "A blast furnace",
+      "deps": [
+        "5A27C4B18E93B010"
+      ],
+      "icon": "minecraft:blast_furnace"
+    },
+    {
+      "id": "5A27C4B18E93B012",
+      "scope": "personal",
+      "title": "&6The First Workshop",
+      "x": 15,
+      "y": -1.5,
+      "description": [
+        "Set up a proper workshop: a furnace and a blast furnace, an anvil, a crafting table and chests for your metals.",
+        "",
+        "With iron tools you finally break through the old hearthstone. Under it, wrapped in oilcloth, is a single page of a journal."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93B112",
+          "type": "checkmark",
+          "title": "My workshop has furnaces, an anvil, a crafting table and storage"
+        }
+      ],
+      "subtitle": "A smithy of your own",
+      "size": 1.5,
+      "deps": [
+        "5A27C4B18E93B010",
+        "5A27C4B18E93B00E",
+        "5A27C4B18E93B006"
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B18E93B200",
+          "type": "item",
+          "item": {
+            "id": "minecraft:written_book",
+            "Count": 1,
+            "tag": {
+              "title": "Warden's Journal, Page One",
+              "author": "I. Marrow",
+              "generation": 0,
+              "pages": [
+                "{\"text\": \"Third week of the long snow. The south road is gone under the drifts. We keep the hearth in the hall burning day and night, as the Commission asked us to.\"}",
+                "{\"text\": \"The children ask where the star went. I tell them it is behind the clouds. I do not know if that is true.\"}",
+                "{\"text\": \"If anyone finds this page: the hearth must not go out. Find the hall. Find the others.\\n\\n- I. Marrow, Warden\"}"
+              ]
+            }
+          },
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:smithing_table"
     }
   ],
   "style": 2

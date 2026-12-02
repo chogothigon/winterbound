@@ -108,9 +108,9 @@
 				"5A27C4B18E93A001"
 			]
 			description: [
-				"Clothing slows how fast the cold reaches you. Craft a winter coat from wool and string: shear sheep for wool, and spiders drop string. Press &eU&r on a leather chestplate to see the recipe."
+				"Cold is the first thing that will kill you here. Any piece of leather armour helps: boots, trousers, a tunic or a cap. Leather comes from cows and horses, which means hunting in the snow at night, so it is the risky route."
 				""
-				"Leather works too, but hunting for it out here is at your own risk. Boots, trousers and a hood use the same wool recipe, and a full set makes a real difference outdoors."
+				"Wool is the safe one: shear the sheep near the village and line your clothes at a sewing table later. Press &eU&r on any item to see how it is made."
 			]
 			icon: "minecraft:leather_chestplate"
 			id: "5A27C4B18E93A005"
@@ -118,8 +118,15 @@
 			subtitle: "Wool is the safe route"
 			tasks: [
 				{
-					id: "5A27C4B18E93A105"
-					item: "minecraft:leather_chestplate"
+					id: "5A27C4B18E93A116"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:armor/leather"
+						}
+					}
+					title: "Any piece of leather armour"
 					type: "item"
 				}
 			]
@@ -257,7 +264,7 @@
 				"5A27C4B18E93A003"
 				"5A27C4B18E93A00E"
 				"5A27C4B18E93A00F"
-				"5A27C4B18E93A00B"
+				"5A27C4B18E93A011"
 			]
 			description: [
 				"A roof, a fire, warm clothes, bread from your own garden. That's more than most travellers manage on their first night in the North."
@@ -287,6 +294,36 @@
 			title: "&6Through the First Night"
 			x: 12.0d
 			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93A00B"
+			]
+			description: [
+				"A campfire burns logs, but a furnace and the heaters you'll build soon want coal. Dig the black-speckled stone near the surface, or burn logs in a furnace to make charcoal."
+			]
+			icon: "minecraft:charcoal"
+			id: "5A27C4B18E93A011"
+			shape: "rsquare"
+			subtitle: "Coal or charcoal"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B18E93A115"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:coals"
+						}
+					}
+					title: "Any 8 coal or charcoal"
+					type: "item"
+				}
+			]
+			title: "Fuel for the Night"
+			x: 9.0d
+			y: -4.5d
 		}
 	]
 	subtitle: [

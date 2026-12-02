@@ -30,7 +30,7 @@ const wbC = () => {
 
 // ---- Pure logic: plain objects in, plain objects out ------------------------------------------------------
 const wbDefaultProfile = () => { try { return (global.WB_CAMPAIGN && global.WB_CAMPAIGN.defaultProfile) || 'standard' } catch (e) { return 'standard' } }
-const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, flags: { profile: wbDefaultProfile() }, log: [] })
+const wbNewState = () => ({ schema: WB_SCHEMA, ops: 0, projects: {}, contrib: {}, ent: {}, seen: {}, shared: {}, contracts: {}, routeDay: {}, accomplished: {}, activities: {}, fragments: {}, flags: { profile: wbDefaultProfile() }, log: [] })
 
 // ---- Campaign scale (0.9.0) -------------------------------------------------------------------------------
 // Goals and milestone thresholds derive from the stored profile. Without profiles (old or test campaigns) the
@@ -70,7 +70,7 @@ const wbItemValue = (C, route, itemId, hasTag) => {
 const wbMigrate = state => {
   if (!state || typeof state !== 'object') return wbNewState()
   if (state.schema > WB_SCHEMA) throw new Error('Ledger schema is newer than this build')
-  ;['projects', 'contrib', 'ent', 'contracts', 'routeDay', 'accomplished', 'activities', 'fragments', 'flags'].forEach(k => { if (!state[k] || typeof state[k] !== 'object') state[k] = {} })
+  ;['projects', 'contrib', 'ent', 'contracts', 'routeDay', 'accomplished', 'activities', 'fragments', 'flags', 'seen', 'shared'].forEach(k => { if (!state[k] || typeof state[k] !== 'object') state[k] = {} })
   if (!Array.isArray(state.log)) state.log = []
   if (!state.ops) state.ops = 0
   if (!state.schema || state.schema < 2) {
@@ -335,9 +335,81 @@ const wbSetProfile = (C, state, profile, window) => {
   return 'changed'
 }
 
+// ---- Construction deliveries and personal gifts (0.10) ---------------------------------------------------------
+// When a player was first seen by the ledger (an op number). A player with any earlier record counts as present
+// from the start, so an update never turns existing settlers into late joiners.
+const wbSeen = (state, uuid) => {
+  if (state.seen[uuid] === undefined) {
+    const known = (state.contrib[uuid] && Object.keys(state.contrib[uuid]).length) || (state.ent[uuid] && Object.keys(state.ent[uuid]).length)
+    state.seen[uuid] = known ? 0 : state.ops
+  }
+  return state.seen[uuid]
+}
+// The op at which a project's final milestone was reached, or -1.
+const wbDoneOp = (C, state, pid) => {
+  const ms = C.projects[pid].milestones || []
+  if (!ms.length) return -1
+  const at = wbProject(state, pid).reached[ms[ms.length - 1].id]
+  return at === undefined || at === null || at === false ? -1 : (typeof at === 'number' ? at : 0)
+}
+const wbTotalGiven = (state, uuid) => { let t = 0; const mine = state.contrib[uuid] || {}; Object.keys(mine).forEach(p => { t += mine[p] }); return t }
+// Gift rule: give giftMinPoints to the finished project; or arrive after it finished and give that much to any project.
+const wbGiftEligible = (C, state, uuid, pid) => {
+  const def = C.projects[pid]
+  if (!def || !def.gift || !wbComplete(C, state, pid)) return false
+  const min = C.giftMinPoints > 0 ? C.giftMinPoints : 24
+  if (((state.contrib[uuid] || {})[pid] || 0) >= min) return true
+  const done = wbDoneOp(C, state, pid)
+  return done >= 0 && wbSeen(state, uuid) > done && wbTotalGiven(state, uuid) >= min
+}
+const wbGrantGifts = (C, state, uuid) => {
+  let added = 0
+  Object.keys(C.projects).forEach(pid => {
+    if (!wbGiftEligible(C, state, uuid, pid)) return
+    C.projects[pid].gift.rewards.forEach(r => {
+      const key = `gift:${pid}:${r.key}`
+      if (state.ent[uuid][key]) return
+      state.ent[uuid][key] = { s: 'pending', source: 'gift', reward: { item: r.item, count: r.count, nbt: r.nbt || null } }
+      state.ops += 1
+      wbLog(state, { k: 'gift', u: uuid, m: key })
+      added++
+    })
+  })
+  return added
+}
+const wbHasGift = (state, uuid, pid) => Object.keys(state.ent[uuid] || {}).some(k => k.indexOf(`gift:${pid}:`) === 0)
+// Shared delivery: once per world, after the project is finished. Counts follow the campaign profile, at least one each.
+const wbDeliveryItems = (C, state, pid) => {
+  const def = C.projects[pid]
+  if (!def || !def.delivery) return []
+  const scale = wbProfileScale(C, state)
+  return def.delivery.items.map(e => ({ item: e[0], count: Math.max(1, Math.round(e[1] * scale)) }))
+}
+const wbDeliveryState = (C, state, pid) => {
+  const def = C.projects[pid]
+  if (!def || !def.delivery) return 'none'
+  if (state.shared[pid] && state.shared[pid].s === 'collected') return 'collected'
+  return wbComplete(C, state, pid) ? 'ready' : 'waiting'
+}
+// Anyone who helped the project may collect it, or the host. Returns a refusal reason or null.
+const wbCollectRefusal = (C, state, uuid, pid, isHost) => {
+  const st = wbDeliveryState(C, state, pid)
+  if (st === 'none') return 'none'
+  if (st === 'collected') return 'collected'
+  if (st === 'waiting') return 'waiting'
+  if (!isHost && !(((state.contrib[uuid] || {})[pid] || 0) > 0)) return 'helpers'
+  return null
+}
+const wbMarkCollected = (state, pid, uuid) => {
+  state.shared[pid] = { s: 'collected', u: uuid, op: state.ops }
+  state.ops += 1
+  wbLog(state, { k: 'collect', u: uuid, p: pid })
+}
+
 // Create pending entitlements for reached milestones and retry waiting accomplishments.
 const wbReconcile = (C, state, uuid, window) => {
   if (!state.ent[uuid]) state.ent[uuid] = {}
+  wbSeen(state, uuid)
   let added = 0
   wbApplyFragments(C, state, window)
   const mine = state.accomplished[uuid] || {}
@@ -345,6 +417,7 @@ const wbReconcile = (C, state, uuid, window) => {
   Object.keys(C.projects).forEach(pid => (C.projects[pid].milestones || []).forEach(m => {
     if (m.reward && wbReached(state, m.id) && !state.ent[uuid][m.id]) { state.ent[uuid][m.id] = { s: 'pending', reward: { item: m.reward.item, count: m.reward.count }, source: 'milestone' }; added++ }
   }))
+  added += wbGrantGifts(C, state, uuid)
   Object.keys(state.ent[uuid]).forEach(id => {
     const rec = state.ent[uuid][id]
     if (rec && rec.source === 'contract' && rec.s === 'delivered' && rec.w < window - 28) delete state.ent[uuid][id]
@@ -466,7 +539,8 @@ const wbDeliver = (server, player, state) => {
     if (wbEntStatus(mine[id]) !== 'pending') return
     const reward = wbRewardFor(C, id, mine[id])
     if (!reward || !Item.exists(reward.item) || !(reward.count > 0)) return
-    const sample = Item.of(reward.item)
+    const make = n => reward.nbt ? Item.of(reward.item, n, reward.nbt) : Item.of(reward.item, n)
+    const sample = make(1)
     const stackLimit = Number(sample.maxStackSize)
     if (!(stackLimit > 0)) return
     const slots = []
@@ -475,13 +549,13 @@ const wbDeliver = (server, player, state) => {
     if (slots.length < needed) return
     // An interrupted intent is held for review, never automatically issued a second time.
     const previous = mine[id]
-    mine[id] = { s: 'delivering', reward: { item: reward.item, count: reward.count }, source: previous.source || 'milestone', w: previous.w, day: previous.day }
+    mine[id] = { s: 'delivering', reward: { item: reward.item, count: reward.count, nbt: reward.nbt || null }, source: previous.source || 'milestone', w: previous.w, day: previous.day }
     wbSave(server, state)
     try {
       let left = reward.count
       for (let i = 0; i < needed; i++) {
         let count = Math.min(left, stackLimit)
-        player.inventory.setItem(slots[i], Item.of(reward.item, count))
+        player.inventory.setItem(slots[i], make(count))
         left -= count
       }
       mine[id].s = 'delivered'
@@ -561,7 +635,7 @@ const wbStatusLine = (C, state, pid) => {
   return `[${pid}] ${def.title}: ${Math.min(p.total, goal)}/${goal}${status}`
 }
 
-// Shared by the command and the Hearth Offering Box. Boxes are interchangeable anywhere in the world: every
+// Shared by the command and the Northern Commission desk (formerly the Hearth Offering Box). Desks are interchangeable anywhere in the world: every
 // box feeds the same server-wide ledger, so a homestead far from spawn can still help.
 const wbContribute = (server, player, explicit) => {
   const C = wbC()
@@ -632,6 +706,8 @@ BlockEvents.rightClicked('winterbound:hearth_offering', event => {
   if (event.hand != 'MAIN_HAND') return
   const player = event.player
   const server = event.server
+  // 0.10: the block is the Northern Commission; its menu lives in 32_commission.js. Sneaking still lists every project.
+  if (!player.isShiftKeyDown() && global.wbCommissionOpen) { try { global.wbCommissionOpen(event) } catch (e) { console.error('[WinterBound commission] ' + e) } event.cancel(); return }
   if (player.isShiftKeyDown()) {
     const state = wbLoad(server)
     if (state) wbC().projectOrder.forEach(pid => player.tell(Text.gold(wbStatusLine(wbC(), state, pid))))
@@ -722,7 +798,22 @@ global.wbLedgerApi = {
   isOpen: (state, pid) => wbIsOpen(wbC(), state, pid), unlocked: (state, pid) => wbIsUnlocked(wbC(), state, pid),
   fragmentsApplied: state => Object.keys(state.fragments).filter(fid => state.fragments[fid].s === 'applied').length,
   goal: (state, pid) => wbGoal(wbC(), state, pid), complete: (state, pid) => wbComplete(wbC(), state, pid),
-  profile: state => state.flags.profile
+  profile: state => state.flags.profile,
+  // Northern Commission (32_commission.js, 0.10)
+  eligibility: (server, player) => wbPlayerEligibility(server, player),
+  offerPlan: (state, uuid, accepts, count, window, selected, itemId) => wbOfferPlan(wbC(), state, uuid, accepts, count, window, selected, itemId),
+  contribute: (server, player, pid) => wbContribute(server, player, pid),
+  itemValue: (pid, route, itemId, hasTag) => wbItemValue(wbC(), wbC().projects[pid].routes[route], itemId, hasTag),
+  plan: (state, uuid, pid, route, count, window, value) => wbPlan(wbC(), state, uuid, pid, route, count, window, value),
+  total: (state, pid) => wbProject(state, pid).total,
+  given: (state, uuid, pid) => ((state.contrib[uuid] || {})[pid] || 0),
+  deliveryItems: (state, pid) => wbDeliveryItems(wbC(), state, pid),
+  deliveryState: (state, pid) => wbDeliveryState(wbC(), state, pid),
+  collectRefusal: (state, uuid, pid, isHost) => wbCollectRefusal(wbC(), state, uuid, pid, isHost),
+  markCollected: (state, pid, uuid) => wbMarkCollected(state, pid, uuid),
+  giftEligible: (state, uuid, pid) => wbGiftEligible(wbC(), state, uuid, pid),
+  hasGift: (state, uuid, pid) => wbHasGift(state, uuid, pid),
+  pendingCount: (state, uuid) => Object.keys(state.ent[uuid] || {}).filter(k => wbEntStatus(state.ent[uuid][k]) === 'pending').length
 }
 
 ServerEvents.recipes(event => {

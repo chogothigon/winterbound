@@ -42,6 +42,14 @@ global.WB_CAMPAIGN = {
         manufactured: { tag: 'winterbound:contrib/manufactured', points: 1, capPerDay: 240, maxShare: 0.6 }
       },
       milestones: [{ id: 'last_hearth_lit', at: 600, reward: { item: 'minecraft:lantern', count: 4 } }],
+      // 0.10 (owner brief): a shared construction delivery, issued once per world and collected at a Commission, and a
+      // personal gift for each player who helped. Delivery counts are Standard and follow the campaign profile.
+      // Value at Standard: 64 + 96 + 24 + 12 + 8 = 204 EP, 34% of the 600 EP goal (design/NORTHERN-CHRONICLE.md).
+      delivery: { title: 'Hearth hall supplies', story: 'Timber, stone and lights from the old hall stores, for the hall you build around the fire.',
+        items: [['minecraft:spruce_log', 16], ['minecraft:stone_bricks', 48], ['minecraft:lantern', 6], ['minecraft:campfire', 2], ['minecraft:glass_pane', 8]] },
+      gift: { title: 'Ember of the Last Hearth', rewards: [
+        { key: 'keepsake', item: 'minecraft:lantern', count: 1, nbt: '{display:{Name:\'{"text":"Ember of the Last Hearth","color":"gold","italic":false}\',Lore:[\'{"text":"Kept alight by everyone who came to sit by it.","color":"gray"}\']}}' },
+        { key: 'cocoa', item: 'farmersdelight:hot_cocoa', count: 4 }] },
       questTask: '5A27C4B18E933101'
     },
     winter_market: {
@@ -277,6 +285,9 @@ global.WB_CAMPAIGN = {
     frag_community_guard: { milestone: 'winter_guard_ready', category: 'community', combat: false, label: "The Winter Guard stands ready" }
   },
   fragmentReward: { item: 'winterbound:star_shard', count: 1 },
+  // Personal community gifts (0.10): points a player must give to a finished project, or (arriving after it finished)
+  // to any project, to receive its gift. Low on purpose: one stack of planks' worth, whatever kind of help.
+  giftMinPoints: 24,
 
   // Frost Tokens: one ledger entitlement per player per source, ever (survives quest resets). Activity quests only.
   // Never exchanged for Hearth Coins; spent on keepsakes in 55_echoes.js.

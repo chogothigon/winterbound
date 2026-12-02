@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0-dev — The Northern Chronicle (in progress, 2026-12-02)
+
+Owner brief: a deeper story, much more personal progression, and community projects that give something physical back. ADR-058. Plan for all six acts: [Northern Chronicle outline](design/NORTHERN-CHRONICLE.md). This first batch is the vertical slice; everything is **static-validated** and not yet seen in the client.
+
+- **Act I is four chapters:** *The First Winter* (plus *Fuel for the Night*), *A Place to Call Home* (stone walls, glass, a door, storage, heating; closes with *A Home in the Snow*), *Living off the Land* (vegetables, berries, wool, a pen, breeding, ice fishing, the smoker, hot bowls, a waterskin; closes with *A Full Larder*) and *The First Workshop* (the old *Settling In* chapter: iron tools, armour, shield, bucket, anvil, blast furnace, insulated clothes; closes with the first page of the Warden's journal). Every *Settling In* quest kept its ID.
+- **Act II slice:** *A Forgotten Settlement* (the old road, villagers, a first trade, the Commission desk, the first delivery and the Warden's second page) and *Lighting the Hearth* (bread, timber and lanterns for the fire, your share, the hall building objective and a seating challenge, the shared supplies, the Ember gift, and the Warden's last page).
+- **The Northern Commission:** the Hearth Offering Box (same block and recipe) is now the Northern Commission desk. Right-click with an empty hand for a clickable menu of projects; each project page shows why it matters, what it takes with example values, how much more of each kind it can use, your daily allowance, and what it gives back. Right-click while holding something to preview exactly what would be taken and for how many points, then confirm. Sneak-click still lists everything.
+- **Construction delivery:** a finished Last Hearth releases *Hearth hall supplies* once per world (16 spruce logs, 48 stone bricks, 6 lanterns, 2 campfires, 8 glass panes at Standard; 34% of the goal's value; scaled by campaign size). A helper or the host collects it into a chest placed against a Commission desk.
+- **Personal gift:** everyone who gave 24+ points to the Last Hearth gets the *Ember of the Last Hearth* (a named lantern) and 4 hot cocoa, once. Players who arrive after it was lit earn it by giving 24 points to any project. Gifts wait through full inventories and offline time.
+- **Armour objectives accept any single piece:** *Dressed for Snow* (any leather piece), *Knightmetal* and *Arctic Fur* use `winterbound:armor/<tier>` tags; task IDs unchanged.
+- Journals are real written books given as rewards: three pages of Warden Ilse Marrow's journal so far.
+
 ## 0.9.1-dev — The Player Experience (in progress, 2026-12-02)
 
 Feature freeze continues. ADR-054 to ADR-057. 311 JARs; 368 quests in 23 chapters (12 new since 0.8.0, mostly early-game steps in the first two chapters).
