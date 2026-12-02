@@ -11,6 +11,7 @@ Owner brief: a deeper story, much more personal progression, and community proje
 - **Personal gift:** everyone who gave 24+ points to the Last Hearth gets the *Ember of the Last Hearth* (a named lantern) and 4 hot cocoa, once. Players who arrive after it was lit earn it by giving 24 points to any project. Gifts wait through full inventories and offline time.
 - **Armour objectives accept any single piece:** *Dressed for Snow* (any leather piece), *Knightmetal* and *Arctic Fur* use `winterbound:armor/<tier>` tags; task IDs unchanged.
 - Journals are real written books given as rewards: three pages of Warden Ilse Marrow's journal so far.
+- Shaders now work on the very first launch: the default is the plain Complementary Reimagined pack. Euphoria Patcher builds its patched copy only after Oculus has already started, so pointing at the patched copy left shaders off until the second launch. The patched pack is still there to pick under Video Settings > Shader Packs.
 
 ## 0.9.1-dev — The Player Experience (in progress, 2026-12-02)
 

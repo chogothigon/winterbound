@@ -2150,12 +2150,12 @@
     },
     {
       "path": "config/oculus.properties",
-      "sha256": "42c25c6a0ef21e65c740c9b3bdc874a4e96b7733ff34ace1bd43104c52e3309d",
+      "sha256": "7b64133558c75eff87c6d05db9faa77701cb8aafd82e924a0d7371d2f5f8148b",
       "targets": [
         "client"
       ],
       "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound client default: Complementary Reimagined + Euphoria Patches on by default (owner decision 2026-12-02)"
+      "rightsEvidence": "Original WinterBound client default: Complementary Reimagined on by default (owner decision 2026-12-02); the plain pack, because Oculus starts before Euphoria Patcher builds its patched copy"
     },
     {
       "path": "kubejs/data/winterbound/forge/biome_modifier/sheep_in_cold_biomes.json",
