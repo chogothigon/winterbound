@@ -1,6 +1,6 @@
 # WinterBound design specification
 
-Status: working design, updated 2026-11-30 for the alpha.4 Winter World candidate. The [complete project brief](PROJECT-BRIEF.md) remains the comprehensive design register; the [Winter World brief](WINTER-WORLD-BRIEF.md) directs this stage and [current status](../docs/PROJECT_STATUS.md) records actual implementation/test limits. Candidates are not an approved install list.
+Status: working design, updated 2026-12-01 for the 0.6.0-dev Longest Night experimental candidate. The [complete project brief](PROJECT-BRIEF.md) remains the comprehensive design register; the [Longest Night brief](LONGEST-NIGHT-BRIEF.md) directs this stage and [current status](../docs/PROJECT_STATUS.md) records actual implementation/test limits. Candidates are not an approved install list.
 
 ## Product and audience
 

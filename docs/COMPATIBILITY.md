@@ -1,6 +1,19 @@
 # Compatibility and direction matrix
 
-## Current — 0.2.0-alpha.4
+## Current — 0.6.0-dev experimental candidate
+
+311 JARs unchanged from 0.5.0; Minecraft 1.20.1 / Forge 47.4.6 / Java 17. [Status](PROJECT_STATUS.md) and [partial event evidence](testing/longest-night-01.json) supersede historical counts below. No approved release lock. Dedicated/headless/Linux/LXC/multiplayer runtime is deferred (ADR-017).
+
+| Area | Current evidence | Outstanding |
+|---|---|---|
+| Star Ward/controller | Registration, Story start, two waves, repair/medicine consumption and checkpoint persistence observed | Full Story, resume, failure/retry, rewards and all safety bindings |
+| Arena mobs | Vanilla zombie/husk/stray roster; configured captain; unverified Twilight mobs excluded | Projectile/loot/XP/conversion/containment regression; Standard/Hard balance |
+| Boss evidence | Positive post-mitigation damage, recent/minimum share logic | Ordinary and multipart live regression; later event cancellation limitation |
+| Blue Skies | Pistol 7.0 to 4.1 adjustment measured; Overworld unchanged | Iron's/Ars magic review |
+| Create | Press sheets to springs passed | Native powered mixer first, then paper; assembly, food, rail and lens demos |
+| Inherited warnings | FTB Chunks map NPE, JER/POI and rendering/recipe warnings persist | No fix or clean-log claim |
+
+## Historical — 0.2.0-alpha.4
 
 **301 active JARs; experimental 256-JAR dedicated selection.** [Server evidence](testing/server-01.json) records real Java 17 startup, clean KubeJS load, generated worlds/dimension chunks and normal save/stop. Linux and two-client behavior are untested. The [new client test](testing/winter-01.json) passed limited lowland warmth recovery, crop growth, guide/JEI and save/reopen checks. Earlier framework/AE2 user passes remain scoped historical evidence.
 

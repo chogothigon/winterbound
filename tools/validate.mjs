@@ -31,7 +31,7 @@ try {
   json('docs/inventory/assets.json');
   const reconciliation = json('docs/inventory/current-reconciliation.json');
   check(pack.minecraft === '1.20.1' && pack.forge === '47.4.6' && pack.java === 17, 'Platform changed: update decisions and validator together.');
-  check(pack.releaseLock === null && ['winter-candidate-runtime-pending','winter-client-server-candidate-open-issues','alpha5-client-candidate-runtime-pending','alpha5-client-candidate-open-issues','rebuilding-north-client-candidate-open-issues'].includes(pack.status), 'This checkpoint validator does not certify a release lock.');
+  check(pack.releaseLock === null && ['winter-candidate-runtime-pending','winter-client-server-candidate-open-issues','alpha5-client-candidate-runtime-pending','alpha5-client-candidate-open-issues','rebuilding-north-client-candidate-open-issues','longest-night-client-candidate-open-issues'].includes(pack.status), 'This checkpoint validator does not certify a release lock.');
   check(originalInventory.status === 'observed-not-approved' && inventory.status === 'candidate-not-approved', 'Original and candidate inventories must not be presented as approved release locks.');
   check(additions.mods.length > 0 && new Set(additions.mods.map(m=>m.filename)).size === additions.mods.length && inventory.mods.length === originalInventory.mods.length + additions.mods.length - removals.mods.length, 'Current list differs from recorded additions/removals.');
   check(curation.mods.length === originalInventory.mods.length && new Set(curation.mods.map(m=>m.filename)).size === originalInventory.mods.length, 'Every original JAR requires exactly one curation decision.');

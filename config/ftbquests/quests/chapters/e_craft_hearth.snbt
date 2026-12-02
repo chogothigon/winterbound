@@ -456,6 +456,7 @@
 			description: [
 				"&5Mastery.&r Cook and eat every meal Farmer's Delight offers. This is a long, gentle goal for dedicated cooks."
 				"The Farmer's Delight advancement tracks progress; open it from the advancements screen to see what is left."
+				"The first master chef on the server recovers a Star Fragment: the settlement's table is part of the story too."
 			]
 			icon: "farmersdelight:roast_chicken_block"
 			id: "5A27C4B18E937012"
@@ -499,6 +500,53 @@
 			title: "A Twilight Dinner"
 			x: 12.0d
 			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93700E"
+			]
+			description: [
+				"Brew eight cups of hot cocoa for the Mess Hall. Each cup served at the Star Ward feeds everyone there and steadies them."
+				"This shows you have the cocoa; serving it is the night's work."
+			]
+			icon: "farmersdelight:hot_cocoa"
+			id: "5A27C4B18E937014"
+			shape: "rsquare"
+			subtitle: "Warm drinks by the dozen"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B18E937114"
+					item: "farmersdelight:hot_cocoa"
+					type: "item"
+				}
+			]
+			title: "Cocoa for the Night Watch"
+			x: 12.0d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E937014"
+			]
+			description: [
+				"Pack sixteen Railway Crew Rations: they feed the Winter Guard, the Mess Hall and anyone who travels to the ward."
+			]
+			icon: "winterbound:railway_ration"
+			id: "5A27C4B18E937015"
+			shape: "rsquare"
+			subtitle: "Crew rations, again"
+			tasks: [
+				{
+					count: 16
+					id: "5A27C4B18E937115"
+					item: "winterbound:railway_ration"
+					type: "item"
+				}
+			]
+			title: "Rations for the Long Night"
+			x: 12.0d
+			y: 15.0d
 		}
 	]
 	subtitle: [

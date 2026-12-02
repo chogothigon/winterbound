@@ -9,7 +9,7 @@ global.WB_CAMPAIGN = {
     { id: 'last_hearth', title: 'The Last Hearth', status: 'implemented', summary: 'The settlers light one shared fire against the endless winter.', projects: ['last_hearth'] },
     { id: 'rebuilding_north', title: 'Rebuilding the North', status: 'implemented', summary: 'Trade, bread and roads bring the settlement back to life.', projects: ['winter_market', 'great_bakery', 'northern_railway'] },
     { id: 'echoes_of_star', title: 'Echoes of the Star', status: 'implemented', summary: 'Signs of the shattered Northern Star appear; the community studies and defends them.', projects: ['northern_observatory', 'winter_guard', 'star_fragments'] },
-    { id: 'longest_night', title: 'The Longest Night', status: 'future', summary: 'A cooperative night event; every role has a station to hold.', projects: [] },
+    { id: 'longest_night', title: 'The Longest Night', status: 'implemented', summary: 'A cooperative night event; every role has a station to hold.', projects: ['longest_night'] },
     { id: 'christmas_reborn', title: 'Christmas Reborn', status: 'future', summary: 'Workshop, festival and star restored together.', projects: ['santas_workshop', 'christmas_festival', 'northern_star'] }
   ],
 
@@ -126,11 +126,21 @@ global.WB_CAMPAIGN = {
       ],
       questTask: '5A27C4B18E93310A'
     },
-    santas_workshop: { title: "Restore Santa's Workshop", act: 'christmas_reborn', status: 'future', requires: ['star_fragments_found'], goal: 800, routes: {}, milestones: [{ id: 'santas_workshop_restored', at: 800 }], story: 'Toys, wrapping and machinery for the festival.' },
+    // Act V (0.6.0). An event project: no offerings; the Longest Night controller (61_longest_night.js) records the
+    // single victory point when a night is survived on any difficulty. Stable milestone: longest_night_survived.
+    longest_night: {
+      title: 'Survive the Longest Night', kind: 'event',
+      story: 'Every station held until dawn: the Star Ward kept the North alight.',
+      act: 'longest_night', status: 'implemented', requires: ['northern_observatory_built', 'winter_guard_ready', 'star_fragments_found'], goal: 1,
+      routes: {},
+      milestones: [{ id: 'longest_night_survived', at: 1, reward: { item: 'winterbound:lantern_of_the_longest_night', count: 1 } }],
+      questTask: '5A27C4B2000A1004'
+    },
+    santas_workshop: { title: "Restore Santa's Workshop", act: 'christmas_reborn', status: 'future', requires: ['longest_night_survived'], goal: 800, routes: {}, milestones: [{ id: 'santas_workshop_restored', at: 800 }], story: 'Toys, wrapping and machinery for the festival.' },
     christmas_festival: { title: 'Prepare the Christmas Festival', act: 'christmas_reborn', status: 'future', requires: ['santas_workshop_restored'], goal: 800, routes: {}, milestones: [{ id: 'christmas_festival_ready', at: 800 }], story: 'Decorations, food and music for everyone.' },
     northern_star: { title: 'Restore the Northern Star', act: 'christmas_reborn', status: 'future', requires: ['christmas_festival_ready'], goal: 1, routes: {}, milestones: [{ id: 'northern_star_restored', at: 1 }], story: 'The final shared act.' }
   },
-  projectOrder: ['last_hearth', 'winter_market', 'great_bakery', 'northern_railway', 'northern_observatory', 'winter_guard', 'star_fragments'],
+  projectOrder: ['last_hearth', 'winter_market', 'great_bakery', 'northern_railway', 'northern_observatory', 'winter_guard', 'star_fragments', 'longest_night'],
 
   // ---- Echoes of the Star (0.5.0) ----------------------------------------------------------------------------
   // Boss participation (35_quest_tasks.js): a player who wounds the boss and is within radius when it dies, in an
@@ -150,10 +160,12 @@ global.WB_CAMPAIGN = {
   // Advancements whose criteria were read from the installed jars and are activity evidence (location, kill,
   // structure entry, custom triggers), not inventory possession. Only these may appear in fragment/token quests.
   activityAdvancements: ['twilightforest:quest_ram', 'blue_skies:thinking_with_portals', 'blue_skies:everdawn/alchemy_gold',
-    'alexscaves:alexscaves/gingerbread_town', 'nova_structures:nether/powder_snow_keep', 'minecraft:end/find_end_city', 'mowziesmobs:kill_frostmaw'],
+    'alexscaves:alexscaves/gingerbread_town', 'nova_structures:nether/powder_snow_keep', 'minecraft:end/find_end_city', 'mowziesmobs:kill_frostmaw', 'farmersdelight:main/master_chef'],
 
   // Star Fragment sources: each recovers ONE fragment, ONCE per world, for the first eligible player whose quest
-  // completes (or when a community milestone is reached). Stable IDs. 28 sources for a goal of 12; 16 need no combat.
+  // completes (or when a community milestone is reached). Stable IDs. 30 sources for a goal of 12; 16 need no combat.
+  // 0.6.0: 'combat' reflects the real dependency graph (the validator derives boss gating from quest prerequisites).
+  // Alchemy needs the Alchemist, End cities need the dragon defeated by someone: both count as combat.
   fragmentSources: {
     frag_tf_quest_ram: { quest: '5A27C4B200060002', category: 'twilight', combat: false, label: "The Questing Ram's gift" },
     frag_tf_cartographer: { quest: '5A27C4B200060003', category: 'twilight', combat: false, label: "A map of the Twilight" },
@@ -163,7 +175,7 @@ global.WB_CAMPAIGN = {
     frag_tf_snow_queen: { quest: '5A27C4B200060011', category: 'twilight', combat: true, label: "The Aurora Palace" },
     frag_bs_two_skies: { quest: '5A27C4B200070004', category: 'skies', combat: false, label: "Two skies seen" },
     frag_bs_wanderer: { quest: '5A27C4B20007000F', category: 'skies', combat: false, label: "The skyland roads" },
-    frag_bs_alchemy: { quest: '5A27C4B20007000E', category: 'skies', combat: false, label: "The alchemist's gold" },
+    frag_bs_alchemy: { quest: '5A27C4B20007000E', category: 'skies', combat: true, label: "The alchemist's gold" },
     frag_bs_summoner: { quest: '5A27C4B200070008', category: 'skies', combat: true, label: "The Summoner's tower" },
     frag_bs_alchemist: { quest: '5A27C4B200070009', category: 'skies', combat: true, label: "The Alchemist's tower" },
     frag_bs_crusher: { quest: '5A27C4B20007000B', category: 'skies', combat: true, label: "The heart of nature" },
@@ -172,7 +184,7 @@ global.WB_CAMPAIGN = {
     frag_ow_gingerbread: { quest: '5A27C4B18E93E00B', category: 'overworld', combat: false, label: "The gingerbread town" },
     frag_ow_deep_dark: { quest: '5A27C4B18E93E00D', category: 'overworld', combat: false, label: "Silence below" },
     frag_nether_keep: { quest: '5A27C4B18E93E011', category: 'overworld', combat: false, label: "Snow in the Nether" },
-    frag_end_city: { quest: '5A27C4B18E93E013', category: 'overworld', combat: false, label: "The outer islands" },
+    frag_end_city: { quest: '5A27C4B18E93E013', category: 'overworld', combat: true, label: "The outer islands" },
     frag_ow_frostmaw: { quest: '5A27C4B18E93500C', category: 'overworld', combat: true, label: "The Frostmaw's cave" },
     frag_hunt_wither: { quest: '5A27C4B200080005', category: 'overworld', combat: true, label: "The Wither's end" },
     frag_hunt_monstrosity: { quest: '5A27C4B200080006', category: 'overworld', combat: true, label: "The soul blacksmith" },
@@ -180,6 +192,8 @@ global.WB_CAMPAIGN = {
     frag_research_survey: { quest: '5A27C4B18E93300E', category: 'research', combat: false, label: "The survey network" },
     frag_research_rituals: { quest: '5A27C4B18E934013', category: 'research', combat: false, label: "Five rituals kept" },
     frag_engineering_express: { quest: '5A27C4B18E938017', category: 'engineering', combat: false, label: "The long haul express" },
+    frag_hearth_master_chef: { quest: '5A27C4B18E937012', category: 'festive', combat: false, label: "A master chef's table" },
+    frag_wildlife_shepherd: { quest: '5A27C4B20002000B', category: 'festive', combat: false, label: 'Shepherd of the North' },
     frag_festive_gifts: { quest: '5A27C4B18E939014', category: 'festive', combat: false, label: "Gifts for the whole village" },
     frag_community_observatory: { milestone: 'northern_observatory_built', category: 'community', combat: false, label: "The Observatory's first sighting" },
     frag_community_guard: { milestone: 'winter_guard_ready', category: 'community', combat: false, label: "The Winter Guard stands ready" }

@@ -517,6 +517,32 @@
       "deps": [
         "5A27C4B18E939007"
       ]
+    },
+    {
+      "id": "5A27C4B18E939015",
+      "scope": "personal",
+      "x": 14.5,
+      "y": 2.5,
+      "title": "Gifts for the Night Watch",
+      "subtitle": "Five gifts given",
+      "icon": "winterbound:wrapped_gift",
+      "description": [
+        "Give five gifts before the Longest Night: to friends who unwrap them, or to villagers. A warm reminder of what the ward protects."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E939118",
+          "type": "custom",
+          "tags": [
+            "winterbound_gifts_5"
+          ],
+          "title": "Give 5 gifts",
+          "icon": "winterbound:wrapped_gift"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E939007"
+      ]
     }
   ]
 }

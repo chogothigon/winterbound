@@ -171,6 +171,23 @@
         32768,
         49151
       ]
+    },
+    "night": {
+      "prefix": "5A27C4B2000A",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
     }
   },
   "retiredPrefixes": [

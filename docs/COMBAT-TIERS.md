@@ -1,6 +1,6 @@
 # Combat styles and encounter roster
 
-Updated 2026-12-01 for 0.5.0 Echoes of the Star. **Design roster, not a balance certificate.** Tier assignments follow each mod's own progression and the health values read in [alpha5-01](testing/alpha5-01.json). Live AI-enabled evidence is listed per encounter in [echoes-01](testing/echoes-01.json); anything not listed there is untested. Multiplayer raid scaling is deferred (ADR-017).
+Updated 2026-12-01 for 0.6.0 The Longest Night. **Design roster, not a balance certificate.** Tier assignments follow each mod's own progression and the health values read in [alpha5-01](testing/alpha5-01.json). Live AI-enabled evidence is listed per encounter in [echoes-01](testing/echoes-01.json); event checks are in [longest-night-01](testing/longest-night-01.json); unlisted live encounters remain untested. Multiplayer raid scaling is deferred (ADR-017).
 
 ## Distinct styles
 
@@ -14,7 +14,7 @@ Updated 2026-12-01 for 0.5.0 Echoes of the Star. **Design roster, not a balance 
 
 ## Roster (questbook: Legendary Hunts, Twilight and Skyland chapters)
 
-Credit for every listed boss is **participation**: wound it and be within its radius when it dies (64 blocks; 96 for Hydra, Ur-Ghast, Leviathan, Wither; 192 for the Ender Dragon), in Survival/Adventure, without the developer objective. Killing blows and trophies are not required and not sufficient.
+Credit for every listed boss is **participation**: deal at least min(20, 5% maximum health) in positive post-mitigation damage, hit within the last 60 seconds and be within its radius when it dies (64 blocks; 96 for Hydra, Ur-Ghast, Leviathan, Wither; 192 for the Ender Dragon), in Survival/Adventure, without the developer objective. Killing blows and trophies are not required and not sufficient.
 
 | Tier | Encounters | Expected kit | Notes |
 |---|---|---|---|
@@ -24,12 +24,12 @@ Credit for every listed boss is **participation**: wound it and be within its ra
 | 3 Advanced | Snow Queen, Starlit Crusher, Arachnarch; Maledictus; Ignis; Echo of Tyros | Netherite, heavy firearms, archmage spells | Ignis ignores arrows and bullets (observed alpha.5): melee or magic only |
 | 4 Legendary | Harbinger, Ender Guardian, Leviathan, Ancient Remnant | Best kit, potions, groups | Intended for experienced players or eventual cooperative groups |
 
-No community objective needs any single boss: Star Fragments have 28 sources, 16 without combat, and a goal of 12.
+No community objective needs any single boss: Star Fragments have 30 sources, 16 without combat, and a goal of 12.
 
 ## Progression restrictions verified (installed jars)
 
 - **Twilight Forest 4.3.2508** restriction data: swamp, dark forest and snowy forest locked until `progress_lich`; fire swamp until `progress_labyrinth`; dark-forest centre until `progress_knights`; glacier until `progress_yeti`; highlands until `progress_merge`; thornlands/final plateau until `progress_troll`. Enforcement is by status effect in the region (hunger, darkness, fire, frost, acid rain), so flight, teleportation, firearms or magic do not lift a lock; only the progression advancement does. Portals outside the Overworld are disabled (`allowPortalsInOtherDimensions = false`). The Final Castle has no boss in this version.
-- **Blue Skies 1.3.31**: non-native weapons deal reduced direct and projectile damage and non-native tools mine slower inside Everbright/Everdawn (`SkiesEntityHooks.nerfDamage`, `nerfIndirectDamage`, `PlayerHooks.modifyBreakSpeed`); dungeons block ender pearls, chorus teleport and most block breaking/placing (`DungeonBalancingChecks`). Whether TaCZ bullets and Iron's spell projectiles fall under the indirect nerf is **untested**; see residuals.
+- **Blue Skies 1.3.31**: non-native weapons deal reduced direct and projectile damage and non-native tools mine slower inside Everbright/Everdawn (`SkiesEntityHooks.nerfDamage`, `nerfIndirectDamage`, `PlayerHooks.modifyBreakSpeed`); dungeons block ender pearls, chorus teleport and most block breaking/placing (`DungeonBalancingChecks`). The TaCZ gap was measured and adjusted in ADR-039; Iron's/Ars projectiles remain unmeasured.
 
 ## Interactions and decisions
 
@@ -50,8 +50,8 @@ No community objective needs any single boss: Star Fragments have 28 sources, 16
 
 Run each in a disposable world, AI on, no invulnerability; record kit, perks, time to kill, ammunition/mana used, damage taken, deaths, phases and loot in `docs/testing/`.
 
-- Naga with an iron longsword and shield (tier 1 melee), then with a pistol and 64 rounds (tier 1 firearms).
+- Complete Naga melee with an iron longsword and shield, plus an early magic encounter. Preserve the already completed assisted pistol run; repeat only for a materially different comparison.
 - Knight Phantoms with a steel kit and with novice/mage spells.
-- Blue Skies Summoner with native vs Overworld diamond sword; then a TaCZ rifle in Everbright to measure the indirect-damage nerf.
+- Blue Skies Summoner with native vs Overworld diamond sword; then magic in Everbright to review foreign-gear handling. Preserve the existing pistol penalty measurements.
 - Wither with bullets during its armoured phase (confirm still effective), Ignis with melee only.
 - Ender Dragon with a bow and with firearms.

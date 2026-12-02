@@ -1,32 +1,32 @@
 # Development roadmap
 
-Updated **2026-12-01**. Current: **0.5.0-dev Echoes of the Star**, on the existing development branch; main stays alpha.4. [Status](PROJECT_STATUS.md) describes implementation; [current brief](../design/ECHOES-OF-THE-STAR-BRIEF.md) defines the milestone.
+Updated **2026-12-01**. Current **0.6.0-dev — The Longest Night**, experimental content candidate on `claude/project-thread-nhqvuo`; main stays alpha.4. [Status](PROJECT_STATUS.md), [brief](../design/LONGEST-NIGHT-BRIEF.md), [evidence](testing/longest-night-01.json).
 
-| 0.5.0 area | State |
+| 0.6 area | State / exit criterion |
 |---|---|
-| Act IV community | Done: Observatory, Winter Guard, Star Fragments (28 sources, 16 noncombat). Tested through real offerings and real travel in singleplayer. |
-| Twilight Forest | Done: 21 quests following installed biome locks; existing Naga/Lich/Yeti quests use participation. Visual review open. |
-| Blue Skies | Done: 15 quests; native-gear rules taught. Foreign-gear nerf on firearms/spells unmeasured. |
-| Overworld, Nether, End | Done: 13 expedition quests including Alex's Caves and the Gingerbread Town. |
-| Boss progression | Roster and 14-quest Legendary Hunts done; **live AI encounter evidence open** (fixtures prepared). |
-| Equipment and loot | Unique-weapon pacing and uncrafting bans done; chest sampling and cross-discipline equipment recipes open. |
-| Specialisations | 14 expert objectives in eight chapters. |
-| Frost Tokens and collections | Done: ledger-issued tokens, keepsake uses; 9 ownership collections. |
-| Carry-overs | Train, gift, skills, accomplishment fixes done; demonstrations still open (see status). |
-| Longest Night | Design proposal written; not implemented. |
+| Controller, site, stations | Source implemented; limited client registration/start/repair/medicine checks passed. Complete all station and safety runtime checks. |
+| Story sequence | Five configured waves; first two cleared, saved during wave three. Complete a genuine full Story run with modest gear and recorded assistance. |
+| Recovery | Normal restart preserved checkpoint two, attempt and support points. Verify actual resume, failure, cleanup, cooldown and retry. |
+| Rewards | Shared victory and bounded keyed personal rewards implemented/logic-tested. Verify live victory, no-attendance refusal, payout and replay prevention. |
+| Standard / Hard | Six/seven waves and capped snapshot scaling implemented. Configuration/logic only; cooperative balance deferred. |
+| Questbook | 310 quests / 20 chapters; 23-quest event chapter. Complete current-client visual/task review. |
+| Fragment integrity | 30 sources, 16 classified noncombat; transitive quest-gate validation and bounded extra bonus. Representative runtime routes remain. |
+| Boss evidence | Positive post-mitigation/recent/minimum share implemented. Test ordinary and multipart bosses; do not use attempted-hit fallback. |
+| Christmas Reborn | Concise proposal only. Review after Act V acceptance; no full Act VI/calendar implemented. |
 
-Exit for 0.5.0: at least one live AI encounter per tier recorded with kit, time and damage; the four new chapters visually reviewed; train ride and one counted task exercised; remaining gaps carried into 0.6.0 explicitly.
+**Current blocker:** Computer Use remains in a reported Escape-stop state despite the user's clarification. Resume client acceptance in a fresh turn; do not mark full Story passed. Final handling changes after client activity are static-only.
 
-## Next: 0.6.0 The Longest Night (recommended)
+## Carry-over tests
 
-1. Implement the [Longest Night](../design/LONGEST-NIGHT-DESIGN.md) as a controlled, recoverable event at a Star Ward site, with stations for defenders, ranged/magic support, healers, engineers, cooks, builders and casual lantern bearers.
-2. Singleplayer Story-difficulty prototype first; scaling and simultaneous stations recorded for the server phase.
-3. Close 0.5.0 residuals: live balance, demonstrations, visual pass.
+0.5 scoped passes already recorded: four new chapter visual reviews, 13 recipes resolved, assisted M1911 Naga kill, Everbright firearm adjustment, Create press route. Retain the limits; no automatic global gun nerf.
 
-## Later stages
+Open: complete early melee/magic encounters, representative intermediate/advanced fights, Blue Skies magic rules, Confectionery, slicer, two-station train and counted travel, powered AE2 autocrafting, Ars spells/Starbuncle, Iron's wheel, toy assembly, lens routes, counted gifts/rituals and cross-discipline recipes. Prove a known native recipe in a powered mixer before wrapping paper. Optional machinery does not block independent work.
 
-1. Feature completion: Christmas Reborn (workshop, festival, Northern Star), about 350 meaningful optional quests overall, presentation polish.
-2. **Dedicated multiplayer compatibility and stabilization, deferred until feature completion (ADR-017):** approved lock, packaging, Ubuntu LXC/systemd/Java 17, the [multiplayer acceptance](MULTIPLAYER-ACCEPTANCE.md) list and a 5–10 player soak.
-3. Release: clean client install/export, rights review, visual presets, recovery rehearsal and persistence checks.
+## Next phases
 
-All worlds are disposable; no legacy migration or routine full-backup gate.
+1. Finish Act V acceptance and its runtime-tested checkpoint; update docs and push verified source batches.
+2. Christmas Reborn: Santa's Workshop, festival, Northern Star, optional festive activities; progress toward roughly 350 meaningful quests and presentation polish. [Proposal](../design/CHRISTMAS-REBORN-DESIGN.md) is not accepted implementation.
+3. After feature completion only: dedicated multiplayer compatibility/stabilization (ADR-017), reviewed lock, native Ubuntu LXC/systemd/Java 17, two-client acceptance and 5–10 player soak.
+4. Release: reproducible client export, rights review, visual presets, persistence/recovery rehearsal.
+
+Current worlds remain disposable; no routine full backup or legacy-save compatibility gate.

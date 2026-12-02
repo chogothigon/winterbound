@@ -405,6 +405,29 @@
       "deps": [
         "5A27C4B18E93C00C"
       ]
+    },
+    {
+      "id": "5A27C4B18E93C011",
+      "scope": "optional",
+      "x": 9,
+      "y": 12.5,
+      "title": "A Ward Worth Defending",
+      "subtitle": "Optional: decorate the Star Ward",
+      "icon": "christmasfestivity:christmas_tree",
+      "description": [
+        "&7Optional, self-guided.&r Build around the Star Ward: a gate, walls and towers, shelters, garlands and a tree. Keep the arena open enough to move, and never inside anyone's home.",
+        "The book cannot check a building."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93C114",
+          "type": "checkmark",
+          "title": "We decorated the Star Ward"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93C00F"
+      ]
     }
   ]
 }

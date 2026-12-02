@@ -110,6 +110,8 @@ EntityEvents.death(event => {
   let hostile = false
   try { hostile = !!event.entity.isMonster() } catch (e) { hostile = false }
   if (!hostile) return
+  // Longest Night enemies give no skill experience (no event farming).
+  if (event.entity.tags.contains('wb_night')) return
   const direct = source.immediate
   if (direct && String(direct.type).indexOf('tacz:bullet') >= 0) { global.wbSkillXp(player, 'gunsmith', 3); return }
   const now = Number(event.level.time)

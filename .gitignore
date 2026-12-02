@@ -94,3 +94,7 @@
 !/config/simplyswords/
 /config/simplyswords/*
 !/config/simplyswords/loot.toml
+
+# 0.6.0 disposable client fixtures remain local per the milestone publication boundary.
+/tools/demos/m6_*.mcfunction
+/kubejs/server_scripts/91_longest_night_dev.js

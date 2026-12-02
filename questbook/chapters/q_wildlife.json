@@ -254,7 +254,8 @@
       "icon": "minecraft:white_wool",
       "description": [
         "&5Mastery.&r Raise a real herd: breed 25 animals over time.",
-        "Counts actual breeding from your statistics."
+        "Counts actual breeding from your statistics.",
+        "The first shepherd of the North on the server recovers a Star Fragment."
       ],
       "tasks": [
         {

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0-dev — The Longest Night (experimental candidate, 2026-12-01)
+
+[Brief](design/LONGEST-NIGHT-BRIEF.md), [partial client evidence](docs/testing/longest-night-01.json), ADR-040/041. 311 JARs unchanged. **Full Story acceptance is outstanding.**
+
+- Persistent voluntary Act V event, registered isolated Star Ward, useful consumed-supply stations, Story/Standard/Hard configurations, wave checkpoints, failure/retry and bounded commemorative entitlements.
+- Vanilla undead arena roster and Frost Herald captain; unverified Twilight arena mobs excluded. Ownership/generation containment, discard cleanup, arrow/conversion/drop/XP protections and event farming exclusions implemented; safety runtime acceptance remains open.
+- 310 original quests / 20 chapters, including 23 Longest Night quests; original keepsake textures and a support-only victory objective. Stable IDs retained; any difficulty counts for personal Dawn.
+- Thirty bounded fragments, sixteen classified noncombat using transitive quest gates; two settlement sources; modest capped extra-fragment ward bonus. Natural boss credit now requires positive recent post-mitigation damage and a minimum share; ordinary/multipart regression remains unrun.
+- Limited client checks passed registration/start, first two waves, real repair/medicine consumption and normal restart preserving checkpoint two. Computer Use remained stopped after an unintentional Escape; full victory, rewards, complete safety and remaining stations are unrun. No dedicated/multiplayer tests.
+- Version corrected from stale 0.4.0-dev, registry/overrides refreshed, 23 event logic scenarios and CI checks added; Christmas Reborn remains a proposal. New developer fixtures stay private.
+
 ## 0.5.0-dev — Echoes of the Star (in progress, 2026-12-01)
 
 [Brief](design/ECHOES-OF-THE-STAR-BRIEF.md). No JAR changes (311). Evidence: [echoes-01](docs/testing/echoes-01.json).

@@ -548,6 +548,28 @@
       "deps": [
         "5A27C4B18E934011"
       ]
+    },
+    {
+      "id": "5A27C4B18E934016",
+      "scope": "optional",
+      "x": 0,
+      "y": 11,
+      "title": "A Light That Holds",
+      "subtitle": "Optional: the Light glyph",
+      "icon": "ars_nouveau:glyph_light",
+      "description": [
+        "&7Optional.&r Learn Ars Nouveau's Light glyph. Conjured lights keep the dark back around the ward while the Lantern Bearers work."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E934118",
+          "type": "item",
+          "item": "ars_nouveau:glyph_light"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E934014"
+      ]
     }
   ]
 }

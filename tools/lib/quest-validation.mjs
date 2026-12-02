@@ -51,7 +51,7 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   const thresholds=new Set();
   for(const m of p.milestones||[]){if(milestones.has(m.id))err(`Duplicate milestone ID ${m.id}`);if(!/^[a-z][a-z0-9_]*$/.test(m.id))err(`Invalid milestone ID ${m.id}`);milestones.set(m.id,pid);if(m.at<=0||m.at>p.goal||thresholds.has(m.at))err(`${pid}: invalid milestone threshold ${m.id}`);thresholds.add(m.at);if(m.reward)resource(m.reward.item,'item',`milestone ${m.id}`);}
   for(const [route,r] of Object.entries(p.routes||{})){resource(r.tag,'itemTag',`${pid}/${route}`);if(!(r.points>0&&r.capPerDay>=r.points))err(`${pid}/${route}: invalid exchange/cap`);}
-  if(p.status==='implemented'&&(!p.questTask||!(p.milestones||[]).length||(p.kind!=='fragments'&&!Object.keys(p.routes||{}).length)))err(`${pid}: incomplete implemented project`);
+  if(p.status==='implemented'&&(!p.questTask||!(p.milestones||[]).length||(!['fragments','event'].includes(p.kind)&&!Object.keys(p.routes||{}).length)))err(`${pid}: incomplete implemented project`);
  }
  for(const [pid,p] of Object.entries(projects))for(const dep of p.requires||[])if(!milestones.has(dep))err(`${pid}: unknown milestone prerequisite ${dep}`);
  const cycles=(nodes,dependencies,label)=>{
@@ -128,6 +128,10 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   if(f.milestone&&!milestones.has(f.milestone))err(`${id}: unknown milestone ${f.milestone}`);
   if(!['twilight','skies','overworld','research','engineering','festive','community'].includes(f.category)||typeof f.combat!=='boolean'||!f.label)err(`${id}: category, combat flag and label required`);
  }
+ // A source is only noncombat if neither it nor any prerequisite (transitively) needs a boss or kill task.
+ const combatQuest=q=>(q.tasks||[]).some(t=>t.type==='kill'||(t.type==='custom'&&(t.tags||[]).some(x=>x.startsWith('winterbound_boss_'))));
+ const gated=(id,seen=new Set())=>{if(seen.has(id))return false;seen.add(id);const q=allQuests.get(id);if(!q)return false;if(combatQuest(q))return true;return (q.deps||[]).some(d=>gated(d,seen));};
+ for(const [id,f] of Object.entries(campaign.fragmentSources||{}))if(f.quest&&f.combat===false&&gated(f.quest))err(`${id}: labelled noncombat but its quest or a prerequisite requires a boss or kill task`);
  const fragProjects=Object.entries(projects).filter(([,p])=>p.kind==='fragments');
  for(const [pid,p] of fragProjects){const n=Object.keys(campaign.fragmentSources||{}).length,calm=Object.values(campaign.fragmentSources||{}).filter(f=>!f.combat).length;
   if(n<p.goal*2)err(`${pid}: needs at least twice as many sources as its goal`);if(calm<p.goal)err(`${pid}: noncombat sources alone must be able to reach the goal`);

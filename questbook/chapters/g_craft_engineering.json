@@ -583,6 +583,30 @@
       "deps": [
         "5A27C4B18E938016"
       ]
+    },
+    {
+      "id": "5A27C4B18E938018",
+      "scope": "personal",
+      "x": 0,
+      "y": 10,
+      "title": "Fine Parts for the Ward",
+      "subtitle": "Precision repairs",
+      "icon": "create:precision_mechanism",
+      "description": [
+        "Precision mechanisms, Star Lenses, electron tubes and clockwork springs repair the Star Ward far more than plain iron. Make four precision mechanisms for the Workshop.",
+        "This shows the parts; the repair happens at the Ward Workshop."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E938117",
+          "type": "item",
+          "item": "create:precision_mechanism",
+          "count": 4
+        }
+      ],
+      "deps": [
+        "5A27C4B18E938007"
+      ]
     }
   ]
 }

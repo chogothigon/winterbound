@@ -252,6 +252,7 @@
 			description: [
 				"&5Mastery.&r Raise a real herd: breed 25 animals over time."
 				"Counts actual breeding from your statistics."
+				"The first shepherd of the North on the server recovers a Star Fragment."
 			]
 			icon: "minecraft:white_wool"
 			id: "5A27C4B20002000B"

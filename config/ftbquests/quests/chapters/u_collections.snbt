@@ -400,6 +400,39 @@
 			x: 6.0d
 			y: 6.0d
 		}
+		{
+			description: [
+				"&7Optional collection.&r The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf."
+			]
+			icon: "winterbound:night_watch_medal"
+			id: "5A27C4B20009000A"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "5A27C4B200098009"
+					item: "minecraft:item_frame"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Lantern and medal"
+			tasks: [
+				{
+					id: "5A27C4B200091025"
+					item: "winterbound:lantern_of_the_longest_night"
+					type: "item"
+				}
+				{
+					id: "5A27C4B200091026"
+					item: "winterbound:night_watch_medal"
+					type: "item"
+				}
+			]
+			title: "Keepsakes of the Night"
+			x: 9.0d
+			y: 3.0d
+		}
 	]
 	subtitle: [
 		"Optional sets to gather, display and share. Owning a set is the goal; how you came by it is your own story."

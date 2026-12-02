@@ -107,6 +107,22 @@ const ART = {
     '................', '.....kk..kk.....', '....kik..kik....', '...kIk....kIk...', '..kik......kik..', '..kIk......kIk..',
     '.kik........kik.', '.kIk........kIk.', '.kik........kik.', '..kIk......kIk..', '..kik......kik..', '...kIk....kIk...',
     '....kik..kik....', '.....kkyykk.....', '......kyyk......', '.......kk.......'
+  ],
+  // The Longest Night (0.6.0)
+  lantern_of_the_longest_night: [
+    '.......kk.......', '......kSSk......', '.......kk.......', '.....kkkkkk.....', '....kYyyyyYk....', '....kyoyyyyk....',
+    '...kYyoyyiyYk...', '...kyyyyiiiyk...', '...kyyyiiiiyk...', '...kYyyyiiyYk...', '....kyyyyyyk....', '....kYyyyyYk....',
+    '.....kkkkkk.....', '....kRRRRRRk....', '.....kkkkkk.....', '................'
+  ],
+  night_watch_medal: [
+    '....kk....kk....', '....kRk..kRk....', '.....kRkkRk.....', '......kRRk......', '.......kk.......', '.....kkyykk.....',
+    '....kyYyyYyk....', '...kyYyiiyYyk...', '...kyyiooiyyk...', '...kyyiooiyyk...', '...kyYyiiyYyk...', '....kyYyyYyk....',
+    '.....kkyykk.....', '.......kk.......', '................', '................'
+  ],
+  star_ward_trophy: [
+    '.......kk.......', '......kyok......', '...k..kyyk..k...', '...kk.kyyk.kk...', '....kkyyyykk....', '.....kiiiik.....',
+    '......kiik......', '.......kk.......', '.......kk.......', '......kSSk......', '.....kSSSSk.....', '....kkkkkkkk....',
+    '....kWwwwwWk....', '....kWwyywWk....', '....kkkkkkkk....', '................'
   ]
 }
 

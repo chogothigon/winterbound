@@ -153,6 +153,28 @@ try {
         mine = mine ? mine[String(player.uuid)] : null
         if (mine && mine[pid] > 0) data.setProgress(1)
       })
+    } else if (/winterbound_night_/.test(tags)) {
+      // Longest Night personal records (61_longest_night.js): site, role totals, best wave, victories.
+      let m = /winterbound_night_(site|role_([a-z]+)_([0-9]+)|wave_([0-9]+)|victory_([a-z]+)|flawless|all_roles|support_victory)/.exec(tags)
+      let need = m && m[3] ? Number(m[3]) : m && m[4] ? Number(m[4]) : 1
+      event.setMaxProgress(need)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        if (!m || Number(data.getProgress()) >= need) return
+        let have = 0
+        if (m[1] === 'site') {
+          let raw = player.server.persistentData.getString('winterbound_night')
+          have = raw && raw.length && JSON.parse(raw).site && JSON.parse(raw).site.confirmed ? 1 : 0
+        } else {
+          let best = player.persistentData.getCompound('winterbound_night')
+          if (m[2]) have = Number(best.getInt('role_' + m[2]))
+          else if (m[4]) have = Number(best.getInt('wave'))
+          else if (m[5]) have = (m[5] === 'any' ? ['story', 'standard', 'hard'].some(d => best.getBoolean('victory_' + d)) : best.getBoolean('victory_' + m[5])) ? 1 : 0
+          else have = best.getBoolean(m[1]) ? 1 : 0
+        }
+        have = Math.min(need, have)
+        if (Number(data.getProgress()) < have) data.setProgress(have)
+      })
     } else if (tags.indexOf('winterbound_fragment_finder') >= 0) {
       event.setMaxProgress(1)
       event.setCheckTimer(40)
@@ -203,26 +225,14 @@ EntityEvents.death(event => {
   if (!player || !player.isPlayer() || !wbTaskEligible(player)) return
   const direct = source.immediate
   if (!direct || String(direct.type).indexOf('tacz:bullet') < 0) return
+  if (event.entity.tags.contains('wb_night')) return
   let hostile = false
   try { hostile = !!event.entity.isMonster() } catch (e) { hostile = false }
   if (!hostile) return
   player.persistentData.putInt('winterbound_production_gun_kills', Math.min(1000, Number(player.persistentData.getInt('winterbound_production_gun_kills')) + 1))
 })
 
-// Shield blocks: an attack from a hostile creature while the player is actively blocking with a shield.
-// Attack events fire before vanilla resolves the block, so a hit that the shield absorbs still counts here.
-EntityEvents.hurt(event => {
-  const player = event.entity
-  if (!player || !player.isPlayer() || !wbTaskEligible(player)) return
-  let blocking = false
-  try { blocking = !!player.isBlocking() } catch (e) { blocking = false }
-  if (!blocking) return
-  const attacker = event.source.actual
-  let hostile = false
-  try { hostile = !!attacker && !attacker.isPlayer() && !!attacker.isMonster() } catch (e) { hostile = false }
-  if (!hostile) return
-  player.persistentData.putInt('winterbound_shield_blocks', Math.min(1000, Number(player.persistentData.getInt('winterbound_shield_blocks')) + 1))
-})
+// Successful shield blocks are recorded by startup_scripts/45_boss_damage.js (Forge ShieldBlockEvent).
 
 // ---- Rail journeys (0.5.0) ---------------------------------------------------------------------------------
 // While an eligible player rides a Create carriage, the horizontal distance from where they boarded is checked once
@@ -247,10 +257,13 @@ PlayerEvents.tick(event => {
   if (dist > Number(data.getInt('winterbound_ride_best'))) data.putInt('winterbound_ride_best', Math.min(100000, dist))
 })
 
-// ---- Boss participation (0.5.0) ---------------------------------------------------------------------------
-// A listed boss remembers (in its own entity data) eligible players who attacked it. When it dies, each of those
-// players who is online, in the same dimension and within the boss radius (default 64) gains one record; the killer
-// always counts. Records are personal persistent data, capped at 100 per boss. No AI, health or loot is changed.
+// ---- Boss participation (0.6.0: applied damage) -------------------------------------------------------------
+// startup_scripts/45_boss_damage.js records, per eligible player, positive post-mitigation damage attributed to a listed boss (after
+// immunity and armour) and their last hit time. When the boss dies, a player is credited if they dealt at least
+// min(20, 5% of its maximum health), hit it within the last 60 s, are online in the same dimension and within the
+// boss radius (default 64) and are still eligible. Killing blows are neither required nor sufficient. Event-spawned
+// mobs (tag wb_night) never credit. Records are personal persistent data, capped at 100 per boss.
+const WB_BOSS_RECENT_TICKS = 1200
 const wbBossKey = entity => {
   let type = String(entity.type)
   let found = null
@@ -259,36 +272,29 @@ const wbBossKey = entity => {
   Object.keys(bosses).forEach(k => { if (!found && bosses[k].entity === type) found = k })
   return found
 }
-EntityEvents.hurt(event => {
-  const attacker = event.source.actual
-  if (!attacker || !attacker.isPlayer() || !wbTaskEligible(attacker)) return
-  if (!wbBossKey(event.entity)) return
-  let data = event.entity.persistentData
-  let list = String(data.getString('winterbound_attackers'))
-  let uuid = String(attacker.uuid)
-  if (list.indexOf(uuid) >= 0) return
-  let parts = list.length ? list.split(',') : []
-  if (parts.length >= 32) return
-  parts.push(uuid)
-  data.putString('winterbound_attackers', parts.join(','))
-})
+global.wbBossShareMet = (dealt, maxHealth) => Number(dealt) >= Math.min(20, 0.05 * Number(maxHealth))
 EntityEvents.death(event => {
   const entity = event.entity
   const key = wbBossKey(entity)
-  if (!key) return
+  if (!key || entity.tags.contains('wb_night')) return
   const def = global.WB_CAMPAIGN.bosses[key]
   const radius = def.radius || 64
-  let ids = String(entity.persistentData.getString('winterbound_attackers'))
-  let list = ids.length ? ids.split(',') : []
-  let killer = event.source.actual
-  if (killer && killer.isPlayer() && list.indexOf(String(killer.uuid)) < 0) list.push(String(killer.uuid))
+  const dmg = entity.persistentData.getCompound('winterbound_dmg')
+  const last = entity.persistentData.getCompound('winterbound_dmg_t')
+  const now = Number(entity.level.time)
+  const maxHealth = Number(entity.maxHealth)
   let dim = String(entity.level.dimension)
   entity.server.players.forEach(p => {
-    if (list.indexOf(String(p.uuid)) < 0 || String(p.level.dimension) !== dim || !wbTaskEligible(p)) return
+    let uuid = String(p.uuid)
+    if (!dmg.contains(uuid)) return
+    let dealt = Number(dmg.getFloat(uuid))
+    let ago = now - Number(last.getLong(uuid))
+    if (!global.wbBossShareMet(dealt, maxHealth) || ago > WB_BOSS_RECENT_TICKS) { console.info(`[WinterBound bosses] ${p.username} not credited for ${key}: dealt ${dealt.toFixed(1)}, last hit ${ago} ticks ago`); return }
+    if (String(p.level.dimension) !== dim || !wbTaskEligible(p)) return
     if (Math.hypot(p.x - entity.x, p.y - entity.y, p.z - entity.z) > radius) return
     let rec = p.persistentData.getCompound('winterbound_bosses')
     rec.putInt(key, Math.min(100, Number(rec.getInt(key)) + 1))
     p.persistentData.put('winterbound_bosses', rec)
-    console.info(`[WinterBound bosses] ${p.username} credited for ${key}`)
+    console.info(`[WinterBound bosses] ${p.username} credited for ${key} (dealt ${dealt.toFixed(1)})`)
   })
 })

@@ -95,3 +95,11 @@ Adopt original bounded settings/tutorials around the exact Apache2.0 Lightman's 
 | Simply Swords 1.70.2 `loot.toml` | Unique weight 0.05 everywhere outside villages, hard pity 75 | Paced to late structures (ADR-036) |
 
 All observations come from the locally installed files; no third-party text, assets or code were copied.
+
+## Longest Night research and boundaries — 2026-12-01
+
+The approved proposal was adapted to WinterBound's existing independent campaign ledger, keeping the earlier observed pack patterns of optional role branches and separate startup/server/assets files. No external event scripts, quest prose, structures or artwork were imported. Player-built stations with explicit operator site approval avoid copying structures or pretending that inventory donation proves machinery operation. Definitions remain data; the controller and bounded entitlements are original WinterBound code.
+
+Forge's [ShieldBlockEvent source](https://github.com/MinecraftForge/MinecraftForge/blob/1.20.x/src/main/java/net/minecraftforge/event/entity/living/ShieldBlockEvent.java) reports a successful shield block and its blocked amount; this replaces the raised-shield heuristic. Positive LivingDamageEvent evidence is later than attempted-hit/immunity checks, but subsequent handlers and independent saves prevent an atomic applied-health guarantee. Runtime ordinary/multipart regression remains required. These are API observations; no Forge code was copied.
+
+The installed KubeJS build.26 class interface exposes `getEntitiesWithin(AABB)`; actual client waves exercised the bounded query without a controller error. Vanilla undead replace unverified Twilight wolves/yetis in the active roster, avoiding unsupported claims about modded terrain attacks or structured-boss AI. New projectile/conversion/drop/XP guards have startup/source evidence only, not full safety acceptance. See ADR-040/041 and longest-night-01. Local developer fixtures are excluded from public source and release overrides.

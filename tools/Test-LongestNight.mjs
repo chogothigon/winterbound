@@ -1,0 +1,166 @@
+// Exercises the Longest Night state machine (61_longest_night.js) and its ledger hooks with the real definitions.
+// Deterministic logic only; client playthroughs are recorded separately in docs/testing/.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const noop = () => {};
+const loginHandlers = [];
+const sink = { tags: noop, recipes: noop, commandRegistry: noop, tick: noop, loaded: noop };
+const context = vm.createContext({
+  global: {}, console: { info: noop, error: noop, warn: noop }, Java: { loadClass: () => class {} },
+  ServerEvents: sink, PlayerEvents: { loggedIn: fn => loginHandlers.push(fn), tick: noop }, FTBQuestsEvents: { customTask: noop, completed: noop },
+  EntityEvents: { spawned: noop, death: noop, hurt: noop }, BlockEvents: { placed: noop, broken: noop, rightClicked: noop },
+  ItemEvents: { rightClicked: noop }, Item: { exists: () => true, of: () => ({}) },
+  Text: new Proxy({}, { get: () => x => x })
+});
+for (const f of ['25_campaign_definitions.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js'])
+  vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
+const api = vm.runInContext(`({wnNew,wnMigrate,wnRefresh,wnProposeSite,wnConfirmSite,wnRemoveSite,wnAddStation,wnRemoveStation,wnPrepare,wnStart,wnEnemyGone,wnTick,wnDamage,wnRepair,
+  wnInterrupt,wnAbandon,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment})`, context);
+const D = JSON.parse(JSON.stringify(context.global.WB_NIGHT));
+const C = context.global.WB_CAMPAIGN;
+const clone = x => JSON.parse(JSON.stringify(x));
+const results = [];
+const test = (name, fn) => { fn(); results.push(name); };
+const site = { dim: 'minecraft:overworld', x: 100, y: 64, z: 100, arrivals: [{ x: 120, y: 64, z: 100 }, { x: 80, y: 64, z: 100 }, { x: 100, y: 64, z: 120 }, { x: 100, y: 64, z: 80 }] };
+const ready = () => { const n = api.wnNew(); api.wnRefresh(n, true); api.wnProposeSite(D, n, site); api.wnConfirmSite(n, 'host'); return n; };
+const clearWave = (n, now) => { while (n.queue.length) n.queue.shift(); const k = n.remaining; for (let i = 0; i < k; i++) api.wnEnemyGone(n, n.attemptId); return api.wnTick(D, n, now); };
+
+test('shipped definitions are valid', () => assert.deepEqual(Array.from(api.wnValidate(D)), []));
+test('invalid enemies, missing finale and oversized waves are rejected', () => {
+  const bad = clone(D); bad.difficulties.story.waves[0] = [['dragon', 1]]; bad.difficulties.story.waves[4] = [['stray', 2]]; bad.difficulties.hard.waves[0] = [['zombie', 40]];
+  const e = api.wnValidate(bad).join('|'); assert.match(e, /bad enemy dragon/); assert.match(e, /finale/); assert.match(e, /exceeds 60/);
+});
+test('locked until all Act IV prerequisites; never starts by itself', () => {
+  const n = api.wnNew(); assert.equal(api.wnRefresh(n, false), 'locked'); assert.equal(api.wnRefresh(n, true), 'available'); assert.equal(n.phase, 'available');
+  assert.equal(api.wnProposeSite(D, n, site), 'proposed'); assert.equal(api.wnPrepare(D, n, 'story', 1, 0, 0), 'nosite');
+});
+test('sites need the Overworld, arrival points and explicit confirmation', () => {
+  const n = api.wnNew(); assert.equal(api.wnProposeSite(D, n, { ...site, dim: 'minecraft:the_nether' }), 'dimension');
+  api.wnProposeSite(D, n, { ...site, arrivals: [site.arrivals[0]] }); assert.equal(api.wnConfirmSite(n, 'op'), 'arrivals');
+  api.wnProposeSite(D, n, site); assert.equal(api.wnConfirmSite(n, 'op'), 'confirmed'); assert.equal(api.wnConfirmSite(n, 'op'), 'duplicate');
+  assert.equal(api.wnProposeSite(D, n, { ...site, x: 500 }), 'exists');
+});
+test('stations register within radius, per-type limits and no duplicates', () => {
+  const n = ready();
+  assert.equal(api.wnAddStation(D, n, 'infirmary', { x: 105, y: 64, z: 100 }), 'added'); assert.equal(api.wnAddStation(D, n, 'infirmary', { x: 105, y: 64, z: 100 }), 'duplicate');
+  assert.equal(api.wnAddStation(D, n, 'workshop', { x: 140, y: 64, z: 100 }), 'far');
+  api.wnAddStation(D, n, 'infirmary', { x: 106, y: 64, z: 100 }); assert.equal(api.wnAddStation(D, n, 'infirmary', { x: 107, y: 64, z: 100 }), 'full');
+  assert.equal(api.wnRemoveStation(n, { x: 105, y: 64, z: 100 }), 'removed');
+});
+test('preparation snapshots difficulty, participant scale and bounded fragment bonus', () => {
+  const n = ready(); assert.equal(api.wnPrepare(D, n, 'nightmare', 1, 0, 0), 'difficulty');
+  assert.equal(api.wnPrepare(D, n, 'story', 3, 9, 0), 'prepared'); assert.equal(n.attemptId, 'night1'); assert.equal(n.scale, 2); assert.equal(n.maxIntegrity, 125); assert.equal(n.integrity, 125);
+  assert.equal(api.wnPrepare(D, n, 'hard', 1, 0, 0), 'busy');
+  api.wnStart(D, n, 0); assert.equal(n.queue.length, 8); assert.equal(n.scale, 2);
+});
+test('story night runs five waves to dawn with respites', () => {
+  const n = ready(); api.wnPrepare(D, n, 'story', 1, 0, 0); assert.equal(api.wnStart(D, n, 0), 'started'); assert.equal(n.wave, 1); assert.equal(n.remaining, 4);
+  assert.equal(api.wnTick(D, n, 10), 'none');
+  assert.equal(clearWave(n, 20), 'cleared'); assert.equal(n.phase, 'between'); assert.equal(n.checkpoint, 1);
+  assert.equal(api.wnTick(D, n, 20 + 44 * 20), 'none'); assert.equal(api.wnTick(D, n, 20 + 45 * 20), 'wave'); assert.equal(n.wave, 2);
+  let t = 2000; for (let w = 2; w <= 4; w++) { assert.equal(clearWave(n, t), 'cleared'); t += 2000; assert.equal(api.wnTick(D, n, t), 'wave'); }
+  assert.equal(n.wave, 5); assert(n.queue.includes('herald'));
+  assert.equal(clearWave(n, t + 10), 'completed'); assert.equal(n.phase, 'completed'); assert.equal(n.victories.story, true);
+});
+test('stale-attempt and between-wave deaths never count', () => {
+  const n = ready(); api.wnPrepare(D, n, 'story', 1, 0, 0); api.wnStart(D, n, 0);
+  assert.equal(api.wnEnemyGone(n, 'night0'), false); assert.equal(n.remaining, 4);
+});
+test('ward damage fails the night with a cooldown; nothing is lost and a new attempt follows', () => {
+  const n = ready(); api.wnPrepare(D, n, 'story', 1, 0, 0); api.wnStart(D, n, 100);
+  for (let i = 0; i < 19; i++) assert.equal(api.wnDamage(D, n, 5, 100, 'breach'), 'damaged');
+  assert.equal(api.wnDamage(D, n, 5, 100, 'breach'), 'failed'); assert.equal(n.phase, 'failed'); assert.equal(n.cooldownUntil, 2500);
+  assert.equal(api.wnPrepare(D, n, 'story', 1, 0, 2499), 'cooldown'); assert.equal(api.wnPrepare(D, n, 'story', 1, 0, 2500), 'prepared'); assert.equal(n.attemptId, 'night2');
+});
+test('repairs are bounded by the per-wave cap and the ward maximum', () => {
+  const n = ready(); api.wnPrepare(D, n, 'story', 1, 0, 0); api.wnStart(D, n, 0);
+  assert.equal(api.wnRepair(D, n, 10), 0); api.wnDamage(D, n, 50, 0, 'x');
+  assert.equal(api.wnRepair(D, n, 10), 10); assert.equal(api.wnRepair(D, n, 10), 10); assert.equal(api.wnRepair(D, n, 10), 10); assert.equal(api.wnRepair(D, n, 10), 0); assert.equal(n.integrity, 80);
+  clearWave(n, 10); api.wnTick(D, n, 10 + 900); assert.equal(api.wnRepair(D, n, 30), 20); assert.equal(n.integrity, 100);
+});
+test('interruption keeps attempt, difficulty and checkpoint; resume starts the next wave', () => {
+  const n = ready(); api.wnPrepare(D, n, 'standard', 1, 0, 0); api.wnStart(D, n, 0); clearWave(n, 5); api.wnTick(D, n, 5 + 600); clearWave(n, 700);
+  assert.equal(api.wnInterrupt(n, 'restart'), 'interrupted'); assert.equal(n.checkpoint, 2); assert.equal(n.remaining, 0);
+  const saved = api.wnMigrate(clone(n)); assert.equal(api.wnPrepare(D, saved, 'hard', 1, 0, 0), 'resumed'); assert.equal(saved.difficulty, 'standard'); assert.equal(saved.attemptId, 'night1');
+  api.wnStart(D, saved, 0); assert.equal(saved.wave, 3);
+});
+test('abandon clears without cooldown or reward', () => {
+  const n = ready(); api.wnPrepare(D, n, 'story', 1, 0, 0); api.wnStart(D, n, 0); assert.equal(api.wnAbandon(n), 'abandoned'); assert.equal(n.phase, 'available'); assert.equal(api.wnAbandon(n), 'idle');
+});
+test('participation needs real actions; action cap per wave; presence alone earns nothing', () => {
+  const n = ready(); api.wnPrepare(D, n, 'story', 2, 0, 0);
+  assert.equal(api.wnAward(api.wnNew(), 'A', 'meals', 2), 0);
+  for (let i = 0; i < D.actionsPerWave; i++) assert(api.wnActionAllowed(D, n, 'A')); assert.equal(api.wnActionAllowed(D, n, 'A'), false);
+  api.wnAward(n, 'A', 'meals', 2); api.wnAward(n, 'A', 'light', 1); api.wnAward(n, 'B', 'defense', 5); api.wnAward(n, 'A', 'repair', 2); api.wnAward(n, 'A', 'medicine', 2);
+  api.wnStart(D, n, 0); for (let w = 1; w <= 5; w++) { clearWave(n, w * 2000); if (n.phase === 'between') api.wnTick(D, n, w * 2000 + 2000); }
+  assert.equal(n.phase, 'completed');
+  const a = Array.from(api.wnRewardsFor(D, n, 'A').map(r => r.key)); assert.deepEqual(a, ['night:medal', 'night:victory:story']);
+  assert.deepEqual(Array.from(api.wnRewardsFor(D, n, 'B')), []); assert.deepEqual(Array.from(api.wnRewardsFor(D, n, 'C')), []);
+});
+test('hard adds the trophy; tokens scale with difficulty', () => {
+  const n = ready(); api.wnPrepare(D, n, 'hard', 1, 0, 0); api.wnAward(n, 'A', 'defense', 9); n.phase = 'completed';
+  const r = api.wnRewardsFor(D, n, 'A'); assert.deepEqual(Array.from(r.map(x => x.key)), ['night:medal', 'night:victory:hard', 'night:trophy']); assert.equal(r[1].reward.count, 3);
+});
+test('ledger: shared victory needs Act IV, applies once; keyed rewards never repeat across replays', () => {
+  const s = api.wbNewState(); assert.equal(api.wbRecordEventVictory(C, s, 'longest_night', 0), 'closed');
+  s.projects.northern_observatory = { total: 600, reached: { northern_observatory_built: 1 } }; s.projects.winter_guard = { total: 500, reached: { winter_guard_ready: 2 } };
+  assert.equal(api.wbRecordEventVictory(C, s, 'longest_night', 0), 'closed');
+  s.projects.star_fragments = { total: 12, reached: { star_fragments_found: 3 } };
+  assert.equal(api.wbRecordEventVictory(C, s, 'longest_night', 0), 'applied'); assert(s.projects.longest_night.reached.longest_night_survived !== undefined);
+  assert.equal(api.wbRecordEventVictory(C, s, 'longest_night', 1), 'duplicate'); assert.equal(api.wbRecordEventVictory(C, s, 'winter_guard', 1), 'unknown');
+  const reward = { item: 'winterbound:night_watch_medal', count: 1 };
+  assert.equal(api.wbGrantKeyed(s, 'A', 'night:medal', reward), 'granted'); assert.equal(api.wbGrantKeyed(s, 'A', 'night:medal', reward), 'duplicate'); assert.equal(api.wbGrantKeyed(s, 'B', 'night:medal', reward), 'granted');
+  assert.deepEqual(Array.from(C.projects.santas_workshop.requires), ['longest_night_survived']);
+});
+test('extra unique fragments after the goal count toward the bounded ward bonus', () => {
+  const s = api.wbNewState(); s.projects.northern_observatory = { total: 600, reached: { northern_observatory_built: 1 } };
+  const ids = Object.keys(C.fragmentSources).filter(k => C.fragmentSources[k].quest);
+  ids.slice(0, 11).forEach(id => api.wbRecordFragment(C, s, id, 'U', 'u', 0)); assert.equal(api.wbExtraFragments(C, s), 0);
+  ids.slice(11, 15).forEach(id => api.wbRecordFragment(C, s, id, 'U', 'u', 0)); assert.equal(s.projects.star_fragments.total, 12); assert.equal(api.wbExtraFragments(C, s), 3);
+});
+test('unknown or malformed saved data fails closed instead of resetting progress', () => {
+  assert.throws(() => api.wnMigrate({ schema: 2, phase: 'completed' }), /review/);
+  assert.throws(() => api.wnMigrate({ schema: 1, phase: 'unknown' }), /review/);
+  const bad = ready(); bad.queue = null; assert.throws(() => api.wnMigrate(bad), /review/);
+  assert.equal(api.wnMigrate(null).phase, 'locked');
+});
+test('site positions and arrivals reject NaN, unsafe heights and distant spawn points', () => {
+  for(const bad of [{...site,x:NaN}, {...site,y:500}, {...site,arrivals:[{x:1000,y:64,z:100}]}])
+    assert.equal(api.wnProposeSite(D, api.wnNew(), bad), 'invalid');
+});
+test('checkpoint resume changes generation so old entities can never join the resumed wave', () => {
+  const n=ready(); api.wnPrepare(D,n,'story',1,0,0); assert.equal(api.wnMarker(n),null);
+  api.wnStart(D,n,0); const marker=api.wnMarker(n); assert.equal(marker,'wb_night_night1_g1');
+  api.wnInterrupt(n,'reload'); api.wnPrepare(D,n,'story',1,0,100); api.wnStart(D,n,100);
+  assert.equal(api.wnMarker(n),'wb_night_night1_g2'); assert.notEqual(api.wnMarker(n),marker);
+  n.attemptId='night1]'; assert.equal(api.wnMarker(n),null);
+});
+test('production eligibility is fail closed; spectators, other dimensions and distant heights do not scale', () => {
+  const n=ready(); context.global.wbProductionEligibility=undefined; assert.equal(api.wnEligible({},{}),false);
+  context.global.wbProductionEligibility=(server,p)=>p.denied?'creative':null;
+  const player=(extra={})=>({x:100.5,y:64,z:100.5,level:{dimension:'minecraft:overworld'},...extra});
+  const players=[player(),player({denied:true}),player({y:200}),player({level:{dimension:'minecraft:the_nether'}})];
+  assert.equal(api.wnNearby({players},n).length,1);
+});
+test('cleanup discards only owned enemies of this attempt; never kills unrelated entities or issues credit', () => {
+  const n=ready(); api.wnPrepare(D,n,'story',1,0,0); api.wnStart(D,n,0);
+  const removed=[]; const entity=(id,tags)=>({tags:{contains:t=>tags.includes(t)},discard:()=>removed.push(id),kill:()=>{throw Error('must not kill')}});
+  const entities=[entity('own',['wb_night','winterbound_night_owned','wb_night_night1']),entity('other attempt',['wb_night','winterbound_night_owned','wb_night_night2']),entity('natural',['wb_night']),entity('pig',[])];
+  api.wnClearEnemies({getLevel:()=>({getEntities:()=>entities})},n);
+  assert.deepEqual(removed,['own']); assert.equal(n.remaining,4); assert.deepEqual(Object.keys(n.live),[]);
+});
+test('unsafe configuration cannot silently admit terrain-changing enemies or invalid timing',()=>{
+  const bad=clone(D); bad.enemies.zombie.id='minecraft:creeper'; bad.maxScale=Infinity; bad.actionsPerWave=999; bad.lanternDrainSeconds=0;
+  const errors=api.wnValidate(bad).join('|'); assert.match(errors,/unreviewed enemy/); assert.match(errors,/scaling\/action\/timer/);
+  for(const value of [null, {}, {...D,difficulties:{story:{waves:null}}}, {...D,difficulties:{story:{waves:[null]}}}]) assert(api.wnValidate(value).length > 0);
+  const nonfinite=clone(D);nonfinite.difficulties.story.integrity=Infinity;assert.match(api.wnValidate(nonfinite).join('|'),/invalid limits/);
+});
+test('offline recognition survives a later attempt through stable ledger entitlements',()=>{
+  const best={getInt:k=>best[k]||0,putInt:(k,v)=>best[k]=v,putBoolean:(k,v)=>best[k]=v};
+  context.global.wbLedgerApi={load:()=>({ent:{offline:{'night:victory:standard':{s:'pending'}}}})};
+  const player={uuid:'offline',persistentData:{getCompound:()=>best,put:()=>{}}};
+  loginHandlers.at(-1)({server:{persistentData:{getString:()=>''}},player});
+  assert.equal(best.victory_standard,true);assert.equal(best.wave,6);assert.equal(best.victory_hard,undefined);
+});
+console.log(`PASS: ${results.length} Longest Night logic scenarios. Client playthrough and multiplayer acceptance remain separate.`);

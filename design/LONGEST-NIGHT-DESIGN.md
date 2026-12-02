@@ -1,6 +1,6 @@
-# The Longest Night — design for 0.6.0 (proposal, not implemented)
+# The Longest Night — original design proposal
 
-Written 2026-12-01 at the end of 0.5.0 Echoes of the Star. A proposal for the creative director's review; nothing here is built yet.
+Written 2026-12-01 at the end of 0.5.0 Echoes of the Star. Historical proposal, subsequently approved subject to refinements. The [0.6 milestone brief](LONGEST-NIGHT-BRIEF.md), ADR-040/041 and [project status](../docs/PROJECT_STATUS.md) supersede implementation assumptions below; revival, machine destruction and structured bosses were not adopted.
 
 ## Purpose
 

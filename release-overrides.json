@@ -743,7 +743,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "8b3410dcfe9a50fa65a9dbd40726971eadbcd2c766c8d658dd60f79739de48f9",
+      "sha256": "59fb441477057e4af445b9ec12df16fce01151d127e2bff1b5802c4a18f93c17",
       "targets": [
         "client",
         "server"
@@ -753,7 +753,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "ecbe6500df55d8a162dbf7f266e9ddbfa3bcf5517d1070fb0e76139835be65e0",
+      "sha256": "1f3160da6c6f3c125b22abc7857bdb47eaa686700b0957da3cd98f7642ff8da7",
       "targets": [
         "client",
         "server"
@@ -793,7 +793,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/d_christmas_spirit.snbt",
-      "sha256": "cd56c9ac6ecd9fdd9af230116b4f6bb3dea82050b23eee667a1f63bb30018335",
+      "sha256": "5ce058f8679189ff035c9d9a5af0eedb20c4fa39b168586ca3a756e518ddeef4",
       "targets": [
         "client",
         "server"
@@ -803,7 +803,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
-      "sha256": "358233cf2482677ffa4df5555c7ead4fcba589bb5225b0ef0a01469acdb9e652",
+      "sha256": "5ea20176cba7618fd11a9cdf60313e3147584d9492789857a6cb69a6699a4142",
       "targets": [
         "client",
         "server"
@@ -813,7 +813,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/f_craft_architecture.snbt",
-      "sha256": "4977911ba9c67ba30215aadf83109fd6ff9de468826ca87982545b4150e31cb0",
+      "sha256": "debecc599a02d799a58e26cc2148c20e92994edbeb058d0b765098bd0b006c6a",
       "targets": [
         "client",
         "server"
@@ -823,7 +823,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/g_craft_engineering.snbt",
-      "sha256": "57c077e07ebda8f7469c21e67bf718b03274fdee698918d9c5bb5669ed3a9f3c",
+      "sha256": "661fbd9fdba93ce0376faf8b5c3a13dac5c0f42e91aeb41a4b31a8c5aae4c787",
       "targets": [
         "client",
         "server"
@@ -833,7 +833,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
-      "sha256": "42fa45476be07db16f3e257a86f045f2893352163c427717904d609e0725b9cd",
+      "sha256": "66167150803fd7f9bde3f40869ec2810fc779d84e78fdfac4581df5220e46286",
       "targets": [
         "client",
         "server"
@@ -863,7 +863,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
-      "sha256": "f8fd3f79daff7e6c94482c59b8aefacaced7918189684e816d5cb64c1abedef2",
+      "sha256": "c9614428032e51f532fcdd6518215d983bcead1634140fa51884e525c697168a",
       "targets": [
         "client",
         "server"
@@ -883,7 +883,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "84cbda24cd0582be1c7e97cc4110a86576b6c66d071d9776e86f081a70315059",
+      "sha256": "803595767865d7b7176196bbdc3f8f57961bf0ea4417100b66b4fac85a6fd45e",
       "targets": [
         "client",
         "server"
@@ -961,7 +961,7 @@
     },
     {
       "path": "kubejs/server_scripts/40_skills.js",
-      "sha256": "477ec84edae9aade92dbcf4ae7dd7a8fd33b1b91350e17cd13a242c8960d4303",
+      "sha256": "1db851840a92798171d350ddc79fbc767aebc3843d5032f3cfe959980de05d04",
       "targets": [
         "client",
         "server"
@@ -1021,7 +1021,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/q_wildlife.snbt",
-      "sha256": "066d924b160e20969903ccf6b68476e3575f79714dd14f4d808421c6de366255",
+      "sha256": "4711ecffc8e32c0b83f5d899e66298d04cff2122f3e29c8d9e2fbd6f8d6cc85a",
       "targets": [
         "client",
         "server"
@@ -1540,7 +1540,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/u_collections.snbt",
-      "sha256": "e5d110b8f750e6b284527f476d23b97f1bb96be868104a5f085ad6ebe2be5e6e",
+      "sha256": "63b3a253dad6f470b2e6669191f7b1dc45d4b0429c6c46c9b8ea9f2f53ebd43d",
       "targets": [
         "client",
         "server"
@@ -1612,6 +1612,83 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original-WinterBound-0.5.0-content"
+    },
+    {
+      "path": "kubejs/startup_scripts/45_boss_damage.js",
+      "sha256": "0f7c9961bd93483869eeb6ffc233dc0b4b75fcea89897d5a1f5f5675ce7bd18e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/startup_scripts/50_longest_night.js",
+      "sha256": "5cd1e90e94a61a0861f8a248960db0b9fe02475bfc8f524b4fcf7461d18fa12c",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/server_scripts/60_longest_night_definitions.js",
+      "sha256": "30ee3815e456da836cc90ec2655be11c15980c50c19be631a38de4a5abd5b15d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/server_scripts/61_longest_night.js",
+      "sha256": "11d6860641fb1708bcdc8fda2ac7bbda683756f7222f85645e0963b3031d1892",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_longest_night.snbt",
+      "sha256": "fc3f59369105c4147a598c24ff432a09857c9c9797ab1250c2fc71be4fb2de99",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/lantern_of_the_longest_night.png",
+      "sha256": "5a894159e8998113506484cc82b3c12a4793eb60e3d80c3d0b870c09d7924412",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/night_watch_medal.png",
+      "sha256": "b068f1910336a74dde07606bf5516c4e84c7b5ee69232deabc0e4d626741eeb3",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "kubejs/assets/winterbound/textures/item/star_ward_trophy.png",
+      "sha256": "54966cd334bd32e6d45a845bbf7e7cb2415946125d21da14fe1d4601254ffc21",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

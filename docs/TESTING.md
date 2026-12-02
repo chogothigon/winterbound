@@ -53,3 +53,7 @@ Record exact artifact hashes, Java output, OS, Forge version, seed/world and tes
 - [ ] Rebuild twice from one source revision; compare normalized output hashes.
 - [ ] Verify quest ID stability, reward power, recipe loops, time-window caps, alternative campaign roles and event catch-up.
 - [ ] Run high/default/low visual presets and multiplayer soak; publish exact tested limits and known issues with release notes.
+
+## 0.6.0 Longest Night checkpoint
+
+Run `node tools/Test-LongestNight.mjs`, `node tools/Test-Progression.mjs`, `node tools/Test-Questbook.mjs`, generators, `node tools/validate.mjs` and `--instance`. CI includes event logic and syntax checks. [Partial client report](testing/longest-night-01.json) records observed registration, start, two waves, consumed repair/medicine and checkpoint persistence. Full Story victory and final safety/reward regression are unrun. Computer Use remained in a reported Escape-stop state after the user clarified it was unintentional; recover it in a fresh turn. No dedicated/headless/multiplayer test is authorized in this phase.

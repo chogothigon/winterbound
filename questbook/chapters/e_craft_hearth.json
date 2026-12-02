@@ -456,7 +456,8 @@
       "icon": "farmersdelight:roast_chicken_block",
       "description": [
         "&5Mastery.&r Cook and eat every meal Farmer's Delight offers. This is a long, gentle goal for dedicated cooks.",
-        "The Farmer's Delight advancement tracks progress; open it from the advancements screen to see what is left."
+        "The Farmer's Delight advancement tracks progress; open it from the advancements screen to see what is left.",
+        "The first master chef on the server recovers a Star Fragment: the settlement's table is part of the story too."
       ],
       "tasks": [
         {
@@ -493,6 +494,53 @@
       ],
       "deps": [
         "5A27C4B18E93700E"
+      ]
+    },
+    {
+      "id": "5A27C4B18E937014",
+      "scope": "personal",
+      "x": 12,
+      "y": 12.5,
+      "title": "Cocoa for the Night Watch",
+      "subtitle": "Warm drinks by the dozen",
+      "icon": "farmersdelight:hot_cocoa",
+      "description": [
+        "Brew eight cups of hot cocoa for the Mess Hall. Each cup served at the Star Ward feeds everyone there and steadies them.",
+        "This shows you have the cocoa; serving it is the night's work."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E937114",
+          "type": "item",
+          "item": "farmersdelight:hot_cocoa",
+          "count": 8
+        }
+      ],
+      "deps": [
+        "5A27C4B18E93700E"
+      ]
+    },
+    {
+      "id": "5A27C4B18E937015",
+      "scope": "personal",
+      "x": 12,
+      "y": 15,
+      "title": "Rations for the Long Night",
+      "subtitle": "Crew rations, again",
+      "icon": "winterbound:railway_ration",
+      "description": [
+        "Pack sixteen Railway Crew Rations: they feed the Winter Guard, the Mess Hall and anyone who travels to the ward."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E937115",
+          "type": "item",
+          "item": "winterbound:railway_ration",
+          "count": 16
+        }
+      ],
+      "deps": [
+        "5A27C4B18E937014"
       ]
     }
   ]

@@ -60,3 +60,15 @@ Run exact LC2.3.0.6 plus current authored settings with two real identities: cus
 - [ ] Frost Token entitlements survive relog, quest resets and team changes without duplication; Creative operators cannot gain them.
 - [ ] Twilight Forest progression with shared trophies: a friend's trophy unlocks regions for others while personal participation still gates the mastery quests.
 - [ ] Blue Skies native-gear nerf and dungeon restrictions behave identically on a dedicated server.
+
+## Longest Night additions — deferred until server phase (2026-12-01)
+
+- [ ] Two identities attempt prepare/start concurrently; one event/attempt wins. Host-only configuration and operator site approval cannot be bypassed, including through another dimension at the same coordinates.
+- [ ] Claims/build permissions: approve isolated boundaries, station use/breaks, enemy/projectile containment and no damage to unrelated players, NPCs or structures.
+- [ ] Snapshot participant scaling excludes Creative/spectator/fake/developer players. Late arrivals never increase pressure; role changes and reconnects retain participation.
+- [ ] Simultaneous medical/meal/repair/lantern actions consume exact supplies once, enforce caps/timers and grant meaningful benefits; no attendance or no-op rewards.
+- [ ] No eligible players, unloaded arrivals, missing enemies, restart during every wave and stale entity chunks all interrupt safely. New checkpoint generation refuses old entities; cleanup never credits kills or touches natural mobs.
+- [ ] Melee, bow, TaCZ, Iron's and Ars damage attribute defence correctly. Actual shield blocks count; merely holding a shield and immune hits do not. Ordinary/multipart natural bosses obey recent/minimum applied-damage rules.
+- [ ] Event drops/XP, projectile block impacts, conversions and every skill/currency/fragment/token hook remain bounded; Standard/Hard enemy caps and 5–10 player tick load hold.
+- [ ] Shared victory reaches late joiners once; personal medal/tokens/trophy require participation and never repeat per key after replay, quest/team resets, death, disconnect or full inventory.
+- [ ] Crash/rollback at event completion, ledger save, entitlement intent, inventory insertion and confirmation enters conservative pending/review states. Do not infer atomic transactions from normal singleplayer persistence.

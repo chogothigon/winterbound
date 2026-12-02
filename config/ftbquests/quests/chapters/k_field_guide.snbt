@@ -145,6 +145,27 @@
 			x: 5.0d
 			y: 2.5d
 		}
+		{
+			description: [
+				"The Longest Night opens when the Observatory, the Winter Guard and the twelve Star Fragments are complete. Players raise a Star Ward on open ground, a host confirms the site, and stations are placed around it."
+				"Right-click the core for status and choices. A boss bar shows the ward's integrity and the wave. Enemies come only from the arena edge and are removed when the night ends; they drop nothing and give no boss or skill credit."
+				"Failure is never permanent. Victory on any difficulty opens Christmas Reborn."
+			]
+			icon: "winterbound:star_ward"
+			id: "5A27C4B18E93D007"
+			shape: "rsquare"
+			subtitle: "How the event works"
+			tasks: [
+				{
+					id: "5A27C4B18E93D106"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "The Longest Night"
+			x: 0.0d
+			y: 5.0d
+		}
 	]
 	subtitle: [
 		"Where to look when something is unfamiliar. Read whenever you need it."

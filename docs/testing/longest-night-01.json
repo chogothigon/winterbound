@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "version": "0.6.0-dev",
+  "branch": "claude/project-thread-nhqvuo",
+  "result": "partial-client-checkpoint-full-story-unrun",
+  "observer": "agent",
+  "environment": {
+    "os": "Windows",
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17,
+    "mode": "integrated-singleplayer",
+    "world": "WB-Dev-LongestNight",
+    "players": 1,
+    "jarCount": 311,
+    "launcher": "existing offline developer client; not a dedicated or headless server"
+  },
+  "artifactPins": [
+    {
+      "filename": "ColdSweat-2.4.5.jar",
+      "sha256": "ffc9b21804ae8dd66bfdb57136c62dd77716a21d01a3841453920dc2119e6f1f"
+    },
+    {
+      "filename": "ftb-quests-forge-2001.4.17.jar",
+      "sha256": "0c9e8a8a0cbeb2f77f9f50a412758e66fb01d638c8b43feef7262d8c2cedd60d"
+    },
+    {
+      "filename": "ftb-xmod-compat-forge-2.1.3.jar",
+      "sha256": "16a8eb9de88d5c33d29cb076cc39dfb337b2c54348e1ef1efe9dd60cf85e5f72"
+    },
+    {
+      "filename": "kubejs-forge-2001.6.5-build.26.jar",
+      "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb"
+    },
+    {
+      "filename": "rhino-forge-2001.2.3-build.10.jar",
+      "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6"
+    }
+  ],
+  "assistance": [
+    "Copied disposable prior test world; Acts II-IV prerequisites seeded, not earned in this run",
+    "Prepared iron armour, iron longsword, shield and finite station supplies",
+    "Original isolated sky platform and station blocks prepared; core placed and site approved through actual interactions",
+    "Teleports within the arena used to position station views; pauses while inspecting; no event victory or enemy kill command",
+    "Assisted-aim fixture prepared but its command was cancelled; it was not activated during the observed run",
+    "Copied player had severe prior cold exposure; ordinary campfire shelter prepared but unrun; no reliable balance conclusion"
+  ],
+  "passed": [
+    {
+      "check": "script-load",
+      "observation": "8/8 startup and 14/14 server scripts, zero KubeJS load errors; does not prove hook execution"
+    },
+    {
+      "check": "site-and-activation",
+      "observation": "Four solid-ground/headroom arrivals; host approval; one infirmary/workshop/mess and four lanterns found; clickable Story preparation and voluntary start"
+    },
+    {
+      "check": "waves-and-pressure",
+      "observation": "First two waves cleared through actual breaches; strays fired and damaged the tester; ward integrity/drain, wave and respite UI observed; not a combat victory test"
+    },
+    {
+      "check": "repair",
+      "observation": "Main-hand precision mechanism stack 4 to 3; ward +10 (displayed 66/100); two repair points"
+    },
+    {
+      "check": "medicine",
+      "observation": "Golden carrot stack 16 to 15 while injured; regeneration icon/effect and two medical points; net healing amount not measured"
+    },
+    {
+      "check": "normal-save-reload",
+      "observation": "Saved active wave three; restart reported interruption at checkpoint two; persisted attempt/difficulty/scale/points preserved. Actual resume and loaded entity counts unrun"
+    }
+  ],
+  "savedState": {
+    "phase": "interrupted",
+    "attemptId": "night3",
+    "difficulty": "story",
+    "scale": 1,
+    "wave": 3,
+    "checkpoint": 2,
+    "integrity": 7,
+    "maxIntegrity": 100,
+    "remaining": 0,
+    "queueLength": 0,
+    "generation": 1,
+    "registeredStations": {
+      "infirmary": 1,
+      "lantern": 4,
+      "mess": 1,
+      "workshop": 1
+    },
+    "participants": [
+      {
+        "points": 4,
+        "roles": {
+          "repair": 2,
+          "medicine": 2
+        }
+      }
+    ],
+    "liveMapCount": 0,
+    "victories": {}
+  },
+  "corrected": [
+    {
+      "issue": "Distant fixture chunks not loaded during first fill",
+      "resolution": "Retried after chunk loading; platform built. Fixture issue, not a production-site generation feature."
+    },
+    {
+      "issue": "Snow-layer arrival rejection",
+      "resolution": "Full solid ground plus snow/air feet and clear headroom now allowed; four arrivals confirmed."
+    }
+  ],
+  "blocked": {
+    "reason": "Computer Use returned physical Escape stop; user clarified unintentional and authorized resume; helper returned same stop again",
+    "effect": "No further UI calls. Full Story acceptance and remaining runtime checks are unrun."
+  },
+  "unrun": [
+    "Live locked-prerequisite refusal before Act IV completion",
+    "Full Story victory through gameplay",
+    "Post-restart prepare/resume/start with new generation",
+    "Lantern relighting and mess service through actual clicks",
+    "Current-controller failure, cleanup, cooldown and retry end to end",
+    "Live shared victory, personal threshold, no-attendance refusal, keyed replay prevention and late join",
+    "Final projectile/block-impact/expiry, conversion, loot/XP and natural-progression exclusions",
+    "No-op medical/repair refusals and timed/per-wave service limits in client",
+    "Ordinary and multipart positive-damage boss regression",
+    "Complete new chapter visual review and any-difficulty Dawn regression",
+    "Early magic, completed melee, intermediate/advanced combat and Blue Skies magic",
+    "Confectionery, slicer, train, AE2 autocraft, Ars/Starbuncle, Iron wheel, assembly, lens and cross-discipline demos",
+    "Unrelated control entities/chest and settlement property remain unchanged during cleanup"
+  ],
+  "deferred": [
+    "All dedicated/headless/Linux/LXC/Proxmox and multiplayer runtime",
+    "Simultaneous players, claims, disconnects, late joins and 5-10 player scaling",
+    "Physical crash/rollback boundary certification"
+  ],
+  "sourceChecks": {
+    "eventScenarios": 23,
+    "progressionScenarios": 23,
+    "embeddedLedgerAssertions": 47,
+    "questFixtures": 28,
+    "quests": 310,
+    "chapters": 20,
+    "allocatedIds": 732,
+    "releaseOverrides": 171,
+    "source": "passed",
+    "instance": "passed",
+    "limits": "Final handling/quest/private-fixture extraction edits after observed client activity are static-only. No static check proves gameplay safety or compatibility."
+  },
+  "localEvidence": [
+    {
+      "path": "logs/2026-12-01-1.log.gz",
+      "sha256": "c903c060318ad44ca4e18acbd8c031a84a37c4f7a7bc6e2194b4c0af50610528"
+    },
+    {
+      "path": "logs/latest.log",
+      "sha256": "68a75bf4e5231ab609302afbf25fbf707a9d2c8af23684e84f539e63d8ed291e"
+    },
+    {
+      "path": "saves/WB-Dev-LongestNight/kubejs_persistent_data.nbt",
+      "sha256": "3a32ae10c0d67888e5ba6a8dfe9a9a99c696b8e9b18777a335fbb92e42f1f941"
+    },
+    {
+      "path": "local/winterbound/probes/m6-setup.json",
+      "sha256": "381075988308755f74ed37b33437891b10588d87ecd7200ecd95d47f79779610"
+    },
+    {
+      "path": "local/winterbound/probes/m6-relocated.json",
+      "sha256": "78e6ec6c83fdddae3be8acb928f3c9988f2ae3aabe4f2c247dfd9fd255734d73"
+    }
+  ],
+  "localFixtures": [
+    {
+      "path": "tools/demos/m6_aim_night.mcfunction",
+      "sha256": "4ae90836c84119d5dbccff2c16bc8a74d32402108f19bb9ac24a82660014a75a"
+    },
+    {
+      "path": "tools/demos/m6_arena.mcfunction",
+      "sha256": "9adbb69a2bb27b730276bdd4f2d0aab446cbf5d446414d8115f094b219068173"
+    },
+    {
+      "path": "tools/demos/m6_relocate.mcfunction",
+      "sha256": "c58e23c98846c57061dd13b058cd0e425d46fd324acc464bc5a97cee961c0182"
+    },
+    {
+      "path": "tools/demos/m6_setup.mcfunction",
+      "sha256": "32c3f3c35b10a055da6d4c3c596ffe6582080cfca9d167ee661858948dc7abf8"
+    },
+    {
+      "path": "tools/demos/m6_supplies.mcfunction",
+      "sha256": "45e849f187859a909477448f289cca3c0896e9243632815a9da91ae8ca1c43f3"
+    },
+    {
+      "path": "tools/demos/m6_warm_shelter.mcfunction",
+      "sha256": "02865fcedcc8e8d6ab39502a916f09000362e68dfbb272716d0f12888afe71ce"
+    },
+    {
+      "path": "kubejs/server_scripts/91_longest_night_dev.js",
+      "sha256": "55422bebfb99518c4c583e66926c834818b206e7dafef7cc34df98da42b1ffde"
+    },
+    {
+      "path": "local/winterbound/probes/90_dev_probe-m6-local-source.js",
+      "sha256": "28e5edd23384c38df5a8865813b340f056ac6caff5b564efe58f288247d9ef78"
+    }
+  ],
+  "accessLimits": "Raw logs, UUID-bearing probes, worlds and new developer fixtures are private. Hashes describe bytes at handoff, not source pins for every observed action; mutable logs/save files may change. Public sources cannot reproduce the private setup alone. Private 91 probe extraction has syntax evidence only; tracked 90 source was restored with its expanded local version retained.",
+  "carryOverPassesPreserved": [
+    "Four 0.5 new chapter visual reviews",
+    "13 0.5 recipes resolved",
+    "Assisted M1911 Naga kill: 21 seconds, about 19 rounds",
+    "Everbright firearm adjustment measured 7.0 to 4.1; Overworld unchanged",
+    "Create press: iron sheets to clockwork springs"
+  ],
+  "noClaims": [
+    "No full Story pass",
+    "No Standard/Hard or multiplayer balance approval",
+    "No atomic world/inventory reward transaction",
+    "No current release lock or independently installable fresh-clone export"
+  ]
+}

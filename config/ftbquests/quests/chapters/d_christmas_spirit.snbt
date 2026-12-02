@@ -523,6 +523,32 @@
 			x: 11.5d
 			y: 2.5d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E939007"
+			]
+			description: [
+				"Give five gifts before the Longest Night: to friends who unwrap them, or to villagers. A warm reminder of what the ward protects."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B18E939015"
+			shape: "rsquare"
+			subtitle: "Five gifts given"
+			tasks: [
+				{
+					icon: "winterbound:wrapped_gift"
+					id: "5A27C4B18E939118"
+					tags: [
+						"winterbound_gifts_5"
+					]
+					title: "Give 5 gifts"
+					type: "custom"
+				}
+			]
+			title: "Gifts for the Night Watch"
+			x: 14.5d
+			y: 2.5d
+		}
 	]
 	subtitle: [
 		"Baking, decorating, sled races and gifts. Christmas is part of every day in the North."

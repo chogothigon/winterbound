@@ -1,50 +1,59 @@
 # WinterBound project status
 
-Updated **2026-12-01**. Phase: **0.5.0-dev, Echoes of the Star — core content implemented and client-tested in a limited scope; live boss balance and several manual checks remain open**. Development candidate, not a release. [Milestone brief](../design/ECHOES-OF-THE-STAR-BRIEF.md) governs this milestone; [handoff](HANDOFF.md) records operations.
+Updated **2026-12-01**. Phase: **0.6.0-dev — The Longest Night, experimental content candidate with partial integrated-client evidence**. Full Story acceptance is outstanding; this is not a completed milestone or release. [Brief](../design/LONGEST-NIGHT-BRIEF.md), [handoff](HANDOFF.md), [evidence](testing/longest-night-01.json).
 
 ## Authority, platform and selection
 
-Branch `claude/project-thread-nhqvuo`, authorized public destination https://github.com/chogothigon/winterbound. `main` intentionally remains alpha.4 at `599cb2e`; do not merge development into it.
+Active branch `claude/project-thread-nhqvuo`; authorized public source: https://github.com/chogothigon/winterbound. Main stays alpha.4 (`599cb2e`); no merge or default-branch change. The repository is the authoritative project record.
 
-Minecraft **1.20.1**, Forge **47.4.6**, Java **17**. **311 active JARs**, unchanged this milestone ([inventory](../mods.current.json), [additions](inventory/additions.json), [removals](inventory/removals.json); candidates, not an approved lock). Adventure content used: Twilight Forest 4.3.2508, Blue Skies 1.3.31, Cataclysm 3.16, Mowzie's 1.7.3, Iron's Spells 3.16.4, Alex's Mobs 1.22.9, Alex's Caves 2.0.2, Dungeons and Taverns 3.0.3, YUNG's suite, Simply Swords 1.70.2 (loot paced, ADR-036). Dimension roster stays Twilight Forest, Everbright, Everdawn.
+Minecraft **1.20.1**, Forge **47.4.6**, Java **17**. **311 active JARs**, unchanged from 0.5.0; [inventory](../mods.current.json), [additions](inventory/additions.json) and [removals](inventory/removals.json) remain candidates, not an approved release lock. Seven optional skill trees, Toy Workshop, Hearth Coins/Frost Tokens and Twilight Forest/Everbright/Everdawn remain. No major mod was added for the event.
 
-## Completed work (accepted decisions in [DECISIONS](DECISIONS.md))
+## Completed source work and decisions
 
-- **Act IV (ADR-033/034):** Northern Observatory (600; milestones `northern_observatory_lens_ground` 300 new, `northern_observatory_built` 600 stable), Winter Guard (500; `winter_guard_mustered` 250 new, `winter_guard_ready` stable) and Star Fragments (goal 12; `star_fragments_half` 6 new, `star_fragments_found` stable). Each material project has seven capped routes for different roles; fragments come only from 28 bounded sources (16 noncombat), once per world, with echoes kept before the Observatory opens. `/winterbound fragments` lists finders.
-- **Boss participation:** 27 bosses in campaign data; credit to every eligible attacker within radius at death. Used by the Naga, Lich, Alpha Yeti and all new mastery hunts.
-- **Frost Tokens (ADR-035):** once-per-player ledger entitlements for remarkable deeds; Frost Laurel and small keepsakes; no Hearth Coin exchange.
-- **Night Sky Survey:** original Star Charts used at night under open sky, once per 512-block region; the five-region network is a research fragment source.
-- **Questbook: 279 quests in 19 chapters** (was 183/15). New: Twilight Forest (21, following the mod's actual biome locks; Snow Queen central but optional; Final Castle honestly marked unfinished), Everbright and Everdawn (15, native-gear rules taught), Legendary Hunts (14, four tiers), Collections of the North (9, ownership only); First Expeditions +13 (Overworld landmarks, Alex's Caves including the Gingerbread Town, Nether, End); Act IV +10; expert objectives in eight craft chapters +14.
-- **Carry-over fixes:** train tasks need 48 / 600 blocks of real travel; gift NBT and inventory hardening; Steel accomplishment needs a recorded shield block (Engineering's relies on the mixer advancement before it); skill experience behind the eligibility gate and Harvest Festival perk fix (ADR-037).
-- **Balance:** Simply Swords uniques paced toward late structures; Twilight uncrafting bans for tokens, shards, laurels and gifts. [Combat roster](COMBAT-TIERS.md) rewritten from installed progression data with decisions on Wither/bullets, Ignis and TaCZ 0.6.
-- **Design:** [Longest Night proposal](../design/LONGEST-NIGHT-DESIGN.md) linking Observatory, Guard and fragments to a controlled, recoverable event.
+- Persistent, voluntary Act V controller after Observatory, Winter Guard and twelve fragments. Separate definitions and logic; eight implemented community projects including the event; stable `longest_night_survived` milestone.
+- Player-built Star Ward with explicit host/operator approval of isolated ground, recorded bounds/arrivals/stations, snow-aware ground/headroom checks and runtime revalidation. Production code never generates or resets terrain. Operator abandonment/site release support recovery.
+- Story/Standard/Hard: five/six/seven waves, snapshot scaling, active caps 8/14/20 and respites. Active roster: vanilla zombies, husks, strays and armoured Rime Guards; Frost Herald is a configured stray captain. Unverified Twilight wolves/yetis and structured bosses are excluded.
+- Medical regeneration, component repairs, meal resistance/saturation and lantern relighting consume real supplies for bounded benefits. No-op healing/repairs refuse supplies. Positive post-mitigation combat damage, defeats and Forge shield-block events support defence. Presence earns nothing.
+- Ownership/attempt/checkpoint-generation markers, bounded active queries, containment and discard cleanup; arrow expiry/block-impact protection, conversion prevention and normal drop/XP suppression. Event mobs are excluded from natural-boss, fragment, firearm-task and skill credit. Safety bindings still need complete runtime acceptance.
+- Schema-3 entitlements: permanent community lantern including late joiners, medal once ever, Frost Tokens once per difficulty (1/2/3), Hard trophy. Original textures. Independent world/inventory saves remain conservative pending/review transactions.
+- **310 quests / 20 chapters**, including 23 Longest Night quests and useful preparation/support objectives. Stable IDs preserved; personal Dawn accepts any difficulty. [Christmas Reborn](../design/CHRISTMAS-REBORN-DESIGN.md) is a proposal, not implemented Act VI content.
+- Thirty bounded fragment sources, sixteen classified noncombat after transitive quest-gate checks. Alchemist gold and End cities reclassified; Master Chef and Shepherd added. Extra unique discoveries after twelve provide +5 starting integrity each, capped at +25. Static route independence is not runtime completion of every activity.
+- Natural boss evidence replaces attempted hits with positive post-mitigation damage: minimum min(20, 5% maximum health), hit within 60 seconds, nearby/eligible at death. No killing-blow fallback. Ordinary/multipart runtime regression remains open.
 
-## Testing (passed / failed / unrun)
+Accepted for client testing: [ADR-040/041](DECISIONS.md). Standard/Hard balance and all multiplayer behaviour are provisional.
 
-Runtime evidence is **integrated singleplayer**, agent-observed, offline developer launcher, disposable world `WB-Dev-Echoes` ([echoes-01](testing/echoes-01.json)).
+## Client and server testing
 
-- **Passed:** scripts load (5 startup, 12 server, 0 errors); ledger self-test 47/47 in game; registry dump with all 279 quests validated; Observatory and Winter Guard completed through real offerings with refusals after completion; milestone rewards and fragment applications; a real fragment from travelling to both skylands; boss participation (attributed damage), Creative refusal, a Frost Token issued once; sky survey with night, sky, region and developer checks; empty and anonymous gifts; Survival meal and hostile-kill skill experience, passive kills ignored.
-- **Failed then fixed in the run:** `event.cancel()` ends KubeJS 6 handlers (survey code never ran); `level.dayTime` not numeric (now `getDayTime()`).
-- **Logic:** Test-Progression 23 scenarios + 47 assertions; Test-Questbook 27 fixtures; `validate.mjs` and `--instance` pass.
-- **Follow-up session (same day):** new chapters visually reviewed (Blue Skies boss icons made distinct); all 13 new recipes resolve; a live Naga fight in a sky arena with the tier-1 melee kit took it to 23% health while the tester fell to 1% before an outside game-mode change interrupted it; the pistol run produced no data.
-- **Second follow-up:** live Naga pistol fight completed (21 s, ~19 rounds); Blue Skies foreign-gear penalty measured and firearm gap closed (ADR-039, verified 7.0 -> 4.1 per shot in Everbright, Overworld unchanged); Create press toy route ran (sheets -> springs); unblocked hits correctly not counted as shield blocks.
-- **Unrun (residual):** a melee boss fight to completion without interruption, any magic encounter, the mixer toy route (rig fault), Blue Skies foreign-gear nerf against firearms/spells, train-ride movement, counted ritual/gift/shield/firearm tasks, token recipes and uncrafting bans, lens Create/Ars routes, unique-weapon chest sampling, visual review of the four new chapters. **Deferred (ADR-017):** all dedicated, Linux/LXC and multiplayer runtime; see [multiplayer acceptance](MULTIPLAYER-ACCEPTANCE.md).
+Environment: Windows, Java 17, offline integrated singleplayer, one agent-controlled identity, disposable `WB-Dev-LongestNight`. Acts II-IV, equipment/resources and an isolated sky platform were prepared fixtures. No command marked event victory.
 
-## Known issues
+**Passed, limited runtime:** 8/8 startup and 14/14 server scripts load without KubeJS errors; confirmed site with four valid arrivals; one infirmary/workshop/mess and four lanterns registered; clickable Story preparation and voluntary start; first two waves cleared through real enemy breaches; strays damaged the tester; integrity/drain/respite UI worked; one precision mechanism consumed for +10 integrity and two repair points; one golden carrot consumed with regeneration and two medical points.
 
-- Boss participation trusts attack events before immunity checks: wounding a boss that is immune to your weapon still counts if you are present at its death. A boss that dies to any cause credits wounded players nearby. Multipart bosses (Hydra heads, dragon parts) may only credit the killer; unverified.
-- Twilight Forest and Blue Skies progression advancements accept a held trophy or key by design; the book treats them as unlocks, not victories.
-- Farmer's Delight cooking pots and Create machines still give no crafting experience.
-- Pufferfish attribute values read NaN in `/attribute get` (display only). Inherited FTB Chunks, JER, loot, model and visual warnings unchanged.
-- The background input harness only registers right-clicks reliably with `focus`, and `/reload` re-adds `wb_dev` in the dev world.
+**Passed, scoped persistence:** saved during active wave three. Reload log and persisted data show `interrupted`, same `night3` attempt/Story/scale 1, checkpoint two, integrity 7, four support points and empty queue/live map. Actual resume and loaded enemy counts are unrun; an empty map alone does not prove cleanup.
 
-## Outstanding work
+**Corrected setup/implementation issues:** initial distant-platform fill ran before chunks loaded; retry built it. Snow layers originally failed arrival validation and are now accepted over solid ground. The copied tester had severe cold exposure and no campfire shelter; an ordinary shelter fixture is prepared but unrun.
 
-1. Live encounters per tier with each style (fixtures prepared; precise list in [COMBAT-TIERS](COMBAT-TIERS.md)); review TaCZ 0.6 with evidence.
-2. Carried demonstrations: Confectionery line, Slice & Dice, two-station train (also exercises the ride tasks), powered AE2 autocrafting, Ars spell construction and Starbuncle, Iron's spell wheel, Create toy line.
-3. Visual pass over the older chapters (the four new ones are done).
-4. Machine execution of the new Create/Ars routes, including three cross-discipline recipes (ADR-038).
+**Static/logic:** 23 Longest Night scenarios; 23 progression scenarios plus 47 embedded ledger assertions; 28 quest/campaign fixtures; deterministic generators, source and instance checks. Actual registry evidence refreshed. Final handling edits after client activity are static-only; see [report](testing/longest-night-01.json).
 
-## Implementation references
+**Runtime blocker:** Computer Use reported a physical Escape stop. The user clarified it was unintentional and authorized resumption, but the helper returned the same stop again. Further UI control was unavailable this turn. Last observed world state: paused/interrupted at checkpoint two. Full Story victory is **unrun**, never passed.
 
-[Campaign](../kubejs/server_scripts/25_campaign_definitions.js), [ledger](../kubejs/server_scripts/30_progression_ledger.js), [quest tasks and boss participation](../kubejs/server_scripts/35_quest_tasks.js), [skills](../kubejs/server_scripts/40_skills.js), [toy workshop](../kubejs/server_scripts/45_toy_workshop.js), [Echoes items, survey and tokens](../kubejs/server_scripts/55_echoes.js) + [registration](../kubejs/startup_scripts/30_echoes.js), [quest specs](../questbook/specs/), [quest source](../questbook/README.md), [ID history](../questbook/id-history.json), [validator](../tools/lib/quest-validation.mjs), [fixtures](../tools/demos/), [loot pacing](../config/simplyswords/loot.toml), [overrides](../release-overrides.json).
+**Unrun:** complete Story playthrough with combat and all support actions; lantern/mess clicks; successful checkpoint resume; current failure/cleanup/cooldown/retry; live reward eligibility/replay/late join; arrow/conversion/drop/XP protections; no-op station refusals; full chapter visual review; ordinary/multipart post-damage boss tests; magic and intermediate/advanced live balance.
+
+**Deferred, neither passed nor failed:** dedicated/headless, Linux/LXC, Proxmox and multiplayer runtime, claims, simultaneous actions, physical crash/rollback and group scaling ([acceptance](MULTIPLAYER-ACCEPTANCE.md), ADR-017). No server package rebuilt.
+
+0.5.0 follow-ups retain their scoped passes: four chapter visual reviews; 13 recipes resolve; assisted M1911 Naga kill in 21 seconds/~19 rounds; Everbright firearm adjustment measured 7.0 to 4.1, Overworld unchanged; Create press sheets to springs. Do not repeat these solely because older lists said unrun. Melee Naga ended at 23% boss health/1% tester health after interruption, not victory. No global firearm nerf was added.
+
+## Issues, outstanding work and access limits
+
+Full Story acceptance is the current core gate; do not expand closely dependent Act VI content yet. Safety and multipart forwarding are not certified by static validation. Unloaded/obstructed sites interrupt instead of force-loading terrain. World and inventory saves are not atomic. Inherited FTB Chunks map NPE, JER and rendering/recipe warnings remain unresolved; no clean-log claim.
+
+Carried demonstrations: Confectionery, slicer, two-station train, powered AE2 autocrafting, Ars spell/Starbuncle, Iron's wheel, toy assembly, lens automation, counted gifts/rituals and cross-discipline recipes. Preserve the press pass; validate a powered mixer with a native recipe before wrapping paper.
+
+Worlds, raw logs, probes and **0.6 developer fixtures remain local**, excluded from Git and release overrides. The report records private evidence paths/hashes without identifiers. Remote reviewers cannot replay the client setup from a fresh clone; the repository is not yet an independently installable client export.
+
+## Recommended next steps and implementation references
+
+1. Recover Computer Use in a fresh turn; reload final source, remove the developer flag, verify the recorded wave-three resume and prepare ordinary warmth. Finish Story, all stations, failure/retry, rewards/replay, safety and chapter visual checks.
+2. Record ordinary/multipart damage evidence and targeted combat/machine carry-overs, updating evidence and status after each verified batch.
+3. After Act V acceptance, review and implement a small Christmas Reborn batch. Keep server/multiplayer tests deferred until feature completion.
+
+[Definitions](../kubejs/server_scripts/60_longest_night_definitions.js), [controller](../kubejs/server_scripts/61_longest_night.js), [registration](../kubejs/startup_scripts/50_longest_night.js), [Forge hooks](../kubejs/startup_scripts/45_boss_damage.js), [campaign](../kubejs/server_scripts/25_campaign_definitions.js), [ledger](../kubejs/server_scripts/30_progression_ledger.js), [tasks](../kubejs/server_scripts/35_quest_tasks.js), [chapter](../questbook/chapters/v_longest_night.json), [spec](../questbook/specs/060-longest-night.mjs), [ID history](../questbook/id-history.json), [logic tests](../tools/Test-LongestNight.mjs), [overrides](../release-overrides.json), [combat](COMBAT-TIERS.md).

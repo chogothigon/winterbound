@@ -129,6 +129,33 @@ const wbApplyFragments = (C, state, window) => {
   return applied
 }
 
+// ---- Event projects (0.6.0) -------------------------------------------------------------------------------
+// An event project (kind 'event') has no routes; its controller records one victory, which reaches its milestone.
+const wbRecordEventVictory = (C, state, pid, window) => {
+  const def = C.projects[pid]
+  if (!def || def.kind !== 'event') return 'unknown'
+  if (wbProject(state, pid).total >= def.goal) return 'duplicate'
+  if (!wbIsOpen(C, state, pid)) return 'closed'
+  wbAddPoints(C, state, null, pid, def.goal, window, { k: 'event', p: pid, w: window })
+  return 'applied'
+}
+// Personal keyed reward: one entitlement per player per stable key, ever (e.g. night:medal, night:victory:story).
+const wbGrantKeyed = (state, uuid, key, reward, source) => {
+  if (!uuid || !key || !reward || !(reward.count > 0)) return 'invalid'
+  if (!state.ent[uuid]) state.ent[uuid] = {}
+  if (state.ent[uuid][key]) return 'duplicate'
+  state.ent[uuid][key] = { s: 'pending', source: source || 'event', reward: { item: reward.item, count: reward.count } }
+  state.ops += 1
+  wbLog(state, { k: 'keyed', u: uuid, key: key })
+  return 'granted'
+}
+// Unique fragments recorded after the goal was reached (kept as waiting): a bounded Star Ward bonus in 0.6.0.
+const wbExtraFragments = (C, state) => {
+  const pid = wbFragmentProject(C)
+  if (!pid || wbProject(state, pid).total < C.projects[pid].goal) return 0
+  return Object.keys(state.fragments).filter(fid => state.fragments[fid].s === 'waiting').length
+}
+
 // ---- Frost Tokens (0.5.0) ---------------------------------------------------------------------------------
 // One entitlement per player per token source, ever. Keyed by UUID in the world ledger, so FTB quest resets,
 // team changes or repeated completion events cannot issue a second token.
@@ -569,6 +596,15 @@ try {
   console.error(`[WinterBound ledger] FTB Quests completion hook unavailable: ${e}`)
 }
 
+// Shared API for other WinterBound server scripts (they cannot rely on this file's top-level names).
+global.wbLedgerApi = {
+  campaign: () => wbC(), load: server => wbLoad(server), save: (server, state) => wbSave(server, state), window: server => wbWindow(server),
+  deliver: (server, player, state) => wbDeliver(server, player, state), reached: (state, m) => wbReached(state, m),
+  recordEventVictory: (state, pid, window) => wbRecordEventVictory(wbC(), state, pid, window),
+  grantKeyed: (state, uuid, key, reward) => wbGrantKeyed(state, uuid, key, reward, 'event'),
+  extraFragments: state => wbExtraFragments(wbC(), state)
+}
+
 ServerEvents.recipes(event => {
   event.shaped('winterbound:hearth_offering', ['PCP', 'PBP', 'PPP'], {
     P: '#minecraft:planks', C: 'minecraft:campfire', B: 'minecraft:barrel'
@@ -704,7 +740,7 @@ ServerEvents.commandRegistry(event => {
         const d = C.fragmentSources[fid]
         const rec = state.fragments[fid]
         const who = rec ? (rec.n ? ` (${rec.n})` : ' (the community)') : ''
-        const mark = !rec ? Text.gray(`  [ ] ${d.label} - ${d.category}${d.combat ? ', combat' : ''}`) : rec.s === 'applied' ? Text.green(`  [*] ${d.label}${who}`) : Text.aqua(`  [~] ${d.label}${who}, echo waiting`)
+        const mark = !rec ? Text.gray(`  [ ] ${d.label} - ${d.category}${d.combat ? ', combat' : ''}`) : rec.s === 'applied' ? Text.green(`  [*] ${d.label}${who}`) : (total >= (pid ? C.projects[pid].goal : 12) ? Text.aqua(`  [+] ${d.label}${who}, extra: strengthens the Star Ward`) : Text.aqua(`  [~] ${d.label}${who}, echo waiting`))
         ctx.source.sendSuccess(mark, false)
       })
       return 1

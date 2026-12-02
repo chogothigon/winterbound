@@ -410,6 +410,30 @@
 			x: 9.0d
 			y: 10.0d
 		}
+		{
+			dependencies: [
+				"5A27C4B18E93C00F"
+			]
+			description: [
+				"&7Optional, self-guided.&r Build around the Star Ward: a gate, walls and towers, shelters, garlands and a tree. Keep the arena open enough to move, and never inside anyone's home."
+				"The book cannot check a building."
+			]
+			icon: "christmasfestivity:christmas_tree"
+			id: "5A27C4B18E93C011"
+			optional: true
+			shape: "circle"
+			subtitle: "Optional: decorate the Star Ward"
+			tasks: [
+				{
+					id: "5A27C4B18E93C114"
+					title: "We decorated the Star Ward"
+					type: "checkmark"
+				}
+			]
+			title: "A Ward Worth Defending"
+			x: 9.0d
+			y: 12.5d
+		}
 	]
 	subtitle: [
 		"Cottages, furniture, lights and markets. Building challenges are self-guided: the book cannot see your build."

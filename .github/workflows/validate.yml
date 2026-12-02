@@ -25,6 +25,10 @@ jobs:
           node --check kubejs/server_scripts/25_campaign_definitions.js
           node --check kubejs/server_scripts/30_progression_ledger.js
           node --check kubejs/server_scripts/35_quest_tasks.js
+          node --check kubejs/startup_scripts/45_boss_damage.js
+          node --check kubejs/startup_scripts/50_longest_night.js
+          node --check kubejs/server_scripts/60_longest_night_definitions.js
+          node --check kubejs/server_scripts/61_longest_night.js
           node --check server/Build-Experimental.mjs
       - name: Check experimental installer syntax
         run: python3 -m py_compile server/install-experimental.py
@@ -32,5 +36,6 @@ jobs:
         run: |
           node tools/Test-Progression.mjs
           node tools/Test-Questbook.mjs
+          node tools/Test-LongestNight.mjs
           node tools/Build-Questbook.mjs
           git diff --exit-code -- config/ftbquests/quests
