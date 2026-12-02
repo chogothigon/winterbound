@@ -280,7 +280,7 @@
 			optional: true
 			shape: "hexagon"
 			size: 1.4d
-			subtitle: "Optional • patterns and CPUs"
+			subtitle: "Mastery • patterns and CPUs"
 			tasks: [
 				{
 					advancement: "ae2:main/crafting_cpu"

@@ -813,7 +813,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/i_craft_steel.snbt",
-      "sha256": "f6894aec612c6e5cf88f4ae17bfdeb892e9ab91d255bc77e493a3627dbf0a58c",
+      "sha256": "eed50431ca2c511ab378423a71859e13694ee5ae22f2a0f939e17f20b676555a",
       "targets": [
         "client",
         "server"
@@ -981,7 +981,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/p_storage_logistics.snbt",
-      "sha256": "1895f2e54280a5ebb9d354850ef7eabba2aaad5fb68e2f3d6d7c65492b2edc7e",
+      "sha256": "3d3526c5f99096d1af2c0447f19920c8c8ea04332a3a7659a0766471125c3b38",
       "targets": [
         "client",
         "server"

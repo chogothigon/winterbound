@@ -251,7 +251,8 @@
 			]
 			icon: "minecraft:crossbow"
 			id: "5A27C4B18E93500A"
-			shape: "rsquare"
+			optional: true
+			shape: "circle"
 			subtitle: "Optional patrol duty"
 			tasks: [
 				{

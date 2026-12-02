@@ -71,6 +71,7 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   for(const q of ch.quests||[]){
    const qw=`${ch.file} quest ${q.id} "${q.title}"`;claim(q.id,'quest',ch.range,qw);allQuests.set(q.id,{...q,chapter:ch.file});
    if(!QUEST_SHAPES[q.scope]||(q.shape&&q.shape!==QUEST_SHAPES[q.scope]))err(`${qw}: invalid scope/shape`);
+   {const lead=String(q.subtitle||'').match(/^(optional|mastery)\b/i);if(lead&&lead[1].toLowerCase()!==q.scope)err(`${qw}: subtitle says ${lead[1]} but the shape says ${q.scope}`);}
    if(!q.description?.length||!q.tasks?.length)err(`${qw}: descriptions/tasks required`);
    if(q.dependencies!==undefined)err(`${qw}: use deps in authored JSON; dependencies is generated SNBT only`);
    if(!Number.isFinite(q.x)||!Number.isFinite(q.y)||q.size!==undefined&&!(q.size>0))err(`${qw}: invalid layout`);

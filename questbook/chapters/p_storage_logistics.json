@@ -272,7 +272,7 @@
       "y": 2.5,
       "size": 1.4,
       "title": "&5Autocrafting",
-      "subtitle": "Optional • patterns and CPUs",
+      "subtitle": "Mastery • patterns and CPUs",
       "icon": "ae2:molecular_assembler",
       "description": [
         "&5Mastery.&r Encode patterns, add a crafting CPU and let the network craft on request. Create factory gauges are the non-digital equivalent.",
