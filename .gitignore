@@ -67,6 +67,7 @@
 !/config/coldsweat/item.toml
 !/config/christmas_festivity_common.toml
 !/config/tips.json
+!/config/mca.json
 !/config/blue_skies-client.toml
 
 # Authored alpha.5 combat/magic settings, controls and questbook presentation test.

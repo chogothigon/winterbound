@@ -2110,6 +2110,16 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound authored content (0.9.0 contribution values)"
+    },
+    {
+      "path": "config/mca.json",
+      "sha256": "3765955f0b1a2ca43feb679690168e614bb98f6bfea2a8de0ec9e3525769709e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Inherited MCA Reborn configuration; WinterBound edit limits destiny starts to winter locations"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."
