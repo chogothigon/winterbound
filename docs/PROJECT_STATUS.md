@@ -13,7 +13,7 @@ Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balan
   - quest category labels enforced;
   - a campaign model for 1/4/6/10 players (`tools/Simulate-Campaign.mjs`).
 - **Content (frozen):** 311 JARs, 356 quests in 23 chapters, seven skill trees, six-act campaign; Act VI gate open.
-- **Client acceptance so far (singleplayer):** Longest Night Story and Act VI passed on 2026-12-01; title screen on 2026-12-02. 0.9.0 client smoke passed 2026-12-02 ([balance-01](testing/balance-01.json)): clean script load, in-game self-test 57/57, save migration, safe profile change, effort-valued contribution.
+- **Client acceptance so far (singleplayer):** Longest Night Story and Act VI passed on 2026-12-01; title screen on 2026-12-02. 0.9.0 client smoke passed 2026-12-02 ([balance-01](testing/balance-01.json)): clean script load, in-game self-test 57/57, save migration, safe profile change, effort-valued contribution. Experimental CurseForge export imported fresh and reached a new world on 2026-12-02 ([export-01](testing/export-01.json)); the export recommends 8 GB because 4 GB runs out of memory while loading.
 - **Tests:** Test-Progression 27 + 57, Test-LongestNight 27, Test-ChristmasReborn 20, Test-Questbook 29, Simulate-Campaign; the source validator passes.
 - **Open gaps:**
   - client checks of the 0.9.0 changes;
@@ -21,7 +21,6 @@ Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balan
   - the residual live combat list;
   - questbook visual pass;
   - memory and benchmark measurements;
-  - clean CurseForge export;
   - ChristmasPack redistribution rights.
 - **Deferred (ADR-017):** all dedicated-server and multiplayer runtime.
 
@@ -33,8 +32,8 @@ Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balan
    - a contract refusal;
    - a timed solo Standard night with the Herald's second phase;
    - the Wither with bullets.
-2. Questbook visual pass, including the new MCA destiny screen (snowy and taiga villages only).
-3. Clean CurseForge export and a fresh-import first launch; memory and benchmark notes.
+2. Questbook visual pass (the MCA destiny screen already shows only winter starts).
+3. Re-import the final export once (FancyMenu settings), then memory and benchmark notes.
 
 ## Earlier milestone details
 

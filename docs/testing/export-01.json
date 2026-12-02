@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "version": "0.9.0-dev",
+  "branch": "claude/project-thread-nhqvuo",
+  "batch": "export-01",
+  "result": "passed-smoke (experimental export, not a release)",
+  "observer": "agent via Computer Use (supported interface) on the owner's desktop",
+  "environment": { "os": "Windows", "minecraft": "1.20.1", "forge": "47.4.6", "launcher": "CurseForge app, Import > Import Profile .zip", "mode": "integrated singleplayer", "world": "WB-Export-Smoke (new, disposable, cheats on for the self-test)", "players": 1 },
+  "artifact": { "builder": "tools/Build-ClientExport.mjs", "file": "dist/WinterBound-0.9.0-dev.zip (not committed)", "modReferences": 311, "overrideFiles": 219, "bytes": 298390, "sha256": "6dad86699616ab02cc29dab1820ca2f27ffa938d7fa5b8a83cfd0b01671fd149", "reproducible": "two consecutive builds produced identical bytes" },
+  "attempts": [
+    { "id": "import-1", "artifactSha256": "4c6edece622ecba7448e33c16bc068d3baaab536286617506cd678e1198c32bd", "observed": "Import created a new profile; CurseForge downloaded all 311 mods. CurseForge warned that 50 override files 'aren't on CurseForge' (quest .snbt, scripts and configs); 'All Files' was chosen after the risk acknowledgement. The profile used CurseForge's default 4096 MB. First launch crashed while loading: 'Rendering overlay', java.lang.OutOfMemoryError: Java heap space.", "fix": "manifest.json now sets minecraft.recommendedRam from pack.json recommendedRamMb (8192); the builder fails if it is missing." },
+    { "id": "import-2", "artifactSha256": "a8958b42b7322e813d8c0696d6aa14243e61a3d04ef32b0f50e9f73c81b8281f", "observed": "Profile Options showed 'Recommended by Author - 8192MB (Default)'. The loading screen reported 8192 MB. FancyMenu showed its first-run welcome screen before the title screen.", "fix": "config/fancymenu/options.txt (welcome screen and customization overlay off) added as a client override; included in the final artifact above, not yet re-imported." }
+  ],
+  "passed": [
+    { "id": "first-launch", "observed": "With 8 GB, the client reached the WinterBound Christmas Edition title screen (wordmark, village panorama, 'Count the stars tonight!' splash, 330 mods loaded)." },
+    { "id": "new-world", "observed": "Singleplayer went straight to world creation (no saves). The WinterBound loading backgrounds and tips appeared while the world generated." },
+    { "id": "mca-destiny", "observed": "MCA identity and appearance screens, then 'Where will your journey start?' offered only Somewhere, Snowy Village and Taiga Village. Snowy Village spawned the player in a snowy village in snowfall." },
+    { "id": "starter-kit", "observed": "Starter books in the hotbar; the WinterBound welcome guide opened on 'Page 1 of 4'." },
+    { "id": "ledger-selftest", "observed": "/winterbound selftest: 57/57 passed." },
+    { "id": "campaign-goals", "observed": "/winterbound project listed the 0.9.0 Standard goals (Last Hearth 0/600, Winter Market 0/1600, Great Bakery 0/1800, Northern Railway 0/4000, Observatory 0/4500, Winter Guard 0/4000, Star Fragments 0/12, Santa's Workshop 0/6500, Christmas Festival 0/6000)." },
+    { "id": "questbook", "observed": "The questbook opened with the Start Here, Our Winter and Your Craft chapter groups." }
+  ],
+  "notes": ["Minecraft was quit from the title screen afterwards; both imported test profiles (each named WinterBound, 'My creation') remain in the launcher for the owner to keep or delete."],
+  "notRun": ["re-import of the final artifact (FancyMenu settings)", "Linux case-sensitive extraction", "two-client join", "upgrade from an earlier profile", "benchmarks"]
+}

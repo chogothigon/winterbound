@@ -21,6 +21,7 @@ const outArg = process.argv.indexOf('--out');
 const out = path.resolve(root, outArg > 0 ? process.argv[outArg + 1] : `dist/WinterBound-${pack.version}.zip`);
 
 const errors = [];
+if (!(pack.recommendedRamMb >= 4096)) errors.push('pack.json: recommendedRamMb missing (CurseForge would fall back to the launcher default, 4 GB on a stock install)');
 const files = inventory.mods.map(m => {
   const cf = m.curseforge || {};
   if (!(cf.projectId > 0 && cf.fileId > 0)) errors.push(`${m.filename}: no CurseForge project/file id`);
@@ -42,7 +43,7 @@ for (const f of overrides.files) {
 if (errors.length) { console.error(errors.map(e => 'FAIL: ' + e).join('\n')); process.exit(1); }
 
 const manifest = {
-  minecraft: { version: pack.minecraft, modLoaders: [{ id: `forge-${pack.forge}`, primary: true }] },
+  minecraft: { version: pack.minecraft, modLoaders: [{ id: `forge-${pack.forge}`, primary: true }], recommendedRam: pack.recommendedRamMb },
   manifestType: 'minecraftModpack', manifestVersion: 1, name: pack.name, version: pack.version, author: 'WinterBound',
   files: files.map(({ projectID, fileID, required }) => ({ projectID, fileID, required })), overrides: 'overrides'
 };

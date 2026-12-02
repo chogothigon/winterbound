@@ -33,3 +33,11 @@ Forge server configuration is per-world; shipped defaults do not automatically m
 ## Foundation deliverable versus next work
 
 Milestone 1 provides deterministic inventory, validation, schema proposal and private recovery. Actual dependency resolution, downloads, schema validation and client/server packaging belong to the exact-lock milestone. No installable release is generated while all side/license decisions remain unreviewed. Never use the baseline ZIP as a distributable pack.
+
+## Experimental client export (0.9.0-dev)
+
+`node tools/Build-ClientExport.mjs` writes `dist/WinterBound-<version>.zip`: a CurseForge `manifest.json` referencing every JAR in `mods.current.json` by project and file id, `modlist.html`, and `overrides/` with only the client-targeted entries of `release-overrides.json` (hash-checked). Entries are sorted with fixed timestamps, so the same inputs give the same bytes.
+
+- **Memory.** The manifest sets `minecraft.recommendedRam` from `pack.json` `recommendedRamMb` (8192). Without it CurseForge uses its own default (4 GB on a stock install), and the pack runs out of heap while loading ([export-01](testing/export-01.json)). 8 GB loads normally, but an in-session resource reload once exhausted 8 GB, so players should relaunch rather than toggle resource packs.
+- **Import warning.** A local ZIP import warns that the override files "aren't on CurseForge" and offers "CurseForge Files Only". Choosing that drops the quests, scripts and configs; players must pick All Files. A pack published through CurseForge review does not show this warning.
+- **Not included:** inherited configuration that was never reviewed (those mods start from their defaults) and ChristmasPack until its rights are settled.

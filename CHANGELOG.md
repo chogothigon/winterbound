@@ -14,6 +14,7 @@ Feature freeze continues. ADR-049 to ADR-053.
 - **Static-validated:** the Wither's armoured phase now turns away bullets as well as arrows. See [engineering and firearms audit](docs/balance/engineering-and-firearms.md).
 - MCA villager AI chat is off by default (it sent chat to an outside service); see the host guide to turn it back on.
 - New players choose only winter starts (anywhere, a snowy village or a taiga village) on the MCA destiny screen.
+- **Experimental:** `tools/Build-ClientExport.mjs` builds a reproducible CurseForge client ZIP. It asks CurseForge for 8 GB of memory, because the 4 GB default runs out of memory while loading, and it ships FancyMenu settings so new installs skip FancyMenu's welcome screen. A fresh import reached a new world ([export-01](docs/testing/export-01.json)).
 - New balance model `tools/Simulate-Campaign.mjs` ([results](docs/balance/campaign-simulation.md)); [Star Fragments review](docs/balance/star-fragments.md).
 - Railway crews no longer accept plain bread; a seventeenth noncombat star-fragment source (three hidden worlds).
 

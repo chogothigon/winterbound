@@ -68,6 +68,9 @@
 !/config/christmas_festivity_common.toml
 !/config/tips.json
 !/config/mca.json
+!/config/fancymenu/
+/config/fancymenu/*
+!/config/fancymenu/options.txt
 !/config/blue_skies-client.toml
 
 # Authored alpha.5 combat/magic settings, controls and questbook presentation test.

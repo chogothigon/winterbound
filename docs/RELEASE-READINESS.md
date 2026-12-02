@@ -9,7 +9,7 @@ The single authoritative list. Updated **2026-12-02** at 0.9.0-dev. 0.9.0 balanc
 | Area | Status | Evidence / what is missing |
 |---|---|---|
 | Fresh startup (dev launcher) | Passed (limited) | 0.8.0 sources: 8 startup + 18 server scripts load with 0 errors (2026-12-02, no UI interaction); earlier [christmas-reborn-01](testing/christmas-reborn-01.json). Not a fresh CurseForge import |
-| Fresh CurseForge import and first launch | Unrun | Needs a clean export (see Packaging) |
+| Fresh CurseForge import and first launch | Passed (smoke, experimental export) | [export-01](testing/export-01.json): 311 mods downloaded, title screen, new world, winter-only MCA starts, self-test 57/57. The first import ran out of memory at CurseForge's 4 GB default; the export now recommends 8 GB |
 | New survival world, warmth, shelter, farming | Partial | [winter-01](testing/winter-01.json); extended comfort and balance open |
 | Questbook onboarding | Partial | Chapters rendered in earlier passes; 0.7 chapters and 0.8 text edits not inspected |
 | Community offerings and projects | Passed (limited); 0.9.0 values and profiles unrun | Acts I–IV in [rebuilding-framework-01](testing/rebuilding-framework-01.json) and later; Act VI routes logic-tested only |
@@ -34,7 +34,7 @@ The single authoritative list. Updated **2026-12-02** at 0.9.0-dev. 0.9.0 balanc
 |---|---|
 | Audio: Christmas Music Discs and two music resource packs | Passed (owner decision 2026-12-02: keep; the music is fine) |
 | Inherited ChristmasPack panorama/edition and other Christmas Chronicles branding | Done on the title screen (shadowed by winterbound_title, ADR-048); ChristmasPack's in-game textures kept, redistribution rights still unreviewed |
-| Client export (CurseForge manifest + reviewed overrides only) | Unrun; approach in [PACKAGING.md](PACKAGING.md); `releaseLock` is null |
+| Client export (CurseForge manifest + reviewed overrides only) | Experimental: `tools/Build-ClientExport.mjs` builds a byte-reproducible ZIP (311 references, 219 overrides, 8 GB recommended); unreviewed inherited configs and ChristmasPack not included; `releaseLock` is null |
 | Exact release lock (`mods.lock.json`) | Unrun (Beta) |
 | Developer content out of the release | Partial: workshop smoke test retired; probes inert without `wb_dev`; 91_/92_ fixtures gitignored; overrides contain no fixtures |
 | Inherited warnings (FTB Chunks map, JER, models, invalid recipes) | Partial; documented in [COMPATIBILITY.md](COMPATIBILITY.md) |

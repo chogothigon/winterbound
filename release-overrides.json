@@ -2120,6 +2120,15 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Inherited MCA Reborn configuration; WinterBound edit limits destiny starts to winter locations"
+    },
+    {
+      "path": "config/fancymenu/options.txt",
+      "sha256": "86d3bb1327f4de5d65899205f0acdc6d1f2830b2282aa5c5fc0ea061320af36f",
+      "targets": [
+        "client"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "WinterBound-authored FancyMenu settings (welcome screen and editor overlay off); no third-party content"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."
