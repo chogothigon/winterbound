@@ -2,6 +2,19 @@
 
 For whoever runs the world. Ordinary players never need these. "Host" means an operator (permission level 2+) on a server, or the owner of a singleplayer/LAN world; LAN guests are not hosts.
 
+## Campaign size (set this first)
+
+Pick the profile that matches your group on day one with `/winterbound scale <profile>` (host only). `/winterbound scale` shows the current one. The default is `standard`.
+
+| Profile | Group | Community goals | Star Fragments needed |
+|---|---|---|---|
+| `solo` | 1-2 players | 25% | 10 |
+| `small` | 3-4 players | 55% | 12 |
+| `standard` | 5-7 players | 100% | 12 |
+| `large` | 8-10 players | 145% | 14 |
+
+You can change it later. Nothing contributed is lost, finished projects stay finished and no reward is given twice. A smaller profile can finish an open project at once. A group left on the wrong profile has far more (or less) to do per person; see [campaign simulation](balance/campaign-simulation.md).
+
 ## Events and community
 
 | Command | Who | What it does |
