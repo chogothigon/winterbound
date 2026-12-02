@@ -11,7 +11,7 @@ Updated **2026-12-02**. Current: **0.8.0-dev — The Christmas Edition** (featur
 | Questbook visual and writing pass over all 23 chapters | Writing pass done for internal terms; visual pass blocked |
 | Engineering, storage and magic demonstrations turned into tutorials | Blocked |
 | Cozy and Performance presets measured | Unrun |
-| Audio rights resolved | Owner decision pending |
+| Audio | Kept by owner decision (2026-12-02) |
 | Clean client export and first launch | Unrun |
 
 **Next stage after 0.8.0: Beta** — exact release lock, dedicated-server packaging, Ubuntu LXC deployment, real multiplayer compatibility, performance testing and release stabilization (ADR-017). Not started during 0.8.0.

@@ -8,14 +8,14 @@ Updated **2026-12-02**. Phase: **0.8.0-dev — The Christmas Edition** (feature 
 - **0.8.0 work so far (static, unverified on screen):** correctness fixes (ADR-045), original branding and loading tips (ADR-046, [PRESENTATION.md](PRESENTATION.md)), revised default controls ([CONTROLS.md](CONTROLS.md)), host guide ([HOST-GUIDE.md](HOST-GUIDE.md)), workshop smoke test retired, quest wording cleaned.
 - **Tests:** Test-ChristmasReborn 18, Test-Progression 23 + 47, Test-LongestNight 23, Test-Questbook 28; source and instance validators pass. Last client evidence: script load and registry only ([christmas-reborn-01](testing/christmas-reborn-01.json)).
 - **Blocked by client access (Computer Use unavailable in the 0.7.0 and 0.8.0 sessions):** The Longest Night acceptance, Act VI in a preview world, advent/basket/building client checks, all demonstrations, menu/loading/questbook visual review, preset measurements, fresh CurseForge import.
-- **Release blockers outside gameplay:** audio rights (Christmas Music Discs and two music resource packs), inherited ChristmasPack panorama, client export and release lock.
+- **Release blockers outside gameplay:** inherited ChristmasPack panorama, client export and release lock. (Inherited music kept by owner decision, 2026-12-02.)
 - **Deferred (ADR-017):** all dedicated-server and multiplayer runtime ([MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md)).
 
 ## Recommended next steps
 
 1. With Computer Use: The Longest Night acceptance per [HANDOFF.md](HANDOFF.md), then flip the Act VI gate to `'open'` in a runtime-tested commit, then an Act VI preview-world run.
 2. Visual pass: title screen, loading screen, tips, all 23 chapters; then build a FancyMenu layout if the vanilla-slot wordmark is not enough.
-3. Owner decision on the inherited music; then a clean CurseForge export and first-launch test.
+3. A clean CurseForge export and first-launch test.
 
 ## Earlier milestone details
 

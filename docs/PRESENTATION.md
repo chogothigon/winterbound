@@ -30,9 +30,9 @@ Loading Backgrounds 2.0.0 shows `winterbound_village.png`. Tips 12.1.8 shows ele
 
 | Source | Content | Finding | Recommendation |
 |---|---|---|---|
-| Christmas Music Discs 1.3 (mod) | Discs of well-known songs ("White Christmas", "Feliz Navidad", etc.) | Code is AFL-3.0; recordings and compositions are not covered by that licence and no rights evidence is recorded | **Release blocker (proposed):** exclude from the release selection unless rights are documented |
-| "New Year and Christmas music pack" (resource pack, 396 MB) | Replaces menu and game music | Third-party recordings, rights unrecorded; very large | Exclude from release defaults |
-| "Christmas Background Music" (resource pack) | Replaces game music | Rights unrecorded | Exclude from release defaults |
+| Christmas Music Discs 1.3 (mod) | Discs of well-known songs ("White Christmas", "Feliz Navidad", etc.) | Code is AFL-3.0; recordings and compositions are not covered by that licence and no rights evidence is recorded | Keep (owner decision 2026-12-02) |
+| "New Year and Christmas music pack" (resource pack, 396 MB) | Replaces menu and game music | Third-party recordings, rights unrecorded; very large | Keep (owner decision 2026-12-02) |
+| "Christmas Background Music" (resource pack) | Replaces game music | Rights unrecorded | Keep (owner decision 2026-12-02) |
 | Immersive Melodies (mod) | Instruments players play themselves | Mod-provided samples under its licence | Keep |
 | WinterBound event sounds | Vanilla sound events only (bells, chimes, beacon, amethyst) | No new audio files | Keep |
 

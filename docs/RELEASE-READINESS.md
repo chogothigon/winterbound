@@ -32,7 +32,7 @@ The single authoritative list. Updated **2026-12-02** at 0.8.0-dev. Historical e
 
 | Item | Status |
 |---|---|
-| Audio rights: Christmas Music Discs and two music resource packs | Failed (no rights evidence); exclude or document rights |
+| Audio: Christmas Music Discs and two music resource packs | Passed (owner decision 2026-12-02: keep; the music is fine) |
 | Inherited ChristmasPack panorama/edition and other Christmas Chronicles branding | Partial; wordmark replaced, panorama remains |
 | Client export (CurseForge manifest + reviewed overrides only) | Unrun; approach in [PACKAGING.md](PACKAGING.md); `releaseLock` is null |
 | Exact release lock (`mods.lock.json`) | Unrun (Beta) |
