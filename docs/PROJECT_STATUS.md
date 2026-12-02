@@ -15,7 +15,7 @@ Updated **2026-12-02**. Phase: **0.8.0-dev — The Christmas Edition** (feature 
 ## Recommended next steps
 
 1. Presentation: visual pass over all 23 questbook chapters; MCA onboarding text; settle ChristmasPack redistribution before a public release.
-2. Decide how to treat Corail Tombstone knowledge/perk gains from event kills (accept as minor, or block via a Tombstone event hook).
+2. Corail Tombstone credit from event kills: accepted as minor for 0.9.0 ([exploit review](balance/exploits.md)); check the jar for a narrow knowledge event at the next instance session.
 3. Standard/Hard Longest Night runs; a clean CurseForge export and first-launch test.
 
 ## Earlier milestone details
