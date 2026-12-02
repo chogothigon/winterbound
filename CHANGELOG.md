@@ -12,6 +12,7 @@ Feature freeze continues. ADR-049 to ADR-053.
 - **Static-validated:** short contracts reopen every three game days (about an hour), and contract pay is capped at 18 Hearth Coins per player per seven game days. Refusals now say which limit applied.
 - **Static-validated:** firearm kills now share the warrior's anti-farming limit; spell casts give experience at most every 10 seconds and 150 per game day; farmer and engineer reach perks are +0.25 blocks. See [skills review](docs/balance/skills.md).
 - **Static-validated:** the Wither's armoured phase now turns away bullets as well as arrows. See [engineering and firearms audit](docs/balance/engineering-and-firearms.md).
+- New players choose only winter starts (anywhere, a snowy village or a taiga village) on the MCA destiny screen.
 - New balance model `tools/Simulate-Campaign.mjs` ([results](docs/balance/campaign-simulation.md)); [Star Fragments review](docs/balance/star-fragments.md).
 - Railway crews no longer accept plain bread; a seventeenth noncombat star-fragment source (three hidden worlds).
 

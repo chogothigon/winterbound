@@ -21,8 +21,6 @@ Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balan
   - the residual live combat list;
   - questbook visual pass;
   - memory and benchmark measurements;
-  - MCA onboarding (desert/savanna starts);
-  - jar checks listed in the [engineering audit](balance/engineering-and-firearms.md) and the [Tombstone note](balance/exploits.md);
   - clean CurseForge export;
   - ChristmasPack redistribution rights.
 - **Deferred (ADR-017):** all dedicated-server and multiplayer runtime.
@@ -35,7 +33,7 @@ Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balan
    - a contract refusal;
    - a timed solo Standard night with the Herald's second phase;
    - the Wither with bullets.
-2. MCA onboarding fix from the instance's MCA config, the jar checks, and the questbook visual pass.
+2. Questbook visual pass, including the new MCA destiny screen (snowy and taiga villages only).
 3. Clean CurseForge export and a fresh-import first launch; memory and benchmark notes.
 
 ## Earlier milestone details

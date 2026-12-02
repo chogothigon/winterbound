@@ -50,10 +50,10 @@ Totals include the Herald and its escort. The solo duration estimate suggests St
 | Longest Night 1-10 scaling, snapshot, repair limits, Herald climax | done (static); durations unmeasured |
 | Economy windows and caps; Frost Token scarcity | done (static) |
 | Skills curves, exploits, cumulative bonuses | done (static) |
-| Engineering, AE2 and firearm audit | done from the repository; jar checks listed |
-| Exploits including Tombstone | done; Tombstone accepted pending a jar check |
+| Engineering, AE2 and firearm audit | done, including jar checks |
+| Exploits including Tombstone | done; Tombstone accepted (no API exclusion exists) |
 | Questbook categories | labels and shapes now agree, and the validator enforces it; visual review pending |
 | Simulation for 1/4/6/10 players | done |
 | Live combat, magic and boss tests; benchmarks; resource-reload memory | **pending client access** |
-| MCA desert/savanna onboarding | **pending** (needs the instance's MCA config) |
+| MCA desert/savanna onboarding | done (static): destiny starts limited to anywhere, snowy or taiga villages |
 | Clean CurseForge export and fresh-import smoke test | **pending client access** |

@@ -28,7 +28,7 @@ Status: **static review.** No sources were removed and no fragment IDs changed.
 | standard | 12 | 5 |
 | large | 14 | 3 |
 
-**Decision: keep Standard at 12.** The brief asked us to evaluate 16-18. That is only safe once a group that never fights can still reach it with room to spare, and 17 noncombat sources leaves a margin of one at 16 and none at 17. Raise it only after at least 21 noncombat sources exist. Candidates that would each add one (Create factory gauge, the AE2 recursive crafting advancement, a long-distance train trip) need their advancement IDs checked against the installed jars first. Until then they are not used.
+**Decision: keep Standard at 12.** The brief asked us to evaluate 16-18. That is only safe once a group that never fights can still reach it with room to spare, and 17 noncombat sources leaves a margin of one at 16 and none at 17. Raise it only after at least 21 noncombat sources exist. Candidates that would each add one have been checked against the installed jars (2026-12-02): `create:factory_gauge`, `create:long_travel` and `ae2:main/recursive` all exist. Each needs a quest to carry it, so adding them is new content and waits until after the feature freeze.
 
 The large profile asks for 14, still leaving three noncombat spares. A ten-player group naturally covers more of the combat sources.
 
