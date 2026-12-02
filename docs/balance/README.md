@@ -2,7 +2,7 @@
 
 Branch `claude/project-thread-nhqvuo`, 2026-12-02. Design reference: [BALANCE-BRIEF](../../design/BALANCE-BRIEF.md).
 
-**Evidence level:** static-validated. Every change below passes the logic suites (Progression 27 scenarios + 57 ledger assertions, Longest Night 27, Christmas Reborn 20, Questbook 29, the campaign model and `validate.mjs`). **None of it has been played in a client yet**, and nothing here is multiplayer evidence.
+**Evidence level:** static-validated. Every change below passes the logic suites (Progression 27 scenarios + 57 ledger assertions, Longest Night 27, Christmas Reborn 20, Questbook 29, the campaign model and `validate.mjs`). A first singleplayer client smoke check passed on 2026-12-02 ([balance-01](../testing/balance-01.json)): scripts load cleanly, the ledger self-test passes in game, an old save migrates, profile changes keep finished projects finished, and effort values credit as designed. The rest is logic-tested only. Nothing here is multiplayer evidence.
 
 ## Records
 

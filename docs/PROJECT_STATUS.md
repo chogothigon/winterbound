@@ -13,7 +13,7 @@ Updated **2026-12-02**. Phase: **0.9.0-dev — Progression, Difficulty and Balan
   - quest category labels enforced;
   - a campaign model for 1/4/6/10 players (`tools/Simulate-Campaign.mjs`).
 - **Content (frozen):** 311 JARs, 356 quests in 23 chapters, seven skill trees, six-act campaign; Act VI gate open.
-- **Client acceptance so far (singleplayer):** Longest Night Story and Act VI passed on 2026-12-01; title screen on 2026-12-02. None of the 0.9.0 numbers have been seen in a client.
+- **Client acceptance so far (singleplayer):** Longest Night Story and Act VI passed on 2026-12-01; title screen on 2026-12-02. 0.9.0 client smoke passed 2026-12-02 ([balance-01](testing/balance-01.json)): clean script load, in-game self-test 57/57, save migration, safe profile change, effort-valued contribution.
 - **Tests:** Test-Progression 27 + 57, Test-LongestNight 27, Test-ChristmasReborn 20, Test-Questbook 29, Simulate-Campaign; the source validator passes.
 - **Open gaps:**
   - client checks of the 0.9.0 changes;

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "version": "0.9.0-dev",
+  "branch": "claude/project-thread-nhqvuo",
+  "batch": "balance-client-01",
+  "result": "passed-smoke",
+  "observer": "agent via Computer Use (supported interface) on the owner's desktop",
+  "environment": { "os": "Windows", "minecraft": "1.20.1", "forge": "47.4.6", "jarCount": 311, "mode": "integrated singleplayer, CurseForge launcher", "world": "WB-Dev-LongestNight (disposable; Acts I-V complete under 0.8.0 goals)", "players": 1, "scripts": "0.9.0 runtime files copied from the branch; local gitignored dev scripts present; wb_dev objective removed before checks" },
+  "assistance": ["/give 4 winterbound:wrapped_gift as a fixture for one contribution", "profile switched to small and back to standard by the host command"],
+  "passed": [
+    { "id": "script-load", "observed": "KubeJS loaded 19/19 server scripts with 0 errors and 0 warnings; 'Re-tiered 70 gunsmith recipes with Create components'." },
+    { "id": "ledger-selftest", "observed": "/winterbound selftest: 57/57 passed in the game's Rhino runtime." },
+    { "id": "migration-v4", "observed": "The 0.8.0 save migrated to schema 4 with profile standard; /winterbound scale listed all four profiles." },
+    { "id": "contracts-list", "observed": "/winterbound contracts showed 1 per 3 game days for short contracts and the line 'At most 2 different short contracts per short window, and 18 Hearth Coins of contract pay per 7 game days.'" },
+    { "id": "profile-change-safe", "observed": "/winterbound scale small: 'Progress and rewards are kept.' Projects finished under 0.8.0 goals (e.g. Great Bakery 450/1000, Observatory 600/2500) stayed done; Santa's Workshop showed 0/3600. Back on standard: Bakery 450/1800 (done), Workshop 96/6500." },
+    { "id": "effort-values", "observed": "Contributing 4 wrapped gifts to Santa's Workshop: 'Thank you! +96 points (gifts, 24 each).'" }
+  ],
+  "notRun": ["timed Standard/Hard nights and the Herald's second phase", "Wither bullet immunity", "skill experience limits", "questbook percentage display and the MCA destiny screen", "contract refusal messages", "benchmarks"]
+}
