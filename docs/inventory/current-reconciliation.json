@@ -4,6 +4,5 @@
   "registeredAdditions": 24,
   "unmatchedJars": [],
   "hashMismatches": [],
-  "missingAddonJars": [],
-  "pending": "Projected for removal batch m10-final-01 (22 JARs) from mods.current.json; the instance still holds them until they are quarantined on the owner's PC. Refresh with node tools/Update-Inventory.mjs after quarantine."
+  "missingAddonJars": []
 }
