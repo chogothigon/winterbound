@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "version": "0.10.0-dev",
+  "batch": "final-client-acceptance-01",
+  "sourceCommit": "b76191f9c134e7b6f83a209982922c6345c5070d (plus this session's commits)",
+  "observer": "agent (Claude Code, resumed session); input through the repository's developer input harness (tools/dev/GameInput.ps1), no Computer Use tool was available",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": "17 (CurseForge java-runtime-gamma)",
+    "memory": "-Xmx8G -Xms2G",
+    "jarCount": 289,
+    "mode": "offline developer launcher (player WBTester), integrated singleplayer",
+    "world": "WB-Dev-Final-01 (disposable; previous agent's 0.10 test world, cheats on; switched to Peaceful for item-filter checks after a night zombie killed the tester)",
+    "privateHelpers": "kubejs/server_scripts/91_longest_night_dev.js (gitignored): /wbdev save and /wbdev quest <ids> read FTB Quests' live team data; 92_registry_autodump.js (gitignored) writes the registry dump and re-adds wb_dev, which was removed before every production check"
+  },
+  "tests": [
+    { "id": "git-recovery", "result": "passed", "observed": "Local branch was 1 commit behind origin (b76191f); fast-forwarded with no conflicts. Remaining local modifications were mod launch rewrites only (CRLF, missing final newline, an Iris timestamp comment); normalized back to the reviewed bytes, validate and validate --instance pass." },
+    { "id": "removal-m10-final-01", "result": "passed", "observed": "289 JARs on disk equal mods.current.json exactly. All 22 removed JARs are in .winterbound/quarantine/m10-final-01/mods/ with SHA-256 matching removals.json; none remain active. No script, data, quest, config/winterbound or override references to the 22 removed mod IDs. Client boots with 0 KubeJS errors (below)." },
+    { "id": "script-load", "result": "passed", "observed": "8/8 startup, 1/1 client and 20/20 server scripts (18 production plus 2 private developer scripts) with 0 errors and 0 warnings; several /reload cycles also reported no KubeJS errors." },
+    { "id": "registry-evidence", "result": "passed", "observed": "Private dump written 22:50 by the auto-dump in the 289-JAR client: 30687 items, 1148 entities, 175 biomes, 8 dimensions, 18283 advancements, 143 stats. Update-QuestRegistryEvidence resolved every authored reference (388 items, 121 advancements, 30 entities, 26 biomes, 5 dimensions, 2 stats); Build-Questbook --check passes with no static-scan warning; 42 chapters, 514 quests, 1205 IDs valid." },
+    { "id": "intro-armour-any-piece", "result": "passed", "observed": "Each quest reset by command, inventory cleared, one piece given, completion read from FTB live data. Completed by a single piece: Dressed for Snow (leather boots, helmet, chestplate, leggings), Iron on Your Back (iron chestplate, boots, helmet), Diamond for the Front Line (diamond helmet, leggings), Packing for the Underworld (golden leggings, helmet), Fur for the Pass (goat fur boots, helmet, leggings), Knightmetal (helmet, boots), Arctic Fur (helmet, boots). Refused: iron boots for the leather quest; leather helmet for the fur quest. Descriptions say 'any piece' in every case; the Epic Knights steel quests deliberately name a specific piece." },
+    { "id": "armour-before-prerequisite", "result": "passed-with-note", "observed": "The questbook uses FTB flexible progression, so armour held before the prerequisite records the task while the quest stays locked. Completing the prerequisite through its own task (the player path) then completes the armour quest automatically. Completing the prerequisite quest wholesale with /ftbquests change_progress complete does not, which explains the previous run's stuck leather and fur quests; that is a command artifact, not a player-facing bug." }
+  ],
+  "unrun": [],
+  "deferred": "Multiplayer, claims and dedicated-server behaviour (ADR-017, Batch G)."
+}

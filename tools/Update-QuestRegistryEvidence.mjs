@@ -13,7 +13,7 @@ for(const [kind,values] of Object.entries(dump.registries)){
 }
 const result=validateQuestbook(input);
 if(result.errors.length)throw Error(result.errors.join('\n'));
-const evidence={schemaVersion:1,observedAt:'2026-12-01',environment:'Java 17, Minecraft 1.20.1, Forge 47.4.6 integrated client; registry presence only, not gameplay compatibility',
+const evidence={schemaVersion:1,observedAt:fs.statSync(local).mtime.toISOString().slice(0,10),environment:'Java 17, Minecraft 1.20.1, Forge 47.4.6 integrated client; registry presence only, not gameplay compatibility',
  inventorySha256:crypto.createHash('sha256').update(fs.readFileSync('mods.current.json')).digest('hex'),
  registries:Object.fromEntries(Object.entries(used).map(([kind,refs])=>[kind,[...refs].sort()]))};
 fs.writeFileSync('questbook/registry-evidence.json',JSON.stringify(evidence,null,2)+'\n');
