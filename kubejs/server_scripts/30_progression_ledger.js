@@ -1004,6 +1004,12 @@ ServerEvents.commandRegistry(event => {
       wbSave(src.server, state)
       src.server.players.forEach(p => p.tell(Text.gold(`[WinterBound] The campaign is now sized for: ${C.profiles[state.flags.profile].title}. Progress and rewards are kept.`)))
       console.info(`[WinterBound ledger] campaign profile ${r}: ${state.flags.profile}`)
+      // A smaller profile can finish a project at once: hand out its milestone rewards and gifts now, as an
+      // offering would, instead of leaving them until the next login or claim (found in a fresh world, 2026-12-03).
+      src.server.players.forEach(p => {
+        const n = wbDeliver(src.server, p, wbLoad(src.server))
+        if (n > 0) p.tell(Text.gold(`[WinterBound] ${n} community reward(s) delivered to your inventory.`))
+      })
       return 1
     })))
     .then(Commands.literal('fragments').executes(ctx => {

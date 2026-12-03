@@ -703,7 +703,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "5d34ad23bad0c6d82bbd058ae5009ce80d740acd8cf333124aca8279fbb94d96",
+      "sha256": "e2240d533bd491b4205ff04a3cccf6088030dc7a63700531bf9eeeaf37e4a9dd",
       "targets": [
         "client",
         "server"
