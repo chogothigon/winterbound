@@ -23,20 +23,36 @@ No domain or IP address is assumed. Substitute your own.
 3. **Clone and start the wiki.**
 
    ```bash
-   git clone https://github.com/chogothigon/winterbound.git /opt/winterbound
+   git clone --branch claude/project-thread-nhqvuo https://github.com/chogothigon/winterbound.git /opt/winterbound
    cd /opt/winterbound/wiki
    docker compose up -d --build
    ```
+
+   The wiki lives on the active development branch, `claude/project-thread-nhqvuo`. `main` intentionally stays at alpha.4 and has no wiki, so a plain clone would fail to build.
 
 4. **Add a proxy host in Nginx Proxy Manager.**
    - Forward to `http://<lxc-address>:8080`.
    - Turn on *Block Common Exploits*.
    - Request a Let's Encrypt certificate and force SSL.
    - Websockets are not needed.
-5. **Update.** Run `./deploy.sh`, or `./deploy.sh <branch>`, from `/opt/winterbound/wiki`.
+5. **Update.** Run `./deploy.sh` from `/opt/winterbound/wiki`. It defaults to `claude/project-thread-nhqvuo`; pass another branch name to deploy that instead.
 
 The container runs Nginx as an unprivileged user with a read-only filesystem, on port 8080. TLS, the domain and access lists belong in Nginx Proxy Manager. Nothing in this folder holds a secret.
 
-### Without Docker
+### Without Docker (native Nginx on the LXC)
 
-Build `site/` as shown under *Build locally*. Then serve it with the system Nginx using `nginx.conf`: change `listen 8080` if needed, and set `root` to the `site/` path.
+The LXC then needs no nesting or keyctl.
+
+```bash
+sudo apt update && sudo apt install -y git nginx python3-venv
+sudo git clone --branch claude/project-thread-nhqvuo https://github.com/chogothigon/winterbound.git /opt/winterbound
+cd /opt/winterbound/wiki
+sudo python3 -m venv .venv && sudo .venv/bin/pip install -r requirements.txt
+sudo .venv/bin/mkdocs build --strict
+sudo sed 's#root /usr/share/nginx/html;#root /opt/winterbound/wiki/site;#' nginx.conf | sudo tee /etc/nginx/sites-available/winterbound-wiki >/dev/null
+sudo ln -sf /etc/nginx/sites-available/winterbound-wiki /etc/nginx/sites-enabled/winterbound-wiki
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Point the Nginx Proxy Manager proxy host at `http://<lxc-address>:8080` as above. To update: `cd /opt/winterbound && sudo git pull --ff-only && cd wiki && sudo .venv/bin/mkdocs build --strict`. Nginx serves the new `site/` at once.

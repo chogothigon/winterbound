@@ -2,9 +2,9 @@
 
 Community Christmas survival sandbox for 5–10 friends. Hardcore players gain depth, not greater importance.
 
-**0.6.0-dev: The Longest Night, experimental content candidate.** 310 original quests in 20 chapters, registered Star Ward and useful support stations, five-to-seven-wave event, persistent checkpoint recovery and bounded keepsakes. Client evidence is partial; full Story victory and safety acceptance remain open. [Current status](docs/PROJECT_STATUS.md) and [handoff](docs/HANDOFF.md) are authoritative. Active branch: `claude/project-thread-nhqvuo`; main intentionally stays alpha.4.
+**0.10.0-dev: The Northern Chronicle, client release candidate under acceptance.** 514 original quests in 42 chapters, the Northern Commission, six story acts from the first winter to the Northern Star, and optional professions and expeditions. Client acceptance is partial and the owner's natural playtest is still owed; dedicated-server and multiplayer testing are deferred to Batch G. [Current status](docs/PROJECT_STATUS.md), [release readiness](docs/RELEASE-READINESS.md) and [handoff](docs/HANDOFF.md) are authoritative. Active branch: `claude/project-thread-nhqvuo`; `main` intentionally stays at alpha.4. Clone with `git clone --branch claude/project-thread-nhqvuo https://github.com/chogothigon/winterbound.git`.
 
-Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. **311 active JARs**, including 23 pinned additions and 13 recorded original removals. [Current inventory](mods.current.json) is a candidate, not an approved release lock; [original inventory](mods.observed.json) preserves the original 301.
+Platform: **Minecraft 1.20.1 / Forge 47.4.6 / Java 17**. **289 active JARs** ([current inventory](mods.current.json)); [mods.lock.json](mods.lock.json) is the exact client release-candidate lock (not yet approved; `pack.json` `releaseLock` stays null until the owner approves). The [original inventory](mods.observed.json) preserves the inherited 301.
 
 - [Winter checkpoint and prepared demo](docs/M2-WINTER-CHECKPOINT.md), [server evidence](docs/testing/server-01.json), [generated-world samples](docs/testing/worldgen-01.json).
 - [Experimental Ubuntu LXC/server setup](server/README.md); exact download plan and authored overrides, no third-party JAR redistribution.
