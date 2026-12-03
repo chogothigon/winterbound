@@ -1,5 +1,23 @@
 # Decision log
 
+## ADR-060 — Final mod audit and removal batch m10-final-01 (accepted, 2026-12-03)
+
+Every JAR gets one audit row, generated from the inventory, curation, install sides, mods.toml dependencies, tracked references and the JAR's own contents (`tools/Audit-Mods.mjs`). Final decisions and their reasons live in `docs/inventory/final-decisions.json`, and Update-Curation applies them, so curation cannot drift.
+
+Remove 22 JARs that bypass progression (Better Pickaxe Trims, Exclusive Weapons and Super Ore Block, Epic Power Bracelets, More Bows and Arrows, Weapon Master), duplicate a kept system (Iron Chests, Traveler's Compass, JER, JE Archaeology, ItemPhysic, Time on Display, Trim Effects, Peaceful Hunger, Longer Following Time, the Mob Drops Recipes packs, More Useful Copper), or are orphan libraries (AzureLib Neo, BlockUI, libIPN). A removal is refused while any kept JAR needs it.
+
+JARs are quarantined, never deleted. The batch passes only after a fresh disposable world boots with it applied. Fourteen JARs stay under investigation, decided by measurement in the natural playtest; none blocks 1.0 by itself.
+
+AttributeFix is kept explicitly, because the Legendary Herald's health exceeds vanilla's 1,024 cap.
+
+## ADR-059 — Final design batch: full Chronicle, Act III hearth, proofs for shares (accepted, 2026-12-03)
+
+- The Northern Chronicle is written in full: 24 story chapters and 514 quests. Moved quests keep their IDs.
+- The Cold Sweat hearth moves to Act III, behind an optional Nether expedition whose main path can be traded for.
+- Every material project gets a construction delivery worth 30 to 32% of its goal, and a personal gift. Gifts are once per world, and the gift threshold stays at 24 points.
+- Specialist shares that a purchase could earn need proof of the work: *A Sweet Production Line* now needs a mechanical mixer the player placed.
+- Siege-owned secondary entities (an evoker's vexes) are tagged as event-owned. They hurt only participants, drop nothing, never count toward a wave, and leave with the attempt.
+
 ## ADR-058 — The Northern Chronicle: Commission, deliveries and gifts (accepted, 2026-12-02)
 
 The six acts become about 24 story chapters (design/NORTHERN-CHRONICLE.md), built one act at a time after a client-tested vertical slice. The Hearth Offering Box keeps its ID and recipe and becomes the Northern Commission, a clickable chat menu with preview and confirmation over the existing ledger; no custom GUI mod is added. Finished material projects give one shared construction delivery per world (about a third of the goal's value, scaled by campaign size), collected by a helper or the host into a chest against a desk; nothing is placed in the world. A delivery is one-shot, so re-offering it can never loop. Each project also gives a personal gift, once ever, to players who gave 24 points to it, or who arrived after it finished and gave 24 points to any project; players already in a world when this shipped count as present from the start. Gifts are ordinary keyed entitlements (pending through full inventories and offline time). Building objectives are honest self-checks. Introductory armour quests accept any single piece through item tags.

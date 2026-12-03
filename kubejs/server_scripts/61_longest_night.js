@@ -397,7 +397,8 @@ const wnEventEnemies = (server, n, all) => {
   if (!level) return out
   let r = wnD().leashRadius + 16
   let entities = all ? level.getEntities() : level.getEntitiesWithin(new WN_AABB(n.site.x-r, n.site.y-40, n.site.z-r, n.site.x+r, n.site.y+40, n.site.z+r))
-  entities.forEach(e => { if (e.tags.contains('wb_night') && e.tags.contains('winterbound_night_owned') && (all || !e.tags.contains('wb_night_projectile'))) out.push(e) })
+  // Secondary entities (vexes an event evoker summons) are owned but never counted; only a full clear removes them.
+  entities.forEach(e => { if (e.tags.contains('winterbound_night_owned') && (e.tags.contains('wb_night') || (all && e.tags.contains('wb_night_secondary'))) && (all || !e.tags.contains('wb_night_projectile'))) out.push(e) })
   return out
 }
 // Discard rather than kill: cleanup is never a defence action, loot source or wave death.
@@ -762,6 +763,18 @@ EntityEvents.spawned(event => {
     e.tags.add('wb_night_' + n.attemptId); e.tags.add(wnMarker(n))
     // One bounded expiry per arrow, including arrows that fly beyond the query volume.
     event.server.scheduleInTicks(60, () => { if (e.isAlive()) e.discard() })
+  }
+  // A mob an event enemy summons (an evoker's vexes) is owned by the event: it may hurt only participants, drops
+  // nothing, gives no experience or defence credit, and is removed with the attempt. It never counts toward a wave.
+  if (e.tags && !e.tags.contains('wb_night')) {
+    let owner = null
+    try { owner = e.owner } catch (err) { owner = null }
+    if (owner && owner.tags && owner.tags.contains('wb_night') && owner.tags.contains('winterbound_night_owned') && !e.tags.contains('wb_night_projectile') && String(e.type) !== 'minecraft:arrow') {
+      let n = wnLoad(event.server)
+      if (!n || n.phase !== 'active' || !owner.tags.contains(wnMarker(n))) { event.cancel(); return }
+      ;['winterbound_night_owned', 'wb_night_secondary', 'wb_night_' + n.attemptId].forEach(t => e.tags.add(t))
+      return
+    }
   }
   if (!e.tags || !e.tags.contains('wb_night') || !e.tags.contains('winterbound_night_owned')) return
   let n = wnLoad(event.server)

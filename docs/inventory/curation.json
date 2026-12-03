@@ -1227,7 +1227,7 @@
       ],
       "decision": "KEEP",
       "category": "gameplay-utilities",
-      "reason": "Small utility, equipment feedback or accessible safety feature; retain provisionally and balance within the relevant combat/onboarding batch.",
+      "reason": "Lifts vanilla's 1,024 maximum-health cap. The Frost Herald on Legendary (1,200 base, up to 4,000 scaled) needs it; no mods.toml declares it, so it must not be treated as an orphan library.",
       "applied": true,
       "sha256": "5d8cc8928ce480288d5b504663bb13104df56ac72ce5bf36f2743ec27c701112",
       "source": {
@@ -1262,7 +1262,8 @@
           "Publisher environment: client=required, server=required; dedicated-server test still required"
         ]
       },
-      "reviewScope": "Initial design/metadata decision; no claim of individual gameplay or dedicated-server testing."
+      "reviewScope": "Initial design/metadata decision; no claim of individual gameplay or dedicated-server testing.",
+      "finalReview": "keep"
     },
     {
       "filename": "azurelib-neo-1.20.1-3.1.2.jar",

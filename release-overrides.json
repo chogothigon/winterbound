@@ -713,7 +713,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "3cb0a0ac2b83b2a65d969a10962744447c8b1d098d6180a4abab544c3cc1efb5",
+      "sha256": "f3e2acdbb9a1f2bce05fa23bd978e971094595d28704f7cd6d37d34f9b2f2ded",
       "targets": [
         "client",
         "server"
@@ -783,7 +783,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/g_craft_engineering.snbt",
-      "sha256": "77638ae106614bb081ec42bf1c1dc8e33c82ae492ac3a9231d9191b4c6b22e7d",
+      "sha256": "05b8ed42a50f0c53d023ea3976a9548193af2f5099ca77732d49b0fa6ded1c95",
       "targets": [
         "client",
         "server"
@@ -843,7 +843,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "dd86c7f357fbf6a27b51b7d28997bc58a2bceea7f02d55d5253a2ba28b8af274",
+      "sha256": "879bcf8f742c5ee8fe65d96ef0fdd9b17248a1615ba29fda911c625246964736",
       "targets": [
         "client",
         "server"
@@ -1575,7 +1575,7 @@
     },
     {
       "path": "kubejs/startup_scripts/45_boss_damage.js",
-      "sha256": "0f7c9961bd93483869eeb6ffc233dc0b4b75fcea89897d5a1f5f5675ce7bd18e",
+      "sha256": "ae600a7dac856c9a1d5550a20ac8d6af9a3864cf5120abef3bc4278d856fe81e",
       "targets": [
         "client",
         "server"
@@ -1605,7 +1605,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "49f2b350d3d834fd935b8f34f49a4c038411711715aa8ad3819dcfe04b4bab5c",
+      "sha256": "c361aefc3bc3255687508767147ec7e0cf8b6fbf004f32b729ca0a8f95a9b417",
       "targets": [
         "client",
         "server"

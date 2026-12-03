@@ -53,7 +53,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.ShieldBlockEvent', e
 ;['LivingDropsEvent', 'LivingExperienceDropEvent'].forEach(name => {
   ForgeEvents.onEvent('net.minecraftforge.event.entity.living.' + name, event => {
     let e = event.getEntity()
-    if (e.tags.contains('wb_night') && e.tags.contains('winterbound_night_owned')) event.setCanceled(true)
+    if (e.tags.contains('winterbound_night_owned')) event.setCanceled(true) // event enemies and the mobs they summon
   })
 })
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingConversionEvent$Pre', event => {

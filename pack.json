@@ -6,7 +6,7 @@
   "forge": "47.4.6",
   "java": 17,
   "recommendedRamMb": 8192,
-  "status": "northern-chronicle-slice-static-validated",
+  "status": "northern-chronicle-final-static-validated",
   "observedInventory": "mods.observed.json",
   "currentInventory": "mods.current.json",
   "releaseLock": null,

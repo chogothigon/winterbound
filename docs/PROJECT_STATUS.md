@@ -1,6 +1,18 @@
 # WinterBound project status
 
-Updated **2026-12-02**. Phase: **0.10.0-dev — The Northern Chronicle** (feature freeze relaxed for story and quest expansion only; plan in [design/NORTHERN-CHRONICLE.md](../design/NORTHERN-CHRONICLE.md)). The vertical slice (Act I in four chapters, the Last Hearth storyline, the Northern Commission, the first construction delivery and gift, armour filters) is static-validated and waits for a client test. 0.9.x notes below are unchanged. Version in [pack.json](../pack.json). Backlog: [RELEASE-READINESS.md](RELEASE-READINESS.md). Balance report: [docs/balance](balance/README.md). **Not ready for Beta.**
+Updated **2026-12-03**. Phase: **0.10.0-dev, The Northern Chronicle, final design batch** (pack status `northern-chronicle-final-static-validated`). All the source work in the final brief is static-validated. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
+
+## 0.10 final batch (2026-12-03)
+
+- **Questbook:** 42 chapters and 514 quests. The Chronicle runs as 24 story chapters across Acts I to VI, plus *Beyond the Star*.
+- **Hearth and Nether:** the Cold Sweat hearth is in Act III. An optional Nether expedition opens Act III, and its main path can be traded for.
+- **Deliveries and gifts:** every material project has a construction delivery of 30 to 32% of its goal, and a personal gift.
+- **Northern Commission:** hardened. Previews go stale when any term changes, the desk and container are checked, collections are journalled, and the host can recover an interrupted one.
+- **Mod audit:** 289 JARs remain after removal batch m10-final-01 (22 JARs), with 0 dependency problems. **The batch is not yet applied on the device.**
+- **Siege:** an evoker's vexes are now event-owned. They drop nothing, hurt only participants and are never counted toward a wave.
+- **Chocolate shortcut:** *A Sweet Production Line* now needs a mixer the player placed.
+- **Tests:** Test-Progression 33 + 57, Test-Questbook 37, Test-LongestNight 30, Test-ChristmasReborn 20. The source validator passes.
+- **Next:** the device checks (Blocking items B1 to B6), then the export, a fresh import, and the owner playtest.
 
 ## Current state
 

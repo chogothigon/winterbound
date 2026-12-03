@@ -348,7 +348,7 @@ global.WB_CAMPAIGN = {
   // Credit goes to the first open project in `projects`; if none is open it waits and applies when one opens.
   accomplishments: {
     sorcery_brazier: { quest: '5A27C4B18E934006', proofKey: 'winterbound_ritual_operations', label: 'Keeper of the Brazier', points: 150, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth', 'northern_observatory', 'winter_guard'] },
-    engineering_mixer: { quest: '5A27C4B18E938006', label: 'A Sweet Production Line', points: 150, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth', 'northern_observatory', 'winter_guard'] },
+    engineering_mixer: { quest: '5A27C4B18E938006', proofKey: 'winterbound_mixer_proof', label: 'A Sweet Production Line', points: 150, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth', 'northern_observatory', 'winter_guard'] },
     hearth_feast: { quest: '5A27C4B18E937006', label: 'A Feast for the Settlement', points: 150, projects: ['great_bakery', 'winter_market', 'northern_railway', 'last_hearth', 'northern_observatory', 'winter_guard'] },
     steel_ready: { quest: '5A27C4B18E935004', proofKey: 'winterbound_shield_blocks', label: 'Ready for the Road', points: 120, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth', 'winter_guard', 'northern_observatory'] },
     powder_range: { quest: '5A27C4B18E936004', label: 'Range Day', points: 120, projects: ['winter_market', 'great_bakery', 'northern_railway', 'last_hearth', 'winter_guard', 'northern_observatory'] },

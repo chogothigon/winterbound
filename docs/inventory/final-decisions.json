@@ -323,6 +323,10 @@
       "decision": "remove",
       "batch": "m4-skills-01",
       "reason": "Replaced by WinterBound-authored Pufferfish Skills role trees (batch m4-skills-01); inherited combat/mining trees conflict with no-combat-XP-for-casual-roles rule."
+    },
+    "AttributeFix-Forge-1.20.1-21.0.4.jar": {
+      "decision": "keep",
+      "reason": "Lifts vanilla's 1,024 maximum-health cap. The Frost Herald on Legendary (1,200 base, up to 4,000 scaled) needs it; no mods.toml declares it, so it must not be treated as an orphan library."
     }
   },
   "overlaps": {

@@ -1,6 +1,21 @@
 # Development roadmap
 
-Updated **2026-12-02**. Current: **0.9.1-dev — The Player Experience** (feature freeze).
+Updated **2026-12-03**. This is the single roadmap. Current: **0.10.0-dev, The Northern Chronicle (final design batch)**. Feature classes are in [FINAL-AUDIT.md](FINAL-AUDIT.md), and the release gate is in [RELEASE-READINESS.md](RELEASE-READINESS.md) (Blocking, Important, Optional).
+
+## Path to 1.0
+
+| Step | What | State |
+|---|---|---|
+| A | Northern Chronicle Acts I to VI, hearth in Act III, Nether expedition, deliveries and gifts, Commission hardening | Done (static) |
+| B | Mod audit and removal batch m10-final-01 | Recorded; to apply on the device |
+| C | Siege safety, bypass review, script performance review | Done (static) |
+| D | Device checks: quarantine, registry dump, script load, questbook, Commission, GUI scales, presets | Next |
+| E | Wiki (MkDocs Material) built from the pack source; Nginx/LXC deploy files | In progress |
+| F | Release lock, client export, fresh CurseForge import, hashes recorded | After D |
+| G | Dedicated server and multiplayer beta | **Needs the owner's approval**; plan only |
+| H | Owner playtest (no cheats), fixes, 1.0 tag | After F |
+
+Earlier stages are below for history.
 
 | 0.9.1 exit criterion | State |
 |---|---|

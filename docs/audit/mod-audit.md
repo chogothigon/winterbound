@@ -117,7 +117,7 @@ No kept JAR depends on a removed one, and every mandatory dependency is provided
 | CorgiLib | 4.0.3.4 | corgilib | libraries | client+server |  | biomeswevegone | 0/0/0 | 0 | 0 | 0 | mixins | **keep** |
 | CoroUtil | 1.20.1-1.3.7 | coroutil | libraries | client+server |  | mobtimizations | 0/0/0 | - | - | - |  | **keep** |
 | Cozy | 1.1.1 | cozy | multiplayer-and-QoL | client+server | resourcefullib |  | 0/0/0 | 95 | 42 | 0 | mixins | **keep** |
-| Create | 6.0.8 | create | engineering | client+server | flywheel, ponder | createaddition, createdeco, interiors, sliceanddice, railways | 11/10/14 | 1766 | 640 | 69 | mixins, worldgen 69, recipes 1766 | **keep** |
+| Create | 6.0.8 | create | engineering | client+server | flywheel, ponder | createaddition, createdeco, interiors, sliceanddice, railways | 11/11/14 | 1766 | 640 | 69 | mixins, worldgen 69, recipes 1766 | **keep** |
 | Create Confectionery | 1.1.0 | create_confectionery | engineering-and-baking | client+server |  |  | 1/4/2 | 114 | 0 | 0 |  | **keep** |
 | Create Crafts & Additions | 1.20.1-1.3.3 | createaddition | engineering | client+server | create |  | 0/0/0 | 135 | 15 | 0 | mixins | **keep** |
 | Create Deco | 2.0.3-1.20.1-forge | createdeco | engineering | client+server | create |  | 1/2/1 | 1731 | 397 | 0 | mixins, recipes 1731 | **keep** |

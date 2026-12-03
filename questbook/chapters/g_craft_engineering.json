@@ -154,9 +154,18 @@
         "2. Pump the chocolate into a tank or straight to a spout.",
         "3. Spout or mould it into bars.",
         "",
-        "Make 16 full chocolate bars. The Winter Market and the Great Bakery always want treats, and the first line you run gives every community project a small boost."
+        "Place a mixer of your own, then make 16 full chocolate bars. The Winter Market and the Great Bakery always want treats, and the first line you run gives every community project a small boost."
       ],
       "tasks": [
+        {
+          "id": "5A27C4B18E93811B",
+          "type": "custom",
+          "tags": [
+            "winterbound_mixer_built"
+          ],
+          "title": "Place a mechanical mixer of your own",
+          "icon": "create:mechanical_mixer"
+        },
         {
           "id": "5A27C4B18E938106",
           "type": "item",

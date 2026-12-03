@@ -86,6 +86,13 @@ test('creative claims leave pending entitlements untouched',()=>{
 test('creative/editor completion cannot queue an accomplishment',()=>{
  const s=world(),p=player(s);p.creative=true;handlers.completed({getObject:()=>({getCodeString:()=>context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest}),getPlayer:()=>p});assert.equal(s.persistentData.getString('winterbound_campaign'),'');
 });
+test('chocolate-line share needs a mixer the player placed (journey shortcut 1)',()=>{
+ const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.engineering_mixer.quest;
+ assert.equal(context.global.WB_CAMPAIGN.accomplishments.engineering_mixer.proofKey,'winterbound_mixer_proof');
+ const event={getObject:()=>({getCodeString:()=>id}),getPlayer:()=>p};const sum=()=>{const st=api.wbLoad(s);return st&&st.projects?Object.values(st.projects).reduce((a,x)=>a+(x&&x.total||0),0):0};const before=sum();handlers.completed(event);
+ assert.equal(sum(),before);
+ p.persistentData.putInt('winterbound_mixer_proof',1);handlers.completed(event);assert.ok(sum()>before);
+});
 test('quest resets and team changes never duplicate UUID accomplishment credit',()=>{
  const s=world(),p=player(s),id=context.global.WB_CAMPAIGN.accomplishments.spirit_gifts.quest;p.persistentData.putInt('winterbound_gift_proof',3);
  const event={getObject:()=>({getCodeString:()=>id}),getPlayer:()=>p};handlers.completed(event);const first=api.wbLoad(s).projects.last_hearth.total;p.team='another';handlers.completed(event);assert.equal(api.wbLoad(s).projects.last_hearth.total,first);

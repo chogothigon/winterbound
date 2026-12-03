@@ -3,6 +3,7 @@
 //   winterbound_ritual_running  personal: you inspect an already-running Ars ritual brazier
 //   winterbound_gun_practice    personal: hostile mobs you defeated with TaCZ bullets (counts to 5)
 //   winterbound_ritual_operated personal: you activate a brazier you placed in eligible play
+//   winterbound_mixer_built     personal: you placed a Create mechanical mixer yourself in eligible play (proof for A Sweet Production Line)
 //   winterbound_gift_given      personal: gifts you gave that someone else unwrapped or a villager received (counts to 3)
 //   winterbound_rode_train      personal: you rode a Create train at least 48 blocks in one trip
 //   winterbound_rail_journey    personal: you rode a Create train at least 600 blocks in one trip (0.5.0)
@@ -54,6 +55,11 @@ BlockEvents.placed('ars_nouveau:ritual_brazier', event => {
   owners.putString(wbRitualPlaceKey(event.block), String(event.player.uuid))
   wbSaveBrazierOwners(event.server, owners)
 })
+// Proof for the chocolate-line share: bars bought from a friend no longer earn it (journey review, shortcut 1).
+BlockEvents.placed('create:mechanical_mixer', event => {
+  if (!event.player || !wbTaskEligible(event.player)) return
+  event.player.persistentData.putInt('winterbound_mixer_proof', Math.min(1000, Number(event.player.persistentData.getInt('winterbound_mixer_proof')) + 1))
+})
 BlockEvents.broken('ars_nouveau:ritual_brazier', event => {
   let owners = wbBrazierOwners(event.server)
   let key = wbRitualPlaceKey(event.block)
@@ -102,6 +108,12 @@ try {
       event.setCheck((data, player) => {
         if (Number(data.getProgress()) >= 1) return
         if (wbTaskEligible(player) && player.persistentData.getBoolean('winterbound_ritual_observed')) data.setProgress(1)
+      })
+    } else if (tags.indexOf('winterbound_mixer_built') >= 0) {
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        if (wbTaskEligible(player) && player.persistentData.getInt('winterbound_mixer_proof') > 0 && Number(data.getProgress()) < 1) data.setProgress(1)
       })
     } else if (tags.indexOf('winterbound_ritual_operated') >= 0) {
       event.setMaxProgress(1)
