@@ -102,8 +102,8 @@
     },
     {
       "path": "config/tips.json",
-      "sha256": "35379e495df740e4791824be425c4e1e94c6b362fc69d4ee590b9da8bfed24d1",
-      "reason": "Tips mod: built-in tipsmod namespace ignored so loading screens show WinterBound tips (title-screen batch, ADR-048)."
+      "sha256": "fc9662a10e2397d7bc43b91c83023dfd7861f4d9dbac6d5d74a28612aece3a02",
+      "reason": "Tips mod: built-in tipsmod namespace ignored so loading screens show WinterBound tips (title-screen batch, ADR-048); tip width 35% -> 25% of the screen so the pause-menu tip box clears the hearts at GUI scales 3 and 4 (final client acceptance 2026-12-02)."
     }
   ],
   "mutableFileReasons": {

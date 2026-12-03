@@ -50,7 +50,10 @@ const wbcExamples = (pid, route) => {
     for (let i = 0; i < ids.length && out.length < 4; i++) {
       let id = String(ids[i])
       let stack = Item.of(id)
-      out.push(`${wbcName(id)} ${wbcApi().itemValue(pid, route, id, t => stack.hasTag(t))}`)
+      let name = wbcName(id)
+      // Several mods name different items alike (four 'Candy Cane's); show each name once.
+      if (out.some(e => e.indexOf(name + ' ') === 0)) continue
+      out.push(`${name} ${wbcApi().itemValue(pid, route, id, t => stack.hasTag(t))}`)
     }
   } catch (e) { /* tag unavailable */ }
   return out
@@ -287,7 +290,9 @@ global.wbCommissionOpen = event => {
       player.tell(line)
       return
     }
-    player.tell(Text.yellow(offer.choices.length ? offer.choices.map(x => `${wbcC().projects[x.pid].title}: ${x.reason}`).join('; ') + '.' : `No open project needs ${wbcName(String(stack.id))} right now.`))
+    // Finished or locked projects are not worth listing: say why only for open projects that turned the item down.
+    let open = offer.choices.filter(x => x.reason !== 'locked or complete')
+    player.tell(Text.yellow(open.length ? open.map(x => `${wbcC().projects[x.pid].title}: ${x.reason}`).join('; ') + '.' : `No open project needs ${wbcName(String(stack.id))} right now.`))
   }
   wbcMenu(server, player)
 }

@@ -117,6 +117,7 @@
     {
       "id": "5A27C4B2000B0003",
       "scope": "community",
+      "hideDependencyLines": true,
       "x": 21,
       "y": -2.5,
       "size": 1.6,

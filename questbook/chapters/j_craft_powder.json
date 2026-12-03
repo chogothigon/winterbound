@@ -140,7 +140,7 @@
       "y": -2.5,
       "title": "The Ammunition Bench",
       "subtitle": "Rounds by the box",
-      "icon": "tacz:workbench_b",
+      "icon": { "id": "tacz:workbench_a", "Count": 1, "tag": { "BlockId": "tacz:ammo_workbench" } },
       "description": [
         "Place an ammunition workbench. It's where rounds are made, from Create sheets and gunpowder."
       ],
@@ -186,7 +186,7 @@
       "y": 2.5,
       "title": "The Attachment Bench",
       "subtitle": "Sights and grips",
-      "icon": "tacz:workbench_c",
+      "icon": { "id": "tacz:workbench_c", "Count": 1, "tag": { "BlockId": "tacz:attachment_workbench" } },
       "description": [
         "Place an attachment workbench. Scopes, grips, stocks and suppressors are made here."
       ],

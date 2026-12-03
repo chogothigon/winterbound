@@ -122,6 +122,7 @@
 				""
 				"Everyone receives a Festival Ribbon, and those in the square share a Gift Hamper. Nothing in the world is built, broken or changed: the celebration is light and sound."
 			]
+			hide_dependency_lines: true
 			icon: "winterbound:festival_star"
 			id: "5A27C4B2000B0003"
 			shape: "diamond"
