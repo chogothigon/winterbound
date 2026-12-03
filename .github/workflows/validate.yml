@@ -16,6 +16,15 @@ jobs:
           node tools/Update-Curation.mjs
           node tools/Write-RecipeRepairs.mjs
           git diff --exit-code -- docs/inventory/curation.json docs/inventory/curation.csv kubejs/data
+      - name: Verify the wiki matches the pack source
+        run: node tools/Build-Wiki.mjs --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the wiki strictly
+        run: |
+          python3 -m pip install --quiet -r wiki/requirements.txt
+          cd wiki && mkdocs build --strict
       - name: Check authored KubeJS syntax
         run: |
           node --check kubejs/server_scripts/05_compat_recipes.js

@@ -1,0 +1,16 @@
+# Run from the wiki/ folder: docker compose up -d --build
+# Publishes the wiki on port 8080 of the container host. Point a Nginx Proxy Manager proxy host at
+# http://<lxc-address>:8080 and let NPM handle the domain and TLS.
+services:
+  wiki:
+    build: .
+    image: winterbound-wiki:local
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    security_opt:
+      - no-new-privileges:true

@@ -21,7 +21,7 @@ Defaults for a fresh install (from `config/winterbound/keymap.json`, applied by 
 
 ## Things you click instead of typing
 
-- **Hearth Offering Box:** use it while holding goods to offer them to the open community project.
+- **Northern Commission desk:** use it to open the Commission menu: offer goods to the open project, deliver contracts, collect construction supplies into a chest or barrel beside the desk.
 - **Star Ward:** use it to see the Longest Night status and clickable difficulty and resume links.
 - **Festival Star:** placing it marks your festival square; the host gets a clickable confirmation link.
 - **Advent Calendar:** use it to see the 24 doors; click a green door to open it.

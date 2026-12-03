@@ -1,0 +1,169 @@
+# The First Workshop
+
+*Iron, real tools and a smithy of your own, and something buried under the old cellar.*
+
+13 quests.
+
+## Fur-Lined
+
+*The sewing table*
+
+Craft a sewing table. It sews insulation into armour you already wear, so you don't have to choose between protection and warmth.
+
+**To do:**
+
+- Sewing table (cold\_sweat)
+
+**After:** The Ruined Cellar
+
+## Lined for the Long Night
+
+*Wool, fur or feathers*
+
+Put a piece of armour and an insulating material (wool, fur, feathers or hide) into the sewing table and take the result. Its tooltip now shows the insulation.
+
+Spread insulation across your whole set. One heavily lined piece does less than four lightly lined ones.
+
+**To do:**
+
+- Earn an advancement
+
+**After:** Fur-Lined
+
+## Find Your Calling
+
+*Where to go from here*
+
+You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the Professions and Expeditions chapters and try the first step of anything that looks fun.
+
+The journal page talks about a hall and a hearth. When you're ready, the story continues in A Forgotten Settlement.
+
+**To do:**
+
+- I've picked something to try
+
+**After:** The First Workshop
+
+## Iron
+
+*Caves, ravines and a furnace*
+
+Iron ore is common in caves and cliffs. Smelt it in a furnace. Iron tools mine faster, and iron opens up buckets, shields and most of the machines in the North.
+
+**To do:**
+
+- Earn an advancement
+
+**After:** The Ruined Cellar
+
+## Suit Up
+
+*Any piece of armour*
+
+Any piece of armour counts: an iron helmet is a good first one, because it is cheap and stops a skeleton's arrow from hurting so much. Iron boots, leggings or a chestplate work just as well.
+
+**To do:**
+
+- Earn an advancement
+
+**After:** Iron
+
+## A Festive Touch
+
+*Christmas never leaves the North*
+
+Hang a string of glow lights in your home. They need amethyst, so they wait until you're mining underground.
+
+Out here, Christmas isn't a date on the calendar. The Christmas chapters have baking, gifts, sleds and decorations whenever you want them.
+
+**To do:**
+
+- Glow lights red (snowyspirit)
+
+**After:** Tools That Last
+
+## The Ruined Cellar
+
+*Act I: A Cold Beginning*
+
+Digging out a cellar, you hit worked stone: an old floor under the snow, and in the middle of it a flat hearthstone carved with a seal you don't recognise, a star over three peaks.
+
+Someone lived here long before the village. To dig deeper you'll need better tools than stone.
+
+**To do:**
+
+- Let's find out what's down there
+
+## Tools That Last
+
+*An iron pickaxe*
+
+Iron tools mine faster and last much longer. An iron pickaxe can also mine gold, redstone and diamonds, which stone can't.
+
+**To do:**
+
+- Earn an advancement
+
+**After:** Iron
+
+## Raise a Shield
+
+*Hold right-click to block*
+
+A shield is planks and one iron ingot. Hold it in your off hand (F swaps hands) and hold right-click to block arrows and blows.
+
+**To do:**
+
+- Shield
+
+**After:** Suit Up
+
+## Carry Water
+
+*A bucket*
+
+Three iron ingots make a bucket. Water puts out fires, makes farmland and, poured on lava, makes obsidian and stone.
+
+**To do:**
+
+- Water bucket
+
+**After:** Tools That Last
+
+## An Anvil
+
+*Repair, rename, combine*
+
+An anvil takes three iron blocks and four ingots. It repairs tools, combines enchantments and renames items. Put it in your workshop: it's the heart of a smithy.
+
+**To do:**
+
+- Anvil
+
+**After:** Carry Water
+
+## Hotter Fires
+
+*A blast furnace*
+
+A blast furnace smelts ores and metal tools twice as fast as a furnace. It needs smooth stone, a furnace and five iron.
+
+**To do:**
+
+- Blast furnace
+
+**After:** An Anvil
+
+## The First Workshop
+
+*A smithy of your own*
+
+Set up a proper workshop: a furnace and a blast furnace, an anvil, a crafting table and chests for your metals.
+
+With iron tools you finally break through the old hearthstone. Under it, wrapped in oilcloth, is a single page of a journal.
+
+**To do:**
+
+- My workshop has furnaces, an anvil, a crafting table and storage
+
+**After:** An Anvil, Raise a Shield, Lined for the Long Night

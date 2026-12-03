@@ -10,6 +10,7 @@
 !/tools/
 !/questbook/
 !/server/
+!/wiki/
 !/.github/
 !/mods.observed.json
 !/mods.current.json
@@ -113,3 +114,7 @@
 /kubejs/server_scripts/91_longest_night_dev.js
 /kubejs/server_scripts/92_registry_autodump.js
 !/branding/
+
+# Wiki build output
+wiki/site/
+wiki/.venv/
