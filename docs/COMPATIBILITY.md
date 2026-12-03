@@ -2,7 +2,7 @@
 
 ## Current — 0.6.0-dev experimental candidate
 
-311 JARs unchanged from 0.5.0; Minecraft 1.20.1 / Forge 47.4.6 / Java 17. [Status](PROJECT_STATUS.md) and [partial event evidence](testing/longest-night-01.json) supersede historical counts below. No approved release lock. Dedicated/headless/Linux/LXC/multiplayer runtime is deferred (ADR-017).
+289 JARs since removal batch m10-final-01 (checked on the client 2026-12-02; candidate lock `mods.lock.json`); Minecraft 1.20.1 / Forge 47.4.6 / Java 17. [Status](PROJECT_STATUS.md) and [partial event evidence](testing/longest-night-01.json) supersede historical counts below. No approved release lock. Dedicated/headless/Linux/LXC/multiplayer runtime is deferred (ADR-017).
 
 | Area | Current evidence | Outstanding |
 |---|---|---|

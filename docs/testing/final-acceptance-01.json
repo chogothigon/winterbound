@@ -16,13 +16,104 @@
     "privateHelpers": "kubejs/server_scripts/91_longest_night_dev.js (gitignored): /wbdev save and /wbdev quest <ids> read FTB Quests' live team data; 92_registry_autodump.js (gitignored) writes the registry dump and re-adds wb_dev, which was removed before every production check"
   },
   "tests": [
-    { "id": "git-recovery", "result": "passed", "observed": "Local branch was 1 commit behind origin (b76191f); fast-forwarded with no conflicts. Remaining local modifications were mod launch rewrites only (CRLF, missing final newline, an Iris timestamp comment); normalized back to the reviewed bytes, validate and validate --instance pass." },
-    { "id": "removal-m10-final-01", "result": "passed", "observed": "289 JARs on disk equal mods.current.json exactly. All 22 removed JARs are in .winterbound/quarantine/m10-final-01/mods/ with SHA-256 matching removals.json; none remain active. No script, data, quest, config/winterbound or override references to the 22 removed mod IDs. Client boots with 0 KubeJS errors (below)." },
-    { "id": "script-load", "result": "passed", "observed": "8/8 startup, 1/1 client and 20/20 server scripts (18 production plus 2 private developer scripts) with 0 errors and 0 warnings; several /reload cycles also reported no KubeJS errors." },
-    { "id": "registry-evidence", "result": "passed", "observed": "Private dump written 22:50 by the auto-dump in the 289-JAR client: 30687 items, 1148 entities, 175 biomes, 8 dimensions, 18283 advancements, 143 stats. Update-QuestRegistryEvidence resolved every authored reference (388 items, 121 advancements, 30 entities, 26 biomes, 5 dimensions, 2 stats); Build-Questbook --check passes with no static-scan warning; 42 chapters, 514 quests, 1205 IDs valid." },
-    { "id": "intro-armour-any-piece", "result": "passed", "observed": "Each quest reset by command, inventory cleared, one piece given, completion read from FTB live data. Completed by a single piece: Dressed for Snow (leather boots, helmet, chestplate, leggings), Iron on Your Back (iron chestplate, boots, helmet), Diamond for the Front Line (diamond helmet, leggings), Packing for the Underworld (golden leggings, helmet), Fur for the Pass (goat fur boots, helmet, leggings), Knightmetal (helmet, boots), Arctic Fur (helmet, boots). Refused: iron boots for the leather quest; leather helmet for the fur quest. Descriptions say 'any piece' in every case; the Epic Knights steel quests deliberately name a specific piece." },
-    { "id": "armour-before-prerequisite", "result": "passed-with-note", "observed": "The questbook uses FTB flexible progression, so armour held before the prerequisite records the task while the quest stays locked. Completing the prerequisite through its own task (the player path) then completes the armour quest automatically. Completing the prerequisite quest wholesale with /ftbquests change_progress complete does not, which explains the previous run's stuck leather and fur quests; that is a command artifact, not a player-facing bug." }
+    {
+      "id": "git-recovery",
+      "result": "passed",
+      "observed": "Local branch was 1 commit behind origin (b76191f); fast-forwarded with no conflicts. Remaining local modifications were mod launch rewrites only (CRLF, missing final newline, an Iris timestamp comment); normalized back to the reviewed bytes, validate and validate --instance pass."
+    },
+    {
+      "id": "removal-m10-final-01",
+      "result": "passed",
+      "observed": "289 JARs on disk equal mods.current.json exactly. All 22 removed JARs are in .winterbound/quarantine/m10-final-01/mods/ with SHA-256 matching removals.json; none remain active. No script, data, quest, config/winterbound or override references to the 22 removed mod IDs. Client boots with 0 KubeJS errors (below)."
+    },
+    {
+      "id": "script-load",
+      "result": "passed",
+      "observed": "8/8 startup, 1/1 client and 20/20 server scripts (18 production plus 2 private developer scripts) with 0 errors and 0 warnings; several /reload cycles also reported no KubeJS errors."
+    },
+    {
+      "id": "registry-evidence",
+      "result": "passed",
+      "observed": "Private dump written 22:50 by the auto-dump in the 289-JAR client: 30687 items, 1148 entities, 175 biomes, 8 dimensions, 18283 advancements, 143 stats. Update-QuestRegistryEvidence resolved every authored reference (388 items, 121 advancements, 30 entities, 26 biomes, 5 dimensions, 2 stats); Build-Questbook --check passes with no static-scan warning; 42 chapters, 514 quests, 1205 IDs valid."
+    },
+    {
+      "id": "intro-armour-any-piece",
+      "result": "passed",
+      "observed": "Each quest reset by command, inventory cleared, one piece given, completion read from FTB live data. Completed by a single piece: Dressed for Snow (leather boots, helmet, chestplate, leggings), Iron on Your Back (iron chestplate, boots, helmet), Diamond for the Front Line (diamond helmet, leggings), Packing for the Underworld (golden leggings, helmet), Fur for the Pass (goat fur boots, helmet, leggings), Knightmetal (helmet, boots), Arctic Fur (helmet, boots). Refused: iron boots for the leather quest; leather helmet for the fur quest. Descriptions say 'any piece' in every case; the Epic Knights steel quests deliberately name a specific piece."
+    },
+    {
+      "id": "armour-before-prerequisite",
+      "result": "passed-with-note",
+      "observed": "The questbook uses FTB flexible progression, so armour held before the prerequisite records the task while the quest stays locked. Completing the prerequisite through its own task (the player path) then completes the armour quest automatically. Completing the prerequisite quest wholesale with /ftbquests change_progress complete does not, which explains the previous run's stuck leather and fur quests; that is a command artifact, not a player-facing bug."
+    },
+    {
+      "id": "commission-desk",
+      "result": "passed",
+      "observed": "wb_dev removed; private fixture seeded the ledger (Last Hearth finished, Winter Market and Great Bakery open, Small profile). Desk used through the game's use key. Empty hand opens the menu; holding dirt says no open project needs it; holding cookies offers both the Winter Market and the Great Bakery; the preview states count, value and points; confirming after receiving 4 more cookies is refused as changed with nothing taken; confirming 20 blocks away and after the desk was removed are both refused with nothing taken; a preview does not survive a desk removal. Per-player daily route caps limit a delivery (24 of 64 cookies, 11 of 64 logs, 11 of 64 lanterns) and an at-cap preview says so. Contracts page lists 8 contracts with [Deliver] links; bread contract filled once, a second fill in the same window is refused with nothing taken."
+    },
+    {
+      "id": "commission-winter-market-small",
+      "result": "passed",
+      "observed": "Winter Market completed on the Small profile (goal 900) with festive, timber and ironwork deliveries. Completing it with a full inventory queued 4 rewards (Last Hearth lantern x4, Bell, Market Purse wallet, 8 copper coins); claim with a full inventory delivered 0, after clearing delivered all 4, a second claim delivered 0. The linked quests (Light the Last Hearth, Raise the Winter Market) are complete in FTB live data."
+    },
+    {
+      "id": "commission-construction-delivery",
+      "result": "passed",
+      "observed": "Collect with no container, and with a hopper against the desk, refused with nothing moved; a chest with 6 free slots refused (needs 7) with nothing moved; an empty chest received exactly 18 spruce logs, 35 stone bricks, 18 white wool, 9 lanterns, 9 chains, 7 garlands, 18 glass panes (Small profile counts); a second collect is refused as already collected. Interrupted collection (journal written, transfer not run, by private fixture) shows [Review] to the host, refuses collection, recover on a project without an interrupted collection is refused, reissue makes it collectable again and the next collect issued it once. Not claimed: atomicity of the inventory transfer and world save."
+    },
+    {
+      "id": "commission-scale-and-reload",
+      "result": "passed",
+      "observed": "Switching Small to Standard and back kept both projects finished and issued 0 new rewards; save and quit to title, rejoin: ledger identical (ops=26), claim delivers 0, collect refused as already collected."
+    },
+    {
+      "id": "commission-presentation-fixes",
+      "result": "passed",
+      "observed": "Found: project pages repeated identical names ('Candy Cane 2, Candy Cane 2, ...') and holding an item only finished projects take listed every finished project as 'locked or complete'. Fixed in 32_commission.js; after reload the Bakery page shows four distinct examples per route and a Bell gets 'No open project needs Bell right now.'"
+    },
+    {
+      "id": "questbook-chapters-gui3",
+      "result": "partial",
+      "observed": "Opened at GUI scale 3 (1600x900 window) through the chapter list. All 25 Northern Chronicle chapters were captured in order and inspected, plus about six profession, expedition and Christmas chapters; harness clicks near the bottom of the scrolled list did not land reliably, so the remaining chapters were not individually confirmed. Found and fixed: the Ammunition Bench and Attachment Bench quests in Firearms rendered as missing textures (TaCZ workbench items are drawn by code and need a BlockId tag; now tacz:workbench_a {BlockId:tacz:ammo_workbench} and tacz:workbench_c {BlockId:tacz:attachment_workbench}, confirmed rendering after /ftbquests reload). Found and fixed: in The Christmas Festival, the Prepare -> Celebrate dependency drew a line across the whole chapter; that quest now hides its dependency line (confirmed). Static check across all 42 chapters: every icon and item task resolves to an item; the only code-drawn (builtin/entity) items are Ars Nouveau books and devices, Alex's Caves map, falconry glove, Cataclysm egg and TaCZ items, of which only the two workbenches lacked required NBT."
+    },
+    {
+      "id": "gui-scale-tips-overlay",
+      "result": "partial",
+      "observed": "At GUI scale 3 the pause-menu Tips box (35% of screen width) ran into the hearts. Narrowed to 25% in config/tips.json; at scale 3 the box now ends left of the hotbar and hearts. Scale 4 could not be shown: a 1600x900 window caps the scale at 3. By geometry, at 1920x1080 scale 4 the hotbar starts at 31% of the width, clear of the 25% box (not observed). Scale 2 not observed. HUD at scale 3: hearts, Cold Sweat gauge, hunger, hotbar, minimap and Jade do not overlap."
+    },
+    {
+      "id": "jei-keys",
+      "result": "passed-static",
+      "observed": "Shipped first-launch keybindings (config/defaultoptions/keybindings.txt): JEI recipes R, uses U, questbook L, use = right mouse. Quest text that mentions JEI keys says U for uses and holding W for Create ponder, matching the bindings."
+    },
+    {
+      "id": "startup-time",
+      "result": "measured",
+      "observed": "Dev client relaunched with -Xmx8G straight into WB-Dev-Final-01: 85 seconds from launch to standing in the world, 0 KubeJS errors. One sample on this PC; not a Cozy/Performance preset comparison, no spark frame-time profile."
+    },
+    {
+      "id": "release-lock-candidate",
+      "result": "static",
+      "observed": "New tools/Build-ReleaseLock.mjs writes mods.lock.json from verified inventory records: 290 artifacts (289 JARs plus the Complementary Reimagined shader pack) with exact filename, version, SHA-256, size, CurseForge project and file IDs, mod IDs, install targets, side evidence, mods.toml dependencies resolved to artifacts, nested libraries and rights; 242 overrides with hashes and rights evidence. Status client-candidate, not approved; 18 open issues recorded in the lock (12 JARs updated since their side review, 6 files whose CurseForge third-party distribution flag is off). Build-ClientExport now refuses to build unless the inventory, shader pack and override hashes equal the lock. pack.json releaseLock stays null."
+    },
+    {
+      "id": "client-export-rc1",
+      "result": "static",
+      "observed": "dist/WinterBound-0.10.0-dev-rc1.zip, 354611 bytes, SHA-256 2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b; built twice, identical bytes. 290 CurseForge references (Minecraft 1.20.1, Forge 47.4.6, 8192 MB recommended) and 242 reviewed override files. Contains no JARs, worlds, logs, developer scripts (90/91/92), fixtures, personal options or ChristmasPack files; the two options.txt entries are the reviewed first-launch defaults. Not yet imported into CurseForge."
+    },
+    {
+      "id": "wiki-build",
+      "result": "passed",
+      "observed": "Build-Wiki and --check: 42 chapters, 514 quests, 289 mods, nothing out of date. Pinned MkDocs 1.6.1 / Material 9.7.6 (wiki/requirements.txt) strict build: 52 pages, no warnings. deploy.sh and the clone instructions now default to claude/project-thread-nhqvuo (main has no wiki); native-Nginx steps added. Not deployed."
+    }
   ],
-  "unrun": [],
-  "deferred": "Multiplayer, claims and dedicated-server behaviour (ADR-017, Batch G)."
+  "unrun": [
+    "Fresh CurseForge import of the rc1 export into a new profile (needs the CurseForge app; owner step)",
+    "Standard Longest Night on the revised siege, including destruction boundaries, creepers, vexes and the Herald second phase (I1)",
+    "Cozy and Performance presets with spark measurements (I3)",
+    "Nether trade-only route playthrough (I4)",
+    "Early cold grace, starter sheep, clothing, farming and tutorial checks in a new world",
+    "Owner natural-progression playtest (B9)"
+  ],
+  "deferred": "Multiplayer, claims, a second helper collecting, and dedicated-server behaviour (ADR-017, Batch G)."
 }

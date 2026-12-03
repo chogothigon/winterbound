@@ -1,3 +1,11 @@
+# WinterBound handoff — 2026-12-02 (0.10.0-dev, client release candidate rc1)
+
+State: final client acceptance is partly done ([evidence](testing/final-acceptance-01.json)); the open list is [RELEASE-READINESS.md](RELEASE-READINESS.md). The rc1 ZIP is built locally at `dist/WinterBound-0.10.0-dev-rc1.zip` (SHA-256 `2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b`); rebuild it byte-for-byte with `node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc1.zip`. After any mod or override change run `node tools/Build-ReleaseLock.mjs` first: the export builder refuses to run when the inventory and the lock differ.
+
+Harness notes: `tools/dev/GameInput.ps1` now sends extended keys correctly (END, arrows) and has a `wheel:` step. The private `91_longest_night_dev.js` has `/wbdev commissionseed`, `/wbdev interrupt <project>` and `/wbdev ledger` for Commission fixtures. A 1600x900 window caps GUI scale at 3; use 1920x1080 to see scale 4.
+
+Next: owner import and playtest ([OWNER-PLAYTEST.md](testing/OWNER-PLAYTEST.md)), lock approval, Standard siege safety run, presets.
+
 # WinterBound handoff — 2026-12-02 (0.10.0-dev, Northern Chronicle slice)
 
 Read [the outline](../design/NORTHERN-CHRONICLE.md) first. The slice is in: Act I as four chapters (`a_welcome`, `a_home`, `a_land`, `b_survival` now *The First Workshop*), Act II's first two chapters (`c_settlement`, `c_hearth`), the Commission menu (`kubejs/server_scripts/32_commission.js`), Last Hearth delivery and gift (definitions in `25_campaign_definitions.js`, logic in `30_progression_ledger.js`), armour tags in `10_winter_world.js`. Quest edits used a scratch helper; IDs follow `questbook/ids.json` allocations `home`, `land`, `settlement`, `hearthstory`.

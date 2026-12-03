@@ -1,14 +1,27 @@
 # WinterBound project status
 
-Updated **2026-12-03**. Phase: **0.10.0-dev, The Northern Chronicle, final design batch** (pack status `northern-chronicle-final-static-validated`). All the source work in the final brief is static-validated. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
+Updated **2026-12-02**. Phase: **0.10.0-dev, The Northern Chronicle, client release candidate rc1** (pack status `northern-chronicle-client-candidate-rc1`). The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
 
-## 0.10 final batch (2026-12-03)
+## Final client acceptance (2026-12-02, resumed session)
+
+Evidence: [final-acceptance-01](testing/final-acceptance-01.json). Observer: agent, singleplayer, 289-JAR dev client, disposable world `WB-Dev-Final-01`.
+
+- **Passed:** removal batch m10-final-01 on the device (289 JARs equal the inventory; 22 quarantined with matching hashes); clean script load (0 KubeJS errors); fresh registry evidence (every authored reference resolves); introductory armour accepts any single piece; Northern Commission desk, refusals, daily caps, contracts, Winter Market completion on the Small profile, construction delivery, interrupted-collection recovery, scale change and save/reload.
+- **Fixed in the client:** repeated example names and finished projects listed on the Commission pages; two missing TaCZ workbench icons in *Firearms*; a dependency line across *The Christmas Festival*; the Tips box overlapping the hearts at GUI scale 3 (narrowed to 25%).
+- **Partial:** 31 of 42 chapters inspected at GUI scale 3 (the rest checked statically); GUI scales 4 and 2 not observed.
+- **Release candidate:** candidate lock `mods.lock.json` (290 artifacts, 242 overrides, 18 open issues; `node tools/Build-ReleaseLock.mjs`), not approved, `releaseLock` null. Export `dist/WinterBound-0.10.0-dev-rc1.zip` (local, gitignored), SHA-256 `2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b`, reproducible; the builder refuses to run if the inventory differs from the lock.
+- **Wiki:** Build-Wiki and the pinned MkDocs strict build pass; deploy defaults fixed; native Nginx steps documented. Not deployed.
+- **Unrun:** fresh CurseForge import, Standard siege with safety checks (I1), presets (I3), Nether trade route (I4), new-world early-game checks (cold grace, sheep, clothing, farming, tutorials), owner playtest (B9). Multiplayer and the dedicated server stay deferred (Batch G).
+- **Tests:** Test-Questbook 37, Test-Progression 33 + 57, Test-LongestNight 30, Test-ChristmasReborn 20; validate and validate --instance pass.
+- **Next:** the owner imports the rc1 ZIP and plays [OWNER-PLAYTEST.md](testing/OWNER-PLAYTEST.md); approve or amend the lock; run the Standard siege safety check.
+
+## 0.10 final batch (2026-12-03 source batch)
 
 - **Questbook:** 42 chapters and 514 quests. The Chronicle runs as 24 story chapters across Acts I to VI, plus *Beyond the Star*.
 - **Hearth and Nether:** the Cold Sweat hearth is in Act III. An optional Nether expedition opens Act III, and its main path can be traded for.
 - **Deliveries and gifts:** every material project has a construction delivery of 30 to 32% of its goal, and a personal gift.
 - **Northern Commission:** hardened. Previews go stale when any term changes, the desk and container are checked, collections are journalled, and the host can recover an interrupted one.
-- **Mod audit:** 289 JARs remain after removal batch m10-final-01 (22 JARs), with 0 dependency problems. **The batch is not yet applied on the device.**
+- **Mod audit:** 289 JARs remain after removal batch m10-final-01 (22 JARs), with 0 dependency problems. Applied and checked on the device on 2026-12-02 (above).
 - **Siege:** an evoker's vexes are now event-owned. They drop nothing, hurt only participants and are never counted toward a wave.
 - **Chocolate shortcut:** *A Sweet Production Line* now needs a mixer the player placed.
 - **Tests:** Test-Progression 33 + 57, Test-Questbook 37, Test-LongestNight 30, Test-ChristmasReborn 20. The source validator passes.

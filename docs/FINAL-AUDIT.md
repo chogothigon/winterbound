@@ -2,6 +2,8 @@
 
 Written **2026-12-03** for the final design, optimisation and release-preparation brief. It replaces the scattered milestone checkpoints as the one place that says what each feature is and what happens to it before release. History stays in [CHANGELOG.md](../CHANGELOG.md), the milestone checkpoints and [DECISIONS.md](DECISIONS.md); the release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the plan is [ROADMAP.md](ROADMAP.md).
 
+**Update 2026-12-02:** the final client acceptance moved several features to runtime-tested (Commission, armour quests, removal batch, registry evidence); see [final-acceptance-01](testing/final-acceptance-01.json). Where this audit says static-validated for those, the evidence file wins.
+
 Evidence words, used everywhere in this audit:
 
 - **Runtime-tested:** seen working in the client, with a record in `docs/testing/`.

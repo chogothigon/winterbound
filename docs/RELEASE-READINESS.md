@@ -1,6 +1,6 @@
 # WinterBound release checklist
 
-This is the single authoritative list. It was updated **2026-12-03** at 0.10.0-dev, "The Northern Chronicle", final design batch. Feature classes and the reasons behind them are in [FINAL-AUDIT.md](FINAL-AUDIT.md). Historical evidence stays in `docs/testing/`.
+This is the single authoritative list. It was updated **2026-12-02** at 0.10.0-dev, "The Northern Chronicle", after the resumed final client acceptance (evidence: [final-acceptance-01](testing/final-acceptance-01.json)). Feature classes and the reasons behind them are in [FINAL-AUDIT.md](FINAL-AUDIT.md). Historical evidence stays in `docs/testing/`.
 
 Status words:
 
@@ -10,19 +10,19 @@ Status words:
 - **Unrun**
 - **Deferred**: belongs to the server and multiplayer phase (ADR-017).
 
-**Verdict: not ready for release.** All the source work in the brief is done and static-validated. What remains is client checking on the device, the export, and the owner's playtest.
+**Verdict: not ready for release.** The client release candidate `dist/WinterBound-0.10.0-dev-rc1.zip` is built from an exact candidate lock. Still owed: a fresh CurseForge import of it (B8), the owner's natural playtest (B9), the ChristmasPack rights decision (B10), the owner's approval of the lock, and the important items below. Multiplayer is deferred to Batch G.
 
 ## Blocking (no release candidate without these)
 
 | # | Item | Status | How to close |
 |---|---|---|---|
-| B1 | Apply removal batch m10-final-01 on the device | Unrun | Move the 22 JARs to `.winterbound/quarantine/m10-final-01/mods/`, run `node tools/Update-Inventory.mjs`, then `node tools/validate.mjs --instance <instance>`. Boot a fresh disposable world and set `runtimeResult` in removals.json. |
-| B2 | Registry evidence from the client | Unrun | Run `/wbdev dumpregistries` in a dev world, then `node tools/Update-QuestRegistryEvidence.mjs`. Build-Questbook must stop warning about the static scan. |
-| B3 | Clean script load with the 0.10 sources | Unrun | Startup and server scripts load with 0 KubeJS errors, and the self-test passes. |
-| B4 | Questbook in the client: all 42 chapters open, no missing icons, armour quests accept any single piece | Static | Open each chapter at GUI scale 3. Hand in one fur piece and one gold piece. |
-| B5 | Northern Commission in a fresh world | Static | Open the desk. Preview, confirm and collect into a chest. Check that a stale preview is refused, that the contracts page links work, and that host recovery works after an interrupted collection. |
-| B6 | Construction delivery and gift for one project, end to end | Static | Use the Winter Market on a small profile. The delivery lands, the gift is given once, and a re-log grants nothing new. |
-| B7 | Release lock and client export | Unrun | Fill `mods.lock.json` from the final inventory and build with `node tools/Build-ClientExport.mjs`. Record the ZIP's SHA-256 and the source commit in pack.json. |
+| B1 | Apply removal batch m10-final-01 on the device | Passed ([final-acceptance-01](testing/final-acceptance-01.json)) | Move the 22 JARs to `.winterbound/quarantine/m10-final-01/mods/`, run `node tools/Update-Inventory.mjs`, then `node tools/validate.mjs --instance <instance>`. Boot a fresh disposable world and set `runtimeResult` in removals.json. |
+| B2 | Registry evidence from the client | Passed ([final-acceptance-01](testing/final-acceptance-01.json)) | Run `/wbdev dumpregistries` in a dev world, then `node tools/Update-QuestRegistryEvidence.mjs`. Build-Questbook must stop warning about the static scan. |
+| B3 | Clean script load with the 0.10 sources | Passed ([final-acceptance-01](testing/final-acceptance-01.json)) | Startup and server scripts load with 0 KubeJS errors, and the self-test passes. |
+| B4 | Questbook in the client: all 42 chapters open, no missing icons, armour quests accept any single piece | Partial: armour passed; 31 of 42 chapters inspected, two missing icons and a stray line fixed; the rest checked statically ([final-acceptance-01](testing/final-acceptance-01.json)) | Open each chapter at GUI scale 3. Hand in one fur piece and one gold piece. |
+| B5 | Northern Commission in a fresh world | Passed in a seeded disposable world, not a new one ([final-acceptance-01](testing/final-acceptance-01.json)) | Open the desk. Preview, confirm and collect into a chest. Check that a stale preview is refused, that the contracts page links work, and that host recovery works after an interrupted collection. |
+| B6 | Construction delivery and gift for one project, end to end | Passed ([final-acceptance-01](testing/final-acceptance-01.json)) | Use the Winter Market on a small profile. The delivery lands, the gift is given once, and a re-log grants nothing new. |
+| B7 | Release lock and client export | Partial: candidate lock and rc1 export built (SHA-256 `2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b`); the owner approves the lock and its 18 open issues, then `pack.json` `releaseLock` is set | `node tools/Build-ReleaseLock.mjs`, then `node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc1.zip`. The builder refuses any difference from the lock. |
 | B8 | Fresh CurseForge import of that export reaches a new world | Unrun | Use 8 GB. Record the time to the title screen and the time to spawn. |
 | B9 | Owner natural-progression playtest (no cheats), first 60 minutes | Unrun | Follow [testing/OWNER-PLAYTEST.md](testing/OWNER-PLAYTEST.md). |
 | B10 | Rights for the inherited ChristmasPack textures | Open | The owner decides: keep with evidence, or replace or remove them. |
@@ -32,11 +32,11 @@ Status words:
 | # | Item | Status |
 |---|---|---|
 | I1 | One Standard Longest Night on the 0.9.1 siege, including the Herald's second phase and an evoker's vexes (Legendary, or a cheats-on lab) | Static (siege-safety fixes in FINAL-AUDIT section 3) |
-| I2 | GUI scales 2 to 4: the Tips box overlapping the hearts at scale 4; the JEI keys shown in the quests (U and R) | Partial |
-| I3 | Cozy and Performance presets, with frame time and memory measured with spark | Unrun |
+| I2 | GUI scales 2 to 4: the Tips box overlapping the hearts at scale 4; the JEI keys shown in the quests (U and R) | Partial: Tips box narrowed and clear at scale 3; scale 4 needs a 1080p window (analysis only); scale 2 unseen; JEI keys match |
+| I3 | Cozy and Performance presets, with frame time and memory measured with spark | Unrun (one startup sample: 85 s from launch to in-world at 8 GB) |
 | I4 | Nether expedition, played once through trades only, with no portal | Static |
 | I5 | Investigate list: structure density per hour of travel, AI-Improvements and mobtimizations during the siege, and the lootintegrations tables | Unrun |
-| I6 | Wiki builds strictly and deploys behind Nginx (see [wiki/README.md](../wiki/README.md)) | Static |
+| I6 | Wiki builds strictly and deploys behind Nginx (see [wiki/README.md](../wiki/README.md)) | Strict build passed; branch defaults fixed; not deployed |
 | I7 | MCA onboarding offers only winter starts | Partial |
 | I8 | Engineering, magic and storage tutorials (mixer, trains, AE2, Ars, Iron's) | Partial |
 

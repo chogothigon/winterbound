@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0-dev, final client acceptance and rc1 (2026-12-02)
+
+Runtime-tested in singleplayer unless stated; evidence in [final-acceptance-01](docs/testing/final-acceptance-01.json).
+
+- Removal batch m10-final-01 applied and checked on the device: 289 JARs, clean script load, fresh registry evidence.
+- Introductory armour quests accept any single piece (checked piece by piece).
+- Northern Commission accepted end to end on the Small profile, including the Winter Market, construction delivery, interrupted-collection recovery, scale change and reload. Fixed: project pages repeated example names; holding an item only finished projects take listed them all as locked.
+- Questbook: the Ammunition and Attachment Bench icons in *Firearms* rendered as missing textures (TaCZ needs a BlockId tag); the *Celebrate the Festival* dependency line crossed the whole chapter. Both fixed.
+- Pause-menu Tips box narrowed from 35% to 25% of the screen so it clears the hearts at GUI scale 3.
+- New `tools/Build-ReleaseLock.mjs` writes the candidate lock `mods.lock.json` (290 artifacts, 242 overrides, 18 open issues; not approved). `Build-ClientExport` refuses to build when the inventory differs from the lock.
+- Client export rc1 built (static; not yet imported): SHA-256 `2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b`.
+- Wiki: deploy and clone defaults now use the development branch (main has no wiki); native Nginx instructions added; strict MkDocs build passes. Not deployed.
+- Developer input harness: extended keys and mouse wheel.
+
 ## 0.10.0-dev, final design batch (2026-12-03)
 
 Owner brief: final design, optimisation and release preparation. Everything below is **static-validated** (questbook, campaign and logic tests); nothing here has been seen in the client yet.
