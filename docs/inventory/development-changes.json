@@ -82,13 +82,28 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "fa353ac8876cf0acf287e2979b58783987df39409bf935235882fd8bccc547a0",
+      "sha256": "4998328ad921633d21be343aedf2f36d8365f4e5ad443ed9b9c34092697fac71",
       "reason": "Alpha.5 control scheme generated from config/winterbound/keymap.json by tools/Apply-Keymap.mjs (ADR-021). 0.8.0: questbook L, skills K, JourneyMap quick waypoint Ctrl+B, shader toggle Ctrl+K, advancements Alt+L (ADR-045)."
     },
     {
       "path": "config/ftbquests/quests/data.snbt",
       "sha256": "fdaea59b1258f34b0f16624292c9f0beb6bbb8f463465b2955980e74aa70740e",
       "reason": "0.3.0 questbook: flexible progression mode so players are never locked out of later quests by unticked tutorials (ADR-025)."
+    },
+    {
+      "path": "config/defaultoptions/options.txt",
+      "sha256": "90c02e6d058a60e1444136636a4ed71f37a0002e19c132e1a35bceebb0d90de4",
+      "reason": "0.9.1 client defaults: GUI scale 3, FPS counter off (Default Options first-launch values; a player's saved options are never overwritten)."
+    },
+    {
+      "path": "config/mca.json",
+      "sha256": "45612c5f6aff4e24c8aeeb64b4deb032e37e54ff6e4cc2c11407c2319585578f",
+      "reason": "MCA: destiny starts limited to snowy and taiga villages, villager AI chat off by default (owner decision 2026-12-02; host guide documents re-enabling)."
+    },
+    {
+      "path": "config/tips.json",
+      "sha256": "35379e495df740e4791824be425c4e1e94c6b362fc69d4ee590b9da8bfed24d1",
+      "reason": "Tips mod: built-in tipsmod namespace ignored so loading screens show WinterBound tips (title-screen batch, ADR-048)."
     }
   ],
   "mutableFileReasons": {
