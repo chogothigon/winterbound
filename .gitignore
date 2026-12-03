@@ -14,6 +14,7 @@
 !/.github/
 !/mods.observed.json
 !/mods.current.json
+!/mods.lock.json
 !/pack.json
 !/release-overrides.json
 !/resourcepacks/

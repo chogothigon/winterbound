@@ -21,6 +21,23 @@ const outArg = process.argv.indexOf('--out');
 const out = path.resolve(root, outArg > 0 ? process.argv[outArg + 1] : `dist/WinterBound-${pack.version}.zip`);
 
 const errors = [];
+// 0.10 final: the export must equal the exact candidate lock (tools/Build-ReleaseLock.mjs): same JARs, bytes, CurseForge
+// files, shader pack and override hashes. An approved lock (pack.json releaseLock) will replace the candidate later.
+const lockPath = path.join(root, pack.releaseLock || 'mods.lock.json');
+if (!fs.existsSync(lockPath)) errors.push('mods.lock.json missing: run node tools/Build-ReleaseLock.mjs');
+else {
+  const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+  const key = a => `${a.filename}|${a.sha256}|${a.source.projectId}|${a.source.fileId}`;
+  const want = new Set(lock.artifacts.filter(a => a.kind !== 'shaderpack').map(key));
+  const have = new Set(inventory.mods.map(m => `${m.filename}|${m.sha256}|${(m.curseforge || {}).projectId}|${(m.curseforge || {}).fileId}`));
+  for (const k of have) if (!want.has(k)) errors.push(`not in lock: ${k.split('|')[0]}`);
+  for (const k of want) if (!have.has(k)) errors.push(`in lock but not in inventory: ${k.split('|')[0]}`);
+  for (const x of pack.extraProjects || []) if (!lock.artifacts.some(a => a.source.projectId === x.projectID && a.source.fileId === x.fileID)) errors.push(`shader pack ${x.name} not in lock`);
+  const lockOv = new Map(lock.overrides.map(o => [o.path, o.sha256]));
+  for (const f of overrides.files) if (lockOv.get(f.path) !== f.sha256) errors.push(`override not in lock or hash differs: ${f.path}`);
+  if (lockOv.size !== overrides.files.length) errors.push('lock lists overrides that release-overrides.json does not');
+  if (lock.packVersion !== pack.version) errors.push(`lock is for ${lock.packVersion}, pack is ${pack.version}`);
+}
 if (!(pack.recommendedRamMb >= 4096)) errors.push('pack.json: recommendedRamMb missing (CurseForge would fall back to the launcher default, 4 GB on a stock install)');
 const files = inventory.mods.map(m => {
   const cf = m.curseforge || {};

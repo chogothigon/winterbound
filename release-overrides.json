@@ -813,7 +813,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
-      "sha256": "0b15fc30d4a15292f74f2d29a46511bc837092f69f630292101715dad3f18d95",
+      "sha256": "12863311e7085120278ffd0ffc057bf0401d12d6ff69732974e3d23b8b374a46",
       "targets": [
         "client",
         "server"
@@ -2048,7 +2048,7 @@
     },
     {
       "path": "config/tips.json",
-      "sha256": "35379e495df740e4791824be425c4e1e94c6b362fc69d4ee590b9da8bfed24d1",
+      "sha256": "fc9662a10e2397d7bc43b91c83023dfd7861f4d9dbac6d5d74a28612aece3a02",
       "targets": [
         "client"
       ],
@@ -2159,7 +2159,7 @@
     },
     {
       "path": "kubejs/server_scripts/32_commission.js",
-      "sha256": "06f4d6f6b56621c4941ad248da61b04416bf74b5953e946b25144dfa794d37e5",
+      "sha256": "cbd15c756bf24dcd68e4e0e7c3c67fbd47ab3635143ee310d91b9834605c270c",
       "targets": [
         "client",
         "server"
@@ -2329,7 +2329,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/w_festival.snbt",
-      "sha256": "87626f5f56bff3ad92e6d8f31d94a27969ccab264a40a7ee97fa27aa56efb46d",
+      "sha256": "9a38ad78a085d3d5969722e9fea8fd0f5d6c10e4a229a8ef6aa316ac822710c4",
       "targets": [
         "client",
         "server"
