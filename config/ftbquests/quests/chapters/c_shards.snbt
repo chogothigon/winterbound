@@ -1,0 +1,212 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_shards"
+	group: "5A27C4B18E931001"
+	icon: "winterbound:star_shard"
+	id: "5A27C4B2001A0000"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200190008"
+			]
+			description: [
+				"Corwin's notes say the shards answer to remarkable deeds, not to digging. A long train journey, a master chef's table, a survey of the whole sky, a guardian beaten in another world: each brings one home."
+				"More than half of the deeds need no fighting. Twelve shards are needed for a group of five to seven."
+			]
+			icon: "winterbound:star_shard"
+			id: "5A27C4B2001A0001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act IV, part three"
+			tasks: [
+				{
+					id: "5A27C4B2001A1000"
+					title: "I've read how the shards come back"
+					type: "checkmark"
+				}
+			]
+			title: "&6A Shard for Every Deed"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001A0001"
+			]
+			description: [
+				"A pool of water ringed with flowers, with a diamond thrown in, opens a portal to the Twilight Forest. Several shards fell there."
+				"&aThe Twilight Forest&r chapter takes it from here."
+			]
+			icon: "twilightforest:twilight_portal_miniature_structure"
+			id: "5A27C4B2001A0002"
+			optional: true
+			shape: "circle"
+			subtitle: "Where shards fell in the dark"
+			tasks: [
+				{
+					dimension: "twilightforest:twilight_forest"
+					id: "5A27C4B2001A1001"
+					type: "dimension"
+				}
+			]
+			title: "Into the Twilight"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001A0001"
+			]
+			description: [
+				"Above the clouds lie two more lands, one always day and one always night. The Observatory traced shards to both."
+				"&aThe Skylands&r chapter takes it from here."
+			]
+			icon: "blue_skies:zeal_lighter"
+			id: "5A27C4B2001A0003"
+			optional: true
+			shape: "circle"
+			subtitle: "Where shards fell in the light"
+			tasks: [
+				{
+					advancement: "blue_skies:thinking_with_portals"
+					criterion: ""
+					id: "5A27C4B2001A1002"
+					type: "advancement"
+				}
+			]
+			title: "Into the Skylands"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001A0001"
+			]
+			description: [
+				"Most shards come back from peaceful deeds: surveying the sky, a long train ride, a master chef's table, gifts for the whole village, shepherding."
+				"The shard list (&f/winterbound fragments&r, or ask the host) shows which deeds are done and which remain. Pick one that suits you."
+			]
+			icon: "winterbound:star_chart"
+			id: "5A27C4B2001A0004"
+			shape: "rsquare"
+			subtitle: "A peaceful deed"
+			tasks: [
+				{
+					id: "5A27C4B2001A1003"
+					title: "I've chosen a peaceful deed to chase"
+					type: "checkmark"
+				}
+			]
+			title: "A Shard Without a Sword"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001A0004"
+			]
+			description: [
+				"With the shards together, the last page of the journal finally makes sense: the Star broke on the Longest Night, and that night comes round again."
+				"Something in the dark wants it to stay broken. The Winter Guard has to be ready."
+			]
+			icon: "minecraft:writable_book"
+			id: "5A27C4B2001A0005"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B2001A8000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "C. Hale"
+							generation: 0
+							pages: [
+								"{\"text\":\"I have worked it out. The Star broke on the longest night of the year, and the longest night comes every year.\"}"
+								"{\"text\":\"Most years nothing happens. Some years the dark comes back to finish the job. Its herald walks ahead of it in frost.\"}"
+								"{\"text\":\"If you are gathering the pieces, it will notice. Build a ward. Hold it until dawn. Do not do it alone.\\n- C.H.\"}"
+							]
+							title: "Observing Journal, last entry"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Twelve shards and a warning"
+			tasks: [
+				{
+					id: "5A27C4B2001A1004"
+					title: "I've read Corwin's last entry"
+					type: "checkmark"
+				}
+			]
+			title: "&6Corwin's Last Entry"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933009"
+			]
+			description: [
+				"Each shard of the Northern Star comes back the first time anyone on the server does something remarkable: beats a Twilight guardian, finds a strange cave, rides a long line, surveys the sky, gives ten gifts, and many more."
+				""
+				"Fragments can't be offered or crafted. More than half of the deeds need no fighting, and no single land, boss or profession is required. &f/winterbound fragments&r shows which are found, who found them, and which remain."
+			]
+			icon: "winterbound:star_shard"
+			id: "5A27C4B18E93300B"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Act IV: Echoes of the Star"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B18E93310A"
+					tags: [
+						"winterbound_star_fragments"
+					]
+					title: "Fragments recovered (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Recover the Star Fragments"
+			x: 0.0d
+			y: -4.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001A0004"
+			]
+			description: [
+				"Be the first on the server to complete one of the fragment deeds. Your name is recorded beside the shard, and you receive a Star Shard Keepsake. If friends have found the easy ones, &f/winterbound fragments&r lists plenty more."
+			]
+			icon: "winterbound:star_shard"
+			id: "5A27C4B18E933011"
+			shape: "rsquare"
+			subtitle: "Find one yourself"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B18E933110"
+					tags: [
+						"winterbound_fragment_finder"
+					]
+					title: "Recover a Star Fragment"
+					type: "custom"
+				}
+			]
+			title: "A Shard of Light"
+			x: 6.0d
+			y: -2.5d
+		}
+	]
+	subtitle: [
+		"Act IV, part three. Twelve shards, found by deeds of every kind."
+	]
+	title: "&6Shards of the Fallen Star"
+}

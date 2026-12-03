@@ -40,9 +40,9 @@
       "subtitle": "Settlement contracts",
       "icon": "minecraft:bread",
       "description": [
-        "Run &f/winterbound contracts&r to see what the settlement is buying. Carry the exact goods and run &f/winterbound contract <name>&r to deliver. For example, &fdaily_bread&r takes 16 bread for 2 coins.",
+        "Open a Commission desk and choose &6Settlement contracts&r to see what the settlement is buying. Carry the exact goods and click &aDeliver&r. For example, &fdaily_bread&r takes 16 bread for 2 coins.",
         "",
-        "Short contracts reopen every three in-game days (about an hour of play). Missing one costs nothing. If your inventory is full, your pay waits for you: make space and run &f/winterbound claim&r."
+        "Short contracts reopen every three in-game days (about an hour of play). Missing one costs nothing. If your inventory is full, your pay waits for you: make space and click &aClaim my rewards&r at the desk."
       ],
       "tasks": [
         {
@@ -91,7 +91,7 @@
       "description": [
         "Open a shop of your own.",
         "",
-        "1. Craft a shelf and place it in your stall.",
+        "1. Craft a shelf and place it in your stall. Every trader block has a trading core, and the core's comparator needs Nether quartz: bring some back from the expedition in An Age of Industry, buy quartz blocks from a master mason, or trade a friend for it.",
         "2. Sneak and right-click it to manage it. Name it and set up a sale, such as 2 bread for 1 coin.",
         "3. Put the bread in its storage.",
         "4. Right-click normally to see it the way customers will.",

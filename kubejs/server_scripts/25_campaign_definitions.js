@@ -63,6 +63,12 @@ global.WB_CAMPAIGN = {
         patrons: { tag: 'winterbound:contrib/coins', points: 1, capPerDay: 30, maxShare: 0.1 }
       },
       milestones: [{ id: 'winter_market_raised', at: 1600, reward: { item: 'minecraft:bell', count: 1 } }],
+      // Standard value 128 + 128 + 64 + 64 + 48 + 48 + 32 = 512 EP, 32% of 1,600 EP.
+      delivery: { title: 'Market stall supplies', story: 'Timber, awning cloth, stone and lights for the covered market.',
+        items: [['minecraft:spruce_log', 32], ['minecraft:stone_bricks', 64], ['minecraft:white_wool', 32], ['minecraft:lantern', 16], ['minecraft:chain', 16], ['christmasfestivity:garland', 12], ['minecraft:glass_pane', 32]] },
+      gift: { title: 'A Market Purse', rewards: [
+        { key: 'purse', item: 'lightmanscurrency:wallet_leather', count: 1, nbt: '{display:{Name:\'{"text":"Market Purse","color":"gold","italic":false}\',Lore:[\'{"text":"Stitched for everyone who raised the Winter Market.","color":"gray"}\']}}' },
+        { key: 'coins', item: 'lightmanscurrency:coin_copper', count: 8 }] },
       questTask: '5A27C4B18E933103'
     },
     great_bakery: {
@@ -76,6 +82,13 @@ global.WB_CAMPAIGN = {
         feast: { tag: 'winterbound:contrib/feast', points: 1, capPerDay: 300, maxShare: 0.3 }
       },
       milestones: [{ id: 'great_bakery_open', at: 1800, reward: { item: 'minecraft:cake', count: 1 } }],
+      // Standard value 192 + 128 + 64 + 40 + 32 + 32 + 32 + 24 + 20 + 12 = 576 EP, 32% of 1,800 EP.
+      delivery: { title: 'Bakery fittings and flour', story: 'Brick for the ovens, kitchen tools and a full larder for the first bake.',
+        items: [['minecraft:bricks', 24], ['minecraft:wheat', 128], ['minecraft:sugar', 64], ['farmersdelight:cooking_pot', 2], ['minecraft:egg', 32], ['snowyspirit:ginger', 32], ['create_confectionery:cocoa_powder', 16], ['minecraft:smoker', 3], ['farmersdelight:skillet', 2], ['farmersdelight:cutting_board', 4]] },
+      gift: { title: 'A Basket of Festive Breads', rewards: [
+        { key: 'panettone', item: 'christmasfestivity:panettone', count: 1, nbt: '{display:{Name:\'{"text":"Marta’s First Loaf","color":"gold","italic":false}\',Lore:[\'{"text":"From the first bake of the Great Bakery.","color":"gray"}\']}}' },
+        { key: 'bread', item: 'minecraft:bread', count: 4 },
+        { key: 'cookies', item: 'snowyspirit:gingerbread_cookie', count: 6 }] },
       questTask: '5A27C4B18E933105'
     },
     northern_railway: {
@@ -95,6 +108,11 @@ global.WB_CAMPAIGN = {
         { id: 'northern_railway_surveyed', at: 1600, reward: { item: 'winterbound:railway_ration', count: 4 } },
         { id: 'northern_railway_connected', at: 4000, reward: { item: 'create:schedule', count: 1 } }
       ],
+      // Standard value 384 + 192 + 192 + 192 + 96 + 96 + 80 + 40 + 20 = 1,292 EP, 32% of 4,000 EP.
+      delivery: { title: 'Station and line supplies', story: 'Track, girders, casing and signals from the old depot, for the station and a second line.',
+        items: [['create:track', 128], ['create:metal_girder', 64], ['create:railway_casing', 32], ['minecraft:stone_bricks', 96], ['minecraft:lantern', 24], ['create:metal_bracket', 32], ['create:track_signal', 4], ['create:track_station', 2], ['create:controls', 1]] },
+      gift: { title: "A Conductor's Pocket Watch", rewards: [
+        { key: 'watch', item: 'minecraft:clock', count: 1, nbt: '{display:{Name:\'{"text":"Conductor’s Pocket Watch","color":"gold","italic":false}\',Lore:[\'{"text":"The trains run on time again.","color":"gray"}\']}}' }] },
       questTask: '5A27C4B18E933100'
     },
     // Act IV (0.5.0). Stable IDs: the three project IDs and northern_observatory_built, winter_guard_ready and
@@ -116,6 +134,11 @@ global.WB_CAMPAIGN = {
         { id: 'northern_observatory_lens_ground', at: 2000, reward: { item: 'winterbound:star_chart', count: 4 } },
         { id: 'northern_observatory_built', at: 4500, reward: { item: 'winterbound:frost_token', count: 1 } }
       ],
+      // Standard value 288 + 256 + 192 + 192 + 128 + 72 + 64 + 64 + 32 + 32 + 28 + 28 = 1,376 EP, 31% of 4,500 EP.
+      delivery: { title: 'Observatory instruments and stone', story: "Glass, copper, calcite and Corwin's spare books and charts, for the dome and the library.",
+        items: [['minecraft:glass', 128], ['minecraft:copper_block', 16], ['minecraft:calcite', 96], ['minecraft:book', 48], ['minecraft:polished_deepslate', 128], ['minecraft:map', 8], ['minecraft:amethyst_shard', 32], ['minecraft:glass_pane', 64], ['minecraft:spyglass', 4], ['winterbound:star_chart', 8], ['minecraft:clock', 2], ['minecraft:compass', 2]] },
+      gift: { title: "Corwin's Spyglass", rewards: [
+        { key: 'spyglass', item: 'minecraft:spyglass', count: 1, nbt: '{display:{Name:\'{"text":"Corwin’s Spyglass","color":"gold","italic":false}\',Lore:[\'{"text":"Polished for everyone who raised the Observatory.","color":"gray"}\']}}' }] },
       questTask: '5A27C4B18E933108'
     },
     winter_guard: {
@@ -135,6 +158,12 @@ global.WB_CAMPAIGN = {
         { id: 'winter_guard_mustered', at: 1800, reward: { item: 'minecraft:golden_carrot', count: 6 } },
         { id: 'winter_guard_ready', at: 4000, reward: { item: 'winterbound:frost_token', count: 1 } }
       ],
+      // Standard value 384 + 256 + 192 + 128 + 96 + 64 + 64 + 40 + 32 + 20 + 16 = 1,292 EP, 32% of 4,000 EP.
+      delivery: { title: 'Fortification and field supplies', story: 'Stone, walls, bars, arrows and field rations for the fort around the Star Ward.',
+        items: [['minecraft:stone_bricks', 192], ['minecraft:stone_brick_wall', 128], ['minecraft:golden_carrot', 32], ['minecraft:arrow', 128], ['minecraft:lantern', 24], ['minecraft:iron_bars', 64], ['cold_sweat:goat_fur', 16], ['minecraft:shield', 4], ['minecraft:honey_bottle', 16], ['minecraft:crossbow', 2], ['cold_sweat:filled_waterskin', 4]] },
+      gift: { title: 'A Winter Guard Hood', rewards: [
+        { key: 'hood', item: 'cold_sweat:goat_fur_helmet', count: 1, nbt: '{display:{Name:\'{"text":"Winter Guard Hood","color":"gold","italic":false}\',Lore:[\'{"text":"Worn by those who readied the Guard.","color":"gray"}\']}}' },
+        { key: 'carrots', item: 'minecraft:golden_carrot', count: 4 }] },
       questTask: '5A27C4B18E933109'
     },
     // Fragments are never offered: only fragmentSources below advance this project (one point per source, once per world).
@@ -182,6 +211,11 @@ global.WB_CAMPAIGN = {
         { id: 'santas_workshop_tooled', at: 2800, reward: { item: 'winterbound:wooden_rocking_horse', count: 1 } },
         { id: 'santas_workshop_restored', at: 6500, reward: { item: 'winterbound:workshop_plaque', count: 1 } }
       ],
+      // Standard value 256 + 256 + 192 + 192 + 192 + 160 + 128 + 128 + 128 + 128 + 64 + 64 + 64 = 1,952 EP, 30% of 6,500 EP.
+      delivery: { title: 'Workshop benches and materials', story: 'Timber, brick, machine parts and a mountain of wrapping, for the production hall and the wrapping room.',
+        items: [['minecraft:spruce_log', 64], ['minecraft:bricks', 32], ['winterbound:toy_parts', 192], ['winterbound:wrapping_paper', 96], ['winterbound:ribbon', 96], ['create:mechanical_crafter', 8], ['winterbound:clockwork_spring', 64], ['minecraft:lantern', 32], ['christmasfestivity:light_bulb', 32], ['christmasfestivity:garland', 32], ['create:cogwheel', 32], ['minecraft:red_wool', 32], ['create:shaft', 64]] },
+      gift: { title: 'A Wrapped Toy', rewards: [
+        { key: 'toy', item: 'winterbound:wrapped_gift', count: 1, nbt: '{Toy:"winterbound:toy_train"}' }] },
       questTask: '5A27C4B2000B1000'
     },
     christmas_festival: {
@@ -199,6 +233,13 @@ global.WB_CAMPAIGN = {
         magical: { tag: 'winterbound:contrib/magic_ornaments', points: 1, capPerDay: 300, maxShare: 0.15, role: 'magic' }
       },
       milestones: [{ id: 'christmas_festival_ready', at: 6000, reward: { item: 'winterbound:festive_ornament', count: 4 } }],
+      // Standard value 256 + 256 + 192 + 192 + 160 + 160 + 144 + 128 + 128 + 96 + 60 + 48 = 1,820 EP, 30% of 6,000 EP.
+      // The last material project: nothing later accepts these, so they can only be built with.
+      delivery: { title: 'Festival square decorations', story: 'Trees, lights, garlands, music and a feast for the square.',
+        items: [['minecraft:spruce_log', 64], ['christmas_culinary_decorations:fairylights', 64], ['christmasfestivity:christmas_tree', 8], ['christmasfestivity:garland', 48], ['christmasfestivity:christmas_pudding', 16], ['christmasfestivity:little_christmas_tree', 16], ['christmasfestivity:yule_log', 12], ['winterbound:festive_ornament', 64], ['minecraft:lantern', 32], ['snowyspirit:eggnog', 24], ['christmasfestivity:christmas_bells', 6], ['minecraft:note_block', 8]] },
+      gift: { title: 'An Ornament Set', rewards: [
+        { key: 'ornaments', item: 'winterbound:festive_ornament', count: 6, nbt: '{display:{Name:\'{"text":"Festival Ornament","color":"red","italic":false}\',Lore:[\'{"text":"Hung in the square on the night of the festival.","color":"gray"}\']}}' },
+        { key: 'cookies', item: 'snowyspirit:gingerbread_cookie', count: 4 }] },
       questTask: '5A27C4B2000B1001'
     },
     // Event project: the host-started celebration at a confirmed festival square records the single point.

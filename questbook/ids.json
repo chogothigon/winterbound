@@ -307,6 +307,278 @@
         32768,
         49151
       ]
+    },
+    "neighbours": {
+      "prefix": "5A27C4B20012",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "townstory": {
+      "prefix": "5A27C4B20013",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "marketstory": {
+      "prefix": "5A27C4B20014",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "bakerystory": {
+      "prefix": "5A27C4B20015",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "industry": {
+      "prefix": "5A27C4B20016",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "railwaystory": {
+      "prefix": "5A27C4B20017",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "observatorystory": {
+      "prefix": "5A27C4B20018",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "mountains": {
+      "prefix": "5A27C4B20019",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "shards": {
+      "prefix": "5A27C4B2001A",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "guardstory": {
+      "prefix": "5A27C4B2001B",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "storm": {
+      "prefix": "5A27C4B2001C",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "fortress": {
+      "prefix": "5A27C4B2001D",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "preparations": {
+      "prefix": "5A27C4B2001E",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "giftsstory": {
+      "prefix": "5A27C4B2001F",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "festivalstory": {
+      "prefix": "5A27C4B20020",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
+    },
+    "starstory": {
+      "prefix": "5A27C4B20021",
+      "suffixDigits": 4,
+      "chapter": 0,
+      "quest": [
+        1,
+        4095
+      ],
+      "task": [
+        4096,
+        32767
+      ],
+      "reward": [
+        32768,
+        49151
+      ]
     }
   },
   "retiredPrefixes": [

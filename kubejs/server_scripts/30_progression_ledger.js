@@ -389,6 +389,9 @@ const wbDeliveryState = (C, state, pid) => {
   const def = C.projects[pid]
   if (!def || !def.delivery) return 'none'
   if (state.shared[pid] && state.shared[pid].s === 'collected') return 'collected'
+  // A collection that started but never finished (server stopped or a container failed mid-transfer). Never reissued
+  // automatically: the host checks the chest and either confirms it or reissues it (32_commission.js recover).
+  if (state.shared[pid] && state.shared[pid].s === 'collecting') return 'interrupted'
   return wbComplete(C, state, pid) ? 'ready' : 'waiting'
 }
 // Anyone who helped the project may collect it, or the host. Returns a refusal reason or null.
@@ -397,8 +400,25 @@ const wbCollectRefusal = (C, state, uuid, pid, isHost) => {
   if (st === 'none') return 'none'
   if (st === 'collected') return 'collected'
   if (st === 'waiting') return 'waiting'
+  if (st === 'interrupted') return 'interrupted'
   if (!isHost && !(((state.contrib[uuid] || {})[pid] || 0) > 0)) return 'helpers'
   return null
+}
+// Journal the start of a collection before any item moves; wbMarkCollected closes it.
+const wbBeginCollect = (state, pid, uuid, stacks) => {
+  state.shared[pid] = { s: 'collecting', u: uuid, op: state.ops, n: stacks }
+  state.ops += 1
+  wbLog(state, { k: 'collect-start', u: uuid, p: pid })
+}
+// Host decision on an interrupted collection: 'confirm' keeps it collected, 'reissue' makes it ready again.
+const wbResolveCollect = (state, pid, uuid, decision) => {
+  const cur = state.shared[pid]
+  if (!cur || cur.s !== 'collecting') return false
+  if (decision === 'reissue') delete state.shared[pid]
+  else state.shared[pid] = { s: 'collected', u: cur.u, op: state.ops, reviewedBy: uuid }
+  state.ops += 1
+  wbLog(state, { k: 'collect-review', u: uuid, p: pid, m: decision })
+  return true
 }
 const wbMarkCollected = (state, pid, uuid) => {
   state.shared[pid] = { s: 'collected', u: uuid, op: state.ops }
@@ -811,6 +831,8 @@ global.wbLedgerApi = {
   deliveryState: (state, pid) => wbDeliveryState(wbC(), state, pid),
   collectRefusal: (state, uuid, pid, isHost) => wbCollectRefusal(wbC(), state, uuid, pid, isHost),
   markCollected: (state, pid, uuid) => wbMarkCollected(state, pid, uuid),
+  beginCollect: (state, pid, uuid, stacks) => wbBeginCollect(state, pid, uuid, stacks),
+  resolveCollect: (state, pid, uuid, decision) => wbResolveCollect(state, pid, uuid, decision),
   giftEligible: (state, uuid, pid) => wbGiftEligible(wbC(), state, uuid, pid),
   hasGift: (state, uuid, pid) => wbHasGift(state, uuid, pid),
   pendingCount: (state, uuid) => Object.keys(state.ent[uuid] || {}).filter(k => wbEntStatus(state.ent[uuid][k]) === 'pending').length

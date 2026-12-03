@@ -314,7 +314,7 @@
     },
     {
       "path": "kubejs/server_scripts/10_winter_world.js",
-      "sha256": "1c3f040f29d21a8ef5009ac50bb8e1c4355b60acb9637dfe309fe97b72f1f43b",
+      "sha256": "ebde3fb6feff1f7891f3b5409cc944b5a5dbeb1afb17fc9b8261d326f3e57815",
       "targets": [
         "client",
         "server"
@@ -713,7 +713,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "c52f4bac753709eeea68eff2d0d4571d1984e5daae69986007fa16f24a8a8bc5",
+      "sha256": "5d34ad23bad0c6d82bbd058ae5009ce80d740acd8cf333124aca8279fbb94d96",
       "targets": [
         "client",
         "server"
@@ -723,7 +723,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "45798785c7dfe6796ae357b91fa30e6256f8217a7718958b9463a3de85467c95",
+      "sha256": "3cb0a0ac2b83b2a65d969a10962744447c8b1d098d6180a4abab544c3cc1efb5",
       "targets": [
         "client",
         "server"
@@ -753,7 +753,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
-      "sha256": "e1cb1a8405f6e7e5ddbddbcc49977ab8fc54cb0742bc1b5ccd8d4b61d4d38a6b",
+      "sha256": "29e9b294cb2ad1f9e21fd9b852f68c51902a04f95421f87a9b560283528e880b",
       "targets": [
         "client",
         "server"
@@ -773,7 +773,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
-      "sha256": "5d5ff7c2ba1b6978583474e14cbb408659f2eb0cf5e65477774c0bc17f2a9fb0",
+      "sha256": "94d82b51fd220a068946edca246924d9c5b50cc1f0249e76164ecaf0b1660d3e",
       "targets": [
         "client",
         "server"
@@ -921,7 +921,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
-      "sha256": "68c450723e27ee39853feed5633744ab86eea5d472d2f51aed64b22d23817b4c",
+      "sha256": "76787e632d17a1d3d7ab4d900edd94211fafe3e2cedfb184d4a87fe18a909ed4",
       "targets": [
         "client",
         "server"
@@ -1625,7 +1625,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/v_longest_night.snbt",
-      "sha256": "bc6c7e31befd0c6bd245d7ffe2ac8b95bd4fc4ab01128ae315e8ae3d7cab7cfc",
+      "sha256": "0baf9f27f91eb2865fdfa3d490df82809dadce7762cf1300dd81b9501f60b949",
       "targets": [
         "client",
         "server"
@@ -1712,7 +1712,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/w_christmas_reborn.snbt",
-      "sha256": "ffa08007db931e38d817730ebeef882f6794a674c4f15091daac76435239c3b4",
+      "sha256": "6c4e670ec813940ed8f5e227859bbb6e91d51a73b1d4e0fff20fa8f70d1c8581",
       "targets": [
         "client",
         "server"
@@ -1732,7 +1732,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/y_beyond_the_star.snbt",
-      "sha256": "ef28b27ba2a6c2dd8888cc471edec857d173ec85c1d17a73d5839760a435369c",
+      "sha256": "83d7bfa7738ae4fb68bcda048820540a2316b71076fb85807297eb8eef339c89",
       "targets": [
         "client",
         "server"
@@ -2169,7 +2169,7 @@
     },
     {
       "path": "kubejs/server_scripts/32_commission.js",
-      "sha256": "ccb342384a3f73b5ca6cdb70ec5517e2a124758839b3bf52723a37c6e365c2a4",
+      "sha256": "712bae64f061ed0b803ac3d41c578f935583f973975ae0ec4fe5d1f0bdea22a0",
       "targets": [
         "client",
         "server"
@@ -2179,7 +2179,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/a_home.snbt",
-      "sha256": "588e8d250d220ea5f6d6be62b314739885560bb6689cf91d947692aa9a8416df",
+      "sha256": "e50c79b89dc0be3fb0ad71f248b219cc6c332a7b3e916e9307309d89576f3ab4",
       "targets": [
         "client",
         "server"
@@ -2216,6 +2216,156 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound content (0.10 Northern Chronicle slice); no third-party text, scripts or artwork"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_bakery.snbt",
+      "sha256": "78a2a6ee2a06f5b04ef694699e540b39ba6eca5d416728b1c8bc60c3e9a316e3",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_guard.snbt",
+      "sha256": "98fcd88f37e07c78f5c8f7f46c9814292a516b6dbccdc1c8fd2c8527c05eb794",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_industry.snbt",
+      "sha256": "7d5c0f0b124deefff719331dd5ed57b200c8cbc81444a6e00c412a58eac2011e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_mountains.snbt",
+      "sha256": "10b9ff9509c2b2acba4f6541c420db4126a1867e4bbf1205344217842ae76d23",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_neighbours.snbt",
+      "sha256": "6d9f1e4d06a252ffca7a316c66e5bee90d3e50f16b274aadc981a2c6135c9861",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_observatory.snbt",
+      "sha256": "d5871946837a5e2bacb5a5e9cad0624d3344199ab28b2c5ca99e9c374816414d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_railway.snbt",
+      "sha256": "564618a2ed0ff248b229a915b683681318d0ae42a73ac563ba40c91e767b947c",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_shards.snbt",
+      "sha256": "6794fe881a9512a210d9631aac397bb57e7c40f5fccf2dd7fc922e1c021e1578",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_town.snbt",
+      "sha256": "df7c3346a8fef685aa8ae3f5ada42819f034ee71ec5842d11bb2f43f324d4723",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_fortress.snbt",
+      "sha256": "a96867b4094a1ee919fc2aa03f117e92aa17abad8ec26099ef88e861a2cadb01",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_preparations.snbt",
+      "sha256": "8fda94f8bae860554b910c4a6a627f91f73e71e0146a0181cb701179d5f69736",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_storm.snbt",
+      "sha256": "c8cd620054843356808572da582dc4503200d06584f998f2a9ca2e4de664e50e",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_festival.snbt",
+      "sha256": "87626f5f56bff3ad92e6d8f31d94a27969ccab264a40a7ee97fa27aa56efb46d",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_gifts.snbt",
+      "sha256": "252be29911604848696d0cddd53a4ced5b07c8ca89b7f09fcdd68b2933962df5",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_star.snbt",
+      "sha256": "784466bd10ed0999a96ca834881f317ed4913981b4bb46454f8fb224a3d93de4",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

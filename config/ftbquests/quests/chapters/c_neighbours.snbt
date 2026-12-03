@@ -1,0 +1,210 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_neighbours"
+	group: "5A27C4B18E931001"
+	icon: "minecraft:bell"
+	id: "5A27C4B200120000"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200110009"
+			]
+			description: [
+				"With the hall warm, the villagers who kept to their own fires start coming by. Someone brings a pie. Someone asks if the Commission is taking work again."
+				"A town is its people. Meet them, help them and let them help you."
+			]
+			icon: "minecraft:campfire"
+			id: "5A27C4B200120001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act II, part three"
+			tasks: [
+				{
+					id: "5A27C4B200121000"
+					title: "I'm ready to meet the neighbours"
+					type: "checkmark"
+				}
+			]
+			title: "&6Out of the Cold"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200120001"
+			]
+			description: [
+				"Villagers here have names, families, jobs and moods. Talk to five of them: greet them, ask about their work, find out who is married to whom."
+				"Someone who likes you gives better trades and may help you later. The book cannot hear conversations, so tick it when you have talked to five."
+			]
+			icon: "minecraft:name_tag"
+			id: "5A27C4B200120002"
+			shape: "rsquare"
+			subtitle: "Five villagers, five names"
+			tasks: [
+				{
+					id: "5A27C4B200121001"
+					title: "I've talked with five villagers and know their names"
+					type: "checkmark"
+				}
+			]
+			title: "Names at the Hearth"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200120001"
+			]
+			description: [
+				"The Commission posts small paid jobs: goods the settlement needs, paid in Hearth Coins. Open a Commission desk, choose &6Settlement contracts&r and click &aDeliver&r next to a job while you carry the goods."
+				"Start with the produce contract: 32 carrots. Jobs reopen every three in-game days, and missing one costs nothing."
+			]
+			icon: "minecraft:carrot"
+			id: "5A27C4B200120003"
+			shape: "rsquare"
+			subtitle: "A settlement contract"
+			tasks: [
+				{
+					icon: "minecraft:carrot"
+					id: "5A27C4B200121002"
+					tags: [
+						"winterbound_contract_daily_produce"
+					]
+					title: "Fill the produce contract"
+					type: "custom"
+				}
+			]
+			title: "A Neighbour's Errand"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200120001"
+			]
+			description: [
+				"Newcomers keep getting lost between the houses. Make a map of the land around the hall: paper and a compass make an empty map, and walking around fills it in."
+				"Frame it in the hall so everyone can find their way."
+			]
+			icon: "minecraft:filled_map"
+			id: "5A27C4B200120004"
+			shape: "rsquare"
+			subtitle: "For the wall of the hall"
+			tasks: [
+				{
+					id: "5A27C4B200121003"
+					item: "minecraft:filled_map"
+					type: "item"
+				}
+			]
+			title: "A Map of the Valley"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200120002"
+			]
+			description: [
+				"Wrap a toy with paper and ribbon and give it to another settler or a villager: hand it over, or drop it at their feet."
+				"&cChristmas Spirit&r shows how to make toys and wrapping. The gift counts once it changes hands."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B200120005"
+			shape: "rsquare"
+			subtitle: "Wrapped, with a ribbon"
+			tasks: [
+				{
+					icon: "winterbound:wrapped_gift"
+					id: "5A27C4B200121004"
+					tags: [
+						"winterbound_gift_given"
+					]
+					title: "Give a wrapped gift"
+					type: "custom"
+				}
+			]
+			title: "A Gift for a Neighbour"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200120003"
+			]
+			description: [
+				"Contracts pay in copper Hearth Coins, and friends can pay each other for useful work: a meal for a roof, a spell for a machine."
+				"Save four. Nothing you need to survive or build ever costs coins; they are for trading favours. &bTrade&r has more."
+			]
+			icon: "lightmanscurrency:coin_copper"
+			id: "5A27C4B200120006"
+			shape: "rsquare"
+			subtitle: "Four Hearth Coins"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B200121005"
+					item: "lightmanscurrency:coin_copper"
+					type: "item"
+				}
+			]
+			title: "Paid in Copper"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200120005"
+				"5A27C4B200120006"
+				"5A27C4B200120004"
+			]
+			description: [
+				"People wave when you walk past. There is work to do and coin to earn, and the map in the hall shows where everyone lives."
+				"The Commission Clerk has written a new entry in the register: a list."
+			]
+			icon: "minecraft:bell"
+			id: "5A27C4B200120007"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B200128000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "The Commission Clerk"
+							generation: 0
+							pages: [
+								"{\"text\":\"What a town needs, in order:\\n\\n1. A fire. (Done. Well done.)\\n2. People. (Done.)\\n3. Roads, so the people can find each other.\\n4. Lights, so they can find each other after dark.\"}"
+								"{\"text\":\"5. Water that does not need chopping out of a pond.\\n6. A board where notices go, so nobody can say they were not told.\\n7. A hall that looks like a hall.\\n\\nThe Commission recommends doing them in that order. The Commission knows nobody will.\"}"
+							]
+							title: "Commission Register, page 12"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "People, work and a way home"
+			tasks: [
+				{
+					id: "5A27C4B200121006"
+					title: "Our town has neighbours who know each other"
+					type: "checkmark"
+				}
+			]
+			title: "&6A Town Worth Living In"
+			x: 9.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Act II, part three. Warmth brings people out of their houses."
+	]
+	title: "&6Neighbours in the Snow"
+}

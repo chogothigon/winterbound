@@ -1,0 +1,231 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_mountains"
+	group: "5A27C4B18E931001"
+	icon: "sophisticatedbackpacks:backpack"
+	id: "5A27C4B200190000"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200180004"
+			]
+			description: [
+				"The trails in the sky end far from home. Getting there and back takes planning: food, warmth, a way to carry finds and a way home."
+				"Go in pairs or groups. Nobody is meant to do this alone."
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B200190001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act IV, part two"
+			tasks: [
+				{
+					id: "5A27C4B200191000"
+					title: "I'm ready to plan an expedition"
+					type: "checkmark"
+				}
+			]
+			title: "&6The Far Trails"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200190001"
+			]
+			description: [
+				"A backpack carries a chest's worth on your back. Upgrades add feeding, magnets and more."
+				"Make one."
+			]
+			icon: "sophisticatedbackpacks:backpack"
+			id: "5A27C4B200190002"
+			shape: "rsquare"
+			subtitle: "A backpack"
+			tasks: [
+				{
+					id: "5A27C4B200191001"
+					item: "sophisticatedbackpacks:backpack"
+					type: "item"
+				}
+			]
+			title: "A Pack for the Road"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200190001"
+			]
+			description: [
+				"Railway crew rations keep for a long walk. Make 8, or any hot meals you prefer, and keep them in the pack."
+			]
+			icon: "winterbound:railway_ration"
+			id: "5A27C4B200190003"
+			shape: "rsquare"
+			subtitle: "Rations for the road"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B200191002"
+					item: "winterbound:railway_ration"
+					type: "item"
+				}
+			]
+			title: "Food That Travels"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200190001"
+			]
+			description: [
+				"Mountain passes are colder than town. Goat fur clothing from the sewing table keeps you warm where a boiler cannot reach."
+				"Make any one piece."
+			]
+			icon: "cold_sweat:goat_fur_chestplate"
+			id: "5A27C4B200190004"
+			shape: "rsquare"
+			subtitle: "Insulated clothing"
+			tasks: [
+				{
+					id: "5A27C4B200191003"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:armor/fur"
+						}
+					}
+					title: "Any piece of goat fur clothing"
+					type: "item"
+				}
+			]
+			title: "Fur for the Pass"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200190002"
+			]
+			description: [
+				"A waystone remembers where it stands. Activate one at home and carry a warp scroll or stone, and the walk back is one step."
+				"Make one waystone and place it in town."
+			]
+			icon: "waystones:waystone"
+			id: "5A27C4B200190005"
+			shape: "rsquare"
+			subtitle: "Waystones"
+			tasks: [
+				{
+					id: "5A27C4B200191004"
+					item: "waystones:waystone"
+					type: "item"
+				}
+			]
+			title: "A Way Home"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200190004"
+			]
+			description: [
+				"An explorer's compass points to the nearest structure you choose. A nature's compass finds biomes."
+				"Make an explorer's compass."
+			]
+			icon: "explorerscompass:explorerscompass"
+			id: "5A27C4B200190006"
+			shape: "rsquare"
+			subtitle: "An explorer's compass"
+			tasks: [
+				{
+					id: "5A27C4B200191005"
+					item: "explorerscompass:explorerscompass"
+					type: "item"
+				}
+			]
+			title: "Finding Strange Places"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200190003"
+				"5A27C4B200190005"
+				"5A27C4B200190006"
+			]
+			description: [
+				"The trails cross the high country. Visit snowy slopes, a grove, jagged peaks, a frozen river and a snowy beach: each counts when you stand in it."
+				"A nature's compass finds any biome by name."
+			]
+			icon: "minecraft:filled_map"
+			id: "5A27C4B200190007"
+			shape: "rsquare"
+			subtitle: "Five far landscapes"
+			tasks: [
+				{
+					biome: "minecraft:snowy_slopes"
+					id: "5A27C4B200191006"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:grove"
+					id: "5A27C4B200191007"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:jagged_peaks"
+					id: "5A27C4B200191008"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:frozen_river"
+					id: "5A27C4B200191009"
+					type: "biome"
+				}
+				{
+					biome: "minecraft:snowy_beach"
+					id: "5A27C4B20019100A"
+					type: "biome"
+				}
+			]
+			title: "Over the Ridge"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200190007"
+			]
+			description: [
+				"Somewhere beyond the ridge, half buried in snow, something glows faintly. It is warm to the touch."
+				"The Observatory confirms it: a piece of the Northern Star. There are more. &aExpeditions&r covers the other worlds."
+			]
+			icon: "winterbound:star_shard"
+			id: "5A27C4B200190008"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Proof the Star was real"
+			tasks: [
+				{
+					id: "5A27C4B20019100B"
+					title: "I know how to travel far and come home"
+					type: "checkmark"
+				}
+			]
+			title: "&6The First Shard Home"
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Act IV, part two. Kit, a way home and the first distant lands."
+	]
+	title: "&6Beyond the Mountains"
+}

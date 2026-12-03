@@ -1,0 +1,319 @@
+{
+  "id": "5A27C4B200170000",
+  "range": "railwaystory",
+  "group": "start",
+  "order": 11,
+  "style": 2,
+  "title": "&6The Forgotten Railway",
+  "subtitle": "Act III, part four. Track, a station, a train and the clock that starts again.",
+  "icon": "create:track",
+  "quests": [
+    {
+      "id": "5A27C4B200170001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6The Line Under the Snow",
+      "subtitle": "Act III, part four",
+      "icon": "create:track",
+      "description": [
+        "Under a snowdrift south of town, a buried platform. Under the platform, rails, rusted but straight. The line was never destroyed; it was snowed in.",
+        "The Commission opens the Northern Railway once the market and bakery are done. Engineers prepare rails, builders stations, cooks feed crews and mages ward the line."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171000",
+          "type": "checkmark",
+          "title": "I've found the old line"
+        }
+      ],
+      "deps": [
+        "5A27C4B200160012"
+      ]
+    },
+    {
+      "id": "5A27C4B200170002",
+      "scope": "personal",
+      "x": 3,
+      "y": -2.5,
+      "title": "Sleepers and Spikes",
+      "subtitle": "Help the Railway",
+      "icon": "winterbound:hearth_offering",
+      "description": [
+        "The railway takes rails and railway parts, station building materials, food for the crews, lights, magic wards and a few coins.",
+        "Bring some to a Commission desk."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171001",
+          "type": "custom",
+          "tags": [
+            "winterbound_contributed_northern_railway"
+          ],
+          "title": "Help the Northern Railway",
+          "icon": "winterbound:hearth_offering"
+        }
+      ],
+      "deps": [
+        "5A27C4B200170001"
+      ]
+    },
+    {
+      "id": "5A27C4B200170003",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "title": "Laying Track",
+      "subtitle": "Sixty-four rails",
+      "icon": "create:track",
+      "description": [
+        "Train track is made from iron nuggets and andesite alloy on a sequenced assembly line, or by hand at a lower rate.",
+        "Make 64 track and lay a stretch between two points that matter."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171002",
+          "type": "item",
+          "item": "create:track",
+          "count": 64
+        }
+      ],
+      "deps": [
+        "5A27C4B200170001"
+      ]
+    },
+    {
+      "id": "5A27C4B200170004",
+      "scope": "personal",
+      "x": 6,
+      "y": 0,
+      "title": "A Station at Each End",
+      "subtitle": "Where trains stop",
+      "icon": "create:track_station",
+      "description": [
+        "A station block placed on the track is where a train is assembled and where a schedule sends it.",
+        "Make two: one at each end of your line."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171003",
+          "type": "item",
+          "item": "create:track_station",
+          "count": 2
+        }
+      ],
+      "deps": [
+        "5A27C4B200170003"
+      ]
+    },
+    {
+      "id": "5A27C4B200170005",
+      "scope": "personal",
+      "x": 6,
+      "y": -2.5,
+      "title": "A Proper Station",
+      "subtitle": "Platform, canopy and clock",
+      "icon": "minecraft:clock",
+      "description": [
+        "Suggested plan: a platform two blocks above the rails, a canopy on posts, a ticket hall with benches and the clock over the door.",
+        "Challenge: a second station on the same line. The book cannot see buildings, so tick it when it is true."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171004",
+          "type": "checkmark",
+          "title": "Our town has a station with a platform, a canopy and a clock"
+        }
+      ],
+      "deps": [
+        "5A27C4B200170002"
+      ]
+    },
+    {
+      "id": "5A27C4B200170006",
+      "scope": "personal",
+      "x": 9,
+      "y": -2.5,
+      "title": "Station and Line Supplies",
+      "subtitle": "For the whole town, once",
+      "icon": "minecraft:chest",
+      "description": [
+        "When the railway is connected, the Commission releases track, girders, casing and signals from the old depot: enough for a second line. Collect them at a desk into an empty chest."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171005",
+          "type": "custom",
+          "tags": [
+            "winterbound_project_supplies_northern_railway"
+          ],
+          "title": "The railway supplies are collected",
+          "icon": "minecraft:chest"
+        }
+      ],
+      "deps": [
+        "5A27C4B200170005"
+      ]
+    },
+    {
+      "id": "5A27C4B200170007",
+      "scope": "personal",
+      "x": 9,
+      "y": -5,
+      "title": "A Conductor's Watch",
+      "subtitle": "Your thanks for helping",
+      "icon": "minecraft:clock",
+      "description": [
+        "Everyone who gave at least 24 points to the railway receives a named pocket watch. The trains run on time again."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171006",
+          "type": "custom",
+          "tags": [
+            "winterbound_project_gift_northern_railway"
+          ],
+          "title": "Receive the Conductor's Pocket Watch",
+          "icon": "minecraft:clock"
+        }
+      ],
+      "deps": [
+        "5A27C4B200170002"
+      ]
+    },
+    {
+      "id": "5A27C4B200170008",
+      "scope": "personal",
+      "x": 15,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6The Clock Starts Again",
+      "subtitle": "The first train runs",
+      "icon": "minecraft:clock",
+      "description": [
+        "The first train pulls out of the station, and over the platform the old clock gives a cough and starts ticking. It was a gift to the town from the astronomer Corwin Hale. Nobody has said his name in years.",
+        "In the clock case is a note in his writing, and a key to the Observatory on the hill."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200171007",
+          "type": "checkmark",
+          "title": "The first train has run"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "5A27C4B200178000",
+          "type": "item",
+          "item": {
+            "id": "minecraft:written_book",
+            "Count": 1,
+            "tag": {
+              "title": "A Note in the Clock",
+              "author": "C. Hale",
+              "generation": 0,
+              "pages": [
+                "{\"text\":\"For the station, so the trains keep time with the sky.\\n\\nIf you are reading this, the clock has stopped and someone has opened it. Wind it, please.\"}",
+                "{\"text\":\"And if the winter has not ended yet, come up to the Observatory. I have been watching something, and I would rather not be the only one who knows.\\n- Corwin Hale\"}"
+              ]
+            }
+          },
+          "count": 1
+        }
+      ],
+      "deps": [
+        "5A27C4B200170006",
+        "5A27C4B200170007",
+        "5A27C4B18E933008"
+      ]
+    },
+    {
+      "id": "5A27C4B18E933006",
+      "scope": "community",
+      "x": 0,
+      "y": -4.5,
+      "size": 1.6,
+      "title": "&6Build the Northern Railway",
+      "subtitle": "Act III: Rebuilding the North",
+      "icon": "create:track",
+      "description": [
+        "Track between the homesteads carries food, coal and friends through the snow. It opens once both the market and the bakery are finished. The railway wants:",
+        "",
+        "&7Railway parts&r: track, girders and train parts.",
+        "&7Building stone and timber&r.",
+        "&7Crew food&r: rations and cooked meals.",
+        "&7Station lighting&r and &7arcane supplies&r such as Source gems.",
+        "",
+        "No single craft is required, and each kind of help fills only part of the line."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933100",
+          "type": "custom",
+          "tags": [
+            "winterbound_northern_railway"
+          ],
+          "title": "Shared progress (all settlers)",
+          "icon": "create:track"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E933003",
+        "5A27C4B18E933005"
+      ],
+      "range": "community"
+    },
+    {
+      "id": "5A27C4B18E933007",
+      "scope": "personal",
+      "x": 9,
+      "y": 0,
+      "title": "Crew Rations",
+      "subtitle": "Feeding the line",
+      "icon": "winterbound:railway_ration",
+      "description": [
+        "Make 4 Railway Crew Rations: bread, cooked meat, a baked potato and an iron tin. Cooks can help build the railway without laying a single track."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933106",
+          "type": "item",
+          "item": "winterbound:railway_ration",
+          "count": 4
+        }
+      ],
+      "deps": [
+        "5A27C4B200170004"
+      ],
+      "range": "community"
+    },
+    {
+      "id": "5A27C4B18E933008",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "title": "All Aboard",
+      "subtitle": "Ride a real train",
+      "icon": "create:controls",
+      "description": [
+        "Board any Create train, as driver or passenger, and stay aboard while it travels at least 48 blocks. It doesn't have to be your train: ride a friend's. The distance counts from where you got on, so a parked carriage won't do."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933107",
+          "type": "custom",
+          "tags": [
+            "winterbound_rode_train"
+          ],
+          "title": "Ride a train 48 blocks in one trip",
+          "icon": "create:controls"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E933007"
+      ],
+      "range": "community"
+    }
+  ]
+}

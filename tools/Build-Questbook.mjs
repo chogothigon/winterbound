@@ -61,6 +61,7 @@ if (errors.length) {
   process.exit(1);
 }
 for (const w of warnings) console.warn('WARN: ' + w);
+if (input.registries.staticScan) console.warn('WARN: registry presence includes a static JAR scan (local/winterbound/registry-static.json); run /wbdev dumpregistries before release.');
 const total = chapters.reduce((n, c) => n + c.quests.length, 0);
 if (process.argv.includes('--check')) {
   console.log(`Questbook source: ${chapters.length} chapters, ${total} quests, ${seen.size} IDs valid.`);

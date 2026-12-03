@@ -1,0 +1,316 @@
+{
+  "id": "5A27C4B2001E0000",
+  "range": "preparations",
+  "group": "start",
+  "order": 18,
+  "style": 2,
+  "title": "&6The Final Preparations",
+  "subtitle": "Act V, part three. Five stations, five roles and a difficulty.",
+  "icon": "minecraft:crafting_table",
+  "quests": [
+    {
+      "id": "5A27C4B2001E0001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6Five Stations",
+      "subtitle": "Act V, part three",
+      "icon": "winterbound:star_ward",
+      "description": [
+        "Inside the fort, five stations: an infirmary, a workshop, a mess hall, the ward lanterns and the walls themselves. Each gives the night a different job.",
+        "Fighters defend. Healers heal, engineers repair, cooks feed and lantern bearers relight the ward lanterns. Every role counts towards victory."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001E1000",
+          "type": "checkmark",
+          "title": "I know what the stations do"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001D0007"
+      ]
+    },
+    {
+      "id": "5A27C4B2001E0002",
+      "scope": "personal",
+      "x": 15,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6Everyone at Their Post",
+      "subtitle": "The night can begin",
+      "icon": "minecraft:bell",
+      "description": [
+        "Every station built, every role covered, a difficulty agreed. When everyone is ready, the host begins the night at the ward."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001E1001",
+          "type": "checkmark",
+          "title": "We are ready to begin the Longest Night"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0004"
+      ]
+    },
+    {
+      "id": "5A27C4B2000A0004",
+      "scope": "personal",
+      "x": 12,
+      "y": 2.5,
+      "title": "Choose a Difficulty",
+      "subtitle": "Five nights, from Story to Legendary",
+      "icon": "minecraft:compass",
+      "description": [
+        "&fStory&r: five waves, a sturdy ward and long rests. Monsters never break blocks. Made to be played alone.",
+        "&fStandard&r: six waves, for a group of friends. Monsters break wood, dirt, glass and other soft blocks.",
+        "&fHard&r: seven waves with spiders and creepers. Monsters break stone.",
+        "&fNightmare&r: eight waves, vindicators and witches. Monsters break anything an iron pickaxe can.",
+        "&fLegendary&r: ten waves, ravagers and evokers, and monsters that break anything short of the ward itself. Built to be lost.",
+        "",
+        "Rushers run straight for the ward and ignore you unless you stand in their way; the rest hunt defenders. Right-click the Star Ward to pick a difficulty. Enemy numbers are set by how many players are at the ward when you start. Any difficulty completes the story."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1003",
+          "type": "checkmark",
+          "title": "I know what the difficulties mean"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0009"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A0006",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "title": "Station: the Infirmary",
+      "subtitle": "Healing for everyone",
+      "icon": "winterbound:ward_infirmary",
+      "description": [
+        "Place a Ward Infirmary within 16 blocks of the Star Ward. During the night, use it with medicine: golden carrots, glistering melon, honey, golden apples, healing potions, broth or chicken soup. Each delivery heals everyone at the ward."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1005",
+          "type": "item",
+          "item": "winterbound:ward_infirmary"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001E0001"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A0007",
+      "scope": "personal",
+      "x": 6,
+      "y": 0,
+      "title": "Station: the Workshop",
+      "subtitle": "Repairs for the ward",
+      "icon": "winterbound:ward_workshop",
+      "description": [
+        "A Ward Workshop turns parts into repairs. Iron, sheets, cogs, alloy, stone bricks and planks restore a little; precision mechanisms, Star Lenses, electron tubes and clockwork springs restore much more. Repairs per wave are limited, so a steady engineer beats a full chest."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1006",
+          "type": "item",
+          "item": "winterbound:ward_workshop"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0006"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A0008",
+      "scope": "personal",
+      "x": 9,
+      "y": 0,
+      "title": "Station: the Mess Hall",
+      "subtitle": "Warm food for the watch",
+      "icon": "winterbound:ward_mess",
+      "description": [
+        "Serve meals, crew rations, hot cocoa, eggnog, bread, pie or gingerbread at the Ward Mess Hall. Everyone at the ward is fed and takes less damage for a while."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1007",
+          "type": "item",
+          "item": "winterbound:ward_mess"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0007"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A0009",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "title": "Station: Ward Lanterns",
+      "subtitle": "Keep the light",
+      "icon": "winterbound:ward_lantern",
+      "description": [
+        "Place up to eight Ward Lanterns around the Star Ward. Each wave the dark snuffs some out, and every dark lantern slowly drains the ward. Relight them with a torch, lantern, candle, glowstone dust or festive lights. It's the simplest job of the night, and one of the most useful."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1008",
+          "type": "item",
+          "item": "winterbound:ward_lantern",
+          "count": 4
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0008"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A000A",
+      "scope": "optional",
+      "x": 0,
+      "y": -2.5,
+      "title": "Night Watch: Defender",
+      "subtitle": "Hold the line",
+      "icon": "minecraft:shield",
+      "description": [
+        "Earn 10 defence points by defeating the night's enemies or blocking their attacks with a shield. Any weapon or spell counts."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1009",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_role_defense_10"
+          ],
+          "title": "Earn 10 defence points",
+          "icon": "minecraft:shield"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001E0001"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A000B",
+      "scope": "optional",
+      "x": 3,
+      "y": -2.5,
+      "title": "Night Watch: Healer",
+      "subtitle": "Tend the wounded",
+      "icon": "minecraft:golden_carrot",
+      "description": [
+        "Earn six healer points by delivering medicine at the Infirmary during the night."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A100A",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_role_medicine_6"
+          ],
+          "title": "Earn 6 healer points",
+          "icon": "minecraft:golden_carrot"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0006"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A000C",
+      "scope": "optional",
+      "x": 6,
+      "y": -2.5,
+      "title": "Night Watch: Engineer",
+      "subtitle": "Mend the ward",
+      "icon": "create:precision_mechanism",
+      "description": [
+        "Earn six engineer points by repairing the ward at the Workshop during the night."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A100B",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_role_repair_6"
+          ],
+          "title": "Earn 6 engineer points",
+          "icon": "create:cogwheel"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0007"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A000D",
+      "scope": "optional",
+      "x": 9,
+      "y": -2.5,
+      "title": "Night Watch: Cook",
+      "subtitle": "Feed the watch",
+      "icon": "farmersdelight:hot_cocoa",
+      "description": [
+        "Earn six cook points by serving food at the Mess Hall during the night."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A100C",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_role_meals_6"
+          ],
+          "title": "Earn 6 cook points",
+          "icon": "minecraft:bread"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0008"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A000E",
+      "scope": "optional",
+      "x": 12,
+      "y": -2.5,
+      "title": "Night Watch: Lantern Bearer",
+      "subtitle": "Keep the lights on",
+      "icon": "minecraft:lantern",
+      "description": [
+        "Relight six snuffed Ward Lanterns during the night. A torch is all you need."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A100D",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_role_light_6"
+          ],
+          "title": "Relight 6 lanterns",
+          "icon": "minecraft:torch"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0009"
+      ],
+      "range": "night"
+    }
+  ]
+}

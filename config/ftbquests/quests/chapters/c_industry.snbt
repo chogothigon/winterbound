@@ -1,0 +1,511 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_industry"
+	group: "5A27C4B18E931001"
+	icon: "create:brass_ingot"
+	id: "5A27C4B200160000"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200130007"
+			]
+			description: [
+				"The railway needs machines: water wheels, shafts, presses and, for everything precise, brass. Brass needs heat no forge in the North can make. Tobias found it underground, through a portal of black glass."
+				"Not everyone has to go. Read the whole chapter: everything the Nether gives can also be traded from someone who went."
+			]
+			icon: "minecraft:paper"
+			id: "5A27C4B200160001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act III, part three"
+			tasks: [
+				{
+					id: "5A27C4B200161000"
+					title: "I've read Tobias's list"
+					type: "checkmark"
+				}
+			]
+			title: "&6Tobias's List"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160001"
+			]
+			description: [
+				"A water wheel beside flowing water turns shafts. Everything in Create starts here."
+				"Place one where water flows past it. &bEngineering&r takes it much further."
+			]
+			icon: "create:water_wheel"
+			id: "5A27C4B200160002"
+			shape: "rsquare"
+			subtitle: "The first power"
+			tasks: [
+				{
+					advancement: "create:water_wheel"
+					criterion: ""
+					id: "5A27C4B200161001"
+					type: "advancement"
+				}
+			]
+			title: "A Wheel in the Stream"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160002"
+			]
+			description: [
+				"A press stamps iron ingots into sheets, and the line needs a great many of them."
+				"Make 16 iron sheets with a press."
+			]
+			icon: "create:mechanical_press"
+			id: "5A27C4B200160003"
+			shape: "rsquare"
+			subtitle: "A mechanical press"
+			tasks: [
+				{
+					count: 16
+					id: "5A27C4B200161002"
+					item: "create:iron_sheet"
+					type: "item"
+				}
+			]
+			title: "Sheets for the Line"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160003"
+			]
+			description: [
+				"A mechanical mixer above a basin stirs whatever is in it. Cold, it makes dough and alloys of andesite; over a blaze burner, it makes brass."
+				"Make one mixer and one basin."
+			]
+			icon: "create:mechanical_mixer"
+			id: "5A27C4B200160004"
+			shape: "rsquare"
+			subtitle: "Stirring by machine"
+			tasks: [
+				{
+					id: "5A27C4B200161003"
+					item: "create:mechanical_mixer"
+					type: "item"
+				}
+				{
+					id: "5A27C4B200161004"
+					item: "create:basin"
+					type: "item"
+				}
+			]
+			title: "A Mixer and a Basin"
+			x: 15.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160001"
+			]
+			description: [
+				"The Nether is hot, bright and dangerous. It is not cold, so leave the furs behind."
+				"Take a sword or bow, a shield, food, blocks to build with and one piece of gold armour, so the piglins leave you alone. Leave your bed at home: beds explode there."
+			]
+			icon: "minecraft:golden_boots"
+			id: "5A27C4B200160005"
+			shape: "rsquare"
+			subtitle: "Before the portal"
+			tasks: [
+				{
+					id: "5A27C4B200161005"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:armor/gold"
+						}
+					}
+					title: "Any piece of gold armour"
+					type: "item"
+				}
+			]
+			title: "Packing for the Underworld"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160005"
+			]
+			description: [
+				"Obsidian forms where water meets still lava. Mine it with a diamond pickaxe, or pour water over a lava pool to build the frame in place with a bucket."
+				"A frame four wide and five tall, lit with flint and steel, opens the way. Build the portal near home but not inside it."
+			]
+			icon: "minecraft:obsidian"
+			id: "5A27C4B200160006"
+			shape: "rsquare"
+			subtitle: "Obsidian and fire"
+			tasks: [
+				{
+					count: 10
+					id: "5A27C4B200161006"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+			]
+			title: "A Door of Black Glass"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160006"
+			]
+			description: [
+				"Step through. Mark the portal at once (a block tower or torches) so you can find it again; the way home is the way you came."
+				"Nobody has to go. If you do, go with a friend."
+			]
+			icon: "minecraft:netherrack"
+			id: "5A27C4B200160007"
+			optional: true
+			shape: "circle"
+			subtitle: "Visiting the Nether"
+			tasks: [
+				{
+					dimension: "minecraft:the_nether"
+					id: "5A27C4B200161007"
+					type: "dimension"
+				}
+			]
+			title: "Through the Portal"
+			x: 9.0d
+			y: -5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160007"
+			]
+			description: [
+				"Nether fortresses are long bridges of dark brick. Blazes, wither skeletons and nether wart live there."
+				"Find one. You do not have to fight; just find it."
+			]
+			icon: "minecraft:nether_bricks"
+			id: "5A27C4B200160008"
+			optional: true
+			shape: "circle"
+			subtitle: "Where the blazes live"
+			tasks: [
+				{
+					advancement: "minecraft:nether/find_fortress"
+					criterion: ""
+					id: "5A27C4B200161008"
+					type: "advancement"
+				}
+			]
+			title: "The Dark Fortress"
+			x: 12.0d
+			y: -5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160006"
+			]
+			description: [
+				"Nether brick is the fortress stone. Mine the walls, or smelt netherrack into nether brick at home."
+				"Bring 8 nether brick. Whether you went or a friend traded them to you, they count the same."
+			]
+			icon: "minecraft:nether_brick"
+			id: "5A27C4B200160009"
+			shape: "rsquare"
+			subtitle: "Nether brick"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B200161009"
+					item: "minecraft:nether_brick"
+					type: "item"
+				}
+			]
+			title: "Brick from the Fortress"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160006"
+			]
+			description: [
+				"Soul sand and soul soil cover the Nether valleys. Fire on them burns blue and cold."
+				"Bring 4 of either."
+			]
+			icon: "minecraft:soul_sand"
+			id: "5A27C4B20016000A"
+			shape: "rsquare"
+			subtitle: "Soul sand or soul soil"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B20016100A"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:soul_fire_base_blocks"
+						}
+					}
+					title: "Soul sand or soul soil"
+					type: "item"
+				}
+			]
+			title: "Sand That Holds Souls"
+			x: 9.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B20016000A"
+			]
+			description: [
+				"Quartz ore glitters in netherrack. Quartz makes comparators for the market stalls and electron tubes for precise machines."
+				"Bring 16 quartz, or trade for it."
+			]
+			icon: "minecraft:quartz"
+			id: "5A27C4B20016000B"
+			shape: "rsquare"
+			subtitle: "Nether quartz"
+			tasks: [
+				{
+					count: 16
+					id: "5A27C4B20016100B"
+					item: "minecraft:quartz"
+					type: "item"
+				}
+			]
+			title: "White Stone in Red Rock"
+			x: 12.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160005"
+			]
+			description: [
+				"Piglins love gold. Wear gold armour and drop a gold ingot near one: it inspects it and throws something back, sometimes quartz, obsidian or soul sand."
+				"Never hit one: the whole group joins in."
+			]
+			icon: "minecraft:gold_ingot"
+			id: "5A27C4B20016000C"
+			optional: true
+			shape: "circle"
+			subtitle: "A trade, not a fight"
+			tasks: [
+				{
+					advancement: "minecraft:nether/distract_piglin"
+					criterion: ""
+					id: "5A27C4B20016100C"
+					type: "advancement"
+				}
+			]
+			title: "Gold for the Piglins"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160009"
+			]
+			description: [
+				"Blazes guard the fortress. A snowball does real damage to them, which seems only fair. A shield and a bow do the rest."
+				"Bring one blaze rod, yours or a friend's."
+			]
+			icon: "minecraft:blaze_rod"
+			id: "5A27C4B20016000D"
+			shape: "rsquare"
+			subtitle: "From a blaze"
+			tasks: [
+				{
+					id: "5A27C4B20016100D"
+					item: "minecraft:blaze_rod"
+					type: "item"
+				}
+			]
+			title: "A Rod of Fire"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B20016000D"
+				"5A27C4B20016000B"
+			]
+			description: [
+				"Back through the portal, into the cold. Warm up before you go anywhere else; the Nether does not prepare you for snow."
+				"Tick it when you are home and warm, or when you have traded for everything instead of going."
+			]
+			icon: "minecraft:compass"
+			id: "5A27C4B20016000E"
+			shape: "rsquare"
+			subtitle: "Back by the same door"
+			tasks: [
+				{
+					id: "5A27C4B20016100E"
+					title: "I'm back home, or I traded instead of going"
+					type: "checkmark"
+				}
+			]
+			title: "Home Through the Snow"
+			x: 15.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B20016000D"
+			]
+			description: [
+				"A blaze burner keeps a living fire in an iron cage. Make an empty burner from iron sheets and netherrack, then catch a blaze in it, or craft a lit one from a blaze rod."
+				"Under a basin, it heats the mixer hot enough for brass."
+			]
+			icon: "create:blaze_burner"
+			id: "5A27C4B20016000F"
+			shape: "rsquare"
+			subtitle: "A blaze burner"
+			tasks: [
+				{
+					id: "5A27C4B20016100F"
+					item: "create:blaze_burner"
+					type: "item"
+				}
+			]
+			title: "A Fire in a Cage"
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B20016000F"
+				"5A27C4B200160004"
+			]
+			description: [
+				"A mechanical mixer over a basin on a lit blaze burner mixes crushed copper and zinc into brass."
+				"Make 8 brass ingots. Brass opens precise machines, trains and everything Tobias needs."
+			]
+			icon: "create:brass_ingot"
+			id: "5A27C4B200160010"
+			shape: "rsquare"
+			subtitle: "Copper and zinc, heated"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B200161010"
+					item: "create:brass_ingot"
+					type: "item"
+				}
+			]
+			title: "The Step into Brass"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160010"
+			]
+			description: [
+				"A precision mechanism is built step by step on a sequenced assembly line: a gold sheet, cogwheels, large cogwheels and iron nuggets, in order."
+				"Make one. Tobias calls it \"the first thing worth putting in a train\"."
+			]
+			icon: "create:precision_mechanism"
+			id: "5A27C4B200160011"
+			shape: "rsquare"
+			subtitle: "Gold, cogs and a steady hand"
+			tasks: [
+				{
+					id: "5A27C4B200161011"
+					item: "create:precision_mechanism"
+					type: "item"
+				}
+			]
+			title: "The First Precision Mechanism"
+			x: 21.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160011"
+				"5A27C4B20016000E"
+			]
+			description: [
+				"Wheels turn, presses stamp and brass comes out of the mixer. The town makes things nobody could make by hand."
+				"Tobias's second letter is waiting at the Commission: the track can be laid."
+			]
+			icon: "create:cogwheel"
+			id: "5A27C4B200160012"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B200168000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "T. Fenn"
+							generation: 0
+							pages: [
+								"{\"text\":\"Brass! I can hear the mixers from here (I cannot; I am being poetic).\\n\\nNow the line itself:\\n1. Track. Iron and andesite, more than you think.\\n2. A station at each end.\\n3. A train: bogeys, casing, controls.\"}"
+								"{\"text\":\"4. A schedule, so it runs without you.\\n5. Something to eat on the way.\\n\\nThe old station clock still hangs over the platform. If it starts again, so does the North.\\n- T.F.\"}"
+							]
+							title: "Second Letter from the Line"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Machines for the line"
+			tasks: [
+				{
+					id: "5A27C4B200161012"
+					title: "Our town has a working production line"
+					type: "checkmark"
+				}
+			]
+			title: "&6A Working Production Line"
+			x: 24.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200160009"
+				"5A27C4B20016000A"
+			]
+			description: [
+				"A boiler heats a house. A hall full of people needs a hearth: it heats and cools a whole sealed building, and it needs nether brick and soul sand to build."
+				"Craft a hearth, give it fuel, and put it in your hall or the biggest building you have."
+			]
+			icon: "cold_sweat:hearth"
+			id: "5A27C4B18E93B007"
+			shape: "rsquare"
+			subtitle: "Warmth for a big building"
+			tasks: [
+				{
+					advancement: "cold_sweat:use_hearth"
+					criterion: ""
+					id: "5A27C4B18E93B106"
+					type: "advancement"
+				}
+			]
+			title: "A Hearth for the Hall"
+			x: 12.0d
+			y: 5.0d
+		}
+	]
+	subtitle: [
+		"Act III, part three. Tobias's list, a journey below and the step into brass."
+	]
+	title: "&6An Age of Industry"
+}

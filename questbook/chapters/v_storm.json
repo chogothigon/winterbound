@@ -1,0 +1,195 @@
+{
+  "id": "5A27C4B2001C0000",
+  "range": "storm",
+  "group": "start",
+  "order": 16,
+  "style": 2,
+  "title": "&6The Coming Storm",
+  "subtitle": "Act V, part one. Omens, the Star Ward and the place you choose to stand.",
+  "icon": "winterbound:star_ward",
+  "quests": [
+    {
+      "id": "5A27C4B2001C0001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6Omens",
+      "subtitle": "Act V begins",
+      "icon": "minecraft:snowball",
+      "description": [
+        "Frost forms on the inside of windows. Animals refuse to go out after dark. Once, at the edge of the light, something tall stands and watches the town, and is gone.",
+        "The Frost Herald. Corwin was right."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001C1000",
+          "type": "checkmark",
+          "title": "I've seen the omens"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001A0005",
+        "5A27C4B2001B0008"
+      ]
+    },
+    {
+      "id": "5A27C4B2001C0002",
+      "scope": "personal",
+      "x": 6,
+      "y": -2.5,
+      "title": "Ground of Our Choosing",
+      "subtitle": "Away from every home",
+      "icon": "minecraft:grass_block",
+      "description": [
+        "The ward makes an arena 48 blocks across in every direction. Pick open ground away from homes, with room for walls, and near enough to walk to.",
+        "Talk it over with everyone before you place it. Tick it when you have agreed on the spot."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001C1001",
+          "type": "checkmark",
+          "title": "We have agreed where the Star Ward will stand"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0002"
+      ]
+    },
+    {
+      "id": "5A27C4B2000A0001",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "size": 1.5,
+      "title": "The Observatory's Forecast",
+      "subtitle": "Act V: The Longest Night",
+      "icon": "minecraft:spyglass",
+      "description": [
+        "With the Observatory watching, the Winter Guard ready and the fragments gathered, the astronomers see it plainly: a night is coming that won't end on its own. The shadow that broke the Star will try to put out the last light.",
+        "",
+        "The settlement will meet it at a place of its own choosing, the Star Ward, never in anyone's home. Nothing starts until you decide. &f/winterbound night&r shows what's still needed."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1000",
+          "type": "checkmark",
+          "title": "I have read the forecast"
+        }
+      ],
+      "range": "night",
+      "deps": [
+        "5A27C4B2001C0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2000A0002",
+      "scope": "personal",
+      "x": 6,
+      "y": 0,
+      "title": "Raise the Star Ward",
+      "subtitle": "Build the core",
+      "icon": "winterbound:star_ward",
+      "description": [
+        "Craft a Star Ward from amethyst blocks, a Star Lens, gold and the Star Shard keepsake everyone received when the fragments were found.",
+        "",
+        "Place it on open ground well away from homes: the arena is 48 blocks across in every direction, and enemies arrive at up to eight points on its edge. The core tells you what it found when you place it."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1001",
+          "type": "item",
+          "item": "winterbound:star_ward"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0001"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A000F",
+      "scope": "personal",
+      "x": 3,
+      "y": 2.5,
+      "title": "If the Ward Falls",
+      "subtitle": "Nothing is lost",
+      "icon": "minecraft:respawn_anchor",
+      "description": [
+        "If the ward's strength reaches zero, the night ends: enemies vanish, lanterns relight and the ward rests before another attempt. No project, fragment or reward is lost.",
+        "",
+        "If everyone leaves or the world closes mid-night, the attempt pauses and resumes from the last wave you cleared. The host can also call it off with &f/winterbound night abandon&r."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A100E",
+          "type": "checkmark",
+          "title": "I know how to recover"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0001"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A0017",
+      "scope": "optional",
+      "x": 6,
+      "y": 2.5,
+      "title": "A Watch Without a Blade",
+      "subtitle": "Carry the light to dawn",
+      "icon": "minecraft:lantern",
+      "description": [
+        "Reach dawn with at least six support points and no defence points in that night. Feed the watch, tend the wounded, repair the ward or relight lanterns. You never have to defeat an enemy to earn your medal."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1016",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_support_victory"
+          ],
+          "title": "A victory through support alone",
+          "icon": "minecraft:lantern"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A000F"
+      ],
+      "range": "night"
+    },
+    {
+      "id": "5A27C4B2000A0003",
+      "scope": "personal",
+      "x": 9,
+      "y": 0,
+      "title": "A Site Approved",
+      "subtitle": "The host confirms it",
+      "icon": "minecraft:bell",
+      "description": [
+        "The host clicks the link the core shows (or runs &f/winterbound night site confirm&r). Confirming is a promise that nobody's home is inside the arena.",
+        "",
+        "Everything inside is yours to fortify: walls, ditches, towers, before the night or between waves. The one rule is that monsters must always have at least one walkable path to the ward (1 wide, 2 tall). The night will not start without one, a wave waits for one, and a walled-in ward weakens.",
+        "",
+        "From Standard up, monsters break walls they are stuck against, and that damage stays."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2000A1002",
+          "type": "custom",
+          "tags": [
+            "winterbound_night_site"
+          ],
+          "title": "A confirmed Star Ward site",
+          "icon": "winterbound:star_ward"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001C0002"
+      ],
+      "range": "night",
+      "size": 1.5
+    }
+  ]
+}

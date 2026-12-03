@@ -1,0 +1,178 @@
+{
+  "id": "5A27C4B2001D0000",
+  "range": "fortress",
+  "group": "start",
+  "order": 17,
+  "style": 2,
+  "title": "&6A Fortress in the Snow",
+  "subtitle": "Act V, part two. Walls, a gate, towers and the one rule about paths.",
+  "icon": "minecraft:stone_brick_wall",
+  "quests": [
+    {
+      "id": "5A27C4B2001D0001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6Walls Around the Ward",
+      "subtitle": "Act V, part two",
+      "icon": "minecraft:stone_bricks",
+      "description": [
+        "Monsters arrive at up to eight points on the edge of the arena and walk to the ward. Everything inside the arena is yours to fortify: walls, ditches, towers.",
+        "Build before the night, or between waves. Nothing outside the arena is ever touched."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001D1000",
+          "type": "checkmark",
+          "title": "I know what we can build in the arena"
+        }
+      ],
+      "deps": [
+        "5A27C4B2000A0003"
+      ]
+    },
+    {
+      "id": "5A27C4B2001D0002",
+      "scope": "personal",
+      "x": 3,
+      "y": -2.5,
+      "title": "The One Rule",
+      "subtitle": "Always a way in",
+      "icon": "minecraft:oak_door",
+      "description": [
+        "Monsters must always have at least one walkable path to the ward: one block wide and two tall. A gate counts if it is open. The night will not start, and a wave will pause, without one.",
+        "Make the path long, narrow and covered by towers. That is what walls are for."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001D1001",
+          "type": "checkmark",
+          "title": "Our fort leaves one walkable path to the ward"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2001D0003",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "title": "Stone That Holds",
+      "subtitle": "Walls by difficulty",
+      "icon": "minecraft:stone_brick_wall",
+      "description": [
+        "On Standard, monsters break wood, glass and dirt. On Hard they break stone. On Nightmare and Legendary, anything an iron pickaxe can.",
+        "Stone bricks are a good start: bring 128."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001D1002",
+          "type": "item",
+          "item": "minecraft:stone_bricks",
+          "count": 128
+        }
+      ],
+      "deps": [
+        "5A27C4B2001D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2001D0004",
+      "scope": "personal",
+      "x": 3,
+      "y": 2.5,
+      "title": "A Gate",
+      "subtitle": "One way in",
+      "icon": "minecraft:iron_door",
+      "description": [
+        "A gatehouse over the path lets defenders fight from above. Iron doors cannot be opened by monsters, but the path needs to be open: use the gate for yourselves, not to block the wave.",
+        "The book cannot see buildings, so tick it when it is true."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001D1003",
+          "type": "checkmark",
+          "title": "Our fort has a gatehouse over the path"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001D0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2001D0005",
+      "scope": "personal",
+      "x": 6,
+      "y": 0,
+      "title": "Towers at the Corners",
+      "subtitle": "Height wins",
+      "icon": "minecraft:ladder",
+      "description": [
+        "Archers and gunners on towers reach monsters before they reach the walls. Spiders climb, so give the towers overhangs.",
+        "The book cannot see buildings, so tick it when it is true."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001D1004",
+          "type": "checkmark",
+          "title": "Our fort has towers where we can shoot from"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001D0003",
+        "5A27C4B2001D0002",
+        "5A27C4B2001D0004"
+      ]
+    },
+    {
+      "id": "5A27C4B2001D0006",
+      "scope": "personal",
+      "x": 9,
+      "y": -2.5,
+      "title": "Light the Arena",
+      "subtitle": "No dark corners",
+      "icon": "minecraft:lantern",
+      "description": [
+        "Light does not stop the night's waves, but it shows you where they are. Lanterns on every wall section.",
+        "Bring 16 lanterns."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001D1005",
+          "type": "item",
+          "item": "minecraft:lantern",
+          "count": 16
+        }
+      ],
+      "deps": [
+        "5A27C4B2001D0005"
+      ]
+    },
+    {
+      "id": "5A27C4B2001D0007",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6A Fortress in the Snow",
+      "subtitle": "Walls, gate and towers",
+      "icon": "minecraft:stone_brick_wall",
+      "description": [
+        "The ward stands inside walls the whole town built. Now the stations."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001D1006",
+          "type": "checkmark",
+          "title": "Our fort is ready for the stations"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001D0006"
+      ]
+    }
+  ]
+}

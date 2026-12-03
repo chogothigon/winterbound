@@ -1,0 +1,218 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_town"
+	group: "5A27C4B18E931001"
+	icon: "minecraft:lantern"
+	id: "5A27C4B200130000"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200120007"
+			]
+			description: [
+				"The register lists what a town needs: roads, lights, water, a notice board and a proper hall. None of it is hard. All of it together turns houses into a town."
+				"Share the work out. One person paving while another hangs lamps is faster than everyone doing everything."
+			]
+			icon: "minecraft:writable_book"
+			id: "5A27C4B200130001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act II, part four"
+			tasks: [
+				{
+					id: "5A27C4B200131000"
+					title: "I've read the Clerk's list"
+					type: "checkmark"
+				}
+			]
+			title: "&6The Clerk's List"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200130001"
+			]
+			description: [
+				"Snow buries grass paths, so the old town paved its streets. Macaw's Paths makes paving from stone, bricks and wood at a stonecutter or crafting table."
+				"Make 32 paving blocks of any kind and lay a road from the hall to the nearest houses."
+			]
+			icon: "mcwpaths:cobblestone_basket_weave_paving"
+			id: "5A27C4B200130002"
+			shape: "rsquare"
+			subtitle: "Paving that stays clear"
+			tasks: [
+				{
+					count: 32
+					id: "5A27C4B200131001"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:paving"
+						}
+					}
+					title: "Any of Macaw's paving blocks"
+					type: "item"
+				}
+			]
+			title: "Roads Between the Doors"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200130001"
+			]
+			description: [
+				"Winter nights here last most of the day. A street lamp every dozen blocks keeps the roads safe and keeps monsters from spawning on them."
+				"Make four street lamps of any kind: lanterns and fences work too, but these look the part."
+			]
+			icon: "mcwlights:classic_street_lamp"
+			id: "5A27C4B200130003"
+			shape: "rsquare"
+			subtitle: "Street lights"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B200131002"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:street_lamps"
+						}
+					}
+					title: "Any street lamp"
+					type: "item"
+				}
+			]
+			title: "Lamps for the Long Dark"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200130001"
+			]
+			description: [
+				"Open water freezes over. Two water sources side by side under a roof, with a fire or a heated room nearby, stay liquid all winter and refill each other."
+				"Build a covered well in the middle of town. The book cannot see buildings, so tick it when it is true."
+			]
+			icon: "minecraft:water_bucket"
+			id: "5A27C4B200130004"
+			shape: "rsquare"
+			subtitle: "A covered well"
+			tasks: [
+				{
+					id: "5A27C4B200131003"
+					title: "Our town has a covered well that does not freeze"
+					type: "checkmark"
+				}
+			]
+			title: "Water That Does Not Freeze"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200130002"
+			]
+			description: [
+				"A notice board holds a written book or map for anyone to read. Put one by the hall with the town rules, the map, or the list of who is building what."
+				"Craft one and fill it."
+			]
+			icon: "supplementaries:notice_board"
+			id: "5A27C4B200130005"
+			shape: "rsquare"
+			subtitle: "A notice board"
+			tasks: [
+				{
+					id: "5A27C4B200131004"
+					item: "supplementaries:notice_board"
+					type: "item"
+				}
+			]
+			title: "Notices for Everyone"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200130004"
+			]
+			description: [
+				"A blueprint shows the village's buildings, who lives where, and which buildings the villagers still want. Read it to see what the town is missing."
+				"Craft one and look at it in the hall."
+			]
+			icon: "mca:blueprint"
+			id: "5A27C4B200130006"
+			shape: "rsquare"
+			subtitle: "The village blueprint"
+			tasks: [
+				{
+					id: "5A27C4B200131005"
+					item: "mca:blueprint"
+					type: "item"
+				}
+			]
+			title: "A Plan for the Town"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200130005"
+				"5A27C4B200130003"
+				"5A27C4B200130006"
+			]
+			description: [
+				"The roads are clear and lit, the well runs, and the board is full of notices. A trader on the south road stops at the hall and leaves a bundle of letters for \"whoever runs the Commission now\"."
+				"One is from Tobias Fenn, the last engineer of the Northern Railway. The line south is not lost. The Commission opens three new projects: the Winter Market, the Great Bakery and, when both are done, the Railway."
+			]
+			icon: "minecraft:paper"
+			id: "5A27C4B200130007"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B200138000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "T. Fenn"
+							generation: 0
+							pages: [
+								"{\"text\":\"To whoever opened the Commission register.\\n\\nI am the last engineer of the Northern Railway. I'm writing because somebody finally lit the hall, and I saw the smoke from the hills.\"}"
+								"{\"text\":\"What the line needs, in order:\\n1. Trade, so there is a reason to run trains.\\n2. Bread, so the crews can eat.\\n3. Machines: water wheels, presses, brass. Brass needs fire hotter than any forge in the North.\"}"
+								"{\"text\":\"That fire is underground, through a portal of black glass. I went once. Go prepared.\\n4. Track. A great deal of track.\\n\\nI will write again when I see a market.\\n- Tobias Fenn\"}"
+							]
+							title: "A Letter from the Line"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "A letter arrives with a trader"
+			tasks: [
+				{
+					id: "5A27C4B200131006"
+					title: "Our town has roads, lights, water and a notice board"
+					type: "checkmark"
+				}
+			]
+			title: "&6A Town Worth Saving"
+			x: 9.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Act II, part four. Roads, lights, water and a hall: the Clerk's list."
+	]
+	title: "&6A Town Worth Saving"
+}

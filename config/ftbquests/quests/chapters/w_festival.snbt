@@ -1,0 +1,360 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "w_festival"
+	group: "5A27C4B18E931001"
+	icon: "christmasfestivity:christmas_tree"
+	id: "5A27C4B200200000"
+	order_index: 22
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B2001F0007"
+			]
+			description: [
+				"The old midwinter festival had a name, Santa says, before the winter took it: Christmas. The Commission opens the festival preparations."
+				"The square is yours to build. Supplies prepare the festival; the town makes it."
+			]
+			icon: "christmasfestivity:christmas_tree"
+			id: "5A27C4B200200001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act VI, part three"
+			tasks: [
+				{
+					id: "5A27C4B200201000"
+					title: "I'm ready to prepare the festival"
+					type: "checkmark"
+				}
+			]
+			title: "&6The Festival Returns"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0013"
+			]
+			description: [
+				"Everyone who gave at least 24 points to the festival receives a set of festival ornaments and gingerbread."
+			]
+			icon: "winterbound:festive_ornament"
+			id: "5A27C4B200200002"
+			shape: "rsquare"
+			subtitle: "Your thanks for helping"
+			tasks: [
+				{
+					icon: "winterbound:festive_ornament"
+					id: "5A27C4B200201001"
+					tags: [
+						"winterbound_project_gift_christmas_festival"
+					]
+					title: "Receive the ornament set"
+					type: "custom"
+				}
+			]
+			title: "An Ornament Set"
+			x: 15.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200200002"
+			]
+			description: [
+				"When preparations are complete, the Commission releases trees, lights, garlands, music and a feast. Collect them at a desk into an empty chest and dress the square."
+			]
+			icon: "minecraft:chest"
+			id: "5A27C4B200200003"
+			shape: "rsquare"
+			subtitle: "For the whole town, once"
+			tasks: [
+				{
+					icon: "minecraft:chest"
+					id: "5A27C4B200201002"
+					tags: [
+						"winterbound_project_supplies_christmas_festival"
+					]
+					title: "The festival supplies are collected"
+					type: "custom"
+				}
+			]
+			title: "Festival Square Decorations"
+			x: 18.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0001"
+			]
+			description: [
+				"With the workshop humming, the settlement plans a festival for the whole North. It needs decorations, feast food, toys and gifts, lighting, music, building materials and ornaments, made by hand, by machine or by magic."
+				""
+				"The supplies prepare the festival; the square itself is yours to build. Everyone receives four Festive Ornaments when preparations are complete."
+			]
+			icon: "christmasfestivity:christmas_tree"
+			id: "5A27C4B2000B0002"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Act VI: Christmas Reborn"
+			tasks: [
+				{
+					icon: "christmasfestivity:christmas_tree"
+					id: "5A27C4B2000B1001"
+					tags: [
+						"winterbound_christmas_festival"
+					]
+					title: "Festival preparations (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Prepare the Christmas Festival"
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0002"
+			]
+			description: [
+				"When preparations are complete and the square is confirmed, the host starts the celebration: the tree lights, music plays and the feast begins."
+				""
+				"Everyone receives a Festival Ribbon, and those in the square share a Gift Hamper. Nothing in the world is built, broken or changed: the celebration is light and sound."
+			]
+			icon: "winterbound:festival_star"
+			id: "5A27C4B2000B0003"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Act VI: Christmas Reborn"
+			tasks: [
+				{
+					icon: "winterbound:festival_star"
+					id: "5A27C4B2000B1002"
+					tags: [
+						"winterbound_festival_celebration"
+					]
+					title: "The festival celebrated (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Celebrate the Festival"
+			x: 21.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200200001"
+			]
+			description: [
+				"A good festival square has a Christmas tree in the middle, lights, market stalls, somewhere to eat together, room for music and a spot for swapping gifts. Pick a place in or near the village. Nothing is ever built or removed for you."
+			]
+			icon: "minecraft:writable_book"
+			id: "5A27C4B2000B000D"
+			shape: "rsquare"
+			subtitle: "What a square needs"
+			tasks: [
+				{
+					id: "5A27C4B2000B100F"
+					title: "We have a plan for our square"
+					type: "checkmark"
+				}
+			]
+			title: "Plan the Festival"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000D"
+			]
+			description: [
+				"Craft a Festival Star from ornaments, gold and glowstone and place it at the heart of your square, usually beside the tree. The host confirms the square with the link the star shows (or &f/winterbound festival site confirm&r). Breaking the star releases the square."
+			]
+			icon: "winterbound:festival_star"
+			id: "5A27C4B2000B000E"
+			shape: "rsquare"
+			subtitle: "The heart of the square"
+			tasks: [
+				{
+					id: "5A27C4B2000B1010"
+					item: "winterbound:festival_star"
+					type: "item"
+				}
+			]
+			title: "The Festival Star"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000E"
+			]
+			description: [
+				"Craft 16 strings of festive lights for the tree, the stalls and the paths between them."
+			]
+			icon: "snowyspirit:glow_lights_prismatic"
+			id: "5A27C4B2000B000F"
+			shape: "rsquare"
+			subtitle: "Strings of colour"
+			tasks: [
+				{
+					count: 16
+					id: "5A27C4B2000B1011"
+					item: "snowyspirit:glow_lights_prismatic"
+					type: "item"
+				}
+			]
+			title: "Lights Across the Square"
+			x: 9.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000D"
+			]
+			description: [
+				"Build a row of stalls around the square: one for baking, one for toys, one for whatever your friends make best. Tick the box when they're up."
+			]
+			icon: "lightmanscurrency:display_case"
+			id: "5A27C4B2000B0010"
+			shape: "rsquare"
+			subtitle: "Baking, toys and more"
+			tasks: [
+				{
+					id: "5A27C4B2000B1012"
+					title: "Our square has market stalls"
+					type: "checkmark"
+				}
+			]
+			title: "Market Stalls"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0010"
+			]
+			description: [
+				"Build a long table with benches and something warm to sit beside. The festival feast needs somewhere to happen."
+			]
+			icon: "minecraft:cake"
+			id: "5A27C4B2000B0011"
+			shape: "rsquare"
+			subtitle: "Somewhere to feast"
+			tasks: [
+				{
+					id: "5A27C4B2000B1013"
+					title: "Our square has a dining area"
+					type: "checkmark"
+				}
+			]
+			title: "A Table for Everyone"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0011"
+			]
+			description: [
+				"Craft four note blocks for a carol corner or a small stage. Instruments also count toward the festival's music."
+			]
+			icon: "minecraft:note_block"
+			id: "5A27C4B2000B0012"
+			shape: "rsquare"
+			subtitle: "A carol corner"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B2000B1014"
+					item: "minecraft:note_block"
+					type: "item"
+				}
+			]
+			title: "Music in the Square"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B000F"
+			]
+			description: [
+				"Make one offering to the Christmas Festival through any of its routes. The quest finishes when your offering is recorded."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B2000B0013"
+			shape: "rsquare"
+			subtitle: "Make one offering"
+			tasks: [
+				{
+					icon: "winterbound:hearth_offering"
+					id: "5A27C4B2000B1015"
+					tags: [
+						"winterbound_contributed_christmas_festival"
+					]
+					title: "Offer to the Christmas Festival"
+					type: "custom"
+				}
+			]
+			title: "Supplies for the Festival"
+			x: 12.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0012"
+			]
+			description: [
+				"Tree, lights, stalls, a table, music and a place for gifts. Tick the box when the square is ready for everyone."
+			]
+			icon: "christmasfestivity:christmas_tree"
+			id: "5A27C4B2000B0014"
+			shape: "rsquare"
+			subtitle: "Tree, lights, stalls, table"
+			tasks: [
+				{
+					id: "5A27C4B2000B1016"
+					title: "Our festival square is complete"
+					type: "checkmark"
+				}
+			]
+			title: "The Square Is Ready"
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0013"
+				"5A27C4B2000B0014"
+			]
+			description: [
+				"Be in the square when the celebration starts. Everyone there shares a Gift Hamper."
+			]
+			icon: "winterbound:festival_ribbon"
+			id: "5A27C4B2000B0015"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Be in the square"
+			tasks: [
+				{
+					icon: "winterbound:festival_ribbon"
+					id: "5A27C4B2000B1017"
+					tags: [
+						"winterbound_festival_attended"
+					]
+					title: "Attend the Christmas Festival"
+					type: "custom"
+				}
+			]
+			title: "At the Festival"
+			x: 18.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Act VI, part three. The square, the feast, the music and the lights."
+	]
+	title: "&6The Christmas Festival"
+}

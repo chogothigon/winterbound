@@ -1,0 +1,211 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "w_star"
+	group: "5A27C4B18E931001"
+	icon: "winterbound:northern_star_keepsake"
+	id: "5A27C4B200210000"
+	order_index: 23
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B2000B0018"
+			]
+			description: [
+				"The Star is back. The snow is not going anywhere: this is the North, and it is home now. But the nights are lit, the trains run, the bakery is warm, and every year there will be a festival."
+				"The chronicle is finished. The town is not."
+			]
+			icon: "minecraft:snow_block"
+			id: "5A27C4B200210001"
+			shape: "rsquare"
+			subtitle: "An epilogue"
+			tasks: [
+				{
+					id: "5A27C4B200211000"
+					title: "I've read the epilogue"
+					type: "checkmark"
+				}
+			]
+			title: "The Winter Remains"
+			x: 9.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200210001"
+			]
+			description: [
+				"The Commission Clerk adds one more entry to the register, and for once does not make a joke."
+			]
+			icon: "minecraft:written_book"
+			id: "5A27C4B200210002"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B200218000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "The Commission Clerk"
+							generation: 0
+							pages: [
+								"{\"text\":\"The Commission records the following works completed: a hearth, a market, a bakery, a railway, an observatory, a guard, a workshop, a festival, and a star.\"}"
+								"{\"text\":\"The Commission records that nobody did it alone.\\n\\nThe Commission remains open. There is always something to build.\"}"
+							]
+							title: "Commission Register, last page"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			subtitle: "The Clerk signs off"
+			tasks: [
+				{
+					id: "5A27C4B200211001"
+					title: "I've read the Clerk's last entry"
+					type: "checkmark"
+				}
+			]
+			title: "The Last Page of the Register"
+			x: 12.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200210002"
+			]
+			description: [
+				"There is no new campaign after the Star. &6Beyond the Star&r collects the hardest hunts, the grandest builds and the yearly traditions for anyone who wants to keep going."
+			]
+			icon: "minecraft:compass"
+			id: "5A27C4B200210003"
+			optional: true
+			shape: "circle"
+			subtitle: "For those who want more"
+			tasks: [
+				{
+					id: "5A27C4B200211002"
+					title: "I know where to go next"
+					type: "checkmark"
+				}
+			]
+			title: "Beyond the Star"
+			x: 15.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0003"
+			]
+			description: [
+				"At the Star Ward, the fragments the settlement recovered from every land are set back in the sky, one light for each."
+				""
+				"It needs the Longest Night survived, the workshop restored and the festival celebrated. The host begins the ceremony when everyone is gathered. It asks nothing of you but to be there, and nothing is taken from your inventory. Everyone receives the Northern Star Keepsake."
+			]
+			icon: "winterbound:northern_star_keepsake"
+			id: "5A27C4B2000B0004"
+			shape: "diamond"
+			size: 1.8d
+			subtitle: "The end of the story"
+			tasks: [
+				{
+					icon: "winterbound:northern_star_keepsake"
+					id: "5A27C4B2000B1003"
+					tags: [
+						"winterbound_northern_star"
+					]
+					title: "The Northern Star restored (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&bRestore the Northern Star"
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0015"
+			]
+			description: [
+				"Where the settlement held the Longest Night, it will finish the story. Gather at the Star Ward with everyone who helped. No armour or weapons needed. &f/winterbound star&r shows what's still to do."
+			]
+			icon: "winterbound:star_ward"
+			id: "5A27C4B2000B0016"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "The final gathering"
+			tasks: [
+				{
+					id: "5A27C4B2000B1018"
+					title: "I know where the ceremony happens"
+					type: "checkmark"
+				}
+			]
+			title: "Back to the Star Ward"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0016"
+			]
+			description: [
+				"Stand at the Star Ward as the star rises. Everyone there receives a Northern Star Topper for their own tree."
+			]
+			icon: "winterbound:northern_star_topper"
+			id: "5A27C4B2000B0017"
+			shape: "rsquare"
+			subtitle: "Be there"
+			tasks: [
+				{
+					icon: "winterbound:northern_star_topper"
+					id: "5A27C4B2000B1019"
+					tags: [
+						"winterbound_star_witness"
+					]
+					title: "Witness the ceremony"
+					type: "custom"
+				}
+			]
+			title: "Witness the Northern Star"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2000B0017"
+			]
+			description: [
+				"From one shared fire to a star restored: a hearth, a market, a bakery, a railway, an observatory, a guard, the fragments, the Longest Night, the workshop and the festival."
+				""
+				"The story is complete for everyone, whether or not you finish every chapter. The winter stays, and so does Christmas. &6Beyond the Star&r has what comes next."
+			]
+			icon: "winterbound:northern_star_keepsake"
+			id: "5A27C4B2000B0018"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "The story is complete"
+			tasks: [
+				{
+					icon: "winterbound:northern_star_keepsake"
+					id: "5A27C4B2000B101A"
+					tags: [
+						"winterbound_story_complete"
+					]
+					title: "The Northern Star restored"
+					type: "custom"
+				}
+			]
+			title: "&bThe Story of the North"
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Act VI, part four. The Star set back in the sky. The winter remains."
+	]
+	title: "&6The Northern Star"
+}

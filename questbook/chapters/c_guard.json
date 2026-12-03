@@ -1,0 +1,273 @@
+{
+  "id": "5A27C4B2001B0000",
+  "range": "guardstory",
+  "group": "start",
+  "order": 15,
+  "style": 2,
+  "title": "&6Preparing the Winter Guard",
+  "subtitle": "Act IV, part four. Arms, healing, warmth and food for the Longest Night.",
+  "icon": "minecraft:shield",
+  "quests": [
+    {
+      "id": "5A27C4B2001B0001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6The Guard Musters",
+      "subtitle": "Act IV, part four",
+      "icon": "minecraft:bell",
+      "description": [
+        "The Observatory has seen the Longest Night coming. The town will not wait to be attacked: it will choose its ground, build a ward and hold it.",
+        "Nobody has to fight. A cook's rations, a tailor's furs and a mage's healing count as much as a smith's blades."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1000",
+          "type": "checkmark",
+          "title": "I've joined the Winter Guard"
+        }
+      ],
+      "deps": [
+        "5A27C4B200180004"
+      ]
+    },
+    {
+      "id": "5A27C4B2001B0002",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "title": "Iron on Your Back",
+      "subtitle": "Any piece of iron armour",
+      "icon": "minecraft:iron_chestplate",
+      "description": [
+        "Any single piece of iron armour is a start. A full set is better, and a fur lining keeps you warm in it."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1001",
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:armor/iron"
+            }
+          },
+          "title": "Any piece of iron armour"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001B0001"
+      ]
+    },
+    {
+      "id": "5A27C4B2001B0003",
+      "scope": "personal",
+      "x": 3,
+      "y": 2.5,
+      "title": "Something to Heal With",
+      "subtitle": "Golden carrots",
+      "icon": "minecraft:golden_carrot",
+      "description": [
+        "Golden carrots heal well and keep long. Make 8 for the guard post, or bring potions if you brew."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1002",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        }
+      ],
+      "deps": [
+        "5A27C4B2001B0002"
+      ]
+    },
+    {
+      "id": "5A27C4B2001B0004",
+      "scope": "optional",
+      "x": 6,
+      "y": 0,
+      "title": "Diamond for the Front Line",
+      "subtitle": "Any piece of diamond armour",
+      "icon": "minecraft:diamond_chestplate",
+      "description": [
+        "Fighters on the walls want diamond. Any single piece counts; &bArms and Armour&r covers steel and knightmetal too."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1003",
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:armor/diamond"
+            }
+          },
+          "title": "Any piece of diamond armour"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001B0002"
+      ]
+    },
+    {
+      "id": "5A27C4B2001B0005",
+      "scope": "personal",
+      "x": 6,
+      "y": 2.5,
+      "title": "A Quiver for the Walls",
+      "subtitle": "Arrows or a crossbow",
+      "icon": "minecraft:arrow",
+      "description": [
+        "Ranged defence keeps monsters off the walls. Make 64 arrows; fletchers sell them too."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1004",
+          "type": "item",
+          "item": "minecraft:arrow",
+          "count": 64
+        }
+      ],
+      "deps": [
+        "5A27C4B2001B0003"
+      ]
+    },
+    {
+      "id": "5A27C4B2001B0006",
+      "scope": "personal",
+      "x": 9,
+      "y": -2.5,
+      "title": "Fortification and Field Supplies",
+      "subtitle": "For the whole town, once",
+      "icon": "minecraft:chest",
+      "description": [
+        "When the Guard is ready, the Commission releases stone, walls, iron bars, arrows and field rations for the fort around the Star Ward. Collect them at a desk into an empty chest."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1005",
+          "type": "custom",
+          "tags": [
+            "winterbound_project_supplies_winter_guard"
+          ],
+          "title": "The guard supplies are collected",
+          "icon": "minecraft:chest"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E933010"
+      ]
+    },
+    {
+      "id": "5A27C4B2001B0007",
+      "scope": "personal",
+      "x": 9,
+      "y": 2.5,
+      "title": "A Winter Guard Hood",
+      "subtitle": "Your thanks for helping",
+      "icon": "cold_sweat:goat_fur_helmet",
+      "description": [
+        "Everyone who gave at least 24 points to the Guard receives a fur hood and a few golden carrots."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1006",
+          "type": "custom",
+          "tags": [
+            "winterbound_project_gift_winter_guard"
+          ],
+          "title": "Receive the Winter Guard Hood",
+          "icon": "cold_sweat:goat_fur_helmet"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001B0005"
+      ]
+    },
+    {
+      "id": "5A27C4B2001B0008",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6Ready for the Night",
+      "subtitle": "The Guard stands ready",
+      "icon": "minecraft:shield",
+      "description": [
+        "Armour on, quivers full, food packed, the wall stone stacked. The Guard is ready. The night is coming."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B2001B1007",
+          "type": "checkmark",
+          "title": "I am ready for the Longest Night"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001B0006",
+        "5A27C4B2001B0007"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93300A",
+      "scope": "community",
+      "x": 0,
+      "y": -4.5,
+      "size": 1.6,
+      "title": "&6Prepare the Winter Guard",
+      "subtitle": "Act IV: Echoes of the Star",
+      "icon": "minecraft:shield",
+      "description": [
+        "The Observatory has seen something coming with the Longest Night. The settlement gets ready: arms and armour, arrows and ammunition, healing, provisions, warm clothing and wall stone.",
+        "",
+        "Nobody has to fight. A cook's rations and a tailor's furs count as much as a smith's blades, and each kind of help fills only part of the guard. No raid will ever hit your homes: this is preparation."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933109",
+          "type": "custom",
+          "tags": [
+            "winterbound_winter_guard"
+          ],
+          "title": "Shared progress (all settlers)",
+          "icon": "minecraft:shield"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E933009"
+      ],
+      "range": "community"
+    },
+    {
+      "id": "5A27C4B18E933010",
+      "scope": "personal",
+      "x": 3,
+      "y": -2.5,
+      "title": "Supplies for the Guard",
+      "subtitle": "Make one offering",
+      "icon": "minecraft:golden_carrot",
+      "description": [
+        "Offer anything the Winter Guard accepts: rations, golden carrots, wool, arrows, an iron sword or wall stone. The quest finishes when your offering is recorded."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E93310F",
+          "type": "custom",
+          "tags": [
+            "winterbound_contributed_winter_guard"
+          ],
+          "title": "Offer something to the Winter Guard",
+          "icon": "minecraft:shield"
+        }
+      ],
+      "deps": [
+        "5A27C4B2001B0001"
+      ],
+      "range": "community"
+    }
+  ]
+}

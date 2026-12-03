@@ -196,29 +196,6 @@
 				"5A27C4B18E93B004"
 			]
 			description: [
-				"A hearth does the boiler's job for a larger, sealed home, and it can cool a room as well as heat it. It's worth having once friends move in or your house grows wings."
-			]
-			icon: "cold_sweat:hearth"
-			id: "5A27C4B18E93B007"
-			shape: "rsquare"
-			subtitle: "Warmth for a bigger home"
-			tasks: [
-				{
-					advancement: "cold_sweat:use_hearth"
-					criterion: ""
-					id: "5A27C4B18E93B106"
-					type: "advancement"
-				}
-			]
-			title: "A Hearth That Heats"
-			x: 12.0d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"5A27C4B18E93B004"
-			]
-			description: [
 				"Skis turn deep snow into a fast road between homesteads. Craft a pair and try a gentle slope first."
 			]
 			icon: "minecraft:leather_boots"
@@ -264,7 +241,7 @@
 		{
 			dependencies: [
 				"5A27C4B2000E0003"
-				"5A27C4B18E93B007"
+				"5A27C4B18E93B004"
 			]
 			description: [
 				"Stand inside with the door shut. If the walls are stone, the windows are glass and the heater keeps the room warm through the night, you have a home."
@@ -292,7 +269,7 @@
 				}
 			]
 			title: "&6A Home in the Snow"
-			x: 15.0d
+			x: 12.0d
 			y: 0.0d
 		}
 	]

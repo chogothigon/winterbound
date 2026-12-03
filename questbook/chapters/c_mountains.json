@@ -1,0 +1,227 @@
+{
+  "id": "5A27C4B200190000",
+  "range": "mountains",
+  "group": "start",
+  "order": 13,
+  "style": 2,
+  "title": "&6Beyond the Mountains",
+  "subtitle": "Act IV, part two. Kit, a way home and the first distant lands.",
+  "icon": "sophisticatedbackpacks:backpack",
+  "quests": [
+    {
+      "id": "5A27C4B200190001",
+      "scope": "personal",
+      "x": 0,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6The Far Trails",
+      "subtitle": "Act IV, part two",
+      "icon": "minecraft:spyglass",
+      "description": [
+        "The trails in the sky end far from home. Getting there and back takes planning: food, warmth, a way to carry finds and a way home.",
+        "Go in pairs or groups. Nobody is meant to do this alone."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200191000",
+          "type": "checkmark",
+          "title": "I'm ready to plan an expedition"
+        }
+      ],
+      "deps": [
+        "5A27C4B200180004"
+      ]
+    },
+    {
+      "id": "5A27C4B200190002",
+      "scope": "personal",
+      "x": 3,
+      "y": -2.5,
+      "title": "A Pack for the Road",
+      "subtitle": "A backpack",
+      "icon": "sophisticatedbackpacks:backpack",
+      "description": [
+        "A backpack carries a chest's worth on your back. Upgrades add feeding, magnets and more.",
+        "Make one."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200191001",
+          "type": "item",
+          "item": "sophisticatedbackpacks:backpack"
+        }
+      ],
+      "deps": [
+        "5A27C4B200190001"
+      ]
+    },
+    {
+      "id": "5A27C4B200190003",
+      "scope": "personal",
+      "x": 3,
+      "y": 0,
+      "title": "Food That Travels",
+      "subtitle": "Rations for the road",
+      "icon": "winterbound:railway_ration",
+      "description": [
+        "Railway crew rations keep for a long walk. Make 8, or any hot meals you prefer, and keep them in the pack."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200191002",
+          "type": "item",
+          "item": "winterbound:railway_ration",
+          "count": 8
+        }
+      ],
+      "deps": [
+        "5A27C4B200190001"
+      ]
+    },
+    {
+      "id": "5A27C4B200190004",
+      "scope": "personal",
+      "x": 3,
+      "y": 2.5,
+      "title": "Fur for the Pass",
+      "subtitle": "Insulated clothing",
+      "icon": "cold_sweat:goat_fur_chestplate",
+      "description": [
+        "Mountain passes are colder than town. Goat fur clothing from the sewing table keeps you warm where a boiler cannot reach.",
+        "Make any one piece."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200191003",
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:armor/fur"
+            }
+          },
+          "title": "Any piece of goat fur clothing"
+        }
+      ],
+      "deps": [
+        "5A27C4B200190001"
+      ]
+    },
+    {
+      "id": "5A27C4B200190005",
+      "scope": "personal",
+      "x": 6,
+      "y": -2.5,
+      "title": "A Way Home",
+      "subtitle": "Waystones",
+      "icon": "waystones:waystone",
+      "description": [
+        "A waystone remembers where it stands. Activate one at home and carry a warp scroll or stone, and the walk back is one step.",
+        "Make one waystone and place it in town."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200191004",
+          "type": "item",
+          "item": "waystones:waystone"
+        }
+      ],
+      "deps": [
+        "5A27C4B200190002"
+      ]
+    },
+    {
+      "id": "5A27C4B200190006",
+      "scope": "personal",
+      "x": 6,
+      "y": 2.5,
+      "title": "Finding Strange Places",
+      "subtitle": "An explorer's compass",
+      "icon": "explorerscompass:explorerscompass",
+      "description": [
+        "An explorer's compass points to the nearest structure you choose. A nature's compass finds biomes.",
+        "Make an explorer's compass."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200191005",
+          "type": "item",
+          "item": "explorerscompass:explorerscompass"
+        }
+      ],
+      "deps": [
+        "5A27C4B200190004"
+      ]
+    },
+    {
+      "id": "5A27C4B200190007",
+      "scope": "personal",
+      "x": 9,
+      "y": 0,
+      "title": "Over the Ridge",
+      "subtitle": "Five far landscapes",
+      "icon": "minecraft:filled_map",
+      "description": [
+        "The trails cross the high country. Visit snowy slopes, a grove, jagged peaks, a frozen river and a snowy beach: each counts when you stand in it.",
+        "A nature's compass finds any biome by name."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B200191006",
+          "type": "biome",
+          "biome": "minecraft:snowy_slopes"
+        },
+        {
+          "id": "5A27C4B200191007",
+          "type": "biome",
+          "biome": "minecraft:grove"
+        },
+        {
+          "id": "5A27C4B200191008",
+          "type": "biome",
+          "biome": "minecraft:jagged_peaks"
+        },
+        {
+          "id": "5A27C4B200191009",
+          "type": "biome",
+          "biome": "minecraft:frozen_river"
+        },
+        {
+          "id": "5A27C4B20019100A",
+          "type": "biome",
+          "biome": "minecraft:snowy_beach"
+        }
+      ],
+      "deps": [
+        "5A27C4B200190003",
+        "5A27C4B200190005",
+        "5A27C4B200190006"
+      ]
+    },
+    {
+      "id": "5A27C4B200190008",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6The First Shard Home",
+      "subtitle": "Proof the Star was real",
+      "icon": "winterbound:star_shard",
+      "description": [
+        "Somewhere beyond the ridge, half buried in snow, something glows faintly. It is warm to the touch.",
+        "The Observatory confirms it: a piece of the Northern Star. There are more. &aExpeditions&r covers the other worlds."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B20019100B",
+          "type": "checkmark",
+          "title": "I know how to travel far and come home"
+        }
+      ],
+      "deps": [
+        "5A27C4B200190007"
+      ]
+    }
+  ]
+}

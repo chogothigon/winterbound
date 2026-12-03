@@ -4,7 +4,13 @@
 // type commands; hosts keep the existing /winterbound commands. All accounting stays in 30_progression_ledger.js.
 //
 // Subcommands (player level): commission, commission view <project>, commission preview <project>,
-// commission confirm <project>, commission collect <project>.
+// commission confirm <project>, commission collect <project>. Host only: commission recover <project> confirm|reissue.
+//
+// Safety rules (0.10 final): a preview records every term it showed (item, components, count held, route, amount,
+// value, points, campaign profile and desk) and goes stale if any of them changes; confirming and collecting both
+// recheck that the player still stands at a Commission desk that still exists; supplies go only into a plain chest,
+// trapped chest or barrel against the desk, every stack is simulated into its own empty slot first, and the
+// collection is journalled before anything moves, so an interrupted transfer is never silently reissued.
 
 const WBC_ROUTE_LABELS = {
   bakery: 'Bread and baking', baked: 'Bread and baking', building: 'Timber, stone and glass', manufactured: 'Lanterns and ironwork',
@@ -19,8 +25,10 @@ const WBC_ROUTE_LABELS = {
 }
 const WBC_PREVIEW_TICKS = 1200      // a preview stays valid for one minute
 const WBC_COMMISSION_REACH = 8      // collect at the desk you opened, within this distance
-const wbcPreview = {}               // uuid -> { pid, item, used, credited, at }
-const wbcDesk = {}                  // uuid -> { dim, x, y, z, at }
+const WBC_DESK_BLOCK = 'winterbound:hearth_offering'
+const WBC_CONTAINERS = ['minecraft:chest', 'minecraft:trapped_chest', 'minecraft:barrel']
+const wbcPreview = {}               // uuid -> { pid, sig, at }; cleared on confirm and logout
+const wbcDesk = {}                  // uuid -> { dim, x, y, z, at }; cleared on logout
 
 const wbcApi = () => global.wbLedgerApi
 const wbcC = () => global.WB_CAMPAIGN
@@ -63,13 +71,28 @@ const wbcMenu = (server, player) => {
     let line = (done ? Text.green(`${def.title} `) : Text.white(`${def.title} `)).append(Text.gray(`${wbcBar(pct)} ${pct}% `))
     line = line.append(wbcLink(done ? '[Details]' : '[Open]', '/winterbound commission view ' + pid, 'aqua', 'What it needs, why, and what it gives back'))
     if (api.deliveryState(state, pid) === 'ready') line = line.append(Text.of(' ')).append(wbcLink('[Collect supplies]', '/winterbound commission collect ' + pid, 'gold', 'Put the construction delivery into a chest next to this desk'))
+    if (api.deliveryState(state, pid) === 'interrupted' && wbcIsHost(player)) line = line.append(Text.of(' ')).append(wbcLink('[Review]', '/winterbound commission collect ' + pid, 'red', 'An earlier collection was interrupted'))
     player.tell(line)
     shown++
   })
   if (!shown) player.tell(Text.gray('No project is open yet.'))
   let waiting = api.pendingCount(state, uuid)
   player.tell(Text.gray(waiting > 0 ? `${waiting} reward(s) waiting for you. ` : 'No rewards waiting. ').append(wbcLink('[Claim my rewards]', '/winterbound claim', 'green', 'Needs free inventory slots')))
+  player.tell(wbcLink('[Settlement contracts]', '/winterbound commission contracts', 'aqua', 'Small paid jobs: goods for Hearth Coins'))
   player.tell(Text.darkGray('Hold what you want to give and right-click the desk to see what it is worth.'))
+}
+
+// Contracts page: each settlement contract with a [Deliver] link, so nobody has to type a contract name.
+const wbcContracts = (server, player) => {
+  let C = wbcC()
+  player.tell(Text.gold('=== Settlement contracts ==='))
+  Object.keys(C.contracts || {}).forEach(id => {
+    let d = C.contracts[id]
+    let line = Text.of(`${d.count} ${wbcName(d.item)} `).append(Text.gray(`for ${d.reward.count} ${wbcName(d.reward.item)}, once every ${d.windowDays || 1} game day(s)${d.requires ? ', after a later project' : ''} `))
+    player.tell(line.append(wbcLink('[Deliver]', '/winterbound contract ' + id, 'green', 'Takes exactly the goods listed, if you carry them')))
+  })
+  if (C.contractCoinCap) player.tell(Text.darkGray(`At most ${C.contractDailyLimit} different short contracts per window, and ${C.contractCoinCap.coins} coins of contract pay per ${C.contractCoinCap.windowDays} game days.`))
+  player.tell(wbcLink('[Back]', '/winterbound commission', 'aqua'))
 }
 
 const wbcView = (server, player, pid) => {
@@ -111,7 +134,26 @@ const wbcView = (server, player, pid) => {
   player.tell(line.append(Text.of(' ')).append(wbcLink('[Back]', '/winterbound commission', 'aqua')))
 }
 
+// ---- Desk check -------------------------------------------------------------------------------------------------
+// The desk the player last opened, if they still stand within reach of it and it is still a Commission desk.
+const wbcAtDesk = player => {
+  let desk = wbcDesk[String(player.uuid)]
+  if (!desk || desk.dim !== String(player.level.dimension)) return null
+  if (Math.hypot(player.x - (desk.x + 0.5), player.y - desk.y, player.z - (desk.z + 0.5)) > WBC_COMMISSION_REACH) return null
+  try { if (String(player.level.getBlock(desk.x, desk.y, desk.z).id) !== WBC_DESK_BLOCK) return null } catch (e) { return null }
+  return desk
+}
+const WBC_NOT_AT_DESK = 'Stand at a Northern Commission desk and open it again. Nothing was taken.'
+
 // ---- Preview and confirm ------------------------------------------------------------------------------------------
+// Every term the preview shows, so a confirm can prove nothing changed in between.
+const wbcSignature = (server, player, pid, p) => {
+  let st = player.mainHandItem, desk = wbcDesk[String(player.uuid)] || {}, plan = p.target.plan
+  let nbt = ''
+  try { nbt = st.nbt ? String(st.nbt) : '' } catch (e) { nbt = '' }
+  return [pid, p.target.pid, p.target.route, p.item, nbt, p.count, plan.used, plan.value, plan.credited, plan.capLeft, plan.shareLeft,
+    wbcApi().profile(wbcApi().load(server)) || '', player.inventory.selected, desk.dim, desk.x, desk.y, desk.z].join('|')
+}
 const wbcPlanFor = (server, player, pid) => {
   let api = wbcApi()
   let state = api.load(server)
@@ -126,12 +168,14 @@ const wbcPlanFor = (server, player, pid) => {
 }
 const wbcPreviewCmd = (server, player, pid) => {
   if (!wbcC().projects[pid]) { player.tell(Text.red('Unknown project.')); return }
+  delete wbcPreview[String(player.uuid)]
+  if (!wbcAtDesk(player)) { player.tell(Text.yellow(WBC_NOT_AT_DESK)); return }
   let p = wbcPlanFor(server, player, pid)
   if (p.error) { player.tell(Text.yellow(p.error)); return }
   let plan = p.target.plan
   let next = (plan.used + 1) * plan.value
   let limit = plan.used >= p.count ? '' : next > plan.capLeft ? ' (your allowance for today)' : next > plan.shareLeft ? ` (all the ${(WBC_ROUTE_LABELS[p.target.route] || p.target.route).toLowerCase()} it can use)` : ' (the rest of the goal)'
-  wbcPreview[String(player.uuid)] = { pid: pid, item: p.item, used: plan.used, credited: plan.credited, at: Number(server.tickCount) }
+  wbcPreview[String(player.uuid)] = { pid: pid, sig: wbcSignature(server, player, pid, p), at: Number(server.tickCount) }
   player.tell(Text.of(`Give ${plan.used} of your ${p.count} ${wbcName(p.item)}${limit}, at ${plan.value} points each: `).append(Text.green(`+${plan.credited} points`)).append(Text.gray(` to ${wbcC().projects[pid].title}.`)))
   player.tell(wbcLink('[Confirm delivery]', '/winterbound commission confirm ' + pid, 'green', 'Takes exactly the amount above').append(Text.of('  ')).append(wbcLink('[Cancel]', '/winterbound commission view ' + pid, 'red')))
 }
@@ -140,17 +184,23 @@ const wbcConfirm = (server, player, pid) => {
   let prev = wbcPreview[uuid]
   delete wbcPreview[uuid]
   if (!prev || prev.pid !== pid || Number(server.tickCount) - prev.at > WBC_PREVIEW_TICKS) { player.tell(Text.yellow('Preview the delivery first (it is valid for one minute). Nothing was taken.')); return }
+  if (!wbcAtDesk(player)) { player.tell(Text.yellow(WBC_NOT_AT_DESK)); return }
   let p = wbcPlanFor(server, player, pid)
-  if (p.error || p.item !== prev.item || p.target.plan.used !== prev.used) { player.tell(Text.yellow('Something changed since the preview. Preview again; nothing was taken.')); return }
+  if (p.error) { player.tell(Text.yellow(p.error)); return }
+  if (wbcSignature(server, player, pid, p) !== prev.sig) { player.tell(Text.yellow('Something changed since the preview (the items held, the amount, the value or the project). Preview again; nothing was taken.')); return }
   if (wbcApi().contribute(server, player, pid)) server.scheduleInTicks(1, () => wbcView(server, player, pid))
 }
 
 // ---- Construction deliveries ------------------------------------------------------------------------------------
 const WBC_DIRS = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]]
+// Only a plain chest, trapped chest or barrel touching the desk: no vaults, interfaces, drawers or pipes, which can
+// void, redirect or duplicate items on insertion.
 const wbcHandler = (level, x, y, z) => {
   let ForgeCaps = Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities')
   let BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
   for (let d of WBC_DIRS) {
+    let id = String(level.getBlock(x + d[0], y + d[1], z + d[2]).id)
+    if (WBC_CONTAINERS.indexOf(id) < 0) continue
     let be = level.getBlockEntity(new BlockPos(x + d[0], y + d[1], z + d[2]))
     if (!be) continue
     let h = be.getCapability(ForgeCaps.ITEM_HANDLER).orElse(null)
@@ -158,33 +208,58 @@ const wbcHandler = (level, x, y, z) => {
   }
   return null
 }
+const WBC_REFUSALS = { none: 'This project has no construction delivery.', collected: 'This delivery has already been collected.', waiting: 'The project is not finished yet.',
+  helpers: 'Only someone who helped this project, or the host, can collect its delivery.',
+  interrupted: 'An earlier collection of this delivery was interrupted. The host should check the chest and use [Review] in the Commission.' }
 const wbcCollect = (server, player, pid) => {
   let api = wbcApi()
   let C = wbcC()
   let refusal = api.eligibility(server, player)
   if (refusal) { player.tell(refusal); return }
   let uuid = String(player.uuid)
-  let desk = wbcDesk[uuid]
-  if (!desk || desk.dim !== String(player.level.dimension) || Math.hypot(player.x - desk.x, player.y - desk.y, player.z - desk.z) > WBC_COMMISSION_REACH) { player.tell(Text.yellow('Stand at a Northern Commission desk and open it first.')); return }
+  let desk = wbcAtDesk(player)
+  if (!desk) { player.tell(Text.yellow('Stand at a Northern Commission desk and open it again. Nothing was moved.')); return }
   let state = api.load(server)
   if (!state) return
   let why = api.collectRefusal(state, uuid, pid, wbcIsHost(player))
-  if (why) { player.tell(Text.yellow({ none: 'This project has no construction delivery.', collected: 'This delivery has already been collected.', waiting: 'The project is not finished yet.', helpers: 'Only someone who helped this project, or the host, can collect its delivery.' }[why])); return }
+  if (why) { player.tell(Text.yellow(WBC_REFUSALS[why] || 'This delivery cannot be collected now.')); if (why === 'interrupted' && wbcIsHost(player)) wbcReviewPrompt(player, pid); return }
   let h = wbcHandler(player.level, desk.x, desk.y, desk.z)
-  if (!h) { player.tell(Text.yellow('Place an empty chest or barrel against the desk first; the supplies go in there.')); return }
-  let ItemHandlerHelper = Java.loadClass('net.minecraftforge.items.ItemHandlerHelper')
+  if (!h) { player.tell(Text.yellow('Place an empty chest, trapped chest or barrel against the desk first; the supplies go in there. Nothing was moved.')); return }
   let stacks = []
   api.deliveryItems(state, pid).forEach(e => { let max = Number(Item.of(e.item).maxStackSize); for (let left = e.count; left > 0; left -= max) stacks.push(Item.of(e.item, Math.min(max, left))) })
-  // Every stack must fit in an empty slot before anything is recorded or moved.
-  let empty = 0
-  for (let i = 0; i < Number(h.getSlots()); i++) if (h.getStackInSlot(i).isEmpty()) empty++
-  if (empty < stacks.length) { player.tell(Text.yellow(`The chest needs ${stacks.length} empty slots; it has ${empty}. Nothing was moved.`)); return }
+  // Every stack gets its own empty slot, and the container must accept it whole in a simulated insert.
+  let slots = []
+  for (let i = 0; i < Number(h.getSlots()) && slots.length < stacks.length; i++) if (h.getStackInSlot(i).isEmpty()) slots.push(i)
+  if (slots.length < stacks.length) { player.tell(Text.yellow(`The chest needs ${stacks.length} empty slots; it has ${slots.length}. Nothing was moved.`)); return }
+  for (let k = 0; k < stacks.length; k++) if (!h.insertItem(slots[k], stacks[k].copy(), true).isEmpty()) { player.tell(Text.yellow('The chest would not take every stack. Nothing was moved.')); return }
+  // Journal first: if the server stops mid-transfer, the delivery waits for the host instead of being issued twice.
+  api.beginCollect(state, pid, uuid, stacks.length)
+  api.save(server, state)
+  let handed = 0
+  for (let k = 0; k < stacks.length; k++) {
+    let rest = h.insertItem(slots[k], stacks[k], false)
+    if (!rest.isEmpty()) { handed += Number(rest.count); player.give(rest) }
+  }
+  state = api.load(server)
   api.markCollected(state, pid, uuid)
   api.save(server, state)
-  let lost = 0
-  stacks.forEach(st => { let rest = ItemHandlerHelper.insertItemStacked(h, st, false); if (!rest.isEmpty()) { lost += Number(rest.count); player.give(rest) } })
-  console.info(`[WinterBound commission] ${player.username} collected the ${pid} delivery (${stacks.length} stacks${lost ? `, ${lost} items handed over directly` : ''})`)
+  console.info(`[WinterBound commission] ${player.username} collected the ${pid} delivery (${stacks.length} stacks${handed ? `, ${handed} items handed over directly` : ''})`)
   server.players.forEach(p => p.tell(Text.gold(`[Commission] ${player.username} collected ${C.projects[pid].delivery.title} for the settlement. Build something worthy of it!`)))
+}
+const wbcReviewPrompt = (player, pid) => {
+  player.tell(Text.gray('If the chest holds the supplies, confirm it. If it holds none of them, reissue it. ')
+    .append(wbcLink('[Confirm collected]', '/winterbound commission recover ' + pid + ' confirm', 'green', 'Keep it collected'))
+    .append(Text.of(' ')).append(wbcLink('[Reissue]', '/winterbound commission recover ' + pid + ' reissue', 'red', 'Make the delivery ready to collect again')))
+}
+const wbcRecover = (server, player, pid, decision) => {
+  if (!wbcIsHost(player)) { player.tell(Text.yellow('Only the host can review an interrupted delivery.')); return }
+  let api = wbcApi()
+  let state = api.load(server)
+  if (!state) return
+  if (!api.resolveCollect(state, pid, String(player.uuid), decision)) { player.tell(Text.yellow('That delivery has no interrupted collection to review.')); return }
+  api.save(server, state)
+  console.info(`[WinterBound commission] ${player.username} reviewed the interrupted ${pid} delivery: ${decision}`)
+  player.tell(Text.green(decision === 'reissue' ? 'The delivery is ready to collect again.' : 'The delivery stays collected.'))
 }
 
 // ---- Block and commands -------------------------------------------------------------------------------------------
@@ -223,13 +298,24 @@ ServerEvents.commandRegistry(event => {
     if (!player) return 0
     let pid = String(Strings.getString(ctx, 'project'))
     if (!wbcC().projects[pid]) { player.tell(Text.red('Unknown project.')); return 0 }
-    try { fn(ctx.source.server, player, pid) } catch (e) { console.error('[WinterBound commission] ' + e); player.tell(Text.red('The Commission could not do that; nothing was taken.')) }
+    try { fn(ctx.source.server, player, pid) } catch (e) { console.error('[WinterBound commission] ' + e); player.tell(Text.red('The Commission hit an error. Check your inventory and the project page before trying again; the host can see the details in the log.')) }
     return 1
   }))
   event.register(Commands.literal('winterbound').then(Commands.literal('commission')
     .executes(ctx => { if (ctx.source.player) wbcMenu(ctx.source.server, ctx.source.player); return 1 })
+    .then(Commands.literal('contracts').executes(ctx => { if (ctx.source.player) wbcContracts(ctx.source.server, ctx.source.player); return 1 }))
     .then(withProject('view', wbcView))
     .then(withProject('preview', wbcPreviewCmd))
     .then(withProject('confirm', wbcConfirm))
-    .then(withProject('collect', wbcCollect))))
+    .then(withProject('collect', wbcCollect))
+    .then(Commands.literal('recover').then(Commands.argument('project', Strings.word()).then(Commands.argument('decision', Strings.word()).executes(ctx => {
+      let player = ctx.source.player
+      if (!player) return 0
+      let pid = String(Strings.getString(ctx, 'project')), decision = String(Strings.getString(ctx, 'decision'))
+      if (!wbcC().projects[pid] || ['confirm', 'reissue'].indexOf(decision) < 0) { player.tell(Text.red('Use recover <project> confirm|reissue.')); return 0 }
+      wbcRecover(ctx.source.server, player, pid, decision)
+      return 1
+    }))))))
 })
+
+PlayerEvents.loggedOut(event => { let u = String(event.player.uuid); delete wbcPreview[u]; delete wbcDesk[u] })

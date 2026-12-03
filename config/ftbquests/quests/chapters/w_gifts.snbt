@@ -1,0 +1,187 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "w_gifts"
+	group: "5A27C4B18E931001"
+	icon: "winterbound:wrapped_gift"
+	id: "5A27C4B2001F0000"
+	order_index: 21
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B2000B0019"
+			]
+			description: [
+				"Santa's list is not who has been good. It is everyone: every villager in every town, every settler who came north. The workshop makes the toys; the town delivers them."
+				"Every kind of gift counts: toys, hampers, food, a well-made chair."
+			]
+			icon: "minecraft:paper"
+			id: "5A27C4B2001F0001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act VI, part two"
+			tasks: [
+				{
+					id: "5A27C4B2001F1000"
+					title: "I've seen Santa's list"
+					type: "checkmark"
+				}
+			]
+			title: "&6Santa's List"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001F0001"
+			]
+			description: [
+				"A toy, wrapping paper and a ribbon make a wrapped gift. Make 8, by hand or on a mechanical crafter."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B2001F0002"
+			shape: "rsquare"
+			subtitle: "Eight wrapped gifts"
+			tasks: [
+				{
+					count: 8
+					id: "5A27C4B2001F1001"
+					item: "winterbound:wrapped_gift"
+					type: "item"
+				}
+			]
+			title: "Wrapping Day"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001F0002"
+			]
+			description: [
+				"Give wrapped gifts to five people: other settlers or villagers. Each gift counts once it changes hands."
+			]
+			icon: "christmasfestivity:christmas_present_red"
+			id: "5A27C4B2001F0003"
+			shape: "rsquare"
+			subtitle: "Five gifts given"
+			tasks: [
+				{
+					icon: "winterbound:wrapped_gift"
+					id: "5A27C4B2001F1002"
+					tags: [
+						"winterbound_gifts_5"
+					]
+					title: "Give five wrapped gifts"
+					type: "custom"
+				}
+			]
+			title: "For Every Settler"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001F0002"
+			]
+			description: [
+				"Not everyone wants a toy. A hamper of festive food is a gift for a household. Make two."
+			]
+			icon: "winterbound:gift_hamper"
+			id: "5A27C4B2001F0004"
+			shape: "rsquare"
+			subtitle: "Food, packed for sharing"
+			tasks: [
+				{
+					count: 2
+					id: "5A27C4B2001F1003"
+					item: "winterbound:gift_hamper"
+					type: "item"
+				}
+			]
+			title: "A Hamper for the Old Couple"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001F0004"
+			]
+			description: [
+				"A sled pulled by a wolf, a goat or gravity makes the rounds faster and much more fun. Ride one quickly down a slope."
+			]
+			icon: "snowyspirit:sled_spruce"
+			id: "5A27C4B2001F0005"
+			optional: true
+			shape: "circle"
+			subtitle: "The fast way downhill"
+			tasks: [
+				{
+					advancement: "snowyspirit:adventure/ride_sled_fast"
+					criterion: ""
+					id: "5A27C4B2001F1004"
+					type: "advancement"
+				}
+			]
+			title: "Deliveries by Sled"
+			x: 9.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001F0003"
+			]
+			description: [
+				"Ten gifts given, to ten different hands. The village notices: doors decorated, children with toys in the snow."
+			]
+			icon: "minecraft:bell"
+			id: "5A27C4B2001F0006"
+			shape: "rsquare"
+			subtitle: "Ten gifts given"
+			tasks: [
+				{
+					icon: "winterbound:wrapped_gift"
+					id: "5A27C4B2001F1005"
+					tags: [
+						"winterbound_gifts_10"
+					]
+					title: "Give ten wrapped gifts"
+					type: "custom"
+				}
+			]
+			title: "The Whole Village"
+			x: 9.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B2001F0006"
+				"5A27C4B2001F0004"
+			]
+			description: [
+				"Santa reads the list one last time, ticks the last name, and says the festival can begin."
+				"Ask any villager in town: they will tell you about their present."
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B2001F0007"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "The list is done"
+			tasks: [
+				{
+					id: "5A27C4B2001F1006"
+					title: "Every name on our list has a gift"
+					type: "checkmark"
+				}
+			]
+			title: "&6Every Door Knocked"
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Act VI, part two. A present for every villager and every settler."
+	]
+	title: "&6Gifts for the North"
+}

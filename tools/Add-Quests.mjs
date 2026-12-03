@@ -6,6 +6,9 @@
 // Quest fields follow questbook/README.md, plus `key` (spec-local name) and deps given as keys or full IDs.
 // Tasks/rewards omit `id`. A quest whose title already exists in that chapter is skipped, so reruns are safe.
 // Existing IDs are never changed; new IDs skip every registered or retired ID.
+// A batch may also `move: [{ id, x, y, deps?, title?, subtitle?, description? }]` existing quests into its chapter from any
+// other chapter. The quest keeps its ID, tasks and rewards, and records its original `range` so ID ownership stays valid.
+// `deps` on a move may use spec keys. Moves run after additions so they can depend on new quests.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -33,14 +36,17 @@ const alloc = (range, kind) => {
   throw new Error(`${range} ${kind} range exhausted`)
 }
 
-let added = 0, skipped = 0
+let added = 0, skipped = 0, moved = 0
+const cache = new Map()
+const load = file => { if (!cache.has(file)) cache.set(file, read(file)); return cache.get(file) }
 for (const batch of spec) {
   const file = path.join('questbook/chapters', batch.chapter)
   let ch
-  if (fs.existsSync(file)) ch = read(file)
+  if (cache.has(file) || fs.existsSync(file)) ch = load(file)
   else if (batch.create) {
     ch = { id: null, ...batch.create, quests: [] }
     ch.id = alloc(batch.create.range, 'chapter')
+    cache.set(file, ch)
   } else throw new Error(`missing chapter ${file}`)
   const titles = new Map(ch.quests.map(q => [q.title, q.id]))
   for (const q of batch.quests) {
@@ -59,10 +65,24 @@ for (const batch of spec) {
   batch._ch = ch
   batch._file = file
 }
-for (const q of pending) q.deps = q.deps.map(d => keys[d] || d)
+for (const batch of spec) for (const m of batch.move || []) {
+  const target = batch._ch
+  if (target.quests.some(q => q.id === m.id)) { Object.assign(target.quests.find(q => q.id === m.id), pick(m)); pending.push(target.quests.find(q => q.id === m.id)); continue }
+  let found = null
+  for (const f of fs.readdirSync('questbook/chapters').filter(f => f.endsWith('.json'))) {
+    const src = load(path.join('questbook/chapters', f)), i = src.quests.findIndex(q => q.id === m.id)
+    if (i >= 0) { found = src.quests.splice(i, 1)[0]; if (!found.range) found.range = src.range; break }
+  }
+  if (!found) throw new Error(`move: quest ${m.id} not found`)
+  Object.assign(found, pick(m))
+  target.quests.push(found); pending.push(found); moved++
+  if (m.key) keys[m.key] = found.id
+}
+function pick(m) { const o = {}; for (const k of ['x', 'y', 'deps', 'title', 'subtitle', 'description', 'icon', 'size', 'scope']) if (m[k] !== undefined) o[k] = m[k]; return o }
+for (const q of pending) q.deps = (q.deps || []).map(d => keys[d] || d)
 for (const q of pending) for (const d of q.deps) if (!/^[0-9A-F]{16}$/.test(d)) throw new Error(`${q.title}: unresolved dependency ${d}`)
 if (!dry) {
-  for (const b of spec) fs.writeFileSync(b._file, JSON.stringify(b._ch, null, 2) + '\n')
+  for (const [f, ch] of cache) fs.writeFileSync(f, JSON.stringify(ch, null, 2) + '\n')
   fs.writeFileSync('questbook/id-history.json', JSON.stringify(history, null, 2) + '\n')
 }
-console.log(`${dry ? '[dry-run] ' : ''}added ${added} quests, skipped ${skipped} existing`)
+console.log(`${dry ? '[dry-run] ' : ''}added ${added} quests, moved ${moved}, skipped ${skipped} existing`)

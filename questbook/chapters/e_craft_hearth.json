@@ -389,7 +389,7 @@
       "subtitle": "Expert",
       "icon": "minecraft:bread",
       "description": [
-        "The settlement buys bread in batches of 16. Bake a batch (see The settlement buys bread in batches of 16. Carry themfBread for the VillageThe settlement buys bread in batches of 16. Carry themr), carry it and run &f/winterbound contract daily_bread&r to deliver.",
+        "The settlement buys bread in batches of 16. Bake a batch (see &fBread for the Village&r), carry it to a Commission desk, choose &6Settlement contracts&r and click &aDeliver&r next to the bread contract.",
         "",
         "The bakery takes a delivery every three in-game days, about an hour of play. Missing one costs nothing. The quest finishes on your first delivery."
       ],

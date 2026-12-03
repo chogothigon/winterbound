@@ -63,6 +63,11 @@ ServerEvents.tags('item', event => {
   event.add('winterbound:armor/naga', pieces('twilightforest', 'naga', ['chestplate', 'leggings']))
   event.add('winterbound:armor/knightmetal', pieces('twilightforest', 'knightmetal'))
   event.add('winterbound:armor/arctic', pieces('twilightforest', 'arctic'))
+  event.add('winterbound:armor/fur', pieces('cold_sweat', 'goat_fur'))
+  event.add('winterbound:armor/gold', pieces('minecraft', 'golden'))
+  // 0.10 Act II.4: any Macaw's paving block, and any street lamp.
+  event.add('winterbound:paving', /^mcwpaths:/)
+  event.add('winterbound:street_lamps', ['mcwlights:classic_street_lamp', 'mcwlights:double_street_lamp', 'maidensmerrymaking:lamp_post'])
 })
 
 // ---- First-winter grace (0.9.1, owner request) --------------------------------------------------------------

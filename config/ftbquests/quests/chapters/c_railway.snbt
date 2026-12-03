@@ -1,0 +1,320 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_railway"
+	group: "5A27C4B18E931001"
+	icon: "create:track"
+	id: "5A27C4B200170000"
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200160012"
+			]
+			description: [
+				"Under a snowdrift south of town, a buried platform. Under the platform, rails, rusted but straight. The line was never destroyed; it was snowed in."
+				"The Commission opens the Northern Railway once the market and bakery are done. Engineers prepare rails, builders stations, cooks feed crews and mages ward the line."
+			]
+			icon: "create:track"
+			id: "5A27C4B200170001"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act III, part four"
+			tasks: [
+				{
+					id: "5A27C4B200171000"
+					title: "I've found the old line"
+					type: "checkmark"
+				}
+			]
+			title: "&6The Line Under the Snow"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170001"
+			]
+			description: [
+				"The railway takes rails and railway parts, station building materials, food for the crews, lights, magic wards and a few coins."
+				"Bring some to a Commission desk."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B200170002"
+			shape: "rsquare"
+			subtitle: "Help the Railway"
+			tasks: [
+				{
+					icon: "winterbound:hearth_offering"
+					id: "5A27C4B200171001"
+					tags: [
+						"winterbound_contributed_northern_railway"
+					]
+					title: "Help the Northern Railway"
+					type: "custom"
+				}
+			]
+			title: "Sleepers and Spikes"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170001"
+			]
+			description: [
+				"Train track is made from iron nuggets and andesite alloy on a sequenced assembly line, or by hand at a lower rate."
+				"Make 64 track and lay a stretch between two points that matter."
+			]
+			icon: "create:track"
+			id: "5A27C4B200170003"
+			shape: "rsquare"
+			subtitle: "Sixty-four rails"
+			tasks: [
+				{
+					count: 64
+					id: "5A27C4B200171002"
+					item: "create:track"
+					type: "item"
+				}
+			]
+			title: "Laying Track"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170003"
+			]
+			description: [
+				"A station block placed on the track is where a train is assembled and where a schedule sends it."
+				"Make two: one at each end of your line."
+			]
+			icon: "create:track_station"
+			id: "5A27C4B200170004"
+			shape: "rsquare"
+			subtitle: "Where trains stop"
+			tasks: [
+				{
+					count: 2
+					id: "5A27C4B200171003"
+					item: "create:track_station"
+					type: "item"
+				}
+			]
+			title: "A Station at Each End"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170002"
+			]
+			description: [
+				"Suggested plan: a platform two blocks above the rails, a canopy on posts, a ticket hall with benches and the clock over the door."
+				"Challenge: a second station on the same line. The book cannot see buildings, so tick it when it is true."
+			]
+			icon: "minecraft:clock"
+			id: "5A27C4B200170005"
+			shape: "rsquare"
+			subtitle: "Platform, canopy and clock"
+			tasks: [
+				{
+					id: "5A27C4B200171004"
+					title: "Our town has a station with a platform, a canopy and a clock"
+					type: "checkmark"
+				}
+			]
+			title: "A Proper Station"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170005"
+			]
+			description: [
+				"When the railway is connected, the Commission releases track, girders, casing and signals from the old depot: enough for a second line. Collect them at a desk into an empty chest."
+			]
+			icon: "minecraft:chest"
+			id: "5A27C4B200170006"
+			shape: "rsquare"
+			subtitle: "For the whole town, once"
+			tasks: [
+				{
+					icon: "minecraft:chest"
+					id: "5A27C4B200171005"
+					tags: [
+						"winterbound_project_supplies_northern_railway"
+					]
+					title: "The railway supplies are collected"
+					type: "custom"
+				}
+			]
+			title: "Station and Line Supplies"
+			x: 9.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170002"
+			]
+			description: [
+				"Everyone who gave at least 24 points to the railway receives a named pocket watch. The trains run on time again."
+			]
+			icon: "minecraft:clock"
+			id: "5A27C4B200170007"
+			shape: "rsquare"
+			subtitle: "Your thanks for helping"
+			tasks: [
+				{
+					icon: "minecraft:clock"
+					id: "5A27C4B200171006"
+					tags: [
+						"winterbound_project_gift_northern_railway"
+					]
+					title: "Receive the Conductor's Pocket Watch"
+					type: "custom"
+				}
+			]
+			title: "A Conductor's Watch"
+			x: 9.0d
+			y: -5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170006"
+				"5A27C4B200170007"
+				"5A27C4B18E933008"
+			]
+			description: [
+				"The first train pulls out of the station, and over the platform the old clock gives a cough and starts ticking. It was a gift to the town from the astronomer Corwin Hale. Nobody has said his name in years."
+				"In the clock case is a note in his writing, and a key to the Observatory on the hill."
+			]
+			icon: "minecraft:clock"
+			id: "5A27C4B200170008"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B200178000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "C. Hale"
+							generation: 0
+							pages: [
+								"{\"text\":\"For the station, so the trains keep time with the sky.\\n\\nIf you are reading this, the clock has stopped and someone has opened it. Wind it, please.\"}"
+								"{\"text\":\"And if the winter has not ended yet, come up to the Observatory. I have been watching something, and I would rather not be the only one who knows.\\n- Corwin Hale\"}"
+							]
+							title: "A Note in the Clock"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "The first train runs"
+			tasks: [
+				{
+					id: "5A27C4B200171007"
+					title: "The first train has run"
+					type: "checkmark"
+				}
+			]
+			title: "&6The Clock Starts Again"
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933003"
+				"5A27C4B18E933005"
+			]
+			description: [
+				"Track between the homesteads carries food, coal and friends through the snow. It opens once both the market and the bakery are finished. The railway wants:"
+				""
+				"&7Railway parts&r: track, girders and train parts."
+				"&7Building stone and timber&r."
+				"&7Crew food&r: rations and cooked meals."
+				"&7Station lighting&r and &7arcane supplies&r such as Source gems."
+				""
+				"No single craft is required, and each kind of help fills only part of the line."
+			]
+			icon: "create:track"
+			id: "5A27C4B18E933006"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Act III: Rebuilding the North"
+			tasks: [
+				{
+					icon: "create:track"
+					id: "5A27C4B18E933100"
+					tags: [
+						"winterbound_northern_railway"
+					]
+					title: "Shared progress (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Build the Northern Railway"
+			x: 0.0d
+			y: -4.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200170004"
+			]
+			description: [
+				"Make 4 Railway Crew Rations: bread, cooked meat, a baked potato and an iron tin. Cooks can help build the railway without laying a single track."
+			]
+			icon: "winterbound:railway_ration"
+			id: "5A27C4B18E933007"
+			shape: "rsquare"
+			subtitle: "Feeding the line"
+			tasks: [
+				{
+					count: 4
+					id: "5A27C4B18E933106"
+					item: "winterbound:railway_ration"
+					type: "item"
+				}
+			]
+			title: "Crew Rations"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933007"
+			]
+			description: [
+				"Board any Create train, as driver or passenger, and stay aboard while it travels at least 48 blocks. It doesn't have to be your train: ride a friend's. The distance counts from where you got on, so a parked carriage won't do."
+			]
+			icon: "create:controls"
+			id: "5A27C4B18E933008"
+			shape: "rsquare"
+			subtitle: "Ride a real train"
+			tasks: [
+				{
+					icon: "create:controls"
+					id: "5A27C4B18E933107"
+					tags: [
+						"winterbound_rode_train"
+					]
+					title: "Ride a train 48 blocks in one trip"
+					type: "custom"
+				}
+			]
+			title: "All Aboard"
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Act III, part four. Track, a station, a train and the clock that starts again."
+	]
+	title: "&6The Forgotten Railway"
+}

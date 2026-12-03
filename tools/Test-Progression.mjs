@@ -12,7 +12,7 @@ const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('Fak
  FTBQuestsEvents:{customTask(){},completed:f=>handlers.completed=f},Item:{exists:()=>true,of:(id,n=1)=>stack(id,n)},
  Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x,aqua:x=>x},console:{info(){},error(){}}});
 for(const file of ['25_campaign_definitions.js','26_contribution_values.js','30_progression_ledger.js'])vm.runInContext(fs.readFileSync('kubejs/server_scripts/'+file,'utf8'),context,{filename:file});
-const api=vm.runInContext('({wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbMarkCollected,wbSeen,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
+const api=vm.runInContext('({wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbMarkCollected,wbBeginCollect,wbResolveCollect,wbSeen,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
 const results=[];
 function test(name,fn){fn();results.push(name);}
 const world=()=>({tickCount:20,day:0,persistentData:memory(),scoreboard:{getObjective:()=>null},overworld(){return {time:this.day*24000};},players:[]});
@@ -207,7 +207,29 @@ test('Last Hearth delivery returns 25-40% of its value, scales with the profile,
  assert.equal(api.wbDeliveryState(st,'last_hearth'),'waiting');assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'waiting');
  api.wbAddPoints(st,'A','last_hearth',600);assert.equal(api.wbDeliveryState(st,'last_hearth'),'ready');
  assert.equal(api.wbCollectRefusal(st,'B','last_hearth',false),'helpers');assert.equal(api.wbCollectRefusal(st,'B','last_hearth',true),null);assert.equal(api.wbCollectRefusal(st,'A','last_hearth',false),null);
- api.wbMarkCollected(st,'last_hearth','A');assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'collected');assert.equal(api.wbDeliveryState(st,'winter_market'),'none');
+ api.wbMarkCollected(st,'last_hearth','A');assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'collected');assert.equal(api.wbDeliveryState(st,'winter_market'),'waiting');
+});
+test('an interrupted collection is never reissued automatically; the host confirms or reissues it once',()=>{
+ const st=api.wbNewState();api.wbAddPoints(st,'A','winter_market',1600);assert.equal(api.wbDeliveryState(st,'winter_market'),'ready');
+ api.wbBeginCollect(st,'winter_market','A',7);assert.equal(api.wbDeliveryState(st,'winter_market'),'interrupted');
+ assert.equal(api.wbCollectRefusal(st,'A','winter_market',true),'interrupted','not even the host collects again without review');
+ assert.equal(api.wbResolveCollect(st,'winter_market','HOST','reissue'),true);assert.equal(api.wbDeliveryState(st,'winter_market'),'ready');
+ assert.equal(api.wbResolveCollect(st,'winter_market','HOST','reissue'),false,'nothing left to review');
+ api.wbBeginCollect(st,'winter_market','A',7);api.wbResolveCollect(st,'winter_market','HOST','confirm');assert.equal(api.wbDeliveryState(st,'winter_market'),'collected');
+ api.wbBeginCollect(st,'great_bakery','A',3);api.wbMarkCollected(st,'great_bakery','A');assert.equal(api.wbDeliveryState(st,'great_bakery'),'collected');
+});
+test('every material project has one delivery worth 25-40% of its goal, every item valued, and a small personal gift',()=>{
+ const C=api.C,V=context.global.WB_VALUES,st=api.wbNewState();
+ const val=id=>{if(V.items[id]!=null)return V.items[id];if(/_log$/.test(id))return 4;if(/_wool$/.test(id))return 2;if(id==='minecraft:campfire')return 6;return null;};
+ for(const [pid,p] of Object.entries(C.projects)){
+  const material=p.kind!=='event'&&p.kind!=='fragments';
+  assert.equal(!!p.delivery,material,pid+': delivery presence');assert.equal(!!p.gift,material,pid+': gift presence');if(!material)continue;
+  let total=0;for(const e of api.wbDeliveryItems(st,pid)){const v=val(e.item);assert(v!=null,pid+': unvalued delivery item '+e.item);total+=v*e.count;}
+  const share=total/p.goal;assert(share>=0.25&&share<=0.40,pid+' share '+share.toFixed(3));
+  const keys=new Set();let gift=0;for(const r of p.gift.rewards){assert(!keys.has(r.key),pid+': duplicate gift key');keys.add(r.key);assert(r.count>=1&&r.count<=64);gift+=(val(r.item)||0)*r.count;}
+  assert(gift<=2*C.giftMinPoints,pid+': gift worth '+gift+' EP is more than twice the qualifying help');
+  st.flags.profile='solo';assert(api.wbDeliveryItems(st,pid).every(e=>e.count>=1));st.flags.profile='standard';
+ }
 });
 test('personal gifts: 24 points to the project, once ever; a non-helper present at the time gets none; a late joiner catches up by helping anything',()=>{
  const st=api.wbNewState();

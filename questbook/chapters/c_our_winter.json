@@ -2,17 +2,17 @@
   "id": "5A27C4B18E933000",
   "range": "community",
   "group": "start",
-  "order": 6,
-  "title": "&6Rebuilding the North",
-  "subtitle": "Rebuild the settlement together, one shared project at a time, until the search for the Northern Star can begin.",
-  "icon": "minecraft:campfire",
+  "order": 8,
+  "title": "&6The Winter Market",
+  "subtitle": "Act III, part one. The market charter, the first stalls and the bell in the square.",
+  "icon": "minecraft:bell",
   "quests": [
     {
       "id": "5A27C4B18E933003",
       "scope": "community",
       "size": 1.6,
-      "x": 3.5,
-      "y": -2,
+      "x": 0,
+      "y": -4.5,
       "deps": [
         "5A27C4B18E933001"
       ],
@@ -41,382 +41,211 @@
       ]
     },
     {
-      "id": "5A27C4B18E933005",
-      "scope": "community",
-      "size": 1.6,
-      "x": 3.5,
-      "y": 2,
-      "deps": [
-        "5A27C4B18E933001"
-      ],
-      "title": "&6Establish the Great Bakery",
-      "subtitle": "Act III: Rebuilding the North",
-      "icon": "minecraft:bread",
-      "description": [
-        "Ovens that never go cold feed the settlement through the long nights. It opens alongside the market, so the settlement can choose where to start. The bakery wants:",
-        "",
-        "&7Baked goods&r and &7feast dishes&r (a cake counts far more than a cookie).",
-        "&7Pantry ingredients&r: wheat, sugar, eggs, dough, ginger and cocoa powder.",
-        "&7Kitchen fixtures&r: cooking pots, skillets, cutting boards and smokers.",
-        "",
-        "Big moments in a profession (a first feast, a working ritual, a production line) also add a one-time share. When it opens, everyone gets a cake."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933105",
-          "type": "custom",
-          "tags": [
-            "winterbound_great_bakery"
-          ],
-          "title": "Great Bakery points (shared)",
-          "icon": "minecraft:bread"
-        }
-      ]
-    },
-    {
-      "id": "5A27C4B18E933006",
-      "scope": "community",
-      "x": 7,
+      "id": "5A27C4B18E933013",
+      "scope": "personal",
+      "x": 0,
       "y": 0,
-      "size": 1.6,
-      "title": "&6Build the Northern Railway",
-      "subtitle": "Act III: Rebuilding the North",
-      "icon": "create:track",
+      "size": 1.5,
+      "title": "&6The Market Charter",
+      "subtitle": "Act III, part one",
+      "icon": "minecraft:paper",
       "description": [
-        "Track between the homesteads carries food, coal and friends through the snow. It opens once both the market and the bakery are finished. The railway wants:",
-        "",
-        "&7Railway parts&r: track, girders and train parts.",
-        "&7Building stone and timber&r.",
-        "&7Crew food&r: rations and cooked meals.",
-        "&7Station lighting&r and &7arcane supplies&r such as Source gems.",
-        "",
-        "No single craft is required, and each kind of help fills only part of the line."
+        "In the bundle from the trader is the old market charter: a rule for every stall, and a seal at the bottom. The North traded before it built anything else.",
+        "The Commission opens the Winter Market. Everyone gives a little; the market gives everyone a place to sell what they make best."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E933100",
-          "type": "custom",
-          "tags": [
-            "winterbound_northern_railway"
-          ],
-          "title": "Shared progress (all settlers)",
-          "icon": "create:track"
+          "id": "5A27C4B18E933112",
+          "type": "checkmark",
+          "title": "I've read the market charter"
         }
       ],
       "deps": [
-        "5A27C4B18E933003",
-        "5A27C4B18E933005"
+        "5A27C4B200130007"
       ]
     },
     {
-      "id": "5A27C4B18E933007",
+      "id": "5A27C4B18E933014",
       "scope": "personal",
-      "x": 7,
-      "y": -3,
-      "title": "Crew Rations",
-      "subtitle": "Feeding the line",
-      "icon": "winterbound:railway_ration",
-      "description": [
-        "Make 4 Railway Crew Rations: bread, cooked meat, a baked potato and an iron tin. Cooks can help build the railway without laying a single track."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933106",
-          "type": "item",
-          "item": "winterbound:railway_ration",
-          "count": 4
-        }
-      ],
-      "deps": [
-        "5A27C4B18E933003"
-      ]
-    },
-    {
-      "id": "5A27C4B18E933008",
-      "scope": "personal",
-      "x": 10.5,
-      "y": -3,
-      "title": "All Aboard",
-      "subtitle": "Ride a real train",
-      "icon": "create:controls",
-      "description": [
-        "Board any Create train, as driver or passenger, and stay aboard while it travels at least 48 blocks. It doesn't have to be your train: ride a friend's. The distance counts from where you got on, so a parked carriage won't do."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933107",
-          "type": "custom",
-          "tags": [
-            "winterbound_rode_train"
-          ],
-          "title": "Ride a train 48 blocks in one trip",
-          "icon": "create:controls"
-        }
-      ],
-      "deps": [
-        "5A27C4B18E933007"
-      ]
-    },
-    {
-      "id": "5A27C4B18E933009",
-      "scope": "community",
-      "x": 10.5,
-      "y": 0,
-      "size": 1.6,
-      "title": "&6Establish the Northern Observatory",
-      "subtitle": "Act IV: Echoes of the Star",
-      "icon": "minecraft:spyglass",
-      "description": [
-        "With the railway joining the homesteads, the settlers can finally study the strange sky. Somewhere out there lie the shards of the Northern Star.",
-        "",
-        "The Observatory wants building stone and glass, &fStar Lenses&r and instruments, books and maps, arcane supplies, finds from other lands, and copper coins. Lenses, instruments and expedition finds count for far more than stone. Every route has a small daily limit.",
-        "",
-        "Part way, everyone receives Star Charts. When it's finished, the search for the fragments begins."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933108",
-          "type": "custom",
-          "tags": [
-            "winterbound_northern_observatory"
-          ],
-          "title": "Shared progress (all settlers)",
-          "icon": "minecraft:spyglass"
-        }
-      ],
-      "deps": [
-        "5A27C4B18E933006"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93300A",
-      "scope": "community",
-      "x": 14,
-      "y": -2,
-      "size": 1.6,
-      "title": "&6Prepare the Winter Guard",
-      "subtitle": "Act IV: Echoes of the Star",
-      "icon": "minecraft:shield",
-      "description": [
-        "The Observatory has seen something coming with the Longest Night. The settlement gets ready: arms and armour, arrows and ammunition, healing, provisions, warm clothing and wall stone.",
-        "",
-        "Nobody has to fight. A cook's rations and a tailor's furs count as much as a smith's blades, and each kind of help fills only part of the guard. No raid will ever hit your homes: this is preparation."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E933109",
-          "type": "custom",
-          "tags": [
-            "winterbound_winter_guard"
-          ],
-          "title": "Shared progress (all settlers)",
-          "icon": "minecraft:shield"
-        }
-      ],
-      "deps": [
-        "5A27C4B18E933009"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93300B",
-      "scope": "community",
-      "x": 14,
-      "y": 2,
-      "size": 1.6,
-      "title": "&6Recover the Star Fragments",
-      "subtitle": "Act IV: Echoes of the Star",
-      "icon": "winterbound:star_shard",
-      "description": [
-        "Each shard of the Northern Star comes back the first time anyone on the server does something remarkable: beats a Twilight guardian, finds a strange cave, rides a long line, surveys the sky, gives ten gifts, and many more.",
-        "",
-        "Fragments can't be offered or crafted. More than half of the deeds need no fighting, and no single land, boss or profession is required. &f/winterbound fragments&r shows which are found, who found them, and which remain."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93310A",
-          "type": "custom",
-          "tags": [
-            "winterbound_star_fragments"
-          ],
-          "title": "Fragments recovered (all settlers)",
-          "icon": "winterbound:star_shard"
-        }
-      ],
-      "deps": [
-        "5A27C4B18E933009"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93300C",
-      "scope": "personal",
-      "x": 8.5,
-      "y": 3.5,
-      "title": "A Lens Ground by Hand",
-      "subtitle": "Glass around amethyst",
-      "icon": "winterbound:star_lens",
-      "description": [
-        "Surround an amethyst shard with four glass to grind a Star Lens. Engineers can polish tinted glass with sandpaper instead, and mages can imbue glass with Source. Lenses are the Observatory's most valuable offering."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93310B",
-          "type": "item",
-          "item": "winterbound:star_lens"
-        }
-      ]
-    },
-    {
-      "id": "5A27C4B18E93300D",
-      "scope": "personal",
-      "x": 11,
-      "y": 3.5,
-      "title": "Charting the Winter Sky",
-      "subtitle": "Your first survey",
-      "icon": "winterbound:star_chart",
-      "description": [
-        "Make a Star Chart from paper, ink and glowstone (or wait for the Observatory to hand them out). At night, outdoors under open sky, use it to survey that part of the sky. Each area of about 512 by 512 blocks can be surveyed once per person.",
-        "",
-        "Indoors or in daylight, nothing happens and you keep the chart."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93310C",
-          "type": "custom",
-          "tags": [
-            "winterbound_sky_survey_1"
-          ],
-          "title": "Survey the night sky once",
-          "icon": "winterbound:star_chart"
-        }
-      ],
-      "deps": [
-        "5A27C4B18E93300C"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93300E",
-      "scope": "mastery",
-      "x": 14,
-      "y": 5,
-      "size": 1.2,
-      "title": "The Survey Network",
-      "subtitle": "Five corners of the sky",
-      "icon": "minecraft:spyglass",
-      "description": [
-        "Survey the night sky from five different areas of the world. A sled and a few waystones make it a pleasant winter journey.",
-        "",
-        "The first surveyor on the server recovers a Star Fragment. Earns a Frost Token."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93310D",
-          "type": "custom",
-          "tags": [
-            "winterbound_sky_survey_5"
-          ],
-          "title": "Survey five different regions",
-          "icon": "winterbound:star_chart"
-        }
-      ],
-      "deps": [
-        "5A27C4B18E93300D"
-      ]
-    },
-    {
-      "id": "5A27C4B18E93300F",
-      "scope": "personal",
-      "x": 12.5,
-      "y": -4.5,
-      "title": "Help Raise the Observatory",
-      "subtitle": "Make one offering",
+      "x": 3,
+      "y": -2.5,
+      "title": "Raise a Stall Frame",
+      "subtitle": "Help the Winter Market",
       "icon": "winterbound:hearth_offering",
       "description": [
-        "Offer anything the Observatory accepts at a Northern Commission desk. A stack of stone bricks or glass is plenty. The quest finishes when your offering is recorded."
+        "The market takes timber, ironwork such as chains, lanterns and iron bars, festive treats and a few coins.",
+        "Bring some to a Commission desk: hold it, right-click the desk, check the preview and confirm."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93310E",
+          "id": "5A27C4B18E933113",
           "type": "custom",
           "tags": [
-            "winterbound_contributed_northern_observatory"
+            "winterbound_contributed_winter_market"
           ],
-          "title": "Offer something to the Observatory",
-          "icon": "minecraft:spyglass"
+          "title": "Help the Winter Market",
+          "icon": "winterbound:hearth_offering"
         }
       ],
       "deps": [
-        "5A27C4B18E933009"
+        "5A27C4B18E933013"
       ]
     },
     {
-      "id": "5A27C4B18E933010",
+      "id": "5A27C4B18E933015",
       "scope": "personal",
-      "x": 16,
-      "y": -4.5,
-      "title": "Supplies for the Guard",
-      "subtitle": "Make one offering",
-      "icon": "minecraft:golden_carrot",
+      "x": 3,
+      "y": 2.5,
+      "title": "A Comparator for the Till",
+      "subtitle": "Quartz from far away",
+      "icon": "minecraft:comparator",
       "description": [
-        "Offer anything the Winter Guard accepts: rations, golden carrots, wool, arrows, an iron sword or wall stone. The quest finishes when your offering is recorded."
+        "Every trading stall has a trading core, and every core has a comparator in it. Comparators need Nether quartz.",
+        "Bring some back from the expedition in &6An Age of Industry&r, buy quartz blocks from a master mason, or trade a friend for it. Make one comparator."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E93310F",
-          "type": "custom",
-          "tags": [
-            "winterbound_contributed_winter_guard"
-          ],
-          "title": "Offer something to the Winter Guard",
-          "icon": "minecraft:shield"
+          "id": "5A27C4B18E933114",
+          "type": "item",
+          "item": "minecraft:comparator"
         }
       ],
       "deps": [
-        "5A27C4B18E93300A"
+        "5A27C4B18E933013",
+        "5A27C4B20016000B"
       ]
     },
     {
-      "id": "5A27C4B18E933011",
+      "id": "5A27C4B18E933016",
       "scope": "personal",
-      "x": 17.5,
-      "y": 2,
-      "title": "A Shard of Light",
-      "subtitle": "Find one yourself",
-      "icon": "winterbound:star_shard",
+      "x": 6,
+      "y": 2.5,
+      "title": "Your First Stall",
+      "subtitle": "A shelf that sells",
+      "icon": "lightmanscurrency:shelf_oak",
       "description": [
-        "Be the first on the server to complete one of the fragment deeds. Your name is recorded beside the shard, and you receive a Star Shard Keepsake. If friends have found the easy ones, &f/winterbound fragments&r lists plenty more."
+        "A trader shelf shows what you sell and takes payment while you are away. Make one, stock it with something useful and set a fair price.",
+        "&bTrade&r covers pricing, restocking and better stalls."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E933110",
-          "type": "custom",
-          "tags": [
-            "winterbound_fragment_finder"
-          ],
-          "title": "Recover a Star Fragment",
-          "icon": "winterbound:star_shard"
+          "id": "5A27C4B18E933115",
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "lightmanscurrency:trader"
+            }
+          },
+          "title": "Any trader block"
         }
       ],
       "deps": [
-        "5A27C4B18E93300B"
+        "5A27C4B18E933015"
       ]
     },
     {
-      "id": "5A27C4B18E933012",
-      "scope": "optional",
-      "x": 8.5,
-      "y": -5.5,
-      "title": "An Observatory of Our Own",
-      "subtitle": "A building challenge",
-      "icon": "minecraft:copper_block",
+      "id": "5A27C4B18E933017",
+      "scope": "personal",
+      "x": 6,
+      "y": -2.5,
+      "title": "A Covered Market",
+      "subtitle": "Six stalls around a square",
+      "icon": "minecraft:white_wool",
       "description": [
-        "Offerings fund the Observatory in the story; this is your chance to actually build one. A dome or tower on high ground, a telescope of copper and glass, a library of charts. Tick the box when you're proud of it."
+        "Suggested plan: a square about 15 blocks across with six stalls around it, each under a wool awning, a lantern on every post and the bell in the middle.",
+        "Leave a stall for every profession: cooks, builders, engineers, mages and hunters. The book cannot see buildings, so tick it when it is true."
       ],
       "tasks": [
         {
-          "id": "5A27C4B18E933111",
+          "id": "5A27C4B18E933116",
           "type": "checkmark",
-          "title": "We built an observatory we are proud of"
+          "title": "Our town has a covered market with at least six stalls"
         }
+      ],
+      "deps": [
+        "5A27C4B18E933014"
+      ]
+    },
+    {
+      "id": "5A27C4B18E933018",
+      "scope": "personal",
+      "x": 9,
+      "y": -2.5,
+      "title": "Market Stall Supplies",
+      "subtitle": "For the whole town, once",
+      "icon": "minecraft:chest",
+      "description": [
+        "When the market is raised, the Commission releases timber, stone, awning cloth, lanterns, chains and garlands for the stalls.",
+        "Put an empty chest against a Commission desk, open the desk and click &6Collect supplies&r. Anyone who helped can do it, or the host. It happens once for the whole town."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933117",
+          "type": "custom",
+          "tags": [
+            "winterbound_project_supplies_winter_market"
+          ],
+          "title": "The market supplies are collected",
+          "icon": "minecraft:chest"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E933017"
+      ]
+    },
+    {
+      "id": "5A27C4B18E933019",
+      "scope": "personal",
+      "x": 9,
+      "y": 2.5,
+      "title": "A Purse from the Market",
+      "subtitle": "Your thanks for helping",
+      "icon": "lightmanscurrency:wallet_leather",
+      "description": [
+        "Everyone who gave at least 24 points to the market receives a stitched Market Purse and a few coins.",
+        "If you arrived after the market was raised, help whatever the Commission is working on now and the purse is yours too. Gifts wait if your bags are full."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933118",
+          "type": "custom",
+          "tags": [
+            "winterbound_project_gift_winter_market"
+          ],
+          "title": "Receive the Market Purse",
+          "icon": "lightmanscurrency:wallet_leather"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E933014"
+      ]
+    },
+    {
+      "id": "5A27C4B18E93301A",
+      "scope": "personal",
+      "x": 12,
+      "y": 0,
+      "size": 1.5,
+      "title": "&6The Market Bell Rings",
+      "subtitle": "Trade is back",
+      "icon": "minecraft:bell",
+      "description": [
+        "The bell in the square rings for the first market day in a generation. Somebody sells soup. Somebody sells maps. Somebody sells a slightly lopsided chair, and someone buys it.",
+        "Tobias was right: now there is a reason to run trains."
+      ],
+      "tasks": [
+        {
+          "id": "5A27C4B18E933119",
+          "type": "checkmark",
+          "title": "The market bell rings"
+        }
+      ],
+      "deps": [
+        "5A27C4B18E933018",
+        "5A27C4B18E933019",
+        "5A27C4B18E933016"
       ]
     }
   ],

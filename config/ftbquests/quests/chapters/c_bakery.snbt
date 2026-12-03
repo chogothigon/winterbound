@@ -1,0 +1,317 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_bakery"
+	group: "5A27C4B18E931001"
+	icon: "minecraft:bread"
+	id: "5A27C4B200150000"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200130007"
+			]
+			description: [
+				"Tucked behind the old bakery oven is a tin of recipe cards in a firm hand: Marta Brightloaf, master baker. Every card says how much, how long and how hot. None of them says 'about'."
+				"The Great Bakery fed the whole North through the winter. The Commission opens it again."
+			]
+			icon: "minecraft:paper"
+			id: "5A27C4B200150001"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B200158000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "M. Brightloaf"
+							generation: 0
+							pages: [
+								"{\"text\":\"Card 1. Bread.\\nThree wheat. Not two and a half. Bake it until it sounds hollow when you knock on it.\"}"
+								"{\"text\":\"Card 7. For a town.\\nOne baker with one oven feeds four people. A town needs a mill for flour, a pot for stews and somebody else doing the washing up.\"}"
+								"{\"text\":\"Card 12. Gingerbread.\\nGinger from the snow, sugar, flour. Make the men first; the stars are for when you have practised.\\n- M.B.\"}"
+							]
+							title: "Recipe Cards"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act III, part two"
+			tasks: [
+				{
+					id: "5A27C4B200151000"
+					title: "I've read Marta's recipe cards"
+					type: "checkmark"
+				}
+			]
+			title: "&6Marta's Recipe Cards"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150001"
+			]
+			description: [
+				"The bakery takes bread and baking, pantry goods (wheat, sugar, eggs, ginger, cocoa), kitchen equipment and feast dishes."
+				"Bring some to a Commission desk."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B200150002"
+			shape: "rsquare"
+			subtitle: "Help the Great Bakery"
+			tasks: [
+				{
+					icon: "winterbound:hearth_offering"
+					id: "5A27C4B200151001"
+					tags: [
+						"winterbound_contributed_great_bakery"
+					]
+					title: "Help the Great Bakery"
+					type: "custom"
+				}
+			]
+			title: "Flour for the Ovens"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150001"
+			]
+			description: [
+				"A cooking pot over a fire or stove turns a pile of ingredients into several bowls at once. It is the first thing a town kitchen needs."
+				"Make one. &bFarming and Cooking&r has every recipe."
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "5A27C4B200150003"
+			shape: "rsquare"
+			subtitle: "Card 7"
+			tasks: [
+				{
+					id: "5A27C4B200151002"
+					item: "farmersdelight:cooking_pot"
+					type: "item"
+				}
+			]
+			title: "A Pot for Stew"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150001"
+			]
+			description: [
+				"One baker cannot grind enough flour by hand. A Create millstone turned by a water wheel or a hand crank grinds wheat into flour on its own."
+				"Make a millstone. It is the first machine many towns build, and it needs nothing rarer than andesite alloy and stone."
+			]
+			icon: "create:millstone"
+			id: "5A27C4B200150004"
+			shape: "rsquare"
+			subtitle: "A millstone"
+			tasks: [
+				{
+					id: "5A27C4B200151003"
+					item: "create:millstone"
+					type: "item"
+				}
+			]
+			title: "Stone That Grinds"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150004"
+			]
+			description: [
+				"Put power to the millstone and feed it wheat. A water wheel next to running water is enough."
+				"Grind 32 flour. Flour makes dough, and dough makes the bakery go."
+			]
+			icon: "create:wheat_flour"
+			id: "5A27C4B200150005"
+			shape: "rsquare"
+			subtitle: "Ground, not chopped"
+			tasks: [
+				{
+					count: 32
+					id: "5A27C4B200151004"
+					item: "create:wheat_flour"
+					type: "item"
+				}
+			]
+			title: "A Sack of Flour"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150003"
+			]
+			description: [
+				"Wild ginger grows in snowy biomes. Gingerbread is the bakery's best seller in winter, and Marta was right: make the men before the stars."
+				"Bake 16 gingerbread cookies."
+			]
+			icon: "snowyspirit:gingerbread_cookie"
+			id: "5A27C4B200150006"
+			shape: "rsquare"
+			subtitle: "Gingerbread men"
+			tasks: [
+				{
+					count: 16
+					id: "5A27C4B200151005"
+					item: "snowyspirit:gingerbread_cookie"
+					type: "item"
+				}
+			]
+			title: "Card 12"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150002"
+			]
+			description: [
+				"Suggested plan: a brick building with two ovens or smokers, a millstone in a side room, a pantry with labelled chests and a serving counter at the front."
+				"Challenge: a production line where the mill feeds the counter without anyone carrying flour. The book cannot see buildings, so tick it when it is true."
+			]
+			icon: "minecraft:bricks"
+			id: "5A27C4B200150007"
+			shape: "rsquare"
+			subtitle: "Ovens, a mill and a counter"
+			tasks: [
+				{
+					id: "5A27C4B200151006"
+					title: "Our town has a bakery with ovens, a mill and a counter"
+					type: "checkmark"
+				}
+			]
+			title: "A Communal Bakery"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150007"
+			]
+			description: [
+				"When the bakery opens, the Commission releases brick for the ovens, kitchen tools and a full larder for the first bake. Collect it at a Commission desk into an empty chest."
+			]
+			icon: "minecraft:chest"
+			id: "5A27C4B200150008"
+			shape: "rsquare"
+			subtitle: "For the whole town, once"
+			tasks: [
+				{
+					icon: "minecraft:chest"
+					id: "5A27C4B200151007"
+					tags: [
+						"winterbound_project_supplies_great_bakery"
+					]
+					title: "The bakery supplies are collected"
+					type: "custom"
+				}
+			]
+			title: "Bakery Fittings and Flour"
+			x: 9.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150002"
+			]
+			description: [
+				"Everyone who gave at least 24 points to the bakery receives a basket: Marta's First Loaf, bread and gingerbread."
+				"Late arrivals earn it by helping the current project."
+			]
+			icon: "christmasfestivity:panettone"
+			id: "5A27C4B200150009"
+			shape: "rsquare"
+			subtitle: "Your thanks for helping"
+			tasks: [
+				{
+					icon: "christmasfestivity:panettone"
+					id: "5A27C4B200151008"
+					tags: [
+						"winterbound_project_gift_great_bakery"
+					]
+					title: "Receive the basket of festive breads"
+					type: "custom"
+				}
+			]
+			title: "The First Bake"
+			x: 9.0d
+			y: -5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200150008"
+				"5A27C4B200150009"
+				"5A27C4B200150006"
+				"5A27C4B200150005"
+			]
+			description: [
+				"The bakery smells of bread from dawn to dusk. Crews will need feeding when the railway starts, and now there is enough to feed them."
+			]
+			icon: "minecraft:bread"
+			id: "5A27C4B20015000A"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Bread for the whole North"
+			tasks: [
+				{
+					id: "5A27C4B200151009"
+					title: "The bakery ovens are lit"
+					type: "checkmark"
+				}
+			]
+			title: "&6The Ovens Stay Lit"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933001"
+			]
+			description: [
+				"Ovens that never go cold feed the settlement through the long nights. It opens alongside the market, so the settlement can choose where to start. The bakery wants:"
+				""
+				"&7Baked goods&r and &7feast dishes&r (a cake counts far more than a cookie)."
+				"&7Pantry ingredients&r: wheat, sugar, eggs, dough, ginger and cocoa powder."
+				"&7Kitchen fixtures&r: cooking pots, skillets, cutting boards and smokers."
+				""
+				"Big moments in a profession (a first feast, a working ritual, a production line) also add a one-time share. When it opens, everyone gets a cake."
+			]
+			icon: "minecraft:bread"
+			id: "5A27C4B18E933005"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Act III: Rebuilding the North"
+			tasks: [
+				{
+					icon: "minecraft:bread"
+					id: "5A27C4B18E933105"
+					tags: [
+						"winterbound_great_bakery"
+					]
+					title: "Great Bakery points (shared)"
+					type: "custom"
+				}
+			]
+			title: "&6Establish the Great Bakery"
+			x: 0.0d
+			y: -4.5d
+		}
+	]
+	subtitle: [
+		"Act III, part two. Marta Brightloaf's recipe cards and ovens that never go cold."
+	]
+	title: "&6The Great Bakery"
+}

@@ -195,30 +195,6 @@
       "range": "survival"
     },
     {
-      "id": "5A27C4B18E93B007",
-      "scope": "personal",
-      "x": 12,
-      "y": 0,
-      "title": "A Hearth That Heats",
-      "subtitle": "Warmth for a bigger home",
-      "icon": "cold_sweat:hearth",
-      "description": [
-        "A hearth does the boiler's job for a larger, sealed home, and it can cool a room as well as heat it. It's worth having once friends move in or your house grows wings."
-      ],
-      "tasks": [
-        {
-          "id": "5A27C4B18E93B106",
-          "type": "advancement",
-          "advancement": "cold_sweat:use_hearth",
-          "criterion": ""
-        }
-      ],
-      "deps": [
-        "5A27C4B18E93B004"
-      ],
-      "range": "survival"
-    },
-    {
       "id": "5A27C4B18E93B005",
       "scope": "optional",
       "x": 9,
@@ -269,7 +245,7 @@
       "id": "5A27C4B2000E0005",
       "scope": "personal",
       "title": "&6A Home in the Snow",
-      "x": 15,
+      "x": 12,
       "y": 0,
       "description": [
         "Stand inside with the door shut. If the walls are stone, the windows are glass and the heater keeps the room warm through the night, you have a home.",
@@ -287,7 +263,7 @@
       "size": 1.5,
       "deps": [
         "5A27C4B2000E0003",
-        "5A27C4B18E93B007"
+        "5A27C4B18E93B004"
       ],
       "rewards": [
         {

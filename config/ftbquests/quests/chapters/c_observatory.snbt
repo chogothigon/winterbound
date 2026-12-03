@@ -1,0 +1,299 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "c_observatory"
+	group: "5A27C4B18E931001"
+	icon: "minecraft:spyglass"
+	id: "5A27C4B200180000"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5A27C4B200170008"
+			]
+			description: [
+				"The Observatory key opens a cold tower on the hill. On the desk is Corwin Hale's observing journal. The last entries are short, and the handwriting is not steady."
+				"He saw the Northern Star break, and he tracked where its pieces fell. The Commission opens the Observatory."
+			]
+			icon: "minecraft:writable_book"
+			id: "5A27C4B200180001"
+			rewards: [
+				{
+					count: 1
+					id: "5A27C4B200188000"
+					item: {
+						Count: 1
+						id: "minecraft:written_book"
+						tag: {
+							author: "C. Hale"
+							generation: 0
+							pages: [
+								"{\"text\":\"Midwinter. The Star is brighter tonight than I have ever recorded. The whole town is out in the square for the festival.\"}"
+								"{\"text\":\"Later. It cracked. I watched it crack. Pieces fell in every direction: some north into the mountains, some into places I do not have names for.\"}"
+								"{\"text\":\"Something moved in the dark around it before it broke. I do not know what. I will keep watching.\\n\\nNo one else is watching.\"}"
+							]
+							title: "Observing Journal"
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "Act IV, part one"
+			tasks: [
+				{
+					id: "5A27C4B200181000"
+					title: "I've read Corwin's journal"
+					type: "checkmark"
+				}
+			]
+			title: "&6Corwin's Journal"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933012"
+			]
+			description: [
+				"When the Observatory is built, the Commission releases glass, copper, calcite and Corwin's spare books and charts. Collect them at a desk into an empty chest."
+			]
+			icon: "minecraft:chest"
+			id: "5A27C4B200180002"
+			shape: "rsquare"
+			subtitle: "For the whole town, once"
+			tasks: [
+				{
+					icon: "minecraft:chest"
+					id: "5A27C4B200181001"
+					tags: [
+						"winterbound_project_supplies_northern_observatory"
+					]
+					title: "The observatory supplies are collected"
+					type: "custom"
+				}
+			]
+			title: "Observatory Instruments and Stone"
+			x: 9.0d
+			y: -4.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300F"
+			]
+			description: [
+				"Everyone who gave at least 24 points to the Observatory receives a polished, named spyglass."
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B200180003"
+			shape: "rsquare"
+			subtitle: "Your thanks for helping"
+			tasks: [
+				{
+					icon: "minecraft:spyglass"
+					id: "5A27C4B200181002"
+					tags: [
+						"winterbound_project_gift_northern_observatory"
+					]
+					title: "Receive Corwin's Spyglass"
+					type: "custom"
+				}
+			]
+			title: "Corwin's Spyglass"
+			x: 9.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200180002"
+				"5A27C4B200180003"
+				"5A27C4B18E93300D"
+			]
+			description: [
+				"With the lens ground and the sky charted, the Observatory shows what Corwin saw: faint trails across the sky, each ending somewhere far away. Beyond the mountains. In other worlds."
+				"Someone has to go and look."
+			]
+			icon: "winterbound:star_lens"
+			id: "5A27C4B200180004"
+			shape: "rsquare"
+			size: 1.5d
+			subtitle: "The sky remembers"
+			tasks: [
+				{
+					id: "5A27C4B200181003"
+					title: "I know where the shards fell"
+					type: "checkmark"
+				}
+			]
+			title: "&6Where the Shards Fell"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E933006"
+			]
+			description: [
+				"With the railway joining the homesteads, the settlers can finally study the strange sky. Somewhere out there lie the shards of the Northern Star."
+				""
+				"The Observatory wants building stone and glass, &fStar Lenses&r and instruments, books and maps, arcane supplies, finds from other lands, and copper coins. Lenses, instruments and expedition finds count for far more than stone. Every route has a small daily limit."
+				""
+				"Part way, everyone receives Star Charts. When it's finished, the search for the fragments begins."
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B18E933009"
+			shape: "diamond"
+			size: 1.6d
+			subtitle: "Act IV: Echoes of the Star"
+			tasks: [
+				{
+					icon: "minecraft:spyglass"
+					id: "5A27C4B18E933108"
+					tags: [
+						"winterbound_northern_observatory"
+					]
+					title: "Shared progress (all settlers)"
+					type: "custom"
+				}
+			]
+			title: "&6Establish the Northern Observatory"
+			x: 0.0d
+			y: -4.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B200180001"
+			]
+			description: [
+				"Surround an amethyst shard with four glass to grind a Star Lens. Engineers can polish tinted glass with sandpaper instead, and mages can imbue glass with Source. Lenses are the Observatory's most valuable offering."
+			]
+			icon: "winterbound:star_lens"
+			id: "5A27C4B18E93300C"
+			shape: "rsquare"
+			subtitle: "Glass around amethyst"
+			tasks: [
+				{
+					id: "5A27C4B18E93310B"
+					item: "winterbound:star_lens"
+					type: "item"
+				}
+			]
+			title: "A Lens Ground by Hand"
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300C"
+			]
+			description: [
+				"Make a Star Chart from paper, ink and glowstone (or wait for the Observatory to hand them out). At night, outdoors under open sky, use it to survey that part of the sky. Each area of about 512 by 512 blocks can be surveyed once per person."
+				""
+				"Indoors or in daylight, nothing happens and you keep the chart."
+			]
+			icon: "winterbound:star_chart"
+			id: "5A27C4B18E93300D"
+			shape: "rsquare"
+			subtitle: "Your first survey"
+			tasks: [
+				{
+					icon: "winterbound:star_chart"
+					id: "5A27C4B18E93310C"
+					tags: [
+						"winterbound_sky_survey_1"
+					]
+					title: "Survey the night sky once"
+					type: "custom"
+				}
+			]
+			title: "Charting the Winter Sky"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300D"
+			]
+			description: [
+				"Survey the night sky from five different areas of the world. A sled and a few waystones make it a pleasant winter journey."
+				""
+				"The first surveyor on the server recovers a Star Fragment. Earns a Frost Token."
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B18E93300E"
+			optional: true
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "Five corners of the sky"
+			tasks: [
+				{
+					icon: "winterbound:star_chart"
+					id: "5A27C4B18E93310D"
+					tags: [
+						"winterbound_sky_survey_5"
+					]
+					title: "Survey five different regions"
+					type: "custom"
+				}
+			]
+			title: "The Survey Network"
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A27C4B200180001"
+			]
+			description: [
+				"Offer anything the Observatory accepts at a Northern Commission desk. A stack of stone bricks or glass is plenty. The quest finishes when your offering is recorded."
+			]
+			icon: "winterbound:hearth_offering"
+			id: "5A27C4B18E93300F"
+			shape: "rsquare"
+			subtitle: "Make one offering"
+			tasks: [
+				{
+					icon: "minecraft:spyglass"
+					id: "5A27C4B18E93310E"
+					tags: [
+						"winterbound_contributed_northern_observatory"
+					]
+					title: "Offer something to the Observatory"
+					type: "custom"
+				}
+			]
+			title: "Help Raise the Observatory"
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"5A27C4B18E93300F"
+			]
+			description: [
+				"Offerings fund the Observatory in the story; this is your chance to actually build one. A dome or tower on high ground, a telescope of copper and glass, a library of charts. Tick the box when you're proud of it."
+			]
+			icon: "minecraft:copper_block"
+			id: "5A27C4B18E933012"
+			optional: true
+			shape: "circle"
+			subtitle: "A building challenge"
+			tasks: [
+				{
+					id: "5A27C4B18E933111"
+					title: "We built an observatory we are proud of"
+					type: "checkmark"
+				}
+			]
+			title: "An Observatory of Our Own"
+			x: 6.0d
+			y: -2.5d
+		}
+	]
+	subtitle: [
+		"Act IV, part one. Corwin Hale's journal, the Star Lens and the first surveys."
+	]
+	title: "&6The Silent Observatory"
+}

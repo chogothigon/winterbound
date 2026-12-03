@@ -27,6 +27,13 @@ export function loadQuestInputs(root){
  for(const candidate of ['questbook/registry-evidence.json','local/winterbound/registry-references.json'])if(fs.existsSync(path.join(root,candidate))){
   const data=read(candidate);for(const [kind,values] of Object.entries(data.registries||{}))registries[kind]=new Set(values);
  }
+ // Optional static JAR scan (tools/Scan-StaticRegistry.mjs): unions with the published evidence so authoring can be
+ // checked between client dumps. Flagged in the result; a client dump is still required before release.
+ const staticScan='local/winterbound/registry-static.json';
+ if(process.env.WB_NO_STATIC!=='1'&&fs.existsSync(path.join(root,staticScan))){
+  const data=read(staticScan);registries.staticScan=true;
+  for(const [kind,values] of Object.entries(data.registries||{})){const s=registries[kind]instanceof Set?registries[kind]:new Set();for(const v of values)s.add(v);registries[kind]=s;}
+ }
  if(!registries.item&&fs.existsSync(path.join(root,'local/winterbound/registry-items.json')))registries.item=new Set(read('local/winterbound/registry-items.json').items);
  return {ids:read('questbook/ids.json'),history:read('questbook/id-history.json'),groups:read('questbook/groups.json'),chapters:chapterFiles.map(file=>({file,...read('questbook/chapters/'+file)})),campaign:JSON.parse(JSON.stringify(campaign)),registries};
 }
