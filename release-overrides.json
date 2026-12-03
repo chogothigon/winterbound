@@ -323,16 +323,6 @@
       "rightsEvidence": "WinterBound-authored functional configuration/integration for the Winter World; mod schemas/default keys follow exact installed versions."
     },
     {
-      "path": "kubejs/data/mobdropsrecipes_overworld/recipes/rotten_flesh.json",
-      "sha256": "6f1f271248515e95daa27f59d0370448a605120358baed49902cf767779d7fc1",
-      "targets": [
-        "client",
-        "server"
-      ],
-      "authoredOrLicensed": true,
-      "rightsEvidence": "Original WinterBound functional repair of the inherited uppercase S recipe key; no copied prose/assets."
-    },
-    {
       "path": "kubejs/data/additionalstructures/worldgen/structure_set/bushes.json",
       "sha256": "f05e8cc2997f93c4d764d7bdeaaf4e94ae926a2b4b04448d294c7a866aa0b2f8",
       "targets": [
@@ -664,7 +654,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "fa353ac8876cf0acf287e2979b58783987df39409bf935235882fd8bccc547a0",
+      "sha256": "4998328ad921633d21be343aedf2f36d8365f4e5ad443ed9b9c34092697fac71",
       "targets": [
         "client"
       ],

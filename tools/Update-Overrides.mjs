@@ -1,5 +1,6 @@
 // Refresh release-overrides.json hashes after editing authored files, and optionally add new entries.
-// Usage: node tools/Update-Overrides.mjs [--add <path> --targets client,server --rights "<evidence>"] ...
+// Usage: node tools/Update-Overrides.mjs [--add <path> --targets client,server --rights "<evidence>"] ... [--drop <path>] ...
+// --drop removes an entry whose file was deliberately deleted; a missing file without --drop is still an error.
 // Text files are normalized to LF with one trailing newline before hashing (mods rewrite configs with CRLF).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +26,7 @@ for (let i = 0; i < args.length; i++) {
   overrides.files = overrides.files.filter(f => f.path !== p);
   overrides.files.push({ path: p, sha256: '', targets: t, authoredOrLicensed: true, rightsEvidence: r });
 }
+for (let i = 0; i < args.length; i++) if (args[i] === '--drop') overrides.files = overrides.files.filter(f => f.path !== args[i + 1]);
 let changed = 0;
 for (const f of overrides.files) {
   const h = normalize(f.path);

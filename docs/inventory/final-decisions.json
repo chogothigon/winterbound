@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "status": "proposed-static; removals apply on the owner's PC by quarantine, then a fresh disposable world test",
+  "note": "Final release review (owner brief 0.10 final, sections 12-15). Overrides docs/inventory/curation.json where listed; every other JAR keeps its curation decision (KEEP -> keep, DEPENDENCY -> keep, TEST -> investigate, REMOVE -> remove). Decisions: keep, configure, replace, remove, investigate.",
+  "batches": {
+    "m10-final-01": "Overpowered or bypass items, redundant utilities and broken recipe mods. Quarantine to .winterbound/quarantine/m10-final-01/mods/."
+  },
+  "mods": {
+    "ironchest-1.20.1-14.4.4.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "overlap": "storage",
+      "reason": "Sophisticated Storage already gives tiered chests and barrels with in-place upgrades, sorting and compacting; two chest-tier systems confuse players and recipes. No quest, script or config refers to it."
+    },
+    "travelerscompass-forge-1.20.1-4.0.01.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "overlap": "navigation",
+      "reason": "Redundant with the vanilla compass and lodestone, Explorer's Compass, Nature's Compass, waystones and the map. Its recipe is a compass, iron and a lodestone."
+    },
+    "epicpowerbracelets-forge-1.20.X-1.1.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Bracelets give permanent potion effects (strength from blaze powder, speed, regeneration) that stack with armour and skills: a direct bypass of the survival and combat curve."
+    },
+    "EW-Forge-1.20.1-1.0.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Exclusive Weapons are smithing upgrades into an overpowered weapon tier made from Super Ore Blocks (four storage blocks each). Outside the Arms and Armour curve and unreferenced."
+    },
+    "SOB-Forge-1.20.1-1.0.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Super Ore Block exists only to feed Exclusive Weapons; removed with it. No other JAR depends on it."
+    },
+    "more_bows_and_arrows-merged-1.20.1-5.0.1.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "overlap": "combat",
+      "reason": "A parallel bow tier next to vanilla bows, Epic Knights, Simply Swords and TaCZ firearms, outside the Winter Guard values and combat tiers. Unreferenced."
+    },
+    "betterpickaxetrims-forge-1.20.1-1.0.1.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Pickaxe trims add 3x3 mining (crying obsidian), ore glow through walls (lapis), random double drops (emerald) and bonus experience (quartz), read from its language file: a mining and ore-finding bypass."
+    },
+    "trimeffects-forge-mc1.20-2.1.2.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "'Makes armor trims grant special effects' (its own description): bonuses that stack with skills, enchantments and armour outside every balance table. Removes a hidden stacking bonus."
+    },
+    "peaceful_hunger-forge-1.20.1-2.2.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "'Allows you to starve in Peaceful' (its own description). WinterBound does not support Peaceful (the Longest Night, hunts and the food pillar assume monsters and hunger), so it does nothing useful."
+    },
+    "longer_following_time-merged-1.20.1-1.1.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "overlap": "wildlife",
+      "reason": "A small tweak to how long mobs follow a held item; no player-facing need and one more merged JAR to maintain."
+    },
+    "timeondisplay-merged-1.20.1-2.0.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "HUD clock redundant with Serene Seasons, a placed clock and the F3 screen; adds HUD clutter at small GUI scales."
+    },
+    "weaponmaster_ydm-forge-1.20.1-4.2.3.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Shows hotbar items on the character. Purely visual, adds keybinds and a large config that clutter Controls, and is one more renderer layered on Better Combat animations. Clean its keybind entries from the keymap."
+    },
+    "ItemPhysic_FORGE_v1.8.9_mc1.20.1.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Changes how dropped items render and behave. No gameplay value for the pack, a per-item cost when the siege or a farm drops many items, and dropped items behave unlike the tutorials expect. CreativeCore stays for AmbientSounds."
+    },
+    "JustEnoughResources-1.20.1-1.4.0.247.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "overlap": "recipe-viewer",
+      "reason": "Logs repeated VillagerWrapper errors with MCA villagers at startup and adds load time; JEI and the wiki cover drops and ore heights."
+    },
+    "jearchaeology-1.20.1-1.0.4.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "overlap": "recipe-viewer",
+      "reason": "A JER add-on; removed with JER."
+    },
+    "mob_drops_recipes_nether-merged-1.20.1-2.1.1.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Crafts Nether mob drops from Overworld materials (blaze rods from gold and sticks, ghast tears and more): bypasses the Nether expedition entirely."
+    },
+    "mobdropsrecipes_end-merged-1.20.1-1.0.1.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Crafts End drops (shulker shells, dragon's breath, a nether star from diamond and emerald blocks): bypasses the End and boss progression."
+    },
+    "mobdropsrecipes_overworld-merged-1.20.1-2.0.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Crafts ender pearls from flint and spider eyes, totems and tridents. Remove with its override kubejs/data/mobdropsrecipes_overworld/recipes/rotten_flesh.json."
+    },
+    "more_useful_copper-merged-1.20.1-2.0.0.jar": {
+      "decision": "remove",
+      "batch": "m10-final-01",
+      "reason": "Adds a copper tool and armour tier between stone and iron that no quest, armour tag or Winter Guard value knows about, plus copper nuggets and hanging signs that other mods already cover."
+    },
+    "lapisreserve-1.0.8F.jar": {
+      "decision": "keep",
+      "reason": "Keeps lapis in the enchanting table. Harmless quality of life, no balance effect."
+    },
+    "JustEnoughProfessions-forge-1.20.1-3.0.1.jar": {
+      "decision": "keep",
+      "reason": "Shows which workstation gives which villager profession in JEI; useful for the trade and neighbour quests. Independent of JER."
+    },
+    "stackable_stew_and_soup-merged-1.20.1-2.0.1.jar": {
+      "decision": "keep",
+      "reason": "Stews stack to 16. Supports the hot-bowl survival loop; no recipe changes."
+    },
+    "new_slab_variants-merged-1.20.1-3.0.1.jar": {
+      "decision": "keep",
+      "reason": "495 slab recipes from existing blocks; building variety with no progression effect. Keep, watch recipe count in JEI load time."
+    },
+    "more_beautiful_torches-merged-1.20.1-3.0.0.jar": {
+      "decision": "keep",
+      "reason": "Decorative torches for building and street lighting; 711 recipes and 1,423 block loot tables are data only. Keep; profile startup with and without it if load time becomes a problem."
+    },
+    "AdditionalStructures-1.20.x-(v.4.2.2).jar": {
+      "decision": "configure",
+      "overlap": "structures",
+      "reason": "Distinct landmarks; keep at the sparser density set in alpha.4. Review loot in the natural playtest."
+    },
+    "Explorify v1.6.4 f15-88.mod.jar": {
+      "decision": "investigate",
+      "overlap": "structures",
+      "reason": "Overlaps Moog's Voyager, Dungeons and Taverns and YUNG's. Decide after the natural playtest records structure density per hour of travel."
+    },
+    "MoogsVoyagerStructures-1.20-5.0.3.jar": {
+      "decision": "investigate",
+      "overlap": "structures",
+      "reason": "As Explorify: keep one small-ruin family if density is too high."
+    },
+    "dungeons-and-taverns-3.0.3.f[Forge].jar": {
+      "decision": "keep",
+      "overlap": "structures",
+      "reason": "Taverns are a quest destination (A Warm Tavern)."
+    },
+    "azurelib-neo-1.20.1-3.1.2.jar": {
+      "decision": "remove",
+      "reason": "Orphan library: no installed JAR declares AzureLib as a dependency, optional or required (mods.toml of all 311 JARs read). The removal boot test confirms nothing loads its classes.",
+      "batch": "m10-final-01"
+    },
+    "blockui-1.20.1-1.0.194.jar": {
+      "decision": "remove",
+      "reason": "Orphan library: no installed JAR declares BlockUI as a dependency, optional or required (mods.toml of all 311 JARs read). The removal boot test confirms nothing loads its classes.",
+      "batch": "m10-final-01"
+    },
+    "libIPN-forge-1.20-4.0.2.jar": {
+      "decision": "remove",
+      "reason": "Orphan library: no installed JAR declares libIPN as a dependency, optional or required (mods.toml of all 311 JARs read). The removal boot test confirms nothing loads its classes.",
+      "batch": "m10-final-01"
+    },
+    "puffish_attributes-0.8.0-1.20-forge.jar": {
+      "decision": "keep",
+      "reason": "Used by the skill trees (Pufferfish's Skills is installed and referenced by 7 KubeJS files). The old 'incomplete setup' note predates the skills batch."
+    },
+    "minecraft-comes-alive-7.6.13+1.20.1-universal.jar": {
+      "decision": "configure",
+      "reason": "The villagers are the North's people and the town quests point at them. Keep with AI chat off by default (owner decision). The VillagerWrapper errors came from JER, which is removed; profile villager counts in the natural playtest."
+    },
+    "SereneSeasons-forge-1.20.1-9.1.0.2.jar": {
+      "decision": "configure",
+      "reason": "Fixed at mid-winter with crop infertility off (alpha.4 config). Keep as configured."
+    },
+    "create-confectionery1.20.1_v1.1.0.jar": {
+      "decision": "keep",
+      "reason": "The chocolate line, cocoa powder and gingerbread men are quest and contribution items. Its log noise about chocolate-wall recipes is cosmetic."
+    },
+    "DynamicTrees-1.20.1-1.4.9.jar": {
+      "decision": "keep",
+      "reason": "Generated cleanly with BWG and Tectonic on sample seeds; trees are part of the winter look. Profile chunk generation with spark in the natural playtest."
+    },
+    "Geophilic v3.4.5.mod.jar": {
+      "decision": "keep",
+      "reason": "Vegetation pass generated cleanly on sample seeds; data only."
+    },
+    "EuphoriaPatcher-1.7.8-r5.6.1-forge.jar": {
+      "decision": "configure",
+      "reason": "The default shader is now plain Complementary Reimagined, so shaders work on first launch; the patched pack stays selectable. Keep."
+    },
+    "alternate_current-mc1.20-1.7.0.jar": {
+      "decision": "keep",
+      "reason": "Faster redstone updates. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "betterfpsdist-1.20.1-6.0.jar": {
+      "decision": "keep",
+      "reason": "Round render distance; client frame time. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "BoatBreakFix-Universal-1.0.2.jar": {
+      "decision": "keep",
+      "reason": "Boats stop breaking on landing; tiny and harmless. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "chunksending-1.20.1-2.8.jar": {
+      "decision": "keep",
+      "reason": "Smoother chunk sending on servers. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "clientcrafting-1.20.1-1.8.jar": {
+      "decision": "keep",
+      "reason": "Client-side crafting results; less lag on a server. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "connectivity-1.20.1-7.2.jar": {
+      "decision": "keep",
+      "reason": "Network packet and login fixes for large packs. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "deuf-1.20.1-1.3.jar": {
+      "decision": "keep",
+      "reason": "Fixes duplicate entity UUIDs. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "fast-ip-ping-v1.0.8-mc1.20.4-forge.jar": {
+      "decision": "keep",
+      "reason": "Faster server list pings. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "fastpaintings-1.20-1.2.7.jar": {
+      "decision": "keep",
+      "reason": "Painting render speed-up. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "gpumemleakfix-1.20.1-1.8.jar": {
+      "decision": "keep",
+      "reason": "GPU memory leak fix. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "memorysettings-1.20.1-5.9.jar": {
+      "decision": "keep",
+      "reason": "Warns when the launcher gives too little memory; supports the 8 GB default. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "MyServerIsCompatible-1.20-1.0.jar": {
+      "decision": "keep",
+      "reason": "Server list compatibility marker. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "Neruina-2.1.2-forge+1.20.1.jar": {
+      "decision": "keep",
+      "reason": "Stops a ticking entity crash from corrupting a world; important for the siege. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "radium-mc1.20.1-0.12.4+git.26c9d8e.jar": {
+      "decision": "keep",
+      "reason": "General server tick optimisation. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "YeetusExperimentus-Forge-2.3.1-build.6+mc1.20.1.jar": {
+      "decision": "keep",
+      "reason": "Hides the experimental-settings warning on world load. Keep; confirm in the spark profile that it costs nothing."
+    },
+    "AI-Improvements-1.20-0.5.2.jar": {
+      "decision": "investigate",
+      "reason": "Removes some mob AI goals for performance. Check that siege monsters still path to the ward and that villagers behave."
+    },
+    "mobtimizations-forge-1.20.1-1.0.0.jar": {
+      "decision": "investigate",
+      "reason": "Throttles mob AI ticking. Check siege waves do not stall and wave timing is unaffected."
+    },
+    "KryptonReforged-0.2.3.jar": {
+      "decision": "investigate",
+      "reason": "Network stack optimisation; known to clash with some proxy and network mods. Decide in the server phase."
+    },
+    "structureessentials-1.20.1-4.8.jar": {
+      "decision": "investigate",
+      "reason": "Changes structure spacing and generation checks; measure structure density with and without it."
+    },
+    "VanillaBackport-forge-1.20.1-1.2.2.jar": {
+      "decision": "investigate",
+      "reason": "Backported content and behaviour; check that its blocks and mobs do not bypass recipes or the winter."
+    },
+    "BetterBurning-Forge-1.20.1-9.0.2.jar": {
+      "decision": "investigate",
+      "reason": "Fire behaviour changes; check fire balance against the siege and Cold Sweat."
+    },
+    "sodiumextras-forge-1.0.7-1.20.1.jar": {
+      "decision": "configure",
+      "reason": "Client effect: on in the Cozy preset, off in the Performance preset. Measure frame time with each preset."
+    },
+    "sound-physics-remastered-forge-1.20.1-1.4.10.jar": {
+      "decision": "configure",
+      "reason": "Client effect: on in the Cozy preset, off in the Performance preset. Measure frame time with each preset."
+    },
+    "dynamiclights-1.20.1.2.jar": {
+      "decision": "configure",
+      "reason": "Client effect: on in the Cozy preset, off in the Performance preset. Measure frame time with each preset."
+    },
+    "medieval_buildings-1.20.1-1.1.3-forge.jar": {
+      "decision": "investigate",
+      "reason": "Structure density: decide after the natural playtest records structures per hour of travel.",
+      "overlap": "structures"
+    },
+    "mes-1.4.6-1.20.jar": {
+      "decision": "investigate",
+      "reason": "Structure density: decide after the natural playtest records structures per hour of travel.",
+      "overlap": "structures"
+    },
+    "realmrpg_skeletons-1.1.0-forge-1.20.1.jar": {
+      "decision": "investigate",
+      "reason": "Structure density: decide after the natural playtest records structures per hour of travel.",
+      "overlap": "structures"
+    },
+    "MoogsNetherStructures-1.20-2.0.2.jar": {
+      "decision": "investigate",
+      "reason": "Structure density: decide after the natural playtest records structures per hour of travel.",
+      "overlap": "structures"
+    },
+    "lootintegrations-1.20.1-4.7.jar": {
+      "decision": "investigate",
+      "reason": "Injects modded loot into structure chests. Read the injected tables for progression items (diamonds, Nether and End materials, Star items) before approving."
+    },
+    "lootintegrations_yungs-1.4.jar": {
+      "decision": "investigate",
+      "reason": "Injects modded loot into structure chests. Read the injected tables for progression items (diamonds, Nether and End materials, Star items) before approving."
+    },
+    "structure_gel-1.20.1-2.16.2.jar": {
+      "decision": "keep",
+      "reason": "Required by Blue Skies."
+    },
+    "default_skill_trees-1.1.jar": {
+      "decision": "remove",
+      "batch": "m4-skills-01",
+      "reason": "Replaced by WinterBound-authored Pufferfish Skills role trees (batch m4-skills-01); inherited combat/mining trees conflict with no-combat-XP-for-casual-roles rule."
+    }
+  },
+  "overlaps": {
+    "storage": "Sophisticated Storage and Backpacks (keep), AE2 (keep, late), Create logistics (keep). Iron Chests removed.",
+    "navigation": "Explorer's Compass, Nature's Compass, waystones, vanilla maps and lodestones (keep). Traveler's Compass removed.",
+    "furniture": "Macaw's furniture family, Handcrafted and Refurbished Furniture overlap. Keep all three for now: they are block palettes with no progression effect, but review JEI search clutter in the GUI pass.",
+    "farming": "Farmer's Delight, Croptopia and Farmer's Croptopia (keep; the bakery and hearth quests use them).",
+    "wildlife": "Alex's Mobs, Naturalist and the wildlife chapter (keep). Longer Following Time removed.",
+    "hostile mobs": "Mowzie's Mobs, L'Ender's Cataclysm, Mutant Monsters, Illager Invasion and Kobolds. Keep; hunts and the siege use them. Mutant Monsters and Kobolds are reviewed in the natural playtest for early-game spikes.",
+    "structures": "YUNG's overhauls (keep), Moog's Voyager and Nether, Additional Structures, Explorify, Dungeons and Taverns. Decide Explorify and Moog's Voyager after measuring density."
+  }
+}

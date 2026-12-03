@@ -107,7 +107,22 @@ const mods = original.mods.map(m=>{
     reviewScope:'Initial design/metadata decision; no claim of individual gameplay or dedicated-server testing.'};
 });
 if(missing.length) { console.error('Unreviewed IDs: '+missing.join(' '));process.exit(1); }
-for(const m of mods)if(m.decision==='DEPENDENCY'&&!m.requiredBy.length&&m.modIds.length){m.decision='TEST';m.reason='Support library with no retained top-level required owner found in inspected TOML/CurseForge/Modrinth metadata. Check nested/runtime references before removing; do not assume it is necessary or safe to delete.';}
+for(const m of mods)if(m.decision==='DEPENDENCY'&&!m.requiredBy.length&&m.modIds.length&&!m.finalReview){m.decision='TEST';m.reason='Support library with no retained top-level required owner found in inspected TOML/CurseForge/Modrinth metadata. Check nested/runtime references before removing; do not assume it is necessary or safe to delete.';}
+// Final release review (docs/inventory/final-decisions.json): removals override the initial rule. A removed JAR's
+// requiredBy ignores owners removed in the same review, which must leave nothing that stays depending on it.
+const finalPath=path.join(root,'docs/inventory/final-decisions.json');
+if(fs.existsSync(finalPath)){
+  const fin=read('docs/inventory/final-decisions.json').mods;
+  const gone=new Set(mods.filter(m=>fin[m.filename]?.decision==='remove').flatMap(m=>m.modIds.length?m.modIds:[m.filename]));
+  for(const m of mods){const f=fin[m.filename];if(!f||f.decision!=='remove')continue;
+    const staying=m.requiredBy.filter(o=>!o.split('+').every(id=>gone.has(id)));
+    if(staying.length){console.error(`${m.filename} is still required by ${staying.join(', ')}`);process.exit(1);}
+    Object.assign(m,{decision:'REMOVE',category:m.category,reason:f.reason,requiredBy:[],finalReview:f.batch||'final'});}
+  // Other final decisions: keep and configure become KEEP (a library stays DEPENDENCY), investigate stays TEST.
+  for(const m of mods){const f=fin[m.filename];if(!f||f.decision==='remove')continue;
+    const decision=f.decision==='investigate'?'TEST':m.decision==='DEPENDENCY'?'DEPENDENCY':'KEEP';
+    Object.assign(m,{decision,reason:f.reason,finalReview:f.decision});}
+}
 const removalsPath=path.join(root,'docs/inventory/removals.json');
 const removed=fs.existsSync(removalsPath)?read('docs/inventory/removals.json').mods:[];
 for(const m of mods) m.applied=m.decision==='REMOVE'?removed.some(r=>r.filename===m.filename):m.decision!=='REPLACE';

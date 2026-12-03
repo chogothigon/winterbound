@@ -76,7 +76,6 @@ key_key.ponder.ponder:key.keyboard.w:NONE
 key_iris.keybind.reload:key.keyboard.unknown:NONE
 key_iris.keybind.toggleShaders:key.keyboard.k:CONTROL
 key_iris.keybind.shaderPackSelection:key.keyboard.o:NONE
-key_key.weaponmaster_ydm.opengui:key.keyboard.u:ALT
 key_keybind.sophisticatedcore.item_highlight:key.keyboard.semicolon:NONE
 key_keybind.sophisticatedcore.sort:key.mouse.middle:NONE
 key_keybind.sophisticatedcore.deposit_item:key.keyboard.apostrophe:NONE

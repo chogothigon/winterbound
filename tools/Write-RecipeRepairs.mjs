@@ -6,11 +6,6 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const report=JSON.parse(fs.readFileSync(path.join(root,'docs/inventory/recipe-repairs.json'),'utf8'));
 const item=id=>({item:id});
 const repairs={
-  'mobdropsrecipes_overworld:rotten_flesh':{
-    type:'minecraft:crafting_shaped',pattern:['SM'],
-    key:{S:item('minecraft:wheat_seeds'),M:item('minecraft:beef')},
-    result:item('minecraft:rotten_flesh')
-  },
   'festive_delight:spring_rolls_craft':{
     type:'farmersdelight:cooking',cookingtime:200,experience:1.0,
     ingredients:[item('farmersdelight:rice'),item('minecraft:porkchop'),item('farmersdelight:cabbage_leaf'),{tag:'forge:dough/wheat'}],

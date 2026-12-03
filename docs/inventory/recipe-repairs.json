@@ -135,12 +135,6 @@
       "missing": "miners_delight:vegan_wrap",
       "action": "disable-invalid-compatibility",
       "reason": "Original recipe references a nonexistent input/output; disable only this invalid recipe, preserving the owning mod and valid recipes."
-    },
-    {
-      "recipeId": "mobdropsrecipes_overworld:rotten_flesh",
-      "action": "repair",
-      "reason": "Correct mismatched uppercase pattern key; preserve wheat-seeds plus raw-beef ingredients and rotten-flesh output.",
-      "batch": "m2-winter-01"
     }
   ]
 }
