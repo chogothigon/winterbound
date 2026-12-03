@@ -352,15 +352,17 @@ const wnValidate = D => {
 // ---- World binding ---------------------------------------------------------------------------------------------
 // One shared in-memory state per loaded world: handlers that fire inside the controller loop (an enemy's death
 // during a breach) update the same object instead of overwriting each other's saves. Reset on world load and /reload.
-let wnCache = null
-let wnReloadRecovery = false
-let wnStuck = {}       // enemy uuid -> { x, z, t }: seconds without progress (siege digging)
-let wnRouteState = {}  // last route check: { ok, at }
+// Mutable controller state lives on `global`, read at call time. KubeJS can load server scripts more than once (for
+// example while a new world is created) and command callbacks may keep the closure of an earlier load; state held in
+// script-level variables would then split between event handlers and commands. Each load starts a fresh holder, so a
+// reload still re-reads the saved night and interrupts a running one (wnMem().recovery).
+global.wbNightMem = { cache: null, recovery: false, stuck: {}, route: {} }
+const wnMem = () => global.wbNightMem || (global.wbNightMem = { cache: null, recovery: false, stuck: {}, route: {} })
 const wnLoad = server => {
-  if (wnCache) return wnCache
-  try { let raw = server.persistentData.getString(WN_KEY); wnCache = wnMigrate(raw && raw.length ? JSON.parse(raw) : null); wnReloadRecovery = wnBusy(wnCache); return wnCache } catch (e) { console.error('[WinterBound night] unreadable state: ' + e); return null }
+  if (wnMem().cache) return wnMem().cache
+  try { let raw = server.persistentData.getString(WN_KEY); wnMem().cache = wnMigrate(raw && raw.length ? JSON.parse(raw) : null); wnMem().recovery = wnBusy(wnMem().cache); return wnMem().cache } catch (e) { console.error('[WinterBound night] unreadable state: ' + e); return null }
 }
-const wnSave = (server, n) => { wnCache = n; server.persistentData.putString(WN_KEY, JSON.stringify(n)) }
+const wnSave = (server, n) => { wnMem().cache = n; server.persistentData.putString(WN_KEY, JSON.stringify(n)) }
 const wnNow = server => Number(server.overworld().time)
 const wnApi = () => global.wbLedgerApi
 const wnPrereqs = (server, ledger) => wnD().prerequisites.every(m => wnApi().reached(ledger, m))
@@ -405,7 +407,7 @@ const wnEventEnemies = (server, n, all) => {
 const wnClearEnemies = (server, n) => {
   wnEventEnemies(server, n, true).forEach(e => { if (e.tags.contains('wb_night_' + n.attemptId)) e.discard() })
   n.live = {}
-  wnStuck = {}
+  wnMem().stuck = {}
 }
 
 const wnSpawn = (server, n, kind, index) => {
@@ -547,7 +549,7 @@ const wnWorldRoute = (server, n) => {
 const wnRouteNow = (server, n) => {
   let ok = true
   try { ok = wnWorldRoute(server, n) } catch (err) { console.error('[WinterBound night] route check failed: ' + err) }
-  wnRouteState = { ok: ok, at: wnNow(server) }
+  wnMem().route = { ok: ok, at: wnNow(server) }
   return ok
 }
 const wnBlockInfo = (level, x, y, z) => {
@@ -592,8 +594,8 @@ const wnSiege = (server, n, D, level, e, center, now) => {
       else if (target == null) e.getNavigation().moveTo(center.x, n.site.y, center.z, 1.0)
     } catch (err) { /* not a pathing mob */ }
   }
-  let s = wnStuck[id]
-  if (!s) { wnStuck[id] = { x: e.x, z: e.z, t: 0 }; return }
+  let s = wnMem().stuck[id]
+  if (!s) { wnMem().stuck[id] = { x: e.x, z: e.z, t: 0 }; return }
   let moved = Math.hypot(e.x - s.x, e.z - s.z)
   s.x = e.x; s.z = e.z
   let busy = target != null && (role === 'ranged' || gap <= 3) // fighting or shooting is progress
@@ -620,8 +622,8 @@ const wnSiege = (server, n, D, level, e, center, now) => {
 // One-second controller loop: only does work while a night is running.
 const wnSecond = server => {
   let n = wnLoad(server)
-  if (n && wnReloadRecovery) {
-    wnReloadRecovery = false
+  if (n && wnMem().recovery) {
+    wnMem().recovery = false
     wnInterrupt(n, 'scripts or world reloaded')
     wnClearEnemies(server, n); wnSetLanterns(server, n, true, 99); wnBar(server, n); wnSave(server, n)
     return
@@ -681,7 +683,7 @@ const wnSecond = server => {
       }
       try { wnSiege(server, n, D, level, e, center, now) } catch (err) { console.error('[WinterBound night] siege error: ' + err) }
     })
-    Object.keys(wnStuck).forEach(k => { if (!n.live[k]) delete wnStuck[k] })
+    Object.keys(wnMem().stuck).forEach(k => { if (!n.live[k]) delete wnMem().stuck[k] })
     if (n.phase === 'active') {
       let index = n.queue.length
       while (n.queue.length && live < (n.maxActive > 0 ? n.maxActive : D.difficulties[n.difficulty].maxActive)) {
@@ -742,11 +744,11 @@ ServerEvents.tick(event => {
 
 // A world that stopped mid-night resumes as interrupted; stale enemies are refused when their chunks load.
 ServerEvents.loaded(event => {
-  wnCache = null
+  wnMem().cache = null
   let n = wnLoad(event.server)
   if (!n) return
   if (wnInterrupt(n, 'world restarted') === 'interrupted') { wnClearEnemies(event.server, n); wnSetLanterns(event.server, n, true, 99); console.info('[WinterBound night] a running night was interrupted by a restart; it can resume from wave ' + (n.checkpoint + 1)) }
-  wnReloadRecovery = false
+  wnMem().recovery = false
   if (n.phase === 'completed' && !n.settled) wnFinish(event.server, n, 'completed')
   wnSave(event.server, n)
   wnBar(event.server, n)

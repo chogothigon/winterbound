@@ -27,8 +27,10 @@ const WBC_PREVIEW_TICKS = 1200      // a preview stays valid for one minute
 const WBC_COMMISSION_REACH = 8      // collect at the desk you opened, within this distance
 const WBC_DESK_BLOCK = 'winterbound:hearth_offering'
 const WBC_CONTAINERS = ['minecraft:chest', 'minecraft:trapped_chest', 'minecraft:barrel']
-const wbcPreview = {}               // uuid -> { pid, sig, at }; cleared on confirm and logout
-const wbcDesk = {}                  // uuid -> { dim, x, y, z, at }; cleared on logout
+// Previews (uuid -> { pid, sig, at }) and opened desks (uuid -> { dim, x, y, z, at }) live on `global`, read at call
+// time: KubeJS can load server scripts twice when a world is created, and the command callbacks may keep the earlier
+// load's closure while the desk event uses the later one (found in a fresh world, 2026-12-03).
+const wbcMem = () => global.wbCommissionMem || (global.wbCommissionMem = { preview: {}, desk: {} })
 
 const wbcApi = () => global.wbLedgerApi
 const wbcC = () => global.WB_CAMPAIGN
@@ -137,7 +139,7 @@ const wbcView = (server, player, pid) => {
 // ---- Desk check -------------------------------------------------------------------------------------------------
 // The desk the player last opened, if they still stand within reach of it and it is still a Commission desk.
 const wbcAtDesk = player => {
-  let desk = wbcDesk[String(player.uuid)]
+  let desk = wbcMem().desk[String(player.uuid)]
   if (!desk || desk.dim !== String(player.level.dimension)) return null
   if (Math.hypot(player.x - (desk.x + 0.5), player.y - desk.y, player.z - (desk.z + 0.5)) > WBC_COMMISSION_REACH) return null
   try { if (String(player.level.getBlock(desk.x, desk.y, desk.z).id) !== WBC_DESK_BLOCK) return null } catch (e) { return null }
@@ -148,7 +150,7 @@ const WBC_NOT_AT_DESK = 'Stand at a Northern Commission desk and open it again. 
 // ---- Preview and confirm ------------------------------------------------------------------------------------------
 // Every term the preview shows, so a confirm can prove nothing changed in between.
 const wbcSignature = (server, player, pid, p) => {
-  let st = player.mainHandItem, desk = wbcDesk[String(player.uuid)] || {}, plan = p.target.plan
+  let st = player.mainHandItem, desk = wbcMem().desk[String(player.uuid)] || {}, plan = p.target.plan
   let nbt = ''
   try { nbt = st.nbt ? String(st.nbt) : '' } catch (e) { nbt = '' }
   return [pid, p.target.pid, p.target.route, p.item, nbt, p.count, plan.used, plan.value, plan.credited, plan.capLeft, plan.shareLeft,
@@ -168,21 +170,21 @@ const wbcPlanFor = (server, player, pid) => {
 }
 const wbcPreviewCmd = (server, player, pid) => {
   if (!wbcC().projects[pid]) { player.tell(Text.red('Unknown project.')); return }
-  delete wbcPreview[String(player.uuid)]
+  delete wbcMem().preview[String(player.uuid)]
   if (!wbcAtDesk(player)) { player.tell(Text.yellow(WBC_NOT_AT_DESK)); return }
   let p = wbcPlanFor(server, player, pid)
   if (p.error) { player.tell(Text.yellow(p.error)); return }
   let plan = p.target.plan
   let next = (plan.used + 1) * plan.value
   let limit = plan.used >= p.count ? '' : next > plan.capLeft ? ' (your allowance for today)' : next > plan.shareLeft ? ` (all the ${(WBC_ROUTE_LABELS[p.target.route] || p.target.route).toLowerCase()} it can use)` : ' (the rest of the goal)'
-  wbcPreview[String(player.uuid)] = { pid: pid, sig: wbcSignature(server, player, pid, p), at: Number(server.tickCount) }
+  wbcMem().preview[String(player.uuid)] = { pid: pid, sig: wbcSignature(server, player, pid, p), at: Number(server.tickCount) }
   player.tell(Text.of(`Give ${plan.used} of your ${p.count} ${wbcName(p.item)}${limit}, at ${plan.value} points each: `).append(Text.green(`+${plan.credited} points`)).append(Text.gray(` to ${wbcC().projects[pid].title}.`)))
   player.tell(wbcLink('[Confirm delivery]', '/winterbound commission confirm ' + pid, 'green', 'Takes exactly the amount above').append(Text.of('  ')).append(wbcLink('[Cancel]', '/winterbound commission view ' + pid, 'red')))
 }
 const wbcConfirm = (server, player, pid) => {
   let uuid = String(player.uuid)
-  let prev = wbcPreview[uuid]
-  delete wbcPreview[uuid]
+  let prev = wbcMem().preview[uuid]
+  delete wbcMem().preview[uuid]
   if (!prev || prev.pid !== pid || Number(server.tickCount) - prev.at > WBC_PREVIEW_TICKS) { player.tell(Text.yellow('Preview the delivery first (it is valid for one minute). Nothing was taken.')); return }
   if (!wbcAtDesk(player)) { player.tell(Text.yellow(WBC_NOT_AT_DESK)); return }
   let p = wbcPlanFor(server, player, pid)
@@ -267,7 +269,7 @@ global.wbCommissionOpen = event => {
   let player = event.player
   let server = event.server
   let b = event.block
-  wbcDesk[String(player.uuid)] = { dim: String(event.level.dimension), x: b.x, y: b.y, z: b.z, at: Number(server.tickCount) }
+  wbcMem().desk[String(player.uuid)] = { dim: String(event.level.dimension), x: b.x, y: b.y, z: b.z, at: Number(server.tickCount) }
   if (!player.persistentData.getBoolean('winterbound_commission_opened')) player.persistentData.putBoolean('winterbound_commission_opened', true)
   let stack = player.mainHandItem
   if (stack && !stack.isEmpty()) {
@@ -318,4 +320,4 @@ ServerEvents.commandRegistry(event => {
     }))))))
 })
 
-PlayerEvents.loggedOut(event => { let u = String(event.player.uuid); delete wbcPreview[u]; delete wbcDesk[u] })
+PlayerEvents.loggedOut(event => { let u = String(event.player.uuid); delete wbcMem().preview[u]; delete wbcMem().desk[u] })

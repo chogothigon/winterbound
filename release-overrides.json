@@ -1605,7 +1605,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "c361aefc3bc3255687508767147ec7e0cf8b6fbf004f32b729ca0a8f95a9b417",
+      "sha256": "40366ae83255d31795e77e641cb9e834b0a94b4afc42cd20cab1556a3a754aea",
       "targets": [
         "client",
         "server"
@@ -2159,7 +2159,7 @@
     },
     {
       "path": "kubejs/server_scripts/32_commission.js",
-      "sha256": "712bae64f061ed0b803ac3d41c578f935583f973975ae0ec4fe5d1f0bdea22a0",
+      "sha256": "06f4d6f6b56621c4941ad248da61b04416bf74b5953e946b25144dfa794d37e5",
       "targets": [
         "client",
         "server"
