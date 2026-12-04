@@ -167,13 +167,14 @@
 				"5A27C4B2000E0004"
 			]
 			description: [
-				"A fire only warms the air near it. A boiler warms a whole closed building."
+				"A fire only warms the air near it. A boiler keeps a whole closed building warm, and in this pack it runs by itself whenever someone nearby is cold."
 				""
 				"1. Craft a boiler: a furnace surrounded by cobblestone."
-				"2. Place it inside your house and put a smokestack on top."
-				"3. Give it fuel."
+				"2. Place it indoors, then put a smokestack directly on top of it."
+				"3. Open it and give it coal or charcoal."
+				"4. Stand inside under your roof. The warm air spreads through the rooms over about a minute."
 				""
-				"Rooms connected to it stay warm. Gaps and open doors let heat out."
+				"Heat leaks out of gaps and open doors and never reaches you outdoors. The boiler only burns fuel while someone nearby needs warming, so on a mild day it may look idle. If it never warms you, check the smokestack, the fuel and that the room is closed."
 			]
 			icon: "cold_sweat:boiler"
 			id: "5A27C4B18E93B004"
@@ -181,10 +182,13 @@
 			subtitle: "A boiler with a smokestack"
 			tasks: [
 				{
-					advancement: "cold_sweat:use_smokestack"
-					criterion: ""
+					icon: "cold_sweat:boiler"
 					id: "5A27C4B18E93B10B"
-					type: "advancement"
+					tags: [
+						"winterbound_boiler_heating"
+					]
+					title: "Stand indoors near a fuelled boiler you built"
+					type: "custom"
 				}
 			]
 			title: "Heat for the Whole House"
@@ -196,9 +200,19 @@
 				"5A27C4B18E93B004"
 			]
 			description: [
-				"Skis turn deep snow into a fast road between homesteads. Craft a pair and try a gentle slope first."
+				"Skis turn deep snow into a fast road between homesteads. Any wood works: a stair on top, then two planks going down to the right. Press &eR&r on the skis here to see the recipe."
+				""
+				"Place the skis on snow, then use them again to step in. &eW&r and &eS&r push and brake, &eA&r and &eD&r steer, and sneak steps you off. Try a gentle slope first. Ski sticks (two planks over an iron nugget) are optional."
 			]
-			icon: "minecraft:leather_boots"
+			icon: {
+				Count: 1
+				id: "skiing:ski"
+				tag: {
+					EntityTag: {
+						skiing_material: "minecraft:spruce_planks"
+					}
+				}
+			}
 			id: "5A27C4B18E93B005"
 			optional: true
 			shape: "circle"
@@ -206,7 +220,16 @@
 			tasks: [
 				{
 					id: "5A27C4B18E93B105"
-					item: "skiing:ski"
+					item: {
+						Count: 1
+						id: "skiing:ski"
+						tag: {
+							EntityTag: {
+								skiing_material: "minecraft:spruce_planks"
+							}
+						}
+					}
+					title: "Any skis"
 					type: "item"
 				}
 			]

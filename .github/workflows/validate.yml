@@ -48,5 +48,6 @@ jobs:
           node tools/Test-Questbook.mjs
           node tools/Test-LongestNight.mjs
           node tools/Test-ChristmasReborn.mjs
+          node tools/Test-DeepeningWinter.mjs
           node tools/Build-Questbook.mjs
           git diff --exit-code -- config/ftbquests/quests

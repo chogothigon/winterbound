@@ -82,19 +82,21 @@ Four chests: one for food, one for building blocks, one for ores and one for eve
 
 *A boiler with a smokestack*
 
-A fire only warms the air near it. A boiler warms a whole closed building.
+A fire only warms the air near it. A boiler keeps a whole closed building warm, and in this pack it runs by itself whenever someone nearby is cold.
 
 1. Craft a boiler: a furnace surrounded by cobblestone.
 
-2. Place it inside your house and put a smokestack on top.
+2. Place it indoors, then put a smokestack directly on top of it.
 
-3. Give it fuel.
+3. Open it and give it coal or charcoal.
 
-Rooms connected to it stay warm. Gaps and open doors let heat out.
+4. Stand inside under your roof. The warm air spreads through the rooms over about a minute.
+
+Heat leaks out of gaps and open doors and never reaches you outdoors. The boiler only burns fuel while someone nearby needs warming, so on a mild day it may look idle. If it never warms you, check the smokestack, the fuel and that the room is closed.
 
 **To do:**
 
-- Earn an advancement
+- Stand indoors near a fuelled boiler you built
 
 **After:** A Door That Shuts
 
@@ -102,11 +104,13 @@ Rooms connected to it stay warm. Gaps and open doors let heat out.
 
 *Skis and poles*
 
-Skis turn deep snow into a fast road between homesteads. Craft a pair and try a gentle slope first.
+Skis turn deep snow into a fast road between homesteads. Any wood works: a stair on top, then two planks going down to the right. Press R on the skis here to see the recipe.
+
+Place the skis on snow, then use them again to step in. W and S push and brake, A and D steer, and sneak steps you off. Try a gentle slope first. Ski sticks (two planks over an iron nugget) are optional.
 
 **To do:**
 
-- Ski (skiing)
+- Any skis
 
 **After:** Heat for the Whole House
 

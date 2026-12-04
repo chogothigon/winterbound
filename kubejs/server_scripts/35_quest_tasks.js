@@ -4,6 +4,7 @@
 //   winterbound_gun_practice    personal: hostile mobs you defeated with TaCZ bullets (counts to 5)
 //   winterbound_ritual_operated personal: you activate a brazier you placed in eligible play
 //   winterbound_mixer_built     personal: you placed a Create mechanical mixer yourself in eligible play (proof for A Sweet Production Line)
+//   winterbound_boiler_heating personal: you stand under a roof within 16 blocks of a boiler you placed, with a smokestack on it and fuel inside (RC2)
 //   winterbound_gift_given      personal: gifts you gave that someone else unwrapped or a villager received (counts to 3)
 //   winterbound_rode_train      personal: you rode a Create train at least 48 blocks in one trip
 //   winterbound_rail_journey    personal: you rode a Create train at least 600 blocks in one trip (0.5.0)
@@ -60,6 +61,35 @@ BlockEvents.placed('create:mechanical_mixer', event => {
   if (!event.player || !wbTaskEligible(event.player)) return
   event.player.persistentData.putInt('winterbound_mixer_proof', Math.min(1000, Number(event.player.persistentData.getInt('winterbound_mixer_proof')) + 1))
 })
+// Heat for the Whole House (RC2): remember up to 8 boilers each player placed, so the check reads only those blocks.
+const wbBoilerKey = 'winterbound_boilers'
+BlockEvents.placed('cold_sweat:boiler', event => {
+  const p = event.player
+  if (!p || !wbTaskEligible(p)) return
+  const list = String(p.persistentData.getString(wbBoilerKey) || '').split(';').filter(x => x.length)
+  const here = String(event.level.dimension) + '|' + event.block.x + '|' + event.block.y + '|' + event.block.z
+  if (list.indexOf(here) < 0) list.push(here)
+  p.persistentData.putString(wbBoilerKey, list.slice(-8).join(';'))
+})
+const wbBoilerHeating = player => {
+  const list = String(player.persistentData.getString(wbBoilerKey) || '').split(';').filter(x => x.length)
+  if (!list.length) return false
+  const level = player.level
+  const dim = String(level.dimension)
+  const pos = player.blockPosition()
+  if (level.canSeeSky(pos.above())) return false
+  return list.some(entry => {
+    const [d, x, y, z] = entry.split('|')
+    if (d !== dim) return false
+    const dx = Number(x) - Number(pos.x), dy = Number(y) - Number(pos.y), dz = Number(z) - Number(pos.z)
+    if (dx * dx + dy * dy + dz * dz > 256) return false
+    const boiler = level.getBlock(Number(x), Number(y), Number(z))
+    if (String(boiler.id) !== 'cold_sweat:boiler') return false
+    if (String(level.getBlock(Number(x), Number(y) + 1, Number(z)).id) !== 'cold_sweat:smokestack') return false
+    const nbt = boiler.entityData
+    return !!nbt && Number(nbt.getInt('HotFuel')) > 0
+  })
+}
 BlockEvents.broken('ars_nouveau:ritual_brazier', event => {
   let owners = wbBrazierOwners(event.server)
   let key = wbRitualPlaceKey(event.block)
@@ -114,6 +144,12 @@ try {
       event.setCheckTimer(40)
       event.setCheck((data, player) => {
         if (wbTaskEligible(player) && player.persistentData.getInt('winterbound_mixer_proof') > 0 && Number(data.getProgress()) < 1) data.setProgress(1)
+      })
+    } else if (tags.indexOf('winterbound_boiler_heating') >= 0) {
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        if (Number(data.getProgress()) < 1 && wbTaskEligible(player) && wbBoilerHeating(player)) data.setProgress(1)
       })
     } else if (tags.indexOf('winterbound_ritual_operated') >= 0) {
       event.setMaxProgress(1)

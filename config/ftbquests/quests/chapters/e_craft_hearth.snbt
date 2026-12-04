@@ -10,7 +10,7 @@
 	quests: [
 		{
 			description: [
-				"Cabbages, tomatoes, onions and rice grow wild in small patches. Break one to collect its seeds. JEI (&fU&r on the seed) shows where each one grows."
+				"Cabbages, tomatoes, onions and rice grow wild in small patches. Break one to collect its seeds. JEI (&fR&r on the seed) shows where each one grows."
 			]
 			icon: "farmersdelight:cabbage_seeds"
 			id: "5A27C4B18E937001"

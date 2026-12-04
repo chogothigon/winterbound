@@ -18,7 +18,7 @@ Find wild ginger in snowy grass and plant some in your covered garden. It's the 
 
 *Cheap, filling, festive*
 
-Bake 8 gingerbread cookies (U on a cookie shows how). They're welcome at the Winter Market and the bakery alike. Farming and Cooking has shaped gingerbread too.
+Bake 8 gingerbread cookies (R on a cookie shows how). They're welcome at the Winter Market and the bakery alike. Farming and Cooking has shaped gingerbread too.
 
 **To do:**
 

@@ -167,7 +167,7 @@
 	    ["cold_sweat:hoglin_hide", 0, 2],
 	    ["cold_sweat:goat_fur", 2, 0],
 	    ["#minecraft:wool", 1.5, 0],
-	    ["minecraft:rabbit_hide", 0, 1.5]
+	    ["minecraft:rabbit_hide", 1, 0.5]
 	]
 	#─────────────────────────────────────────────────────────────────────────//v
 	# Defines the items that provide insulation when worn

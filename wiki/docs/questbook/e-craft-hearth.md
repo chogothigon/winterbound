@@ -8,7 +8,7 @@
 
 *Wild crops grow in patches*
 
-Cabbages, tomatoes, onions and rice grow wild in small patches. Break one to collect its seeds. JEI (U on the seed) shows where each one grows.
+Cabbages, tomatoes, onions and rice grow wild in small patches. Break one to collect its seeds. JEI (R on the seed) shows where each one grows.
 
 **To do:**
 

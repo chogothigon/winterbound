@@ -10,7 +10,7 @@
 	quests: [
 		{
 			description: [
-				"Hover over any item and press &fU&r to see how to make it, or &fR&r to see what it's used in. Type in the search box at the bottom right to find anything."
+				"Hover over any item and press &fR&r to see how to make it, or &fU&r to see what it's used in. Type in the search box at the bottom right to find anything."
 				""
 				"For a Create block, hold &fW&r over it to watch a short scene showing how it works. Ars Nouveau has its Worn Notebook, and AE2 opens its guide with &fG&r."
 			]
@@ -189,9 +189,13 @@
 		}
 		{
 			description: [
-				"The gauge above your hotbar is your body temperature. It drifts toward blue outdoors and at night, faster in wind, high up and in water."
+				"Two temperatures matter. The &bair&r around you is the number a thermometer shows: colder at night, high up, in snowy lands and as the winter deepens. Your &bbody&r is the gauge above your hotbar."
 				""
-				"To warm up: stand near a lit campfire, get indoors, eat comfort food or drink hot cocoa. To stay warm: wear wool or leather clothes, and heat your home with a hearth or boiler (&6Settling In&r shows how)."
+				"Your body only cools while the air is below about 4°C. Then the gauge drifts blue, and when it bottoms out the cold starts to hurt. Move somewhere warmer and it climbs back on its own."
+				""
+				"&bCold insulation&r (blue on a tooltip) slows how fast your body cools. It never warms the air, so even the best coat only buys time. &6Heat insulation&r does the same against heat."
+				""
+				"To warm up: stand within two or three blocks of a lit campfire, best under a roof; sit in a room heated by a boiler, which gives you the &6Warmth&r effect; or eat hot food. For your first 30 minutes, and briefly after you respawn, a grace timer at the top left keeps the cold from hurting you."
 			]
 			icon: "cold_sweat:thermometer"
 			id: "5A27C4B18E93D008"

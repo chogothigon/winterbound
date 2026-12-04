@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "curve": [[0, 4], [1, 4], [3, 2], [6, 0], [12, -3], [20, -6], [30, -9], [40, -12]],
+  "starReliefC": 3,
+  "migrationStartHours": 6,
+  "shelterBonusC": 0,
+  "journal": true
+}

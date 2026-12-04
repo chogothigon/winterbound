@@ -72,7 +72,7 @@ If JEI shows a flame under the recipe, it needs heat: put a lit blaze burner und
 
 *Specialist*
 
-Build a small chocolate factory with Create Confectionery. Mix the chocolate in a basin, pipe it out, and set it into bars. JEI (U on a chocolate bar) shows each step.
+Build a small chocolate factory with Create Confectionery. Mix the chocolate in a basin, pipe it out, and set it into bars. JEI (R on a chocolate bar) shows each step.
 
 1. Mixer: cocoa, sugar and milk become liquid chocolate.
 

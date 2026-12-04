@@ -31,17 +31,23 @@ PlayerEvents.loggedIn(event => {
   const veteran = !!player.persistentData.winterboundWinterGuideV1
   if (!player.persistentData.contains('winterbound_first_grace_used')) player.persistentData.putInt('winterbound_first_grace_used', veteran ? 36000 : 0)
   if (!player.persistentData.contains('winterbound_starter_flock')) player.persistentData.putInt('winterbound_starter_flock', veteran ? 2 : 1)
-  if (veteran) return
+  // RC2 guide: corrected JEI keys and the temperature explanation. Each player receives it once; veterans get the
+  // revised edition once as well (a plain written book, so nothing of value can be farmed).
+  if (player.persistentData.winterboundWinterGuideV2) return
   const pages = [
     'Welcome to WinterBound\n\nPress L to open the questbook. It walks you through your first night: wood, tools, a roof, a fire and food.\n\nFor your first 30 minutes the cold cannot hurt you. Use them.',
-    'Staying warm\n\nStand near a lit campfire to warm up. Wool and string make winter clothes.\n\nThe gauge above your hotbar shows your body temperature. If it turns blue, head for a fire.',
-    'Finding your way\n\nU on an item shows its recipe; R shows its uses.\n\nHold W over a Create block to watch how it works.\n\nK opens your skills.',
+    'Two temperatures\n\nThe air around you has a temperature. A thermometer shows it.\n\nYour body has one too: the gauge above your hotbar. Your body only cools while the air is colder than about 4 degrees.',
+    'Staying warm\n\nFire, a closed heated room or hot food warm the air or you back up. Stand close to a lit campfire, inside if you can.\n\nClothes do not warm the air. They slow how fast your body loses heat, so you last longer outside.',
+    'Lining clothes\n\nA sewing table adds wool or fur to any armour, iron too. Put the armour in, add the lining, take it out. The tooltip shows the blue cold insulation.\n\nGoat fur, shorn from goats in the mountains, insulates best.',
+    'Finding your way\n\nHover over an item: R shows its recipe, U shows what it is used in.\n\nHold W over a Create block to watch how it works.\n\nK opens your skills.',
+    'The winter deepens\n\nThe first days are the mildest. As the Longest Night draws near, the air grows colder. Plan a heated home before then.\n\n/winterbound climate shows how far the cold has come.',
     'Farming in winter\n\nCrops still grow. Clear the snow, put a roof over the field and keep the water covered so it cannot freeze.\n\nThe questbook covers the rest when you are ready.'
   ].map(text => JSON.stringify({ text: text }))
   player.give(Item.of('minecraft:written_book', {
-    title: 'WinterBound Field Guide', author: 'WinterBound', pages: pages
+    title: veteran ? 'WinterBound Field Guide (revised)' : 'WinterBound Field Guide', author: 'WinterBound', pages: pages
   }))
   player.persistentData.winterboundWinterGuideV1 = true
+  player.persistentData.winterboundWinterGuideV2 = true
 })
 
 ServerEvents.tags('item', event => {

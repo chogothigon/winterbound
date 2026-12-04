@@ -8,7 +8,7 @@
 
 *JEI and Ponder*
 
-Hover over any item and press U to see how to make it, or R to see what it's used in. Type in the search box at the bottom right to find anything.
+Hover over any item and press R to see how to make it, or U to see what it's used in. Type in the search box at the bottom right to find anything.
 
 For a Create block, hold W over it to watch a short scene showing how it works. Ars Nouveau has its Worn Notebook, and AE2 opens its guide with G.
 
@@ -110,9 +110,13 @@ You never need to finish everything.
 
 *Warmth, clothes and shelter*
 
-The gauge above your hotbar is your body temperature. It drifts toward blue outdoors and at night, faster in wind, high up and in water.
+Two temperatures matter. The air around you is the number a thermometer shows: colder at night, high up, in snowy lands and as the winter deepens. Your body is the gauge above your hotbar.
 
-To warm up: stand near a lit campfire, get indoors, eat comfort food or drink hot cocoa. To stay warm: wear wool or leather clothes, and heat your home with a hearth or boiler (Settling In shows how).
+Your body only cools while the air is below about 4°C. Then the gauge drifts blue, and when it bottoms out the cold starts to hurt. Move somewhere warmer and it climbs back on its own.
+
+Cold insulation (blue on a tooltip) slows how fast your body cools. It never warms the air, so even the best coat only buys time. Heat insulation does the same against heat.
+
+To warm up: stand within two or three blocks of a lit campfire, best under a roof; sit in a room heated by a boiler, which gives you the Warmth effect; or eat hot food. For your first 30 minutes, and briefly after you respawn, a grace timer at the top left keeps the cold from hurting you.
 
 **To do:**
 

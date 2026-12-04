@@ -53,7 +53,7 @@ Watch the temperature gauge above your hotbar: it drifts blue outside and settle
 
 Cold is the first thing that will kill you here. Any piece of leather armour helps: boots, trousers, a tunic or a cap. Leather comes from cows and horses, which means hunting in the snow at night, so it is the risky route.
 
-Wool is the safe one: shear the sheep near the village and line your clothes at a sewing table later. Press U on any item to see how it is made.
+Wool is the safe one: shear the sheep near the village and line your clothes at a sewing table later. Press R on any item to see how it is made.
 
 **To do:**
 

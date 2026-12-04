@@ -38,9 +38,11 @@
       "subtitle": "Wool, fur or feathers",
       "icon": "minecraft:leather_chestplate",
       "description": [
-        "Put a piece of armour and an insulating material (wool, fur, feathers or hide) into the sewing table and take the result. Its tooltip now shows the insulation.",
+        "Here is how it works with a piece you already have. Put an iron chestplate in the sewing table's left slot and a piece of wool in the right one, then take the chestplate out. Hover over it: the blue shield icons are its cold insulation. Do it again to add more, up to six linings on a chestplate.",
         "",
-        "Spread insulation across your whole set. One heavily lined piece does less than four lightly lined ones."
+        "Wool and leather are the everyday linings. Goat fur insulates best: shear a goat in the mountains or the cold slopes (it grows back), and every piece of fur counts for more than wool. Rabbit hide works too, a little less than wool.",
+        "",
+        "Spread linings across the whole set. Four lightly lined pieces do more than one heavily lined one."
       ],
       "tasks": [
         {
