@@ -1605,7 +1605,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "40366ae83255d31795e77e641cb9e834b0a94b4afc42cd20cab1556a3a754aea",
+      "sha256": "15b0520407ed3dd8d71d4fb84438ba4256a56f16fada4bc94b326a5be879f3f4",
       "targets": [
         "client",
         "server"

@@ -8,7 +8,7 @@ const sink = { tags: noop, recipes: noop, commandRegistry: noop, tick: noop, loa
 const context = vm.createContext({
   global: {}, console: { info: noop, error: noop, warn: noop }, Java: { loadClass: () => class {} }, JsonIO: { read: () => null },
   ServerEvents: sink, PlayerEvents: { loggedIn: noop, tick: noop }, FTBQuestsEvents: { customTask: noop, completed: noop },
-  EntityEvents: { spawned: noop, death: noop, hurt: noop }, BlockEvents: { placed: noop, broken: noop, rightClicked: noop },
+  EntityEvents: { spawned: noop, death: noop, hurt: noop }, BlockEvents: { placed: noop, broken: noop, rightClicked: noop }, LevelEvents: { afterExplosion: noop },
   ItemEvents: { rightClicked: noop }, Item: { exists: () => true, of: () => ({}) }, Text: new Proxy({}, { get: () => x => x })
 });
 for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js', '70_christmas_reborn.js', '72_holidays.js'])

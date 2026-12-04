@@ -316,6 +316,17 @@ let wnCanBreak = (tier, b) => {
   return tier === 'soft' ? soft : tier === 'stone' ? stone : tier === 'iron' ? iron : tier === 'any' ? b.hardness <= 50 : false
 }
 
+// RC4 siege safety: an event enemy's explosion (a creeper sapper) may break ordinary blocks inside the arena, which is
+// permanent by design, but never a block entity (chest, barrel, machine), a fluid, an unbreakable block, a WinterBound
+// block (the Star Ward and its stations) or anything outside the arena circle, so nearby homes are untouched.
+// Without a registered site nothing is broken.
+let wnBlastKeeps = (b, site, radius, x, z) => {
+  if (!site || !b) return true
+  let dx = x - site.x, dz = z - site.z
+  if (dx * dx + dz * dz > radius * radius) return true
+  return !!b.entity || !!b.fluid || !(b.hardness >= 0) || String(b.id).indexOf('winterbound:') === 0
+}
+
 // Configuration check (also run by tools/Test-LongestNight.mjs).
 const wnValidate = D => {
   let errors = []
@@ -790,6 +801,20 @@ EntityEvents.hurt(event => {
   if (!n || !target.isPlayer() || !n.site || String(target.level.dimension) !== n.site.dim || Math.hypot(target.x - n.site.x, target.y - n.site.y, target.z - n.site.z) > wnD().participantRadius) {
     if (!target.tags.contains('winterbound_night_owned')) event.cancel()
   }
+})
+// Event explosions keep containers, the ward, its stations and everything outside the arena (wnBlastKeeps).
+LevelEvents.afterExplosion(event => {
+  let ex = event.exploder
+  if (!ex || !ex.tags || !ex.tags.contains('winterbound_night_owned')) return
+  let level = event.level
+  let n = wnLoad(level.server)
+  let site = n && n.site && String(level.dimension) === String(n.site.dim) ? n.site : null
+  let keep = []
+  event.getAffectedBlocks().forEach(block => {
+    if (wnBlastKeeps(wnBlockInfo(level, block.x, block.y, block.z), site, wnD().arenaRadius, block.x, block.z)) keep.push(block)
+  })
+  keep.forEach(block => event.removeAffectedBlock(block))
+  if (keep.length) console.info(`[WinterBound night] explosion at ${Math.floor(event.x)} ${Math.floor(event.y)} ${Math.floor(event.z)} kept ${keep.length} protected block(s)`)
 })
 PlayerEvents.loggedIn(event => {
   let n = wnLoad(event.server)

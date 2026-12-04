@@ -9,14 +9,14 @@ const sink = { tags: noop, recipes: noop, commandRegistry: noop, tick: noop, loa
 const context = vm.createContext({
   global: {}, console: { info: noop, error: noop, warn: noop }, Java: { loadClass: () => class {} },
   ServerEvents: sink, PlayerEvents: { loggedIn: fn => loginHandlers.push(fn), tick: noop }, FTBQuestsEvents: { customTask: noop, completed: noop },
-  EntityEvents: { spawned: noop, death: noop, hurt: noop }, BlockEvents: { placed: noop, broken: noop, rightClicked: noop },
+  EntityEvents: { spawned: noop, death: noop, hurt: noop }, BlockEvents: { placed: noop, broken: noop, rightClicked: noop }, LevelEvents: { afterExplosion: noop },
   ItemEvents: { rightClicked: noop }, Item: { exists: () => true, of: () => ({}) },
   Text: new Proxy({}, { get: () => x => x })
 });
 for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wnNew,wnMigrate,wnRefresh,wnProposeSite,wnConfirmSite,wnRemoveSite,wnAddStation,wnRemoveStation,wnPrepare,wnStart,wnEnemyGone,wnTick,wnDamage,wnRepair,
-  wnInterrupt,wnAbandon,wnScale,wnMaxActive,wnHeraldHealth,wnHeraldPhase,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment,wnRouteOpen,wnCanBreak})`, context);
+  wnInterrupt,wnAbandon,wnScale,wnMaxActive,wnHeraldHealth,wnHeraldPhase,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment,wnRouteOpen,wnCanBreak,wnBlastKeeps})`, context);
 const D = JSON.parse(JSON.stringify(context.global.WB_NIGHT));
 const C = context.global.WB_CAMPAIGN;
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -226,5 +226,18 @@ test('siege: the route check finds a walkable gap and refuses a fully walled war
   const step = (x, y, z) => ring(false)(x, y, z) && !(z === 0 && x > 0 && y >= 65); // a one-block step up through the wall
   assert.equal(api.wnRouteOpen(D, s, arr, ...flat(step)), true);
   assert.equal(api.wnRouteOpen(D, s, [], ...flat(() => false)), false, 'no arrivals, no route');
+});
+test('event explosions break ordinary arena blocks but keep containers, the ward, stations, fluids, unbreakables and anything outside the arena', () => {
+  const R = D.arenaRadius, stone = { id: 'minecraft:stone_bricks', hardness: 1.5 };
+  assert.equal(api.wnBlastKeeps(stone, site, R, site.x + 5, site.z), false, 'a wall inside the arena can be blown open');
+  assert.equal(api.wnBlastKeeps({ id: 'minecraft:chest', hardness: 2.5, entity: true }, site, R, site.x + 5, site.z), true);
+  assert.equal(api.wnBlastKeeps({ id: 'winterbound:star_ward', hardness: 5 }, site, R, site.x, site.z), true);
+  assert.equal(api.wnBlastKeeps({ id: 'winterbound:ward_lantern', hardness: 1 }, site, R, site.x + 3, site.z), true);
+  assert.equal(api.wnBlastKeeps({ id: 'minecraft:water', hardness: 100, fluid: true }, site, R, site.x + 2, site.z), true);
+  assert.equal(api.wnBlastKeeps({ id: 'minecraft:bedrock', hardness: -1 }, site, R, site.x + 2, site.z), true);
+  assert.equal(api.wnBlastKeeps(stone, site, R, site.x + R + 1, site.z), true, 'a house just outside the arena is untouched');
+  assert.equal(api.wnBlastKeeps(stone, site, R, site.x + 33, site.z + 33), false, 'the arena is a circle: 48 blocks radius');
+  assert.equal(api.wnBlastKeeps(stone, site, R, site.x + 34, site.z + 34), true);
+  assert.equal(api.wnBlastKeeps(stone, null, R, 0, 0), true, 'no site, nothing breaks');
 });
 console.log(`PASS: ${results.length} Longest Night logic scenarios. Client playthrough and multiplayer acceptance remain separate.`);
