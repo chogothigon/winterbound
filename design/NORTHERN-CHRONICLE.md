@@ -205,7 +205,7 @@ Each finished material project gives the community **one** construction delivery
 It is collected at any Commission by any settler who helped that project, or by the host, into an empty chest or
 barrel placed against the Commission. Nothing is ever placed in the world by the pack.
 
-Target: about 25-40% of the project's material value back as useful supplies for the building the project stands for.
+Target (RC3, ADR-063): about 50-65% of the project's Standard goal back as a themed shipment for the building the project stands for, fixed when the project finishes and collected in trips. Earlier target 25-40%.
 Counts scale with the campaign size (solo 0.25 to large 1.45), at least one of each item. Supplies are chosen so that
 the obvious ones cannot be turned straight back into the same project, which is finished anyway; a later project can
 accept some of them, which is the intended help, and the return is always well under the cost.

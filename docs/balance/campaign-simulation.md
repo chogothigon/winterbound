@@ -1,6 +1,6 @@
-# Campaign contribution simulation (0.9.0)
+# Campaign contribution simulation (0.9.0, rerun for RC3)
 
-Status: **model output, not playtime.** `node tools/Simulate-Campaign.mjs` loads the real campaign definitions, contribution values and ledger functions (`wbPlan`, `wbApply`, `wbGoal`, `wbIsOpen`, milestone checks) and feeds them synthetic deliveries. Daily caps, route shares, profile goals and unlock order all come from the shipped scripts.
+Status: **model output, not playtime.** `node tools/Simulate-Campaign.mjs` loads the real campaign definitions, contribution values and ledger functions (`wbPlan`, `wbApply`, `wbGoal`, `wbIsOpen`, milestone checks) and feeds them synthetic deliveries. Route shares, profile goals and unlock order all come from the shipped scripts. Since RC3 there is no daily allowance (ADR-063).
 
 ## Assumptions (explicit, unmeasured)
 
@@ -15,7 +15,20 @@ Status: **model output, not playtime.** `node tools/Simulate-Campaign.mjs` loads
 
 "EP per hour" is the effort a player both gathers and delivers in an hour of play. Nobody has measured it yet. Replace these bands with measured rates when playtests record them; until then treat every hour below as relative, not as a promise.
 
-## Results (2026-12-02)
+## RC3 results (2026-12-04)
+
+RC3 raised the Standard goals to 4,000 / 6,000 / 6,500 / 12,000 / 12,000 / 14,000 / 18,000 / 18,000 EP (owner brief) and removed the daily allowance. Same assumptions as below.
+
+| Players | Profile | Goal EP | EP per player | Hours per player (casual / regular / dedicated) |
+|---|---|---|---|---|
+| 1 | solo | 22,650 | 22,650 | 151 / 75.5 / 45.3 |
+| 4 | small | 49,800 | 12,450 | 83 / 41.5 / 24.9 |
+| 6 | standard | 90,500 | 15,083 | 100.6 / 50.3 / 30.2 |
+| 10 | large | 131,250 | 13,125 | 87.5 / 43.8 / 26.3 |
+
+Material contribution only, as before. Every group still finishes without any one specialisation. The owner chose these goals; a solo player on the solo profile now carries about three times the 0.9.0 load. The construction shipments (53-59% of each goal) return much of that as building material. Real gathering rates are still unmeasured.
+
+## 0.9.0 results (2026-12-02, superseded goals)
 
 | Players | Profile | Goal EP | EP per player | Hours per player (casual / regular / dedicated) |
 |---|---|---|---|---|
@@ -29,7 +42,7 @@ Material contribution only. The personal questline, expeditions, the Longest Nig
 What this shows:
 
 - **Per-player load is even across group sizes** (about 4,000 to 4,800 EP) when the host picks the matching profile. A solo player carries more (7,300 EP), because one person does what a group shares; a duo on the solo profile carries 3,650 each.
-- **Daily caps do not set the pace** at these rates. A group finishes in 27 to 146 game days, and no player runs into a route cap before their hour ends, so the caps only stop single-session dumping.
+- **Daily caps did not set the pace** at these rates (0.9.0). RC3 removed them (ADR-063).
 - **No specialisation is required.** A four-player group that skips engineering, magic, combat or exploration entirely still finishes, with the same total effort spread over the other routes.
 - **A wrong profile matters.** Four players left on Standard need about 24 hours each instead of 13; one player on Small needs about 54. The host guide should tell hosts to set the profile on day one.
 

@@ -1,6 +1,6 @@
 # Development roadmap
 
-Updated **2026-12-03**. This is the single roadmap. Current: **0.10.0-dev, The Northern Chronicle, client release candidate rc2 "The Deepening Winter"** (first owner playtest done; exit: lock approved, fresh import of rc2, Standard siege safety run, second owner playtest in a fresh world; then Batch G, the dedicated-server Beta, on the owner's approval). Feature classes are in [FINAL-AUDIT.md](FINAL-AUDIT.md), and the release gate is in [RELEASE-READINESS.md](RELEASE-READINESS.md) (Blocking, Important, Optional).
+Updated **2026-12-04**. This is the single roadmap. Current: **0.10.0-dev, The Northern Chronicle, client release candidate rc3** (owner playtests of rc1 and rc2 done and answered; rc3 is static-validated. Exit: the owner's rc3 playtest ([RC3-OWNER-PLAYTEST.md](testing/RC3-OWNER-PLAYTEST.md)) passes, the lock is approved, a fresh import of the approved export, the Standard siege safety run; then Batch G, the dedicated-server Beta, on the owner's approval). Feature classes are in [FINAL-AUDIT.md](FINAL-AUDIT.md), and the release gate is in [RELEASE-READINESS.md](RELEASE-READINESS.md) (Blocking, Important, Optional).
 
 ## Path to 1.0
 
@@ -13,7 +13,8 @@ Updated **2026-12-03**. This is the single roadmap. Current: **0.10.0-dev, The N
 | E | Wiki (MkDocs Material) built from the pack source; Nginx/LXC deploy files | In progress |
 | F | Release lock, client export, fresh CurseForge import, hashes recorded | After D |
 | G | Dedicated server and multiplayer beta | **Needs the owner's approval**; plan only |
-| H | Owner playtest (no cheats), fixes, 1.0 tag | After F |
+| H | Owner playtest (no cheats), fixes, 1.0 tag | In progress: rc1 and rc2 played and answered (rc2, rc3); rc3 owner test owed |
+| H3 | RC3 community expansion: no daily allowance, 4,000-18,000 EP goals, large shipments collected in trips, bulk offer (ADR-063) | Done (static); owner checks A8-A11 and lab Part B owed |
 
 Earlier stages are below for history.
 

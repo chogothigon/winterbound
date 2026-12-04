@@ -1,3 +1,13 @@
+# WinterBound handoff — 2026-12-04 (0.10.0-dev, client release candidate rc3)
+
+State: RC3 answers the owner's play of rc2 ([owner-playtest-02](testing/owner-playtest-02.json)): HUD overlap (Inventory HUD+ config), ski/sled/snowboard JEI variants, manual boiler, 33 advancement-to-item conversions, any raw fish, honest narrative, no daily contribution allowance, 4,000-18,000 EP goals, large shipments collected in journalled trips, opt-in bulk offer (ADR-062, ADR-063). **Static only** ([rc3-01](testing/rc3-01.json)): no client was started because the owner was playing rc2 in `WinterBound (7)` at the time. The rc3 ZIP is built locally at `dist/WinterBound-0.10.0-dev-rc3.zip` (SHA-256 `fecb3bb08d9ce8d946ae602cf10663d10940f542aa91346aec423d2a2043994c`, reproducible); rc2 and rc1 are kept.
+
+Code map: delivery snapshot, trips and review in `kubejs/server_scripts/30_progression_ledger.js` (`wbSnapDelivery`, `wbBeginCollect`, `wbFinishCollect`, `wbResolveCollect`, `wbSameStacks`); desk UI, multi-container collection and `preview|confirm <project> all` in `32_commission.js`; goals and shipments in `25_campaign_definitions.js`; tests `tools/Test-Progression.mjs` and `tools/Test-Commission.mjs`; generated wiki page `wiki/docs/reference/projects.md` from `tools/Build-Wiki.mjs`.
+
+First thing next session: if the owner has loaded rc3, read `logs/kubejs/server.log` and `client.log` of their rc3 profile for Rhino errors in 30_progression_ledger.js, 32_commission.js, 35_quest_tasks.js and 51_skiing_jei.js.
+
+Next: the owner imports rc3 and follows [RC3-OWNER-PLAYTEST.md](testing/RC3-OWNER-PLAYTEST.md) (Part A natural in the copied rc2 world, Part B cheat lab in `WB-RC3-Lab`); lock approval; Standard siege safety run; presets.
+
 # WinterBound handoff — 2026-12-03 (0.10.0-dev, client release candidate rc2)
 
 State: RC2 "The Deepening Winter" answers the first owner playtest ([owner-playtest-01](testing/owner-playtest-01.json)); evidence in [rc2-01](testing/rc2-01.json). The rc2 ZIP is built locally at `dist/WinterBound-0.10.0-dev-rc2.zip` (SHA-256 `54454e323927d413896c964ff9199b8eefefd9d1da0a29330372298c48e81a62`); rebuild it with `node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc2.zip` after `node tools/Build-ReleaseLock.mjs`. rc1 is kept beside it.

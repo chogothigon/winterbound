@@ -1,6 +1,19 @@
 # WinterBound project status
 
-Updated **2026-12-03**. Phase: **0.10.0-dev, The Northern Chronicle, client release candidate rc2 "The Deepening Winter"** (pack status `northern-chronicle-client-candidate-rc2`). The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
+Updated **2026-12-04**. Phase: **0.10.0-dev, The Northern Chronicle, client release candidate rc3 "Owner Playtest Corrections and Community Expansion"** (pack status `northern-chronicle-client-candidate-rc3`). The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
+
+## RC3: owner playtest corrections and community expansion (2026-12-04)
+
+Input: the owner's play of the rc2 import ([owner-playtest-02](testing/owner-playtest-02.json), owner-reported with one HUD screenshot). Evidence for this batch: [rc3-01](testing/rc3-01.json), **static only** (no client was started: the owner was playing rc2 in another profile). Accepted decisions: [ADR-062](DECISIONS.md) (presentation and quests) and [ADR-063](DECISIONS.md) (community economy). The early game (pace, grace, starter sheep, clothing, armour, Deepening Winter, shelter, personal progression) is unchanged.
+
+- **Presentation:** Inventory HUD+ inventory icon and arrow counter moved from Y 20 to Y 88 (authored `config/inventoryhud-client.toml`, client override); skis, sleds and snowboards listed per wood in JEI by `kubejs/client_scripts/51_skiing_jei.js` (no recipes changed).
+- **Quests:** manual (redstone) boiler with a lit-boiler heating task and optional R-lookup entries; 33 possession advancements converted to item tasks with IDs kept; any raw fish; powder snow text; narrative audit of the Chronicle; recipe-access audit 612 tasks, 0 flagged ([report](QUEST-RECIPE-ACCESS.md)); remaining advancement tasks with reasons ([list](audit/advancement-tasks.md)).
+- **Community:** daily allowance removed; Standard goals 4,000-18,000 EP; themed construction shipments at 53-59% of each goal, snapshotted at completion and collected in journalled trips into any chests or barrels at a desk; opt-in bulk offer of identical main-inventory stacks. Mod selection unchanged (289 JARs; no mods added or removed).
+- **Tests (pass):** validate, validate --instance, Build-Questbook --check, Build-Wiki --check, MkDocs strict build, Test-Questbook 37, Test-Progression 40 + 57, Test-Commission 5 (new), Test-LongestNight 30, Test-ChristmasReborn 20, Test-DeepeningWinter 10, Simulate-Campaign (Standard regular group about 50 model hours of material contribution per player).
+- **Release candidate:** candidate lock refreshed (290 artifacts, 246 overrides, 18 open issues; not approved, `releaseLock` null). Export `dist/WinterBound-0.10.0-dev-rc3.zip` (local, gitignored), SHA-256 `fecb3bb08d9ce8d946ae602cf10663d10940f542aa91346aec423d2a2043994c`, reproducible. rc2 `54454e32…` and rc1 `2c22e1ce…` kept.
+- **Unrun:** every RC3 change in a client, including the KubeJS load of the new scripts (Rhino faults are invisible to Node tests); fresh CurseForge import of rc3; the RC1/RC2 backlog (Standard siege safety, presets, chapter inspections). Multiplayer and the dedicated server stay deferred (ADR-017); multi-player delivery collection is a server-phase test.
+- **Known risks:** the HUD position is chosen from the mod's coordinate system and the screenshot, not observed; Forge's InvWrapper and KubeJS bindings for the delivery desk are exercised only by fakes; the new goals' real play time is a model estimate.
+- **Next:** the owner imports rc3 and follows [RC3-OWNER-PLAYTEST.md](testing/RC3-OWNER-PLAYTEST.md) (natural Part A in the copied rc2 world, cheat Part B in a separate lab world); then approve or amend the lock and run the Standard siege safety check.
 
 ## RC2: The Deepening Winter (2026-12-03)
 

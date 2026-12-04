@@ -67,7 +67,7 @@ Singleplayer plan: probe script, then the vertical slice with automated logic ch
 
 Content lives in `kubejs/server_scripts/25_campaign_definitions.js` (`global.WB_CAMPAIGN`: acts, projects, routes, milestones, accomplishments, activities, contracts, questbook task IDs). Logic lives in `30_progression_ledger.js` and reads only that structure.
 
-- **Consumption:** only items whose tag matches an accepted route of the first open project (campaign order) are taken. Items taken = min(stack, floor(daily cap left / points), ceil(goal left / points)). An item is never taken unless its full value fits the daily cap. The last item toward a goal may overshoot, but the project total is clamped to the goal and the excess is discarded. Closed (finished), locked (prerequisite milestone missing) and future projects accept nothing.
+- **Consumption:** only items whose tag matches an accepted route of the chosen open project are taken: never more than the remaining goal or the route's remaining share (`maxShare`). There is no per-player daily allowance since RC3 (ADR-063). Bulk offers take identical stacks (same item and NBT) from the 36 main inventory slots only.
 - **Who may contribute:** Survival or Adventure players only. Creative and spectator players, Forge fake players (automation) and repeats within 10 ticks are refused. The offering box has no inventory, so hoppers and pipes cannot feed it.
 - **Box placement:** every Hearth Offering Box is interchangeable and feeds the one server-wide ledger. Location-bound boxes were considered and rejected for 0.3.0 so that distant homesteads can still help.
 - **Personal records:** `contrib[uuid][project]` keeps each player's share separate from `projects[project].total`.

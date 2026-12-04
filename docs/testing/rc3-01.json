@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "version": "0.10.0-dev rc3",
+  "batch": "rc3-01",
+  "observer": "agent",
+  "evidenceKind": "static only: source tests, validators, audits, wiki build and export build. No Minecraft client was started for RC3 (the owner was playing rc2 in another profile at the time, so the agent did not run a second client).",
+  "environment": {
+    "os": "Windows 11 Pro, Node.js 24.19.0",
+    "instance": "development instance, 289 JARs, Minecraft 1.20.1, Forge 47.4.6, Java 17",
+    "wikiBuild": "MkDocs 1.6.1, Material 9.7.6 (local virtual environment)"
+  },
+  "checks": [
+    { "id": "validate", "command": "node tools/validate.mjs", "result": "pass" },
+    { "id": "validate-instance", "command": "node tools/validate.mjs --instance", "result": "pass" },
+    { "id": "questbook-check", "command": "node tools/Build-Questbook.mjs --check", "result": "pass (42 chapters, 514 quests, 1209 IDs)" },
+    { "id": "test-questbook", "command": "node tools/Test-Questbook.mjs", "result": "pass (37 fixtures)" },
+    { "id": "test-progression", "command": "node tools/Test-Progression.mjs", "result": "pass (40 scenarios plus 57 embedded ledger assertions)" },
+    { "id": "test-commission", "command": "node tools/Test-Commission.mjs", "result": "pass (5 desk scenarios with fake containers and players)" },
+    { "id": "test-longest-night", "command": "node tools/Test-LongestNight.mjs", "result": "pass (30)" },
+    { "id": "test-christmas-reborn", "command": "node tools/Test-ChristmasReborn.mjs", "result": "pass (20)" },
+    { "id": "test-deepening-winter", "command": "node tools/Test-DeepeningWinter.mjs", "result": "pass (10)" },
+    { "id": "simulate-campaign", "command": "node tools/Simulate-Campaign.mjs", "result": "pass: every simulated group finishes every material project without any one specialisation; Standard (6 players, regular rate) 50.3 model hours per player of material contribution. Model, not measurement." },
+    { "id": "recipe-access", "command": "node tools/Audit-QuestRecipeAccess.mjs", "result": "612 tasks: 229 recipe, 1 variant, 25 found or traded, 0 unreachable, 91 advancement, 114 custom; 0 flagged" },
+    { "id": "wiki", "command": "node tools/Build-Wiki.mjs --check and mkdocs build --strict", "result": "pass" },
+    { "id": "lock", "command": "node tools/Build-ReleaseLock.mjs", "result": "candidate lock: 290 artifacts (235 also server), 246 overrides, 18 open issues; not approved; pack.json releaseLock stays null" },
+    { "id": "export", "command": "node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc3.zip", "result": "built twice with identical SHA-256 fecb3bb08d9ce8d946ae602cf10663d10940f542aa91346aec423d2a2043994c (369,454 bytes, 290 mod references, 246 override files). rc2 54454e32... and rc1 2c22e1ce... kept." }
+  ],
+  "unrun": [
+    "KubeJS load of the RC3 scripts in a client (Rhino-specific faults cannot be caught by Node tests)",
+    "every RC3 gameplay check in docs/testing/RC3-OWNER-PLAYTEST.md",
+    "fresh CurseForge import of rc3",
+    "dedicated server and multiplayer (deferred, ADR-017)"
+  ]
+}

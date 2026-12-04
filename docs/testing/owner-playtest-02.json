@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "version": "0.10.0-dev rc2",
+  "batch": "owner-playtest-02",
+  "observer": "owner (creative director), reported to the agent in the RC3 brief; the agent did not observe this session",
+  "evidenceKind": "owner-reported play of the rc2 import; one screenshot of the HUD overlap was supplied",
+  "environment": {
+    "build": "dist/WinterBound-0.10.0-dev-rc2.zip imported into CurseForge as the profile 'WinterBound (7)' (owner's machine)",
+    "mode": "singleplayer",
+    "limits": "No logs or save were supplied with the report. Exact GUI scale, resolution and world state at each finding are not recorded here."
+  },
+  "pacingVerdict": "Owner asked RC3 to keep the early game as it is: onboarding pace, grace, starter sheep, clothing recipes, early quest structure, any-piece armour, the Deepening Winter, campfire and shelter, personal progression.",
+  "feedback": [
+    { "id": "hud-overlap", "report": "Screenshot: the thermometer number overlaps the number shown by the HUD beside it.", "rc3": "Owner identified: Inventory HUD+ 3.4.26 inventory icon (free-slot count drawn to its left) on the hotbar row, under Cold Sweat's world-temperature gauge. RC3 ships an authored config/inventoryhud-client.toml with the mod defaults except invPosY and arrPosY 20 -> 88. Static; owner check pending." },
+    { "id": "ski-jei", "report": "Skis cannot be looked up in JEI.", "rc3": "Skiing 1.0.1 registers NBT subtypes; its creative tab lists only bare items while recipes output EntityTag.skiing_material stacks. RC3 hides the bare entries and lists the nine wood variants (kubejs/client_scripts/51_skiing_jei.js). No recipe added. Static; owner check pending." },
+    { "id": "boiler-manual", "report": "Wants the boiler switched by redstone, not automatic.", "rc3": "Automatic Boiler = false; quest and wiki explain the lever; the heating task requires a lit boiler. Static; owner check pending." },
+    { "id": "heat-quest-recipes", "report": "Heat for the Whole House gives no way to see the boiler and smokestack recipes without carrying them.", "rc3": "Optional, non-consuming boiler and smokestack entries added for R lookup; the custom heating task is unchanged in purpose." },
+    { "id": "powder-snow", "report": "Light on Powder Snow does not say clearly what to do.", "rc3": "Text names real powder snow versus snow layers and blocks, and leather boots (the wool boots recipe makes them). The advancement task is kept and documented." },
+    { "id": "vanilla-advancements", "report": "Too many quests depend on vanilla advancements; Fishing Through the Ice should accept any raw fish.", "rc3": "33 possession-only advancement tasks converted to item tasks with IDs kept; the fish task takes forge:raw_fishes. Remaining exceptions in docs/audit/advancement-tasks.md." },
+    { "id": "narrative-claims", "report": "Narrative promises things the world does not contain (an existing hall, a register beneath broken stairs, villagers with story dialogue).", "rc3": "Chronicle audited; text now says the old hall is gone and the player chooses the new site, the register lives in every Commission desk, MCA villagers are described by their real interactions." },
+    { "id": "daily-allowance", "report": "The per-player daily contribution allowance blocks natural play.", "rc3": "Removed (ADR-063). Route shares and goals still bound a project." },
+    { "id": "goals-and-deliveries", "report": "Community goals and construction deliveries are far too small; Last Hearth Standard delivery should be 256 spruce logs, 512 stone bricks, 32 lanterns, 8 campfires and 128 glass panes.", "rc3": "Standard goals raised to 4,000-18,000 EP as briefed; deliveries are themed shipments worth 53-59% of each goal, collected in trips (ADR-063)." }
+  ],
+  "result": "owner-reported findings; all RC3 responses are static-validated only until the RC3 owner playtest (docs/testing/RC3-OWNER-PLAYTEST.md)"
+}

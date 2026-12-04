@@ -24,7 +24,7 @@ Values are whole numbers and the ledger never credits part of an item.
 
 Each route has `maxShare`: the fraction of a project's goal it can supply. No route can finish a project alone, and every specialist role (engineering, magic, combat, exploration) can be left out entirely: the shares of the other routes still sum to at least 100%. `Test-Progression` checks both properties for every material project. When a route is full the player is told to try another kind of help and nothing is taken.
 
-Daily per-player caps (`capPerDay`, in EP) still apply per route.
+There is no per-player daily allowance since RC3 (ADR-063); each route is bounded only by its share of the goal (`maxShare`).
 
 ## Standard goals
 

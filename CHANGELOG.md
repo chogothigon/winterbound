@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0-dev rc3, owner playtest corrections and community expansion (2026-12-04)
+
+Response to the owner's play of rc2 ([owner-playtest-02](docs/testing/owner-playtest-02.json), owner-reported). Everything below is **static-validated** ([rc3-01](docs/testing/rc3-01.json)); no client was run for RC3. The early game is unchanged.
+
+- **HUD overlap fixed at the source** (ADR-062): the number covering the thermometer was Inventory HUD+'s inventory icon count. An authored `config/inventoryhud-client.toml` keeps the mod defaults but moves the inventory icon and arrow counter one row up (Y 20 to 88).
+- **Skis, sleds and snowboards in JEI**: JEI listed only bare entries that match no recipe. A KubeJS client script hides them and lists the nine wood variants; R and U work in JEI and the questbook. No recipe added.
+- **Manual boiler**: Automatic Boiler off; the boiler runs while powered by redstone (a lever). *Heat for the Whole House* needs a lit boiler and lists the boiler and smokestack as optional entries you can press R on without carrying them. Wiki boiler page rewritten.
+- **Fewer vanilla advancements**: 33 possession checks became item tasks with their IDs kept (*Carols by the Fire* no longer completes from a copper ingot); *Fishing Through the Ice* takes any raw fish. The 91 remaining advancement IDs are listed with reasons in [docs/audit/advancement-tasks.md](docs/audit/advancement-tasks.md). *Light on Powder Snow* explains real powder snow and leather boots.
+- **Honest narrative**: the Chronicle no longer claims an existing hall, a register beneath broken stairs or villagers with story dialogue. You choose where the new hall stands (new reward: *Commission Register, page 1*); *Faces in the Snow* teaches the real MCA interactions.
+- **No daily contribution allowance** (ADR-063): give as much as you like; route shares still bound each project. **Bulk offer**: *Preview all identical stacks* gives every identical stack in the main inventory, never armour, the off hand, variants or backpack contents.
+- **Bigger community goals** (Standard): Last Hearth 4,000, Winter Market 6,000, Great Bakery 6,500, Northern Railway 12,000, Northern Observatory 12,000, Winter Guard 14,000, Santa's Workshop 18,000, Christmas Festival 18,000 EP; profiles scale as before. Finished projects stay finished.
+- **Large construction deliveries**: themed shipments worth 53-59% of each goal (Last Hearth: 256 spruce logs, 512 stone bricks, 32 lanterns, 8 campfires, 128 glass panes). Fixed when the project finishes, collected into chests and barrels around a desk in as many trips as needed, journalled per trip, never handed to the player. New `tools/Test-Commission.mjs`.
+- **Wiki**: generated *Community projects* page (goals per profile, kinds of help, milestones, shipments per profile, gifts, collection); boiler, skiing, recipes, powder snow, story and community pages updated; strict build passes.
+- **Release candidate rc3** (static; not yet imported): candidate lock 290 artifacts, 246 overrides, 18 open issues, not approved. `dist/WinterBound-0.10.0-dev-rc3.zip`, SHA-256 `fecb3bb08d9ce8d946ae602cf10663d10940f542aa91346aec423d2a2043994c`, reproducible. rc2 and rc1 kept. Owner test plan: [RC3-OWNER-PLAYTEST.md](docs/testing/RC3-OWNER-PLAYTEST.md).
+
 ## 0.10.0-dev rc2, The Deepening Winter (2026-12-03)
 
 Response to the first owner playtest ([owner-playtest-01](docs/testing/owner-playtest-01.json)): launch to menu 5 min, world to spawn 3, shelter 5, cooked meal 5, winter clothing 25, iron 25, *The First Winter* 40, permanent home 60. The owner found the pacing solid; nothing below slows it. Runtime evidence in [rc2-01](docs/testing/rc2-01.json) (singleplayer, agent-observed) unless marked static.

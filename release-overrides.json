@@ -2159,7 +2159,7 @@
     },
     {
       "path": "kubejs/server_scripts/32_commission.js",
-      "sha256": "a01ce3b759afeffa094e936102a37fb0520920633c001f9592b1f3d55d441481",
+      "sha256": "977e8c6991d22dd4c7d2a526e00142d56057d70950cfbcb2e025743a87d34ce8",
       "targets": [
         "client",
         "server"
