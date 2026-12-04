@@ -27,6 +27,8 @@ Both are in JEI: hover over *Boiler* or *Smokestack* (in the questbook too) and 
 4. The boiler lights up and starts burning fuel. Stand inside under your roof: the warm air spreads through connected rooms over about a minute and you get the **Warmth** effect while it reaches you.
 5. Flip the lever **off** when you leave or the house is warm enough. A powered boiler keeps burning fuel whether anyone is cold or not.
 
+A campfire is enough for the first few nights, but its warmth stays the same while the winter keeps getting colder. A lit boiler in a closed house keeps you warm through the whole winter, so build one before the cold catches up with you.
+
 The quest *Heat for the Whole House* completes when you stand under a roof within 16 blocks of a boiler you placed that is **lit**: powered, fuelled and with a smokestack on it. You do not need to carry a boiler or smokestack for the quest; their entries in the quest are only there so you can press R on them.
 
 ## Troubleshooting

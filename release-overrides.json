@@ -294,7 +294,7 @@
     },
     {
       "path": "config/coldsweat/world.toml",
-      "sha256": "e355b32e70ed0f8f98a8e02ee14a288b430d393984407408a45fc4c3d509510a",
+      "sha256": "a4cae1dce87ca3df654b90354bff52f6f33ec219bca344e47064b5462918a879",
       "targets": [
         "client",
         "server"
@@ -703,7 +703,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "89ef285aad88bb29c8c67048b84cbaa6975cad095ce12920a3440f81acb9a864",
+      "sha256": "84efb81cc3d7b4adfcb5ac9aa82768c34adbcf167e2303be1d5185b391213135",
       "targets": [
         "client",
         "server"
@@ -733,7 +733,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/b_survival.snbt",
-      "sha256": "3ab0b085cb30577acb849daf1e1e56e7a59f83a427f863e506d3a6e2c0b6690b",
+      "sha256": "88198ff8fd7d34b4d3f5209f3c1e91399a07cc7c44427719773e515c8d17dc18",
       "targets": [
         "client",
         "server"
@@ -843,7 +843,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "2526af3fba5fb42f663f3827bf7ac3d925e1d3ca825b339e31a72877f86ae48b",
+      "sha256": "440894fa335cbd35472759e6089f141307bb84cb1f02fc0914cfe5c3ed0db5fc",
       "targets": [
         "client",
         "server"

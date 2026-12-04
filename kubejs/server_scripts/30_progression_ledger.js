@@ -335,7 +335,7 @@ const wbSetProfile = (C, state, profile, window) => {
 // from the start, so an update never turns existing settlers into late joiners.
 const wbSeen = (state, uuid) => {
   if (state.seen[uuid] === undefined) {
-    const known = (state.contrib[uuid] && Object.keys(state.contrib[uuid]).length) || (state.ent[uuid] && Object.keys(state.ent[uuid]).length)
+    let known = (state.contrib[uuid] && Object.keys(state.contrib[uuid]).length) || (state.ent[uuid] && Object.keys(state.ent[uuid]).length)
     state.seen[uuid] = known ? 0 : state.ops
   }
   return state.seen[uuid]
@@ -758,7 +758,7 @@ const wbFulfillContract = (server, player, cid) => {
   const today = wbWindow(server)
   const why = wbContractRefusal(wbC(), state, String(player.uuid), cid, window, today)
   if (why || !wbContract(wbC(), state, String(player.uuid), cid, window, today)) {
-    const C = wbC()
+    let C = wbC()
     player.tell(why === 'short' ? `You have filled ${C.contractDailyLimit} short contracts this hour of game time; more open soon. Nothing was taken.`
       : why === 'pay' ? `You have earned this week's contract pay (${C.contractCoinCap.coins} Hearth Coins per ${C.contractCoinCap.windowDays} game days). Nothing was taken.`
       : 'That contract is already complete for this game-time window. Nothing was taken.')
@@ -785,7 +785,7 @@ BlockEvents.rightClicked('winterbound:hearth_offering', event => {
   // 0.10: the block is the Northern Commission; its menu lives in 32_commission.js. Sneaking still lists every project.
   if (!player.isShiftKeyDown() && global.wbCommissionOpen) { try { global.wbCommissionOpen(event) } catch (e) { console.error('[WinterBound commission] ' + e) } event.cancel(); return }
   if (player.isShiftKeyDown()) {
-    const state = wbLoad(server)
+    let state = wbLoad(server)
     if (state) wbC().projectOrder.forEach(pid => player.tell(Text.gold(wbStatusLine(wbC(), state, pid))))
   } else wbContribute(server, player)
   event.cancel()

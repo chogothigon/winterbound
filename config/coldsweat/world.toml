@@ -353,7 +353,7 @@
 		#─────────────────────────────────────────────────────────────────────────
 		# The maximum amount of insulation that the boiler can provide
 		#Range: 0 ~ 10
-		"Boiler Warmth Strength" = 5
+		"Boiler Warmth Strength" = 10
 		#─────────────────────────────────────────────────────────────────────────
 		# How often the boiler consumes fuel (in ticks)
 		# Lower numbers cause fuel to be consumed faster. Setting to 0 disables fuel consumption

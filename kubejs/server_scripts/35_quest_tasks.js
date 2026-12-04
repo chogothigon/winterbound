@@ -5,6 +5,8 @@
 //   winterbound_ritual_operated personal: you activate a brazier you placed in eligible play
 //   winterbound_mixer_built     personal: you placed a Create mechanical mixer yourself in eligible play (proof for A Sweet Production Line)
 //   winterbound_boiler_heating personal: you stand under a roof within 16 blocks of a lit boiler you placed (redstone-powered, fuelled), with a smokestack on it (RC2, lit check RC3)
+//   winterbound_armor_lined    personal: you carry or wear armour with at least one Cold Sweat lining (owner RC3 playtest: the
+//                               sewing-table advancement is skipped when the result is shift-clicked out)
 //   winterbound_gift_given      personal: gifts you gave that someone else unwrapped or a villager received (counts to 3)
 //   winterbound_rode_train      personal: you rode a Create train at least 48 blocks in one trip
 //   winterbound_rail_journey    personal: you rode a Create train at least 600 blocks in one trip (0.5.0)
@@ -35,6 +37,20 @@ const wbCountedValue = (player, kind) => {
 const wbBossTag = tags => { let m = /winterbound_boss_([a-z_]+)/.exec(tags); return m && global.WB_CAMPAIGN.bosses[m[1]] ? m[1] : null }
 const wbContractTag = tags => { let m = /winterbound_contract_([a-z_]+)/.exec(tags); return m ? m[1] : null }
 const wbTaskEligible = player => !!global.wbProductionEligibility && !global.wbProductionEligibility(player.server, player)
+// Lined for the Long Night (owner RC3 playtest): Cold Sweat's insulate_armor advancement fires only when the sewing
+// table result is taken by hand, not shift-clicked. Read the linings on the armour itself instead.
+let WB_CS_INSULATION = null
+try { WB_CS_INSULATION = Java.loadClass('com.momosoftworks.coldsweat.common.capability.handler.ItemInsulationManager') } catch (e) { console.error('[WinterBound quests] Cold Sweat insulation lookup unavailable: ' + e) }
+const wbArmorLined = player => {
+  if (!WB_CS_INSULATION) return false
+  let inv = player.inventory
+  for (let i = 0; i < inv.getContainerSize(); i++) {
+    let stack = inv.getItem(i)
+    if (!stack || stack.isEmpty()) continue
+    try { if (WB_CS_INSULATION.getAppliedArmorInsulators(stack).size() > 0) return true } catch (e) { }
+  }
+  return false
+}
 const wbBrazierRunning = block => {
   let nbt = block.entityData
   if (!nbt || !nbt.ritualID || !nbt.context) return false
@@ -147,6 +163,12 @@ try {
       event.setCheckTimer(40)
       event.setCheck((data, player) => {
         if (wbTaskEligible(player) && player.persistentData.getInt('winterbound_mixer_proof') > 0 && Number(data.getProgress()) < 1) data.setProgress(1)
+      })
+    } else if (tags.indexOf('winterbound_armor_lined') >= 0) {
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        if (Number(data.getProgress()) < 1 && wbArmorLined(player)) data.setProgress(1)
       })
     } else if (tags.indexOf('winterbound_boiler_heating') >= 0) {
       event.setMaxProgress(1)

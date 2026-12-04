@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { nestedConsts } from './lib/rhino-scope.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -112,6 +113,9 @@ try {
           if (parts.some(x => /^\s*[A-Za-z_$][\w$]*\s*$/.test(x)) && parts.some(x => /^\s*[\w$'"]+\s*:/.test(x))) errors.push(`Rhino cannot load shorthand object properties: ${dir}/${f}:${i + 1}`);
         }
       });
+      // Rhino treats const as function-scoped: a const inside a nested block throws "redeclaration of var" when that
+      // code runs again (RC3 owner playtest, Commission desk). Use let in nested blocks; see tools/lib/rhino-scope.mjs.
+      for (const f of fs.readdirSync(full).filter(f => f.endsWith('.js'))) for (const h of nestedConsts(fs.readFileSync(path.join(full, f), 'utf8'))) errors.push(`Rhino redeclares a const in a nested block when it runs again; use let: ${dir}/${f}:${h.line} (${h.text})`);
     }
   }
   // Generated chapters must match the source (rebuild with node tools/Build-Questbook.mjs).

@@ -47,10 +47,13 @@
 			subtitle: "Wool, fur or feathers"
 			tasks: [
 				{
-					advancement: "cold_sweat:insulate_armor"
-					criterion: ""
+					icon: "minecraft:leather_chestplate"
 					id: "5A27C4B18E93B100"
-					type: "advancement"
+					tags: [
+						"winterbound_armor_lined"
+					]
+					title: "Carry or wear a piece of lined armour"
+					type: "custom"
 				}
 			]
 			title: "Lined for the Long Night"

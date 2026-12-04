@@ -47,9 +47,12 @@
       "tasks": [
         {
           "id": "5A27C4B18E93B100",
-          "type": "advancement",
-          "advancement": "cold_sweat:insulate_armor",
-          "criterion": ""
+          "type": "custom",
+          "tags": [
+            "winterbound_armor_lined"
+          ],
+          "title": "Carry or wear a piece of lined armour",
+          "icon": "minecraft:leather_chestplate"
         }
       ],
       "deps": [

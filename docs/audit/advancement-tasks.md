@@ -2,7 +2,9 @@
 
 RC3 (owner playtest of RC2): quests that only checked that you *had* an item now use item tasks, so the questbook shows the item and JEI opens its recipe. 33 advancement tasks were converted with their task IDs unchanged, so progress already made stays complete. *Fishing Through the Ice* accepts any raw fish through the `forge:raw_fishes` tag.
 
-The advancement tasks below remain on purpose: each checks an action, a visit, a defeat or a working machine that an item task cannot observe. Their quest text says what to do. Gathered from the advancement files in the local mod JARs on 2026-12-03 (not redistributed); 86 advancement IDs used by 91 quests.
+The advancement tasks below remain on purpose: each checks an action, a visit, a defeat or a working machine that an item task cannot observe. Their quest text says what to do. Gathered from the advancement files in the local mod JARs on 2026-12-03 (not redistributed); 85 advancement IDs used by 90 quests.
+
+Owner RC3 playtest: *Lined for the Long Night* no longer uses `cold_sweat:insulate_armor`, which Cold Sweat 2.4.5 grants only when the sewing table result is taken by hand, not shift-clicked. A custom task (`winterbound_armor_lined`, same task ID) checks the linings on any armour you carry or wear.
 
 Documented special case: *Light on Powder Snow* keeps Minecraft's "Light as a Rabbit" advancement, which is granted while walking on powder snow in leather boots. No KubeJS or Cold Sweat hook gives a more reliable signal; the quest text explains the exact action.
 
@@ -31,13 +33,12 @@ Documented special case: *Light on Powder Snow* keeps Minecraft's "Light as a Ra
 | Frogport Deliveries | `create:frogport` |
 | Full Steam | `create:steam_engine_maxed` |
 
-## Do an action (breed, tame, trade, sleep, use a block, equip) (17)
+## Do an action (breed, tame, trade, sleep, use a block, equip) (16)
 
 | Quest | Advancement |
 |---|---|
 | Two by Two; Two by Two | `minecraft:husbandry/breed_an_animal` |
 | A Bed for the Night | `minecraft:adventure/sleep_in_bed` |
-| Lined for the Long Night | `cold_sweat:insulate_armor` |
 | Gold for the Piglins | `minecraft:nether/distract_piglin` |
 | A Fair Trade | `minecraft:adventure/trade` |
 | The Cutting Board | `farmersdelight:main/use_cutting_board` |

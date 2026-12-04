@@ -28,7 +28,7 @@ Spread linings across the whole set. Four lightly lined pieces do more than one 
 
 **To do:**
 
-- Earn an advancement
+- Carry or wear a piece of lined armour
 
 **After:** Fur-Lined
 
