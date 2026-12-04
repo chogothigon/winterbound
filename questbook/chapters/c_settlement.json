@@ -4,7 +4,7 @@
   "group": "start",
   "order": 4,
   "title": "&6A Forgotten Settlement",
-  "subtitle": "Find the old hall, meet the people who stayed, and open the Commission register again.",
+  "subtitle": "Choose a place for a new hall, meet the villagers and open the Commission register again.",
   "icon": "minecraft:bell",
   "style": 2,
   "quests": [
@@ -15,15 +15,15 @@
       "x": 0,
       "y": 0,
       "description": [
-        "The page is signed by someone called I. Marrow, Warden. It talks about a hall, a hearth that must not go out, and a star that went missing from the sky.",
+        "Page One of I. Marrow's journal talks about a hall, a hearth that must not go out, and a star that went missing from the sky.",
         "",
-        "The villagers know the old hall: it stood in the middle of town, where the oldest stones are. Nobody has kept a fire there for years."
+        "That hall is long gone. Nobody alive remembers it and nothing of it is left to find, so the North needs a new one: a shared hall where everyone can gather and keep the fire. This chapter is about choosing its place, meeting the neighbours and opening the Commission there."
       ],
       "tasks": [
         {
           "id": "5A27C4B200101000",
           "type": "checkmark",
-          "title": "Let's find the hall"
+          "title": "Let's build a new hall"
         }
       ],
       "subtitle": "Act II: The Last Hearth",
@@ -36,24 +36,49 @@
     {
       "id": "5A27C4B200100002",
       "scope": "personal",
-      "title": "The Old Road",
+      "title": "A Place for the Hall",
       "x": 3,
       "y": -3,
       "description": [
-        "Walk the village and look for what's older than the houses: worn cobblestone under the snow, a well, a bell, foundations with nothing on them. That is where the hall stood."
+        "Choose where the new hall will stand. Good spots are the middle of a village you have found, a crossroads between friends' homes, or beside your own house if you play alone.",
+        "",
+        "Any building works. The hall is simply where you will put the Commission desk now and, later, the hearth.",
+        "",
+        "When you tick this off, the questbook gives you the first page of the Commission's register, which explains what the Commission was."
       ],
       "tasks": [
         {
           "id": "5A27C4B200101001",
           "type": "checkmark",
-          "title": "I found where the old hall stood"
+          "title": "I've chosen where the hall will stand"
         }
       ],
-      "subtitle": "Follow the oldest stones",
+      "subtitle": "Somewhere everyone can reach",
       "deps": [
         "5A27C4B200100001"
       ],
-      "icon": "minecraft:cobblestone"
+      "icon": "minecraft:cobblestone",
+      "rewards": [
+        {
+          "id": "5A27C4B200108000",
+          "type": "item",
+          "item": {
+            "id": "minecraft:written_book",
+            "Count": 1,
+            "tag": {
+              "title": "Commission Register, page 1",
+              "author": "The Commission Clerk",
+              "generation": 0,
+              "pages": [
+                "{\"text\": \"The Northern Commission.\\n\\nFounded so that the towns of the North could do together what none of them could do alone: keep a fire, feed each other, move goods, watch the sky.\"}",
+                "{\"text\": \"How it works.\\n\\nAnyone may bring goods to a Commission desk. The desk weighs what they are worth and writes it in this register. When a work is finished, the Commission sends supplies back to the town that built it.\"}",
+                "{\"text\": \"Every desk opens the same register, so a far-off homestead can keep its own.\\n\\nBuild a desk in your hall. The first work is always the same: a hearth.\\n\\n- The Clerk\"}"
+              ]
+            }
+          },
+          "count": 1
+        }
+      ]
     },
     {
       "id": "5A27C4B200100003",
@@ -62,7 +87,9 @@
       "x": 3,
       "y": 0,
       "description": [
-        "The villagers here have names, families and long memories. Right-click one to talk; ask about the town, give them a small gift, and see who remembers the Warden. Some will trade, some will work for you, and a few might become friends."
+        "The villagers in WinterBound have names, families, moods and jobs. Right-click one to open their menu: you can chat with them, give a gift you are holding, or ask them to follow you or stay put.",
+        "",
+        "The hearts on the menu show how much they like you. Friends give better trades and can be hired for work, and a few may become family. Talk to three villagers and give at least one of them a small gift."
       ],
       "tasks": [
         {
@@ -105,12 +132,12 @@
       "x": 6,
       "y": -3,
       "title": "The Commission Desk",
-      "subtitle": "Rebuild it in the hall",
+      "subtitle": "Set it up in the hall",
       "icon": "winterbound:hearth_offering",
       "description": [
-        "Under the hall's broken stairs, wrapped in oilcloth, is the Commission register: lists of what each town needed and who brought it. Build a desk for it (planks, a barrel and a campfire) and set it up where the hall used to be.",
+        "The Commission's register lives on in its desks: every Commission desk opens the same shared register, wherever it stands. Build one (planks, a barrel and a campfire; press &eR&r on the desk for the recipe) and set it up in your new hall.",
         "",
-        "Right-click the desk with an empty hand to read it. Every desk anywhere in the world opens the same register, so a far-off homestead can have its own."
+        "Right-click the desk with an empty hand to read it. Because every desk opens the same register, a far-off homestead can have its own."
       ],
       "tasks": [
         {
@@ -165,7 +192,7 @@
       "description": [
         "Hold what you want to give, right-click the desk and it shows how much it's worth before anything is taken. Click &aConfirm&r to deliver it. Bread, planks, stone bricks and lanterns all help the first project.",
         "",
-        "On the last page of the register, someone has pinned another sheet of the Warden's journal."
+        "Your reward is the second page of the Warden's journal."
       ],
       "tasks": [
         {
@@ -189,7 +216,7 @@
               "author": "I. Marrow",
               "generation": 0,
               "pages": [
-                "{\"text\": \"The Commission has stopped sending riders. Nobody comes up the line any more. The register is in the hall, under the stairs, with every town's work written in it.\"}",
+                "{\"text\": \"The Commission has stopped sending riders. Nobody comes up the line any more. We copied the register into the Commission desks before the riders stopped. Any desk will open it, with every town's work written in it.\"}",
                 "{\"text\": \"Keep it. When there are hands enough again, open it, and the towns can do together what none of them can do alone.\\n\\n- I. Marrow\"}"
               ]
             }

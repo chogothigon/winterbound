@@ -235,9 +235,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E93410A",
-          "type": "advancement",
-          "advancement": "ars_nouveau:imbuement_chamber",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:imbuement_chamber",
+          "title": "An imbuement chamber"
         },
         {
           "id": "5A27C4B18E93411B",
@@ -263,9 +263,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E93410B",
-          "type": "advancement",
-          "advancement": "ars_nouveau:enchanting_apparatus",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:enchanting_apparatus",
+          "title": "An enchanting apparatus"
         },
         {
           "id": "5A27C4B18E93411C",
@@ -291,9 +291,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E93410C",
-          "type": "advancement",
-          "advancement": "ars_nouveau:apprentice_spell_book",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:apprentice_spell_book",
+          "title": "An apprentice spell book"
         }
       ],
       "deps": [
@@ -320,9 +320,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E93410D",
-          "type": "advancement",
-          "advancement": "ars_nouveau:starby_charm",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:starbuncle_charm",
+          "title": "A starbuncle charm"
         },
         {
           "id": "5A27C4B18E93411D",
@@ -350,9 +350,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E93410E",
-          "type": "advancement",
-          "advancement": "ars_nouveau:whirlisprig_charm",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:whirlisprig_charm",
+          "title": "A whirlisprig charm"
         }
       ],
       "deps": [
@@ -396,9 +396,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E934110",
-          "type": "advancement",
-          "advancement": "ars_nouveau:warp_scroll",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:warp_scroll",
+          "title": "A warp scroll"
         }
       ],
       "deps": [
@@ -419,9 +419,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E934111",
-          "type": "advancement",
-          "advancement": "ars_nouveau:basic_spell_turret",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:basic_spell_turret",
+          "title": "A basic spell turret"
         },
         {
           "id": "5A27C4B18E93411E",
@@ -447,9 +447,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E934112",
-          "type": "advancement",
-          "advancement": "irons_spellbooks:make_inscription_table",
-          "criterion": ""
+          "type": "item",
+          "item": "irons_spellbooks:inscription_table",
+          "title": "An inscription table"
         }
       ],
       "deps": [
@@ -494,9 +494,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E934114",
-          "type": "advancement",
-          "advancement": "ars_nouveau:archmage_spell_book",
-          "criterion": ""
+          "type": "item",
+          "item": "ars_nouveau:archmage_spell_book",
+          "title": "An archmage spell book"
         }
       ],
       "deps": [

@@ -67,6 +67,10 @@ Good linings: **goat fur** (best for cold), **wool**, and **rabbit hide** (a lit
 
 **Goat fur** comes from goats in the mountains: use shears on a goat. The fur grows back.
 
+## Powder snow
+
+Powder snow is a soft, pale block on snowy slopes and mountains (it also collects in cauldrons left out in the snow). It is not the thin snow layer on the ground or an ordinary snow block. Anyone without leather boots sinks into it and starts freezing. **Leather boots** let you walk across the top; the wool boots recipe at the start of the pack makes leather boots, and they count. The quest *Light on Powder Snow* completes the first time you walk across real powder snow in them.
+
 ## How heating grows through the story
 
 | Stage | Heat source | Where in the questbook |

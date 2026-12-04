@@ -8,13 +8,13 @@
 
 *Act III, part four*
 
-Under a snowdrift south of town, a buried platform. Under the platform, rails, rusted but straight. The line was never destroyed; it was snowed in.
+Tobias Fenn's letter says the Northern Railway was never destroyed, only snowed in. Nothing of the old line survives in your world, so you will lay it anew, and the letter tells you what it needs.
 
 The Commission opens the Northern Railway once the market and bakery are done. Engineers prepare rails, builders stations, cooks feed crews and mages ward the line.
 
 **To do:**
 
-- I've found the old line
+- I've read about the old line
 
 ## Sleepers and Spikes
 
@@ -76,7 +76,7 @@ Challenge: a second station on the same line. The book cannot see buildings, so 
 
 *For the whole town, once*
 
-When the railway is connected, the Commission releases track, girders, casing and signals from the old depot: enough for a second line. Collect them at a desk into an empty chest.
+When the railway is connected, the Commission releases track, girders, casing, timber and signals: enough for a proper station and a second line. It is a large shipment: put empty chests against a Commission desk and collect it in as many trips as it takes.
 
 **To do:**
 

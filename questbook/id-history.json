@@ -1224,6 +1224,10 @@
     "5A27C4B200211001": "task:starstory",
     "5A27C4B200218000": "reward:starstory",
     "5A27C4B200210003": "quest:starstory",
-    "5A27C4B200211002": "task:starstory"
+    "5A27C4B200211002": "task:starstory",
+    "5A27C4B18E93B113": "task:survival",
+    "5A27C4B18E93B114": "task:survival",
+    "5A27C4B200108000": "reward:settlement",
+    "5A27C4B18E93311A": "task:community"
   }
 }

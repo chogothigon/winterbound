@@ -414,10 +414,16 @@
 			subtitle: "Any instrument"
 			tasks: [
 				{
-					advancement: "immersive_melodies:misc/instruments"
-					criterion: ""
 					id: "5A27C4B18E939114"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:instruments"
+						}
+					}
+					title: "Any instrument"
+					type: "item"
 				}
 			]
 			title: "Carols by the Fire"

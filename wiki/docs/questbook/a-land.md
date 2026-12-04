@@ -80,9 +80,11 @@ Feed two animals of the same kind their favourite food and a young one follows. 
 
 Craft a fishing rod from sticks and string, break a hole in the ice over deep water and cast. Fish cook into some of the best food in the North.
 
+Any raw fish completes this: cod, salmon, tropical fish, pufferfish, and the river and sea fish other mods add. Bought or caught, it counts.
+
 **To do:**
 
-- Earn an advancement
+- Any raw fish
 
 **After:** The Stores Run Low
 

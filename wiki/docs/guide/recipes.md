@@ -28,6 +28,8 @@ Some quest items are found, traded or earned instead of crafted. Their quest tex
 | Night Watch Medal | Your reward for the first real watch (the *Dawn* quest). |
 | Ores, hides, fur, wild plants | Mining, animals (goat fur: shear a goat) and foraging; JEI's information tab often says more. |
 
-Advancement and custom tasks (such as *Heat for the Whole House*) are about doing something, not holding an item; their quest text explains what to do.
+Some quests ask you to do something rather than hold an item (stand in a heated house, walk on powder snow, defeat a boss). Their quest text explains what to do. Where such a quest needs things you build first, they are listed in the quest as extra entries you can press **R** on; you do not need to carry them.
+
+Items that come in many variants show every variant in JEI: skis appear once for each wood. Quests that accept any of a kind say so ("any raw fish", "any skis").
 
 The full list of quest tasks and how each item is obtained is generated in `docs/QUEST-RECIPE-ACCESS.md` in the repository.

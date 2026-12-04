@@ -74,7 +74,7 @@ Craft a Horizonite Forge. Everdawn's horizonite makes fiery tools, and the forge
 
 **To do:**
 
-- Earn an advancement
+- A horizonite forge
 
 **After:** Forever Dawn
 

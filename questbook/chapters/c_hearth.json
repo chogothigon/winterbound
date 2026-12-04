@@ -221,13 +221,13 @@
     {
       "id": "5A27C4B200110007",
       "scope": "personal",
-      "title": "Supplies from the Old Stores",
+      "title": "Supplies from the Commission",
       "x": 13.5,
       "y": -2,
       "description": [
-        "When the hearth is lit, the Commission releases what the old hall had in store: timber, stone, glass, lanterns and campfires for the town to build with.",
+        "When the hearth is lit, the Commission sends supplies for the town: timber, stone, glass, lanterns and campfires for the town to build with.",
         "",
-        "Put an empty chest against a Commission desk, open the desk and click &6Collect supplies&r. Anyone who helped the fire can do it, or the host. It happens once for the whole town, so share it out."
+        "Put empty chests against a Commission desk (one double chest holds it all), open the desk and click &6Collect supplies&r. If it does not all fit, empty the chests and click &6Collect the rest&r. Anyone who helped the fire can do it, or the host. It is one delivery for the whole town, so share it out."
       ],
       "tasks": [
         {
@@ -281,7 +281,7 @@
       "x": 17,
       "y": 0,
       "description": [
-        "The fire in the hall burns day and night again, and people come in from the cold to sit by it. Under the old hearthstone, where the fire used to be, is the last page of the Warden's journal.",
+        "The fire in the hall burns day and night again, and people come in from the cold to sit by it. Your reward is the last page of the Warden's journal.",
         "",
         "The town is alive. Now it needs to be a town: neighbours, roads and trade."
       ],

@@ -120,9 +120,9 @@
       "tasks": [
         {
           "id": "5A27C4B200061007",
-          "type": "advancement",
-          "advancement": "twilightforest:magic_map",
-          "criterion": ""
+          "type": "item",
+          "item": "twilightforest:filled_magic_map",
+          "title": "A filled magic map"
         }
       ],
       "deps": [

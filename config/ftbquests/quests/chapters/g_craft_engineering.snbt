@@ -18,10 +18,10 @@
 			subtitle: "The base of every early machine"
 			tasks: [
 				{
-					advancement: "create:andesite_alloy"
-					criterion: ""
 					id: "5A27C4B18E938101"
-					type: "advancement"
+					item: "create:andesite_alloy"
+					title: "Andesite alloy"
+					type: "item"
 				}
 			]
 			title: "Andesite Alloy"
@@ -189,10 +189,10 @@
 			subtitle: "A precision mechanism"
 			tasks: [
 				{
-					advancement: "create:precision_mechanism"
-					criterion: ""
 					id: "5A27C4B18E938107"
-					type: "advancement"
+					item: "create:precision_mechanism"
+					title: "A precision mechanism"
+					type: "item"
 				}
 			]
 			title: "Complex Curiosities"
@@ -237,10 +237,10 @@
 			subtitle: "Copper and zinc, heated"
 			tasks: [
 				{
-					advancement: "create:brass"
-					criterion: ""
 					id: "5A27C4B18E938108"
-					type: "advancement"
+					item: "create:brass_ingot"
+					title: "A brass ingot"
+					type: "item"
 				}
 			]
 			title: "Brass"
@@ -495,10 +495,16 @@
 			subtitle: "Alloy and wood"
 			tasks: [
 				{
-					advancement: "create:track_0"
-					criterion: ""
 					id: "5A27C4B18E938113"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "create:tracks"
+						}
+					}
+					title: "Any train track"
+					type: "item"
 				}
 			]
 			title: "Laying Track"

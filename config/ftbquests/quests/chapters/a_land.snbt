@@ -164,6 +164,8 @@
 			]
 			description: [
 				"Craft a fishing rod from sticks and string, break a hole in the ice over deep water and cast. Fish cook into some of the best food in the North."
+				""
+				"Any raw fish completes this: cod, salmon, tropical fish, pufferfish, and the river and sea fish other mods add. Bought or caught, it counts."
 			]
 			icon: "minecraft:fishing_rod"
 			id: "5A27C4B2000F0007"
@@ -171,9 +173,17 @@
 			subtitle: "A rod and patience"
 			tasks: [
 				{
-					advancement: "minecraft:husbandry/fishy_business"
+					consume_items: false
 					id: "5A27C4B2000F1006"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "forge:raw_fishes"
+						}
+					}
+					title: "Any raw fish"
+					type: "item"
 				}
 			]
 			title: "Fishing Through the Ice"

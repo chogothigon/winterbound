@@ -82,7 +82,7 @@ Ten gifts given, to ten different hands. The village notices: doors decorated, c
 
 Santa reads the list one last time, ticks the last name, and says the festival can begin.
 
-Ask any villager in town: they will tell you about their present.
+Tick this when everyone on your town's list, settlers and villagers alike, has received a gift.
 
 **To do:**
 

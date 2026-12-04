@@ -97,10 +97,10 @@
 			subtitle: "Caves, ravines and a furnace"
 			tasks: [
 				{
-					advancement: "minecraft:story/smelt_iron"
-					criterion: ""
 					id: "5A27C4B18E93B108"
-					type: "advancement"
+					item: "minecraft:iron_ingot"
+					title: "An iron ingot"
+					type: "item"
 				}
 			]
 			title: "Iron"
@@ -120,10 +120,16 @@
 			subtitle: "Any piece of armour"
 			tasks: [
 				{
-					advancement: "minecraft:story/obtain_armor"
-					criterion: ""
 					id: "5A27C4B18E93B109"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:armor/iron"
+						}
+					}
+					title: "Any piece of iron armour"
+					type: "item"
 				}
 			]
 			title: "Suit Up"
@@ -159,9 +165,11 @@
 				"5A27C4B18E93A010"
 			]
 			description: [
-				"Digging out a cellar, you hit worked stone: an old floor under the snow, and in the middle of it a flat hearthstone carved with a seal you don't recognise, a star over three peaks."
+				"Every homestead in the North stands on older ground. The people who lived here before you kept a hearth burning through the worst winters and marked their work with a seal: a star over three peaks."
 				""
-				"Someone lived here long before the village. To dig deeper you'll need better tools than stone."
+				"To learn what became of them you will need better tools than stone. Finish this chapter's workshop and the questbook hands you the first page of their Warden's journal."
+				""
+				"&7This is the story's opening. There is nothing hidden to dig for: build your cellar wherever you like."
 			]
 			icon: "minecraft:cracked_stone_bricks"
 			id: "5A27C4B18E93B00C"
@@ -171,7 +179,7 @@
 			tasks: [
 				{
 					id: "5A27C4B18E93B10C"
-					title: "Let's find out what's down there"
+					title: "Let's find out what happened here"
 					type: "checkmark"
 				}
 			]
@@ -192,9 +200,10 @@
 			subtitle: "An iron pickaxe"
 			tasks: [
 				{
-					advancement: "minecraft:story/iron_tools"
 					id: "5A27C4B18E93B10D"
-					type: "advancement"
+					item: "minecraft:iron_pickaxe"
+					title: "An iron pickaxe"
+					type: "item"
 				}
 			]
 			title: "Tools That Last"
@@ -298,7 +307,7 @@
 			description: [
 				"Set up a proper workshop: a furnace and a blast furnace, an anvil, a crafting table and chests for your metals."
 				""
-				"With iron tools you finally break through the old hearthstone. Under it, wrapped in oilcloth, is a single page of a journal."
+				"When you tick it off, the questbook gives you a page of the Warden's journal: the first clue to the old settlement and its Commission."
 			]
 			icon: "minecraft:smithing_table"
 			id: "5A27C4B18E93B012"
@@ -315,7 +324,7 @@
 							pages: [
 								"{\"text\": \"Third week of the long snow. The south road is gone under the drifts. We keep the hearth in the hall burning day and night, as the Commission asked us to.\"}"
 								"{\"text\": \"The children ask where the star went. I tell them it is behind the clouds. I do not know if that is true.\"}"
-								"{\"text\": \"If anyone finds this page: the hearth must not go out. Find the hall. Find the others.\\n\\n- I. Marrow, Warden\"}"
+								"{\"text\": \"If anyone finds this page: the hearth must not go out. Light a hall. Find the others.\\n\\n- I. Marrow, Warden\"}"
 							]
 							title: "Warden's Journal, Page One"
 						}

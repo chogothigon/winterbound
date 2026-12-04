@@ -209,7 +209,7 @@ Craft any instrument, then right-click to play. Gather friends to play carols to
 
 **To do:**
 
-- Earn an advancement
+- Any instrument
 
 ## A Festive Village <small>Mastery</small>
 

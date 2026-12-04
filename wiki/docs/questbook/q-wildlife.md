@@ -104,11 +104,11 @@ Break a hole in the ice and catch ten fish. Some are for cooking, some are just 
 
 *Snowmancy*
 
-Build a snowman companion with Snowmancy. It follows you and helps out, and it's very happy in this climate.
+Build a snowman companion with Snowmancy. A frozen snowman comes from the Snowman Builder, not a crafting grid: craft the builder (R on it in JEI), fill it as its screen shows and wait. Place the frozen snowman to wake your companion. It follows you and helps out, and it's very happy in this climate.
 
 **To do:**
 
-- Earn an advancement
+- A frozen snowman
 
 **After:** Penguin Pairs
 
@@ -120,7 +120,7 @@ Place a hummingbird feeder and fill it with sugar water. Hummingbirds visit and 
 
 **To do:**
 
-- Earn an advancement
+- A hummingbird feeder
 
 **After:** Honey Without Stings
 

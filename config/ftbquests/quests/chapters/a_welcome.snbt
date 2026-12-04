@@ -184,16 +184,16 @@
 			subtitle: "A workbench, a stone pickaxe and torches"
 			tasks: [
 				{
-					advancement: "minecraft:story/root"
-					criterion: ""
 					id: "5A27C4B18E93A10C"
-					type: "advancement"
+					item: "minecraft:crafting_table"
+					title: "A crafting table"
+					type: "item"
 				}
 				{
-					advancement: "minecraft:story/upgrade_tools"
-					criterion: ""
 					id: "5A27C4B18E93A10D"
-					type: "advancement"
+					item: "minecraft:stone_pickaxe"
+					title: "A stone pickaxe"
+					type: "item"
 				}
 				{
 					count: 16

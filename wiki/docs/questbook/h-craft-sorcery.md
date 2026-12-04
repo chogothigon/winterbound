@@ -117,7 +117,7 @@ With a filled jar nearby, an imbuement chamber works far faster, and it can make
 
 **To do:**
 
-- Earn an advancement
+- An imbuement chamber
 - My chamber imbued something with Source from a jar
 
 **After:** A Jar for the Garden
@@ -130,7 +130,7 @@ Place the apparatus on an arcane core, set pedestals around it holding the ingre
 
 **To do:**
 
-- Earn an advancement
+- An enchanting apparatus
 - I crafted something on my apparatus
 
 **After:** Imbued
@@ -143,7 +143,7 @@ Upgrade your novice book into a mage's book. It holds more glyphs and stronger a
 
 **To do:**
 
-- Earn an advancement
+- An apprentice spell book
 
 **After:** Your First Glyphs
 
@@ -163,7 +163,7 @@ Give it a filter scroll if it should only carry certain items. Tick the box once
 
 **To do:**
 
-- Earn an advancement
+- A starbuncle charm
 - My Starbuncle carries items from one container to another
 
 **After:** The Enchanting Apparatus
@@ -176,7 +176,7 @@ Get a whirlisprig charm and release the spirit in a varied garden. It helps near
 
 **To do:**
 
-- Earn an advancement
+- A whirlisprig charm
 
 **After:** The Enchanting Apparatus
 
@@ -200,7 +200,7 @@ A warp scroll remembers a place. Sneak-use it to bind it, then use it anywhere t
 
 **To do:**
 
-- Earn an advancement
+- A warp scroll
 
 **After:** The Enchanting Apparatus
 
@@ -212,7 +212,7 @@ A spell turret casts whatever spell you inscribe into it when it gets a redstone
 
 **To do:**
 
-- Earn an advancement
+- A basic spell turret
 - My turret casts on a redstone signal
 
 **After:** Keeper of Your Own Brazier
@@ -225,7 +225,7 @@ Iron's Spells is a separate kind of magic: you inscribe scrolls into a spellbook
 
 **To do:**
 
-- Earn an advancement
+- An inscription table
 
 **After:** A Spark of Source
 
@@ -249,7 +249,7 @@ Upgrade all the way to an archmage spell book. It holds the most glyphs and the 
 
 **To do:**
 
-- Earn an advancement
+- An archmage spell book
 
 **After:** A Mage's Spell Book
 

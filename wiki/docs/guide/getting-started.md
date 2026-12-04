@@ -15,6 +15,10 @@ WinterBound is installed through the CurseForge app. Give it **8 GB of memory** 
 
 Press **E**, then hover over an item. **R** shows its recipe and **U** shows what it is used in. Most quests also say where to look.
 
+## The story and what is real
+
+The Chronicle tells the story of the North through journal pages, letters and books you receive as quest rewards: the Warden who kept the old hall, Fenn the railwayman, Corwin the astronomer. The old hall is long gone; you choose where the new one stands. Villagers come from the Minecraft Comes Alive mod: you can talk, give gifts, hire and befriend them, but they do not know the story or speak its lines. When a quest says *imagine* or *roleplay*, the scene is yours to play out; what the quest checks is always stated in its task list.
+
 ## Playing together
 
 Personal quests are yours alone. Community projects are shared: everyone's offerings go into the same project. Before anyone contributes, the host should pick a campaign size that matches the group (see [Hosting a world](hosting.md)).

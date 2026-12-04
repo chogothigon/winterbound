@@ -89,8 +89,8 @@ If you haven't found coal, burn logs in a furnace for charcoal. An axe and a sho
 
 **To do:**
 
-- Earn an advancement
-- Earn an advancement
+- A crafting table
+- A stone pickaxe
 - 16 × Torch
 
 **After:** Snowfall

@@ -12,7 +12,7 @@ Combine andesite with iron nuggets (or zinc nuggets) in a crafting grid. Shafts,
 
 **To do:**
 
-- Earn an advancement
+- Andesite alloy
 
 ## Turning Power
 
@@ -97,7 +97,7 @@ Build a precision mechanism by sequenced assembly: a gold sheet passes under a d
 
 **To do:**
 
-- Earn an advancement
+- A precision mechanism
 
 **After:** A Helping Hand
 
@@ -123,7 +123,7 @@ Mix copper and zinc in a basin heated by a lit blaze burner. Brass opens up Crea
 
 **To do:**
 
-- Earn an advancement
+- A brass ingot
 
 **After:** Crushing Wheels
 
@@ -257,7 +257,7 @@ Craft some train track. Trains come later, but the Northern Railway project take
 
 **To do:**
 
-- Earn an advancement
+- Any train track
 
 **After:** A Sweet Production Line
 

@@ -12,7 +12,7 @@ Cabbages, tomatoes, onions and rice grow wild in small patches. Break one to col
 
 **To do:**
 
-- Earn an advancement
+- Cabbage or tomato seeds, an onion or rice
 
 ## The Cutting Board
 
@@ -89,7 +89,7 @@ Craft a knife. It slices crops and meat on a cutting board, and cutting tall gra
 
 **To do:**
 
-- Earn an advancement
+- Any knife
 
 ## Rich Soil
 
@@ -99,7 +99,7 @@ Craft organic compost and place it near water or mushrooms in the light. Over ti
 
 **To do:**
 
-- Earn an advancement
+- Rich soil
 
 **After:** Over the Fire
 
@@ -135,7 +135,7 @@ Kill a pig or hoglin with a knife in hand to get ham. It slow-cooks into some of
 
 **To do:**
 
-- Earn an advancement
+- Ham or smoked ham
 
 **After:** The Cutting Board
 
@@ -159,7 +159,7 @@ Craft a mortar and pestle. Croptopia's dishes need flour, spices and pastes, and
 
 **To do:**
 
-- Earn an advancement
+- A mortar and pestle
 
 **After:** Over the Fire
 
@@ -209,7 +209,7 @@ Set up a trader of your own and stock it with bread, pies or cakes. Hearth Coins
 
 **To do:**
 
-- Earn an advancement
+- Any trader block
 
 **After:** A Delivery for the Bakery
 

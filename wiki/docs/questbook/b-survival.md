@@ -54,7 +54,7 @@ Iron ore is common in caves and cliffs. Smelt it in a furnace. Iron tools mine f
 
 **To do:**
 
-- Earn an advancement
+- An iron ingot
 
 **After:** The Ruined Cellar
 
@@ -66,7 +66,7 @@ Any piece of armour counts: an iron helmet is a good first one, because it is ch
 
 **To do:**
 
-- Earn an advancement
+- Any piece of iron armour
 
 **After:** Iron
 
@@ -88,13 +88,15 @@ Out here, Christmas isn't a date on the calendar. The Christmas chapters have ba
 
 *Act I: A Cold Beginning*
 
-Digging out a cellar, you hit worked stone: an old floor under the snow, and in the middle of it a flat hearthstone carved with a seal you don't recognise, a star over three peaks.
+Every homestead in the North stands on older ground. The people who lived here before you kept a hearth burning through the worst winters and marked their work with a seal: a star over three peaks.
 
-Someone lived here long before the village. To dig deeper you'll need better tools than stone.
+To learn what became of them you will need better tools than stone. Finish this chapter's workshop and the questbook hands you the first page of their Warden's journal.
+
+This is the story's opening. There is nothing hidden to dig for: build your cellar wherever you like.
 
 **To do:**
 
-- Let's find out what's down there
+- Let's find out what happened here
 
 ## Tools That Last
 
@@ -104,7 +106,7 @@ Iron tools mine faster and last much longer. An iron pickaxe can also mine gold,
 
 **To do:**
 
-- Earn an advancement
+- An iron pickaxe
 
 **After:** Iron
 
@@ -162,7 +164,7 @@ A blast furnace smelts ores and metal tools twice as fast as a furnace. It needs
 
 Set up a proper workshop: a furnace and a blast furnace, an anvil, a crafting table and chests for your metals.
 
-With iron tools you finally break through the old hearthstone. Under it, wrapped in oilcloth, is a single page of a journal.
+When you tick it off, the questbook gives you a page of the Warden's journal: the first clue to the old settlement and its Commission.
 
 **To do:**
 

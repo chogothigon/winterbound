@@ -104,6 +104,11 @@
       "path": "config/tips.json",
       "sha256": "fc9662a10e2397d7bc43b91c83023dfd7861f4d9dbac6d5d74a28612aece3a02",
       "reason": "Tips mod: built-in tipsmod namespace ignored so loading screens show WinterBound tips (title-screen batch, ADR-048); tip width 35% -> 25% of the screen so the pause-menu tip box clears the hearts at GUI scales 3 and 4 (final client acceptance 2026-12-02)."
+    },
+    {
+      "path": "config/inventoryhud-client.toml",
+      "sha256": "c499526a1909a9242943f8013a4d098af8db1e140fcfd541aaddba6369d7883b",
+      "reason": "Inventory HUD+ (RC3, owner screenshot 2026-12-03): mod defaults kept (armour, hands, arrows, inventory icon and potions shown) but the inventory icon and arrow counter move from the hotbar row (Y 20) to the row above the armour column (Y 88), so the free-slot count no longer covers Cold Sweat's world-temperature gauge and the arrow count clears the offhand slot."
     }
   ],
   "mutableFileReasons": {

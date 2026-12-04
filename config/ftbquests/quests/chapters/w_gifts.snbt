@@ -161,7 +161,7 @@
 			]
 			description: [
 				"Santa reads the list one last time, ticks the last name, and says the festival can begin."
-				"Ask any villager in town: they will tell you about their present."
+				"Tick this when everyone on your town's list, settlers and villagers alike, has received a gift."
 			]
 			icon: "winterbound:wrapped_gift"
 			id: "5A27C4B2001F0007"

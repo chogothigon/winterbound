@@ -203,14 +203,14 @@
       "subtitle": "Snowmancy",
       "icon": "minecraft:carved_pumpkin",
       "description": [
-        "Build a snowman companion with Snowmancy. It follows you and helps out, and it's very happy in this climate."
+        "Build a snowman companion with Snowmancy. A frozen snowman comes from the &fSnowman Builder&r, not a crafting grid: craft the builder (&fR&r on it in JEI), fill it as its screen shows and wait. Place the frozen snowman to wake your companion. It follows you and helps out, and it's very happy in this climate."
       ],
       "tasks": [
         {
           "id": "5A27C4B200021008",
-          "type": "advancement",
-          "advancement": "snowmancy:snowman_companion",
-          "criterion": ""
+          "type": "item",
+          "item": "snowmancy:frozen_snowman",
+          "title": "A frozen snowman"
         }
       ],
       "deps": [
@@ -231,9 +231,9 @@
       "tasks": [
         {
           "id": "5A27C4B200021009",
-          "type": "advancement",
-          "advancement": "alexsmobs:alexsmobs/hummingbird_feeder",
-          "criterion": ""
+          "type": "item",
+          "item": "alexsmobs:hummingbird_feeder",
+          "title": "A hummingbird feeder"
         }
       ],
       "deps": [

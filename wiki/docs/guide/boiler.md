@@ -1,38 +1,45 @@
 # Heating a home: the boiler
 
-A campfire warms the air near it. A **boiler** keeps a whole closed building warm. In WinterBound it runs by itself (Cold Sweat's automatic mode): it only burns fuel while someone inside its reach actually needs warming.
+A campfire warms the air near it. A **boiler** keeps a whole closed building warm. In WinterBound you switch it on and off yourself with **redstone**, usually a lever: it burns fuel and heats only while it is powered.
+
+## Recipes
+
+Both are in JEI: hover over *Boiler* or *Smokestack* (in the questbook too) and press **R**.
+
+- **Boiler:** a furnace surrounded by eight cobblestone.
+- **Smokestack:** six cobblestone in two columns make four.
+- **Lever:** a stick on top of a cobblestone.
 
 ## Setup
 
 ```
         [smokestack]      <- directly on top of the boiler
-        [  boiler  ]      <- indoors, coal or charcoal inside
+ [lever][  boiler  ]      <- indoors, coal or charcoal inside
   ######################
   #                    #   roof over the rooms you want warm
   #   you, indoors     #   doors closed, no gaps in the walls
   ######################
 ```
 
-1. **Craft a boiler:** a furnace surrounded by eight cobblestone.
-2. **Craft smokestacks:** six cobblestone in two columns make four.
-3. Place the boiler **inside** your home and put a smokestack **directly on top** of it. More smokestacks can go above to lead the smoke through the roof.
-4. Open the boiler and add **coal or charcoal**.
-5. Stand inside under your roof. The warm air spreads through connected rooms over about a minute; you get the **Warmth** effect while it reaches you.
+1. Place the boiler **inside** your home and put a smokestack **directly on top** of it. More smokestacks can go above to lead the smoke through the roof.
+2. Open the boiler and add **coal or charcoal**.
+3. Place a **lever** on the side of the boiler (or on a block touching it) and **flip it on**. Any redstone signal works: a button only gives a short pulse, so use a lever, a redstone torch or a redstone block for steady heat.
+4. The boiler lights up and starts burning fuel. Stand inside under your roof: the warm air spreads through connected rooms over about a minute and you get the **Warmth** effect while it reaches you.
+5. Flip the lever **off** when you leave or the house is warm enough. A powered boiler keeps burning fuel whether anyone is cold or not.
 
-The quest *Heat for the Whole House* completes when you stand under a roof within 16 blocks of a boiler you placed, with a smokestack on it and fuel inside.
+The quest *Heat for the Whole House* completes when you stand under a roof within 16 blocks of a boiler you placed that is **lit**: powered, fuelled and with a smokestack on it. You do not need to carry a boiler or smokestack for the quest; their entries in the quest are only there so you can press R on them.
 
 ## Troubleshooting
 
 | What you see | Why | What to do |
 |---|---|---|
-| The boiler looks idle and the fuel does not go down | Nobody near it is cold. The room is already warm enough, so it saves fuel. | Nothing. It starts by itself when it gets colder. |
-| You are cold indoors and nothing happens | No smokestack directly on top, no fuel, or you are outside its reach. | Check the smokestack, add coal, stand in a room connected to the boiler. |
+| The boiler is not lit | No redstone signal, or no fuel. | Flip the lever on (or check it touches the boiler) and add coal or charcoal. |
+| It is lit but you stay cold | No smokestack directly on top, or you are outside its reach. | Check the smokestack and stand in a room connected to the boiler. |
 | Warm in one room, cold in another | Heat travels through open air; walls, closed doors and long corridors stop it. | Put the boiler centrally, or build a second one. |
 | Cold near the door | Open doors and gaps let the heat out, and the sky above a gap counts as outdoors. | Close doors and fill gaps in the roof. |
-| The quest does not complete | You did not place the boiler yourself, there is no fuel, or the quest before it is not done yet. | Place your own boiler, add fuel and finish *A Door That Shuts* first. |
-
-The boiler does not show a lit fire while it runs automatically; the Warmth effect and the slowly falling fuel are the signs that it is working.
+| The fuel runs out quickly | A powered boiler burns all the time. | Turn the lever off when you do not need heat. |
+| The quest does not complete | You did not place the boiler yourself, it is not lit, or the quest before it is not done yet. | Place your own boiler, power it, add fuel and finish *A Door That Shuts* first. |
 
 ## Later: the hearth
 
-The Cold Sweat **hearth** in Act III (*A Hearth for the Hall*) heats a larger area and can also cool. It needs nether brick and soul sand, which can be traded for.
+The Cold Sweat **hearth** in Act III (*A Hearth for the Hall*) heats a larger area and can also cool. It needs nether brick and soul sand, which can be traded for. Like the boiler, it runs while it has a redstone signal.

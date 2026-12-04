@@ -123,10 +123,10 @@
 			subtitle: "See landmarks from afar"
 			tasks: [
 				{
-					advancement: "twilightforest:magic_map"
-					criterion: ""
 					id: "5A27C4B200061007"
-					type: "advancement"
+					item: "twilightforest:filled_magic_map"
+					title: "A filled magic map"
+					type: "item"
 				}
 			]
 			title: "Magic Maps"

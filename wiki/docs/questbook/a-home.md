@@ -82,21 +82,27 @@ Four chests: one for food, one for building blocks, one for ores and one for eve
 
 *A boiler with a smokestack*
 
-A fire only warms the air near it. A boiler keeps a whole closed building warm, and in this pack it runs by itself whenever someone nearby is cold.
+A fire only warms the air near it. A boiler keeps a whole closed building warm while a redstone signal keeps it running.
 
-1. Craft a boiler: a furnace surrounded by cobblestone.
+1. Craft a boiler (a furnace surrounded by cobblestone) and smokestacks (six cobblestone make four). Press R on either item below to see its recipe.
 
-2. Place it indoors, then put a smokestack directly on top of it.
+2. Place the boiler inside your home and put a smokestack directly on top of it.
 
-3. Open it and give it coal or charcoal.
+3. Open the boiler and give it coal or charcoal.
 
-4. Stand inside under your roof. The warm air spreads through the rooms over about a minute.
+4. Put a lever on the boiler (or power it with any redstone signal) and switch it on. It lights up while it burns.
 
-Heat leaks out of gaps and open doors and never reaches you outdoors. The boiler only burns fuel while someone nearby needs warming, so on a mild day it may look idle. If it never warms you, check the smokestack, the fuel and that the room is closed.
+5. Stay indoors under your roof. The warm air spreads through connected rooms over about a minute.
+
+The quest completes while you stand under a roof within 16 blocks of a lit boiler that you placed, with a smokestack on top. You do not need to carry a boiler: the two items below are only there for their recipes.
+
+Not warming? Check the lever is on, the boiler has fuel and a smokestack, and that doors are shut. Heat never reaches you outdoors.
 
 **To do:**
 
-- Stand indoors near a fuelled boiler you built
+- Stand indoors near your lit boiler
+- Boiler (optional; R for recipe)
+- Smokestack (optional; R for recipe)
 
 **After:** A Door That Shuts
 
@@ -116,9 +122,13 @@ Place the skis on snow, then use them again to step in. Your movement keys push 
 
 ## Light on Powder Snow <small>Optional</small>
 
-*Leather or wool boots*
+*Walk across it in leather boots*
 
-Powder snow swallows anyone who walks into it. Leather boots, including the wool ones, let you walk across it instead of sinking.
+Powder snow is a soft, pale block found on snowy slopes and mountains, and it collects in cauldrons in the snow. It is not the same as ordinary snow blocks or the thin snow layers on the ground: anyone without the right boots sinks into it and freezes.
+
+Put on leather boots (the wool boots recipe makes leather boots too), find powder snow and walk across it. With the boots you stay on top instead of sinking.
+
+Completes the moment you walk on powder snow wearing leather boots. Minecraft itself notices exactly that (its 'Light as a Rabbit' advancement), so this quest listens for it.
 
 **To do:**
 

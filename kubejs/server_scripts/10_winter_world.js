@@ -71,6 +71,11 @@ ServerEvents.tags('item', event => {
   event.add('winterbound:armor/arctic', pieces('twilightforest', 'arctic'))
   event.add('winterbound:armor/fur', pieces('cold_sweat', 'goat_fur'))
   event.add('winterbound:armor/gold', pieces('minecraft', 'golden'))
+  // RC3: item tags for quests that used to wait for an advancement but are really about owning the item.
+  event.add('winterbound:instruments', ['immersive_melodies:bagpipe', 'immersive_melodies:didgeridoo', 'immersive_melodies:flute', 'immersive_melodies:lute', 'immersive_melodies:piano', 'immersive_melodies:triangle',
+    'immersive_melodies:trumpet', 'immersive_melodies:tiny_drum', 'immersive_melodies:vielle', 'immersive_melodies:ender_bass', 'immersive_melodies:handpan'])
+  event.add('winterbound:fd_seeds', ['farmersdelight:cabbage_seeds', 'farmersdelight:tomato_seeds', 'farmersdelight:onion', 'farmersdelight:rice'])
+  event.add('winterbound:ham', ['farmersdelight:ham', 'farmersdelight:smoked_ham'])
   // 0.10 Act II.4: any Macaw's paving block, and any street lamp.
   event.add('winterbound:paving', /^mcwpaths:/)
   event.add('winterbound:street_lamps', ['mcwlights:classic_street_lamp', 'mcwlights:double_street_lamp', 'maidensmerrymaking:lamp_post'])

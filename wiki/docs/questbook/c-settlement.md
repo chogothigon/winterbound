@@ -1,6 +1,6 @@
 # A Forgotten Settlement
 
-*Find the old hall, meet the people who stayed, and open the Commission register again.*
+*Choose a place for a new hall, meet the villagers and open the Commission register again.*
 
 7 quests.
 
@@ -8,23 +8,27 @@
 
 *Act II: The Last Hearth*
 
-The page is signed by someone called I. Marrow, Warden. It talks about a hall, a hearth that must not go out, and a star that went missing from the sky.
+Page One of I. Marrow's journal talks about a hall, a hearth that must not go out, and a star that went missing from the sky.
 
-The villagers know the old hall: it stood in the middle of town, where the oldest stones are. Nobody has kept a fire there for years.
-
-**To do:**
-
-- Let's find the hall
-
-## The Old Road
-
-*Follow the oldest stones*
-
-Walk the village and look for what's older than the houses: worn cobblestone under the snow, a well, a bell, foundations with nothing on them. That is where the hall stood.
+That hall is long gone. Nobody alive remembers it and nothing of it is left to find, so the North needs a new one: a shared hall where everyone can gather and keep the fire. This chapter is about choosing its place, meeting the neighbours and opening the Commission there.
 
 **To do:**
 
-- I found where the old hall stood
+- Let's build a new hall
+
+## A Place for the Hall
+
+*Somewhere everyone can reach*
+
+Choose where the new hall will stand. Good spots are the middle of a village you have found, a crossroads between friends' homes, or beside your own house if you play alone.
+
+Any building works. The hall is simply where you will put the Commission desk now and, later, the hearth.
+
+When you tick this off, the questbook gives you the first page of the Commission's register, which explains what the Commission was.
+
+**To do:**
+
+- I've chosen where the hall will stand
 
 **After:** The Warden's Page
 
@@ -32,7 +36,9 @@ Walk the village and look for what's older than the houses: worn cobblestone und
 
 *Talk to the villagers*
 
-The villagers here have names, families and long memories. Right-click one to talk; ask about the town, give them a small gift, and see who remembers the Warden. Some will trade, some will work for you, and a few might become friends.
+The villagers in WinterBound have names, families, moods and jobs. Right-click one to open their menu: you can chat with them, give a gift you are holding, or ask them to follow you or stay put.
+
+The hearts on the menu show how much they like you. Friends give better trades and can be hired for work, and a few may become family. Talk to three villagers and give at least one of them a small gift.
 
 **To do:**
 
@@ -54,17 +60,17 @@ Villagers with a job trade at their workstation. Emeralds buy tools, food and ma
 
 ## The Commission Desk
 
-*Rebuild it in the hall*
+*Set it up in the hall*
 
-Under the hall's broken stairs, wrapped in oilcloth, is the Commission register: lists of what each town needed and who brought it. Build a desk for it (planks, a barrel and a campfire) and set it up where the hall used to be.
+The Commission's register lives on in its desks: every Commission desk opens the same shared register, wherever it stands. Build one (planks, a barrel and a campfire; press R on the desk for the recipe) and set it up in your new hall.
 
-Right-click the desk with an empty hand to read it. Every desk anywhere in the world opens the same register, so a far-off homestead can have its own.
+Right-click the desk with an empty hand to read it. Because every desk opens the same register, a far-off homestead can have its own.
 
 **To do:**
 
 - Hearth offering
 
-**After:** The Old Road
+**After:** A Place for the Hall
 
 ## Reading the Register
 
@@ -84,7 +90,7 @@ The register lists every shared project the North can take on, what each one nee
 
 Hold what you want to give, right-click the desk and it shows how much it's worth before anything is taken. Click Confirm to deliver it. Bread, planks, stone bricks and lanterns all help the first project.
 
-On the last page of the register, someone has pinned another sheet of the Warden's journal.
+Your reward is the second page of the Warden's journal.
 
 **To do:**
 

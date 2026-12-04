@@ -233,9 +233,9 @@
       "tasks": [
         {
           "id": "5A27C4B20001100B",
-          "type": "advancement",
-          "advancement": "ae2:main/fluix",
-          "criterion": ""
+          "type": "item",
+          "item": "ae2:fluix_crystal",
+          "title": "A fluix crystal"
         }
       ],
       "deps": [
@@ -262,9 +262,9 @@
         },
         {
           "id": "5A27C4B20001100D",
-          "type": "advancement",
-          "advancement": "ae2:main/controller",
-          "criterion": ""
+          "type": "item",
+          "item": "ae2:controller",
+          "title": "An ME controller"
         },
         {
           "id": "5A27C4B20001100E",
@@ -293,9 +293,9 @@
       "tasks": [
         {
           "id": "5A27C4B20001100F",
-          "type": "advancement",
-          "advancement": "ae2:main/crafting_cpu",
-          "criterion": ""
+          "type": "item",
+          "item": "ae2:crafting_unit",
+          "title": "A crafting unit"
         },
         {
           "id": "5A27C4B200011013",
@@ -322,9 +322,9 @@
       "tasks": [
         {
           "id": "5A27C4B200011010",
-          "type": "advancement",
-          "advancement": "ae2:main/pattern_encoding_terminal",
-          "criterion": ""
+          "type": "item",
+          "item": "ae2:pattern_encoding_terminal",
+          "title": "A pattern encoding terminal"
         }
       ],
       "deps": [

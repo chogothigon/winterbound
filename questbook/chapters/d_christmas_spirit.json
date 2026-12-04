@@ -415,9 +415,15 @@
       "tasks": [
         {
           "id": "5A27C4B18E939114",
-          "type": "advancement",
-          "advancement": "immersive_melodies:misc/instruments",
-          "criterion": ""
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:instruments"
+            }
+          },
+          "title": "Any instrument"
         }
       ]
     },

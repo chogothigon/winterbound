@@ -112,13 +112,13 @@ Give the hall a seat for every settler, a long table and something on the walls 
 
 **After:** A Hall Around the Fire
 
-## Supplies from the Old Stores
+## Supplies from the Commission
 
 *Collect at the Commission*
 
-When the hearth is lit, the Commission releases what the old hall had in store: timber, stone, glass, lanterns and campfires for the town to build with.
+When the hearth is lit, the Commission sends supplies for the town: timber, stone, glass, lanterns and campfires for the town to build with.
 
-Put an empty chest against a Commission desk, open the desk and click Collect supplies. Anyone who helped the fire can do it, or the host. It happens once for the whole town, so share it out.
+Put empty chests against a Commission desk (one double chest holds it all), open the desk and click Collect supplies. If it does not all fit, empty the chests and click Collect the rest. Anyone who helped the fire can do it, or the host. It is one delivery for the whole town, so share it out.
 
 **To do:**
 
@@ -144,7 +144,7 @@ If you came north after the fire was lit, help whatever the Commission is workin
 
 *The town has a heart again*
 
-The fire in the hall burns day and night again, and people come in from the cold to sit by it. Under the old hearthstone, where the fire used to be, is the last page of the Warden's journal.
+The fire in the hall burns day and night again, and people come in from the cold to sit by it. Your reward is the last page of the Warden's journal.
 
 The town is alive. Now it needs to be a town: neighbours, roads and trade.
 
@@ -152,4 +152,4 @@ The town is alive. Now it needs to be a town: neighbours, roads and trade.
 
 - The hearth is lit
 
-**After:** Supplies from the Old Stores, An Ember to Keep
+**After:** Supplies from the Commission, An Ember to Keep

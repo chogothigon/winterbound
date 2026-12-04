@@ -127,7 +127,7 @@ Applied Energistics 2 is a digital storage network. It's powerful and never need
 
 **To do:**
 
-- Earn an advancement
+- A fluix crystal
 
 **After:** Sorting by Machine
 
@@ -140,7 +140,7 @@ Find all four inscriber presses in meteorites, craft a controller, and make your
 **To do:**
 
 - Earn an advancement
-- Earn an advancement
+- An ME controller
 - Item storage cell 1k (ae2)
 
 **After:** Certus and Fluix
@@ -155,7 +155,7 @@ Prefer Create? Factory gauges in Engineering do the same job without a network.
 
 **To do:**
 
-- Earn an advancement
+- A crafting unit
 - My network crafted something I asked for
 
 **After:** An ME Network
@@ -168,7 +168,7 @@ Craft a pattern encoding terminal. Patterns tell the network how to make somethi
 
 **To do:**
 
-- Earn an advancement
+- A pattern encoding terminal
 
 **After:** An ME Network
 

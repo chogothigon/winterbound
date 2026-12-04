@@ -38,7 +38,10 @@ const KNOWN_SOURCES = {
   'twilightforest:naga_trophy': 'Naga drop', 'twilightforest:lich_trophy': 'Twilight Lich drop',
   'twilightforest:minoshroom_trophy': 'Minoshroom drop', 'twilightforest:hydra_trophy': 'Hydra drop',
   'winterbound:lantern_of_the_longest_night': 'world reward for first surviving the Longest Night',
-  'winterbound:night_watch_medal': 'personal reward for the first real watch (Dawn quest)'
+  'winterbound:night_watch_medal': 'personal reward for the first real watch (Dawn quest)',
+  // RC3: possession tasks that replaced inventory advancements.
+  'snowmancy:frozen_snowman': 'made in the Snowmancy Snowman Builder, not a crafting grid',
+  'twilightforest:filled_magic_map': 'use an empty Magic Map in the Twilight Forest'
 }
 
 const rows = []

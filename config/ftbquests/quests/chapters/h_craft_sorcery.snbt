@@ -232,10 +232,10 @@
 			subtitle: "Gems, essences and more"
 			tasks: [
 				{
-					advancement: "ars_nouveau:imbuement_chamber"
-					criterion: ""
 					id: "5A27C4B18E93410A"
-					type: "advancement"
+					item: "ars_nouveau:imbuement_chamber"
+					title: "An imbuement chamber"
+					type: "item"
 				}
 				{
 					id: "5A27C4B18E93411B"
@@ -260,10 +260,10 @@
 			subtitle: "Pedestals around a core"
 			tasks: [
 				{
-					advancement: "ars_nouveau:enchanting_apparatus"
-					criterion: ""
 					id: "5A27C4B18E93410B"
-					type: "advancement"
+					item: "ars_nouveau:enchanting_apparatus"
+					title: "An enchanting apparatus"
+					type: "item"
 				}
 				{
 					id: "5A27C4B18E93411C"
@@ -288,10 +288,10 @@
 			subtitle: "More glyphs, stronger spells"
 			tasks: [
 				{
-					advancement: "ars_nouveau:apprentice_spell_book"
-					criterion: ""
 					id: "5A27C4B18E93410C"
-					type: "advancement"
+					item: "ars_nouveau:apprentice_spell_book"
+					title: "An apprentice spell book"
+					type: "item"
 				}
 			]
 			title: "A Mage's Spell Book"
@@ -318,10 +318,10 @@
 			subtitle: "Specialist"
 			tasks: [
 				{
-					advancement: "ars_nouveau:starby_charm"
-					criterion: ""
 					id: "5A27C4B18E93410D"
-					type: "advancement"
+					item: "ars_nouveau:starbuncle_charm"
+					title: "A starbuncle charm"
+					type: "item"
 				}
 				{
 					id: "5A27C4B18E93411D"
@@ -346,10 +346,10 @@
 			subtitle: "Whirlisprig"
 			tasks: [
 				{
-					advancement: "ars_nouveau:whirlisprig_charm"
-					criterion: ""
 					id: "5A27C4B18E93410E"
-					type: "advancement"
+					item: "ars_nouveau:whirlisprig_charm"
+					title: "A whirlisprig charm"
+					type: "item"
 				}
 			]
 			title: "A Garden Spirit"
@@ -392,10 +392,10 @@
 			subtitle: "Bring everyone home"
 			tasks: [
 				{
-					advancement: "ars_nouveau:warp_scroll"
-					criterion: ""
 					id: "5A27C4B18E934110"
-					type: "advancement"
+					item: "ars_nouveau:warp_scroll"
+					title: "A warp scroll"
+					type: "item"
 				}
 			]
 			title: "The Warp Scroll"
@@ -415,10 +415,10 @@
 			subtitle: "A turret that casts for you"
 			tasks: [
 				{
-					advancement: "ars_nouveau:basic_spell_turret"
-					criterion: ""
 					id: "5A27C4B18E934111"
-					type: "advancement"
+					item: "ars_nouveau:basic_spell_turret"
+					title: "A basic spell turret"
+					type: "item"
 				}
 				{
 					id: "5A27C4B18E93411E"
@@ -443,10 +443,10 @@
 			subtitle: "A second school of magic"
 			tasks: [
 				{
-					advancement: "irons_spellbooks:make_inscription_table"
-					criterion: ""
 					id: "5A27C4B18E934112"
-					type: "advancement"
+					item: "irons_spellbooks:inscription_table"
+					title: "An inscription table"
+					type: "item"
 				}
 			]
 			title: "Iron's Inscription Table"
@@ -491,10 +491,10 @@
 			subtitle: "The largest spell book"
 			tasks: [
 				{
-					advancement: "ars_nouveau:archmage_spell_book"
-					criterion: ""
 					id: "5A27C4B18E934114"
-					type: "advancement"
+					item: "ars_nouveau:archmage_spell_book"
+					title: "An archmage spell book"
+					type: "item"
 				}
 			]
 			title: "Archmage of the North"

@@ -96,7 +96,7 @@ Leave a stall for every profession: cooks, builders, engineers, mages and hunter
 
 When the market is raised, the Commission releases timber, stone, awning cloth, lanterns, chains and garlands for the stalls.
 
-Put an empty chest against a Commission desk, open the desk and click Collect supplies. Anyone who helped can do it, or the host. It happens once for the whole town.
+Put empty chests against a Commission desk, open the desk and click Collect supplies. If it does not all fit, empty the chests and click Collect the rest. Anyone who helped can do it, or the host. It is one delivery for the whole town.
 
 **To do:**
 

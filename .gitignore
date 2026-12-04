@@ -69,6 +69,7 @@
 !/config/coldsweat/item.toml
 !/config/christmas_festivity_common.toml
 !/config/tips.json
+!/config/inventoryhud-client.toml
 !/config/mca.json
 !/config/fancymenu/
 /config/fancymenu/*

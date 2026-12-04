@@ -21,9 +21,15 @@
       "tasks": [
         {
           "id": "5A27C4B18E937101",
-          "type": "advancement",
-          "advancement": "farmersdelight:main/get_fd_seed",
-          "criterion": ""
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:fd_seeds"
+            }
+          },
+          "title": "Cabbage or tomato seeds, an onion or rice"
         }
       ]
     },
@@ -182,9 +188,15 @@
       "tasks": [
         {
           "id": "5A27C4B18E937100",
-          "type": "advancement",
-          "advancement": "farmersdelight:main/craft_knife",
-          "criterion": ""
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "forge:tools/knives"
+            }
+          },
+          "title": "Any knife"
         }
       ]
     },
@@ -202,9 +214,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E937108",
-          "type": "advancement",
-          "advancement": "farmersdelight:main/get_rich_soil",
-          "criterion": ""
+          "type": "item",
+          "item": "farmersdelight:rich_soil",
+          "title": "Rich soil"
         }
       ],
       "deps": [
@@ -271,9 +283,15 @@
       "tasks": [
         {
           "id": "5A27C4B18E93710B",
-          "type": "advancement",
-          "advancement": "farmersdelight:main/get_ham",
-          "criterion": ""
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "winterbound:ham"
+            }
+          },
+          "title": "Ham or smoked ham"
         }
       ],
       "deps": [
@@ -317,9 +335,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E93710D",
-          "type": "advancement",
-          "advancement": "croptopia:mortar_and_pestle",
-          "criterion": ""
+          "type": "item",
+          "item": "croptopia:mortar_and_pestle",
+          "title": "A mortar and pestle"
         }
       ],
       "deps": [
@@ -425,9 +443,15 @@
       "tasks": [
         {
           "id": "5A27C4B18E937111",
-          "type": "advancement",
-          "advancement": "lightmanscurrency:currency/trader",
-          "criterion": ""
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "lightmanscurrency:trader"
+            }
+          },
+          "title": "Any trader block"
         }
       ],
       "deps": [

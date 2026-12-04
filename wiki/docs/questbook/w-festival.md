@@ -32,7 +32,7 @@ Everyone who gave at least 24 points to the festival receives a set of festival 
 
 *For the whole town, once*
 
-When preparations are complete, the Commission releases trees, lights, garlands, music and a feast. Collect them at a desk into an empty chest and dress the square.
+When preparations are complete, the Commission releases trees, lights, garlands, music and a feast. Collect them into empty chests against a Commission desk, in as many trips as it takes, and dress the square.
 
 **To do:**
 

@@ -179,15 +179,15 @@
       "tasks": [
         {
           "id": "5A27C4B18E93A10C",
-          "type": "advancement",
-          "advancement": "minecraft:story/root",
-          "criterion": ""
+          "type": "item",
+          "item": "minecraft:crafting_table",
+          "title": "A crafting table"
         },
         {
           "id": "5A27C4B18E93A10D",
-          "type": "advancement",
-          "advancement": "minecraft:story/upgrade_tools",
-          "criterion": ""
+          "type": "item",
+          "item": "minecraft:stone_pickaxe",
+          "title": "A stone pickaxe"
         },
         {
           "id": "5A27C4B18E93A10E",

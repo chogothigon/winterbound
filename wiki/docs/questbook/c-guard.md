@@ -68,7 +68,7 @@ Ranged defence keeps monsters off the walls. Make 64 arrows; fletchers sell them
 
 *For the whole town, once*
 
-When the Guard is ready, the Commission releases stone, walls, iron bars, arrows and field rations for the fort around the Star Ward. Collect them at a desk into an empty chest.
+When the Guard is ready, the Commission releases stone, walls, iron bars, arrows and field rations for the fort around the Star Ward. It is about eighty stacks: put empty chests against a Commission desk and collect it over several trips.
 
 **To do:**
 

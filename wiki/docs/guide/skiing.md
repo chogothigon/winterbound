@@ -12,7 +12,11 @@ Skis can be made from any wood. A stair goes in the top-left corner, then two pl
  [     ] [     ] [plank]
 ```
 
-Ski sticks (optional): two planks above an iron nugget, in the middle column. The same mod also has sleds, snowboards and a snow shovel; press **R** on any of them in JEI to see their recipes.
+Ski sticks (optional): two planks above an iron nugget, in the middle column. The same mod also has sleds, snowboards and a snow shovel.
+
+## Looking them up in JEI
+
+Skis, sleds and snowboards appear in JEI once per wood: *Skis* nine times (oak, spruce, birch, jungle, acacia, dark oak, mangrove, crimson, warped), and the same for sleds and snowboards. Search `skis`, hover over any of them and press **R** to see the recipe for that wood, or **U** on a plank or stair to find what it makes. The questbook's skis entry opens the same recipes.
 
 The quest accepts skis of any wood.
 

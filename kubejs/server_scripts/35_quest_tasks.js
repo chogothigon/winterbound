@@ -4,7 +4,7 @@
 //   winterbound_gun_practice    personal: hostile mobs you defeated with TaCZ bullets (counts to 5)
 //   winterbound_ritual_operated personal: you activate a brazier you placed in eligible play
 //   winterbound_mixer_built     personal: you placed a Create mechanical mixer yourself in eligible play (proof for A Sweet Production Line)
-//   winterbound_boiler_heating personal: you stand under a roof within 16 blocks of a boiler you placed, with a smokestack on it and fuel inside (RC2)
+//   winterbound_boiler_heating personal: you stand under a roof within 16 blocks of a lit boiler you placed (redstone-powered, fuelled), with a smokestack on it (RC2, lit check RC3)
 //   winterbound_gift_given      personal: gifts you gave that someone else unwrapped or a villager received (counts to 3)
 //   winterbound_rode_train      personal: you rode a Create train at least 48 blocks in one trip
 //   winterbound_rail_journey    personal: you rode a Create train at least 600 blocks in one trip (0.5.0)
@@ -86,6 +86,9 @@ const wbBoilerHeating = player => {
     const boiler = level.getBlock(Number(x), Number(y), Number(z))
     if (String(boiler.id) !== 'cold_sweat:boiler') return false
     if (String(level.getBlock(Number(x), Number(y) + 1, Number(z)).id) !== 'cold_sweat:smokestack') return false
+    // RC3 manual mode: Cold Sweat lights the boiler (LIT=true) only while it is powered by redstone and burning hot
+    // fuel, so 'lit' is the proof that it is heating. HotFuel is checked too in case another mod sets the state.
+    if (String(boiler.properties.get('lit')) !== 'true') return false
     const nbt = boiler.entityData
     return !!nbt && Number(nbt.getInt('HotFuel')) > 0
   })

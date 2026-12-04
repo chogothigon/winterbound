@@ -106,7 +106,7 @@ A nature's compass finds any biome by name.
 
 *Proof the Star was real*
 
-Somewhere beyond the ridge, half buried in snow, something glows faintly. It is warm to the touch.
+Corwin's journal says pieces of the Northern Star fell beyond the mountains and into other worlds, warm to the touch and glowing faintly.
 
 The Observatory confirms it: a piece of the Northern Star. There are more. Expeditions covers the other worlds.
 

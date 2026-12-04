@@ -136,9 +136,9 @@
       "tasks": [
         {
           "id": "5A27C4B200071005",
-          "type": "advancement",
-          "advancement": "blue_skies:everdawn/craft_horizonite_forge",
-          "criterion": ""
+          "type": "item",
+          "item": "blue_skies:horizonite_forge",
+          "title": "A horizonite forge"
         }
       ],
       "deps": [

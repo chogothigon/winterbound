@@ -18,10 +18,16 @@
 			subtitle: "Wild crops grow in patches"
 			tasks: [
 				{
-					advancement: "farmersdelight:main/get_fd_seed"
-					criterion: ""
 					id: "5A27C4B18E937101"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:fd_seeds"
+						}
+					}
+					title: "Cabbage or tomato seeds, an onion or rice"
+					type: "item"
 				}
 			]
 			title: "Seeds for Winter"
@@ -178,10 +184,16 @@
 			subtitle: "Flint works at first"
 			tasks: [
 				{
-					advancement: "farmersdelight:main/craft_knife"
-					criterion: ""
 					id: "5A27C4B18E937100"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "forge:tools/knives"
+						}
+					}
+					title: "Any knife"
+					type: "item"
 				}
 			]
 			title: "A Sharp Knife"
@@ -201,10 +213,10 @@
 			subtitle: "Compost becomes soil"
 			tasks: [
 				{
-					advancement: "farmersdelight:main/get_rich_soil"
-					criterion: ""
 					id: "5A27C4B18E937108"
-					type: "advancement"
+					item: "farmersdelight:rich_soil"
+					title: "Rich soil"
+					type: "item"
 				}
 			]
 			title: "Rich Soil"
@@ -270,10 +282,16 @@
 			subtitle: "A knife on a pig"
 			tasks: [
 				{
-					advancement: "farmersdelight:main/get_ham"
-					criterion: ""
 					id: "5A27C4B18E93710B"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "winterbound:ham"
+						}
+					}
+					title: "Ham or smoked ham"
+					type: "item"
 				}
 			]
 			title: "The Smokehouse"
@@ -316,10 +334,10 @@
 			subtitle: "A mortar and pestle"
 			tasks: [
 				{
-					advancement: "croptopia:mortar_and_pestle"
-					criterion: ""
 					id: "5A27C4B18E93710D"
-					type: "advancement"
+					item: "croptopia:mortar_and_pestle"
+					title: "A mortar and pestle"
+					type: "item"
 				}
 			]
 			title: "Grinding Spices"
@@ -424,10 +442,16 @@
 			subtitle: "Sell what you bake"
 			tasks: [
 				{
-					advancement: "lightmanscurrency:currency/trader"
-					criterion: ""
 					id: "5A27C4B18E937111"
-					type: "advancement"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "lightmanscurrency:trader"
+						}
+					}
+					title: "Any trader block"
+					type: "item"
 				}
 			]
 			title: "The Bakery Counter"

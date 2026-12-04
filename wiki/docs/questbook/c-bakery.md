@@ -104,7 +104,7 @@ Challenge: a production line where the mill feeds the counter without anyone car
 
 *For the whole town, once*
 
-When the bakery opens, the Commission releases brick for the ovens, kitchen tools and a full larder for the first bake. Collect it at a Commission desk into an empty chest.
+When the bakery opens, the Commission releases brick for the ovens, kitchen tools and a full larder for the first bake. It is a large shipment: put empty chests against a Commission desk and collect it in as many trips as it takes.
 
 **To do:**
 

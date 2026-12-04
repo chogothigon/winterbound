@@ -64,7 +64,7 @@ Craft a magic map focus (raven feather, torchberries and glowstone) and turn pap
 
 **To do:**
 
-- Earn an advancement
+- A filled magic map
 
 **After:** Twilight Cartographer
 

@@ -58,7 +58,7 @@
 				"5A27C4B18E933012"
 			]
 			description: [
-				"When the Observatory is built, the Commission releases glass, copper, calcite and Corwin's spare books and charts. Collect them at a desk into an empty chest."
+				"When the Observatory is built, the Commission releases glass, copper, calcite and Corwin's spare books and charts. It is a large shipment: put empty chests against a Commission desk and collect it in as many trips as it takes."
 			]
 			icon: "minecraft:chest"
 			id: "5A27C4B200180002"
@@ -206,6 +206,14 @@
 					]
 					title: "Survey the night sky once"
 					type: "custom"
+				}
+				{
+					consume_items: false
+					id: "5A27C4B18E93311A"
+					item: "winterbound:star_chart"
+					optional_task: true
+					title: "Star Chart (optional; R for recipe)"
+					type: "item"
 				}
 			]
 			title: "Charting the Winter Sky"

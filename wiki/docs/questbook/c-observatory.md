@@ -20,7 +20,7 @@ He saw the Northern Star break, and he tracked where its pieces fell. The Commis
 
 *For the whole town, once*
 
-When the Observatory is built, the Commission releases glass, copper, calcite and Corwin's spare books and charts. Collect them at a desk into an empty chest.
+When the Observatory is built, the Commission releases glass, copper, calcite and Corwin's spare books and charts. It is a large shipment: put empty chests against a Commission desk and collect it in as many trips as it takes.
 
 **To do:**
 
@@ -91,6 +91,7 @@ Indoors or in daylight, nothing happens and you keep the chart.
 **To do:**
 
 - Survey the night sky once
+- Star Chart (optional; R for recipe)
 
 **After:** A Lens Ground by Hand
 

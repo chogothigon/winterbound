@@ -21,9 +21,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E938101",
-          "type": "advancement",
-          "advancement": "create:andesite_alloy",
-          "criterion": ""
+          "type": "item",
+          "item": "create:andesite_alloy",
+          "title": "Andesite alloy"
         }
       ]
     },
@@ -193,9 +193,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E938107",
-          "type": "advancement",
-          "advancement": "create:precision_mechanism",
-          "criterion": ""
+          "type": "item",
+          "item": "create:precision_mechanism",
+          "title": "A precision mechanism"
         }
       ]
     },
@@ -238,9 +238,9 @@
       "tasks": [
         {
           "id": "5A27C4B18E938108",
-          "type": "advancement",
-          "advancement": "create:brass",
-          "criterion": ""
+          "type": "item",
+          "item": "create:brass_ingot",
+          "title": "A brass ingot"
         }
       ],
       "deps": [
@@ -496,9 +496,15 @@
       "tasks": [
         {
           "id": "5A27C4B18E938113",
-          "type": "advancement",
-          "advancement": "create:track_0",
-          "criterion": ""
+          "type": "item",
+          "item": {
+            "id": "itemfilters:tag",
+            "Count": 1,
+            "tag": {
+              "value": "create:tracks"
+            }
+          },
+          "title": "Any train track"
         }
       ],
       "deps": [
