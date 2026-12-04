@@ -56,7 +56,7 @@
 				"5A27C4B18E936002"
 			]
 			description: [
-				"Build any firearm and 16 rounds that fit it. The table shows which ammunition each gun takes."
+				"Build any firearm and 16 rounds that fit it at the Gun Smith Table; firearms and rounds use the table's own recipe screen rather than a crafting grid, and the table shows which ammunition each gun takes."
 				""
 				"&fR&r reloads, &fG&r changes fire mode, &fZ&r opens attachments and &fH&r inspects the gun."
 			]

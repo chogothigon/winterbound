@@ -250,7 +250,7 @@
 		}
 		{
 			description: [
-				"The Naga, Lich, Minoshroom and Hydra trophies on display. Trophies can be shared, so this one celebrates the hall rather than who won each fight."
+				"The Naga, Lich, Minoshroom and Hydra trophies on display. Each boss drops its trophy when it falls in the Twilight Forest. Trophies can be shared, so this one celebrates the hall rather than who won each fight."
 			]
 			icon: "twilightforest:naga_trophy"
 			id: "5A27C4B200090006"
@@ -331,7 +331,7 @@
 		}
 		{
 			description: [
-				"Frostfall is one of the rare unique swords found deep in dungeons. Owning one is luck as much as skill."
+				"Frostfall is one of the rare unique swords found in dungeon and stronghold loot chests; it has no crafting recipe. Owning one is luck as much as skill."
 			]
 			icon: "simplyswords:frostfall"
 			id: "5A27C4B200090008"
@@ -402,7 +402,7 @@
 		}
 		{
 			description: [
-				"The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf."
+				"The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf. Both are rewards, not recipes: the lantern arrives when the world first survives the Longest Night, and the medal when you first stand a real watch (the Dawn quest)."
 			]
 			icon: "winterbound:night_watch_medal"
 			id: "5A27C4B20009000A"

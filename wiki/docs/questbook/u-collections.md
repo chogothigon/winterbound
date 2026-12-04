@@ -78,7 +78,7 @@ Four music discs hidden in Twilight Forest treasure: Wayfarer, Radiance, Steps a
 
 *Four guardian trophies*
 
-The Naga, Lich, Minoshroom and Hydra trophies on display. Trophies can be shared, so this one celebrates the hall rather than who won each fight.
+The Naga, Lich, Minoshroom and Hydra trophies on display. Each boss drops its trophy when it falls in the Twilight Forest. Trophies can be shared, so this one celebrates the hall rather than who won each fight.
 
 **To do:**
 
@@ -103,7 +103,7 @@ Snowshoes, a cloud in a bottle and a lucky scarf, found in ruins, dungeons and t
 
 *Frostfall*
 
-Frostfall is one of the rare unique swords found deep in dungeons. Owning one is luck as much as skill.
+Frostfall is one of the rare unique swords found in dungeon and stronghold loot chests; it has no crafting recipe. Owning one is luck as much as skill.
 
 **To do:**
 
@@ -126,7 +126,7 @@ Packed ice, blue ice, aurora block from the Twilight glacier and crystal glass f
 
 *Lantern and medal*
 
-The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf.
+The Lantern of the Longest Night and a Night Watch Medal, side by side on a shelf. Both are rewards, not recipes: the lantern arrives when the world first survives the Longest Night, and the medal when you first stand a real watch (the Dawn quest).
 
 **To do:**
 

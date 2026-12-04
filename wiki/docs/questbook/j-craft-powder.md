@@ -30,7 +30,7 @@ Craft a gun smith table from logs, iron sheets, an andesite casing and iron. Ope
 
 *Apprentice*
 
-Build any firearm and 16 rounds that fit it. The table shows which ammunition each gun takes.
+Build any firearm and 16 rounds that fit it at the Gun Smith Table; firearms and rounds use the table's own recipe screen rather than a crafting grid, and the table shows which ammunition each gun takes.
 
 R reloads, G changes fire mode, Z opens attachments and H inspects the gun.
 

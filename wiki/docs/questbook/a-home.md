@@ -106,7 +106,7 @@ Heat leaks out of gaps and open doors and never reaches you outdoors. The boiler
 
 Skis turn deep snow into a fast road between homesteads. Any wood works: a stair on top, then two planks going down to the right. Press R on the skis here to see the recipe.
 
-Place the skis on snow, then use them again to step in. W and S push and brake, A and D steer, and sneak steps you off. Try a gentle slope first. Ski sticks (two planks over an iron nugget) are optional.
+Place the skis on snow, then use them again to step in. Your movement keys push and steer, and sneak steps you off. Try a gentle snowy slope first. Ski sticks (two planks over an iron nugget) are optional.
 
 **To do:**
 

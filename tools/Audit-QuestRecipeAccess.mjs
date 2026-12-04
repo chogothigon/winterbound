@@ -19,7 +19,7 @@ const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? proce
 const g = buildGraph()
 const plain = s => String(s ?? '').replace(/&[0-9a-fk-or]/gi, '')
 // Words that tell a player where a non-craftable item comes from.
-const SOURCE_WORDS = /\b(drop|drops|dropped|trade|trades|trader|buy|bought|sell|find|found|finds|loot|chest|mine|mining|ore|dig|shear|shorn|fish|fishing|hunt|kill|defeat|harvest|grow|grows|wild|gather|collect|forage|village|villager|merchant|nether|twilight|reward|barter|cave|caves|mountain|ocean|smelt|brew|tame|breed|milk|egg|from)\b/i
+const SOURCE_WORDS = /\b(drop|drops|dropped|trade|trades|trader|buy|bought|sell|find|found|finds|loot|chest|mine|mining|ore|dig|shear|shorn|fish|fishing|hunt|kill|defeat|harvest|grow|grows|wild|gather|collect|forage|village|villager|merchant|nether|twilight|reward|rewards|table|bench|barter|cave|caves|mountain|ocean|smelt|brew|tame|breed|milk|egg|from)\b/i
 const iconOf = q => (typeof q.icon === 'string' ? q.icon : q.icon && q.icon.id) || null
 const candidates = it => {
   if (typeof it === 'string') return { ids: [it], kind: 'item' }
@@ -29,6 +29,17 @@ const candidates = it => {
   return { ids: [it.id], kind: it.tag ? 'nbt' : 'item' }
 }
 const hasRecipe = id => (g.byOut.get(id) || []).length > 0
+// Items with no crafting-grid recipe whose source is known and checked by hand (RC2). They count as 'source', so the
+// quest text must still name where they come from.
+const KNOWN_SOURCES = {
+  'tacz:modern_kinetic_gun': 'TaCZ Gun Smith Table (its own recipe screen, shown in JEI)',
+  'tacz:ammo': 'TaCZ Gun Smith Table (its own recipe screen, shown in JEI)',
+  'simplyswords:frostfall': 'dungeon and stronghold loot',
+  'twilightforest:naga_trophy': 'Naga drop', 'twilightforest:lich_trophy': 'Twilight Lich drop',
+  'twilightforest:minoshroom_trophy': 'Minoshroom drop', 'twilightforest:hydra_trophy': 'Hydra drop',
+  'winterbound:lantern_of_the_longest_night': 'world reward for first surviving the Longest Night',
+  'winterbound:night_watch_medal': 'personal reward for the first real watch (Dawn quest)'
+}
 
 const rows = []
 const chaptersDir = path.join(root, 'questbook/chapters')
@@ -41,7 +52,7 @@ for (const f of fs.readdirSync(chaptersDir).filter(f => f.endsWith('.json')).sor
       if (t.type === 'item') {
         const c = candidates(t.item)
         const recipe = c.ids.filter(hasRecipe)
-        const reachable = c.ids.filter(i => g.tierOf(i) < 99)
+        const reachable = c.ids.filter(i => g.tierOf(i) < 99 || KNOWN_SOURCES[i])
         let access = recipe.length ? (c.kind === 'nbt' ? 'nbt' : 'recipe') : reachable.length ? 'source' : 'unreachable'
         const flag = access === 'unreachable' ? 'no recipe or known source' : access === 'source' && !SOURCE_WORDS.test(text) ? 'no recipe and the quest names no source' : ''
         rows.push({ ...base, access, kind: c.kind, items: c.ids.slice(0, 6), more: Math.max(0, c.ids.length - 6), flag })

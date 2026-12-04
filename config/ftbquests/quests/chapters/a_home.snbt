@@ -202,7 +202,7 @@
 			description: [
 				"Skis turn deep snow into a fast road between homesteads. Any wood works: a stair on top, then two planks going down to the right. Press &eR&r on the skis here to see the recipe."
 				""
-				"Place the skis on snow, then use them again to step in. &eW&r and &eS&r push and brake, &eA&r and &eD&r steer, and sneak steps you off. Try a gentle slope first. Ski sticks (two planks over an iron nugget) are optional."
+				"Place the skis on snow, then use them again to step in. Your movement keys push and steer, and sneak steps you off. Try a gentle snowy slope first. Ski sticks (two planks over an iron nugget) are optional."
 			]
 			icon: {
 				Count: 1
