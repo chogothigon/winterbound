@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.0-dev rc4 (2026-12-04)
+
+Export `dist/WinterBound-0.10.0-dev-rc4.zip`, SHA-256 `2e4d496c2c7258425d4fb22517672b618295e8357b457181d9a4c7518e681821` ([rc4-01](docs/testing/rc4-01.json)). **Static-validated**; not yet played. It includes the rc3 owner playtest fixes below.
+
+- **Questbook navigation:** thirteen chapter groups instead of five: six story acts of four chapters each, then *Homesteading*, *Industry and Commerce*, *Steel and Sorcery*, *Expeditions*, *Christmas Traditions*, *Beyond the Star* and the *Field Guide*. Click a group name to fold it. No quest, task or reward ID changed, so existing worlds keep their progress.
+- **Chapter links:** the last quest of each story chapter has a gold link to the next chapter; story quests link to the crafts that teach the same machines (Engineering, trains, Magic, Arms and Armour, Firearms, the Toy Workshop) and the crafts link back.
+- **Siege safety:** a Longest Night creeper still blows holes in walls inside the arena, but no longer destroys chests, machines, the Star Ward or its stations, or anything outside the arena.
+- **Text fixes:** *Arms and Armour* pointed to a chapter that no longer exists; the Field Guide and *The First Workshop* named the old groups.
+- **Wiki:** the questbook section follows the acts and the three craft groups; links between chapter pages; party progression explained; shift-click linings; boiler and hearth compared; known issues listed.
+- **Tests:** questbook group and link validation (Test-Questbook 44), delivery save and reload between trips (Test-Commission 6), explosion boundaries (Test-LongestNight 31).
+- **Owner tests:** [RC4-OWNER-PLAYTEST.md](docs/testing/RC4-OWNER-PLAYTEST.md) in a copied rc3 world; cheat labs for deliveries, the interrupted trip, the siege and evoker vexes in [RC4-LAB.md](docs/testing/RC4-LAB.md).
+- **Lock:** 18 open issues classified in [LOCK-ISSUES.md](docs/LOCK-ISSUES.md); still unapproved.
+
 ## 0.10.0-dev rc3 owner playtest fixes (2026-12-04, unreleased)
 
 From the owner's play of the rc3 import ([owner-playtest-03](docs/testing/owner-playtest-03.json)) and the agent's reading of that profile's logs. Skis in JEI and the questbook, *Heat for the Whole House* and *Light on Powder Snow* passed. The changes below are **static-validated**; no new export was built.

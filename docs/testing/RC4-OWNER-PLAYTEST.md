@@ -1,0 +1,30 @@
+# RC4 owner playtest
+
+For the owner. This is natural play in your **copied rc3 world**, no cheats, about two hours. The cheat checks (large deliveries, siege safety, evoker vexes) are in a separate lab: [RC4-LAB.md](RC4-LAB.md). Send results in the thread, or they will be written to `docs/testing/owner-playtest-04.json`.
+
+What RC4 changes since your rc3 game: the questbook is grouped into six story acts plus craft groups, with clickable links between chapters; the Commission desk's sneak-use no longer throws a script error; shift-clicked linings complete *Lined for the Long Night*; the boiler is at full strength; and event creeper explosions spare containers, the ward, its stations and anything outside the arena. None of this has been seen in a client yet.
+
+## Install
+
+1. Check the file. In PowerShell, in the instance folder: `Get-FileHash dist\WinterBound-0.10.0-dev-rc4.zip` must print `2E4D496C2C7258425D4FB22517672B618295E8357B457181D9A4C7518E681821` (recorded in [rc4-01.json](rc4-01.json)).
+2. CurseForge: *Create Custom Profile* > *Import* > `dist\WinterBound-0.10.0-dev-rc4.zip`. Name it `WinterBound rc4`, 8 GB memory. Note any mod that fails to download (six mods only install through the CurseForge app).
+3. Quit rc3 first. Copy `WinterBound (8)\saves\New World (1)` into the rc4 profile's `saves\` folder. Nothing in RC4 changes quest, task or reward IDs, so completions, claimed rewards and Commission state should carry over unchanged.
+
+## Checks
+
+| # | Check | Steps | Expected | It is a bug if |
+|---|---|---|---|---|
+| C1 | Clean load | Load the copied world, wait 30 s. | No KubeJS error in chat. | Any KubeJS error. Send `logs\kubejs\server.log`. |
+| C2 | Questbook groups | Press **L**. Look at the chapter list. Click a group name, then click it again. | Groups in this order: *Act I: A Cold Beginning* to *Act VI: Christmas Reborn* (four chapters each), *Homesteading*, *Industry and Commerce*, *Steel and Sorcery*, *Expeditions*, *Christmas Traditions*, *Beyond the Star*, *Field Guide*. 42 chapters in all. Clicking a group name folds and unfolds it. All groups start unfolded each time you join the world (FTB Quests 2001.4.17 does not remember folding between sessions). | A chapter is missing or in the wrong group, a group name is cut off at GUI scale 3, or folding does nothing. |
+| C3 | Chapter links | Open *Through the First Night* (*The First Winter*) and click the gold line **» Continue the story: A Place to Call Home**. Then open *Tobias's List* (*An Age of Industry*) and click **» Learn the machines step by step: Engineering**; in *Andesite Alloy* click **« Back to the story: An Age of Industry**. | Each click opens the named chapter on its first quest. Story links are gold, craft links aqua, return links grey. | A link does nothing, opens the wrong place, or shows raw text with braces. |
+| C4 | Progress kept | Before copying, note three finished chapters and two claimed rewards in rc3. Check them in rc4. Open the Commission desk's project list. | The same quests are complete, claimed rewards show no new "claim" alert, finished projects are still finished and collected deliveries stay collected. | Any quest reopened, a claimed reward is claimable again, or a project changed state. |
+| C5 | Boiler | Your boiler and smokestack, coal, a closed house. Flip the lever on, stay indoors through one night (now and again after a few more in-game days). Then try a night with only a campfire. | With the boiler lit, the temperature indoors stays at or above 50 °F all night. A campfire alone is barely enough early on and falls behind later. | The lit boiler still lets the house drop below 50 °F, or a campfire alone stays comfortable late in the winter. |
+| C6 | Shift-click lining | A sewing table, any armour piece, wool. If *Lined for the Long Night* is already complete in this world, check it in a fresh world instead. Put the piece and the wool in, then **shift-click** the result out. | The quest completes within about two seconds of the lined piece being in your inventory. | The quest stays open while you carry or wear a lined piece. |
+| C7 | Commission desk | Use the desk normally, then sneak and use it. Offer a stack, wait a moment, change the stack, then confirm the old preview. | Normal use opens the menu. Sneak-use lists every project with its state. A changed stack makes the old preview expire and asks again. No error in chat. | Sneak-use does nothing or chat shows a script error; an old preview is accepted. |
+| C8 | Winter Market and Great Bakery | Keep playing into Act III. Offer stacks normally and with **[Preview all identical stacks]**. When a project finishes, collect its delivery into chests; if it does not all fit, empty them and click **[Collect the rest]**. Save and quit between two trips once. | Large offers work with no daily limit; the delivery arrives across trips with nothing lost or duplicated, also after the reload; a second claim after it is complete is refused; your personal gift arrives once. Note real time to each milestone. | Missing, extra or dropped items; a delivery collectable twice; a gift given twice or not at all. |
+| C9 | First industrial workshop | *An Age of Industry*: follow *Tobias's List*. Use the Engineering link when a machine is unfamiliar. | You can tell what to build next and find the recipe with R. Engineering teaches the same machines. | A step needs something the book never points you to. Note the quest. |
+| C10 | Story flow | At the end of each story chapter you finish, use its gold link. | You always find the next chapter without searching, and can return from a craft chapter to the story. | You get lost, or a link points to a chapter you cannot open yet without saying why. |
+
+## Not covered here
+
+Large shipments without gathering, the interrupted-trip review, siege safety and evoker vexes are in [RC4-LAB.md](RC4-LAB.md). Party quest sharing needs two players on a server and is deferred (see [MULTIPLAYER-ACCEPTANCE.md](../MULTIPLAYER-ACCEPTANCE.md)). The thermometer display is a known issue you deferred; skip it.

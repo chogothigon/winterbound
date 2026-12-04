@@ -1,6 +1,6 @@
 # Development roadmap
 
-Updated **2026-12-04**. This is the single roadmap. Current: **0.10.0-dev, The Northern Chronicle, client release candidate rc3** (owner playtests of rc1 and rc2 done and answered; rc3 is static-validated. Exit: the owner's rc3 playtest ([RC3-OWNER-PLAYTEST.md](testing/RC3-OWNER-PLAYTEST.md)) passes, the lock is approved, a fresh import of the approved export, the Standard siege safety run; then Batch G, the dedicated-server Beta, on the owner's approval). Feature classes are in [FINAL-AUDIT.md](FINAL-AUDIT.md), and the release gate is in [RELEASE-READINESS.md](RELEASE-READINESS.md) (Blocking, Important, Optional).
+Updated **2026-12-04**. This is the single roadmap. Current: **0.10.0-dev, The Northern Chronicle, client release candidate rc4** (owner playtests of rc1, rc2 and rc3 done and answered; rc4 is static-validated. Exit: the owner's rc4 playtest ([RC4-OWNER-PLAYTEST.md](testing/RC4-OWNER-PLAYTEST.md)) and labs ([RC4-LAB.md](testing/RC4-LAB.md)) pass, the lock is approved, a fresh import of the approved export, the Standard siege safety run; then Batch G, the dedicated-server Beta, on the owner's approval). Feature classes are in [FINAL-AUDIT.md](FINAL-AUDIT.md), and the release gate is in [RELEASE-READINESS.md](RELEASE-READINESS.md) (Blocking, Important, Optional).
 
 ## Path to 1.0
 
@@ -15,7 +15,8 @@ Updated **2026-12-04**. This is the single roadmap. Current: **0.10.0-dev, The N
 | G | Dedicated server and multiplayer beta | **Needs the owner's approval**; plan only |
 | H | Owner playtest (no cheats), fixes, 1.0 tag | In progress: rc1 and rc2 played and answered (rc2, rc3); rc3 owner test owed |
 | H3 | RC3 community expansion: no daily allowance, 4,000-18,000 EP goals, large shipments collected in trips, bulk offer (ADR-063) | Done; owner rc3 logs show large offers and a one-trip collection; multi-trip collection and A8-A11 in a copied world owed |
-| H4 | Owner rc3 playtest fixes: desk script fault, shift-click lining quest, boiler strength (ADR-064) | Done (static); re-check in the next export |
+| H4 | Owner rc3 playtest fixes: desk script fault, shift-click lining quest, boiler strength (ADR-064) | Done (static); in rc4, owner re-check C5-C7 |
+| H5 | RC4 navigation: 13 questbook groups, chapter links, siege explosion boundaries, lock issue classification (ADR-065) | Done (static); owner checks C2-C4, C10 and labs L3-L4 |
 
 Earlier stages are below for history.
 

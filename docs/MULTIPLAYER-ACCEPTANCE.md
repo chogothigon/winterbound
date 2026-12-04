@@ -83,9 +83,16 @@ Run exact LC2.3.0.6 plus current authored settings with two real identities: cus
 - [ ] Snowball rounds between two or more players: bystanders never score or are scored on; rounds end and clean up; cups once per season.
 - [ ] Building competition: submissions, votes, host award; no self-award.
 
-## Team quest sharing — deferred until server phase (2026-12-04, owner question in owner-playtest-03)
+## Team quest sharing — deferred until server phase (2026-12-04, owner question in owner-playtest-03; expanded for RC4)
 
-- [ ] Two players in one FTB party: one completes a quest; it shows complete for both; each claims its item rewards once (`default_reward_team: false`).
-- [ ] A player who joins the party later sees the party's completed quests, claims each reward once, and keeps the progress they made solo before joining.
-- [ ] A player who leaves the party keeps or regains their own progress and cannot claim a reward twice by leaving and rejoining.
-- [ ] Code-granted personal rewards (accomplishments, Frost Tokens, personal medals) go only to the player who did the deed, not to the whole party.
+Expected behaviour comes from FTB Quests 2001.4.17 and the pack's settings (progress per FTB party, rewards claimed per player, `default_reward_team: false`); none of it has been seen with two players. Use two accounts, A and B, on the dedicated server, each starting solo.
+
+- [ ] **Two independent players.** A completes a quest B has not. B's book still shows it open; B cannot claim A's reward.
+- [ ] **Joining the same party.** B joins A's party. Expected: B sees A's completed quests as complete. Record what happens to B's own earlier completions (FTB Quests merges data on join; confirm they are kept).
+- [ ] **Completing a quest together.** With both in the party, B completes a new quest. It shows complete for A too.
+- [ ] **Individual reward claims.** A and B each claim that quest's item reward once. A second claim by either is refused.
+- [ ] **Joining with existing progress.** C plays solo, completes three quests and claims one reward, then joins the party. C keeps those three completions and does not get the claimed reward again.
+- [ ] **Leaving and rejoining.** B leaves the party, then rejoins. Record which completions B keeps while solo. B cannot claim any reward twice by leaving and rejoining.
+- [ ] **Duplicate reward prevention under load.** A and B click Claim on the same quest at the same moment; each receives one reward.
+- [ ] **Personal accomplishments and medals.** A finishes a Commission gift, a Longest Night personal medal and a Frost Token deed. Only A receives those code-granted rewards; B, in the same party, does not.
+- [ ] **World-wide community milestones.** A player outside the party contributes to a community project; the milestone and its shared reward reach every eligible player, party or not.

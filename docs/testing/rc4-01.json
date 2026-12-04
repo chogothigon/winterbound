@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "version": "0.10.0-dev rc4",
+  "batch": "rc4-01",
+  "observer": "agent",
+  "evidenceKind": "static only: source tests, validators, audits, wiki build and export build. No Minecraft client was started for RC4; the owner performs gameplay testing.",
+  "sourceCommit": "c5d50a3 (code and quests; the export contains no documentation). Navigation batch 6129759.",
+  "environment": {
+    "os": "Windows 11 Pro, Node.js 24.19.0",
+    "instance": "development instance, 289 JARs, Minecraft 1.20.1, Forge 47.4.6, Java 17",
+    "wikiBuild": "MkDocs 1.6.1, Material 9.7.6 (local virtual environment)",
+    "ftbQuests": "FTB Quests forge 2001.4.17, FTB Library 2001.2.12 (class constants read from the installed JARs)",
+    "kubejs": "kubejs-forge 2001.6.5-build.26 (LevelEvents.afterExplosion, ExplosionEventJS.After.removeAffectedBlock read from the installed JAR)"
+  },
+  "includes": [
+    "Post-rc3 fixes 73bbc89: Rhino nested-const fixes in the Commission ledger and dev probe, the Rhino scope validator, Lined for the Long Night as a lined-armour check, Boiler Warmth Strength 10",
+    "RC4 questbook navigation: 13 flat chapter groups, 34 change_page links, group/link validation (6129759)",
+    "Siege explosion boundary filter (c5d50a3)"
+  ],
+  "checks": [
+    { "id": "validate", "command": "node tools/validate.mjs", "result": "pass (includes the Rhino nested-const scan)" },
+    { "id": "validate-instance", "command": "node tools/validate.mjs --instance", "result": "pass" },
+    { "id": "questbook-check", "command": "node tools/Build-Questbook.mjs --check", "result": "pass (42 chapters, 514 quests, 1217 IDs; 13 groups)" },
+    { "id": "test-questbook", "command": "node tools/Test-Questbook.mjs", "result": "pass (44 fixtures, 7 new for groups, ordering, group-ID retirement and links)" },
+    { "id": "test-progression", "command": "node tools/Test-Progression.mjs", "result": "pass (40 scenarios plus 57 embedded ledger assertions)" },
+    { "id": "test-commission", "command": "node tools/Test-Commission.mjs", "result": "pass (6; new: save and reload between trips, exact totals, repeated claim refused)" },
+    { "id": "test-longest-night", "command": "node tools/Test-LongestNight.mjs", "result": "pass (31; new: explosion boundaries)" },
+    { "id": "test-christmas-reborn", "command": "node tools/Test-ChristmasReborn.mjs", "result": "pass (20)" },
+    { "id": "test-deepening-winter", "command": "node tools/Test-DeepeningWinter.mjs", "result": "pass (10)" },
+    { "id": "simulate-campaign", "command": "node tools/Simulate-Campaign.mjs", "result": "pass (campaign unchanged since rc3)" },
+    { "id": "recipe-access", "command": "node tools/Audit-QuestRecipeAccess.mjs", "result": "613 tasks: 230 recipe, 1 variant, 25 found or traded, 0 unreachable, 90 advancement, 115 custom; 0 flagged" },
+    { "id": "wiki", "command": "node tools/Build-Wiki.mjs --check and mkdocs build --strict", "result": "pass (nested act and profession sections; page paths unchanged)" },
+    { "id": "lock", "command": "node tools/Build-ReleaseLock.mjs", "result": "candidate lock: 290 artifacts (235 also server), 246 overrides, 18 open issues (classified in docs/LOCK-ISSUES.md); not approved; pack.json releaseLock stays null" },
+    { "id": "export", "command": "node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc4.zip", "result": "built twice with identical SHA-256 2e4d496c2c7258425d4fb22517672b618295e8357b457181d9a4c7518e681821 (373,755 bytes, 290 mod references, 246 override files, no developer scripts). rc3 fecb3bb0..., rc2 54454e32... and rc1 2c22e1ce... kept." }
+  ],
+  "migration": "Static: no chapter, quest, task or reward ID changed (id-history check); group IDs only affect the chapter list. Professions group 5A27C4B18E931003 is retired; nine new group IDs are registered. FTB Quests stores progress by quest and task ID in the world, so a copied rc3 world should keep completions and claimed rewards. Not yet observed in a client (RC4-OWNER-PLAYTEST C4).",
+  "unrun": [
+    "KubeJS load of the RC4 scripts in a client (the new LevelEvents.afterExplosion handler is checked only by Node tests and the JAR's class constants)",
+    "every check in docs/testing/RC4-OWNER-PLAYTEST.md and docs/testing/RC4-LAB.md",
+    "fresh CurseForge import of rc4",
+    "dedicated server and multiplayer (deferred, ADR-017)"
+  ]
+}

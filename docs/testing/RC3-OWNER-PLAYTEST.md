@@ -4,6 +4,8 @@ For Ryan. Two parts: **A** is natural play with no cheats; **B** is a short chea
 
 Everything in RC3 is static-tested only (source tests, validators, export build). Nothing below has been seen in a client yet, so every check is real.
 
+> **Update, 2026-12-04:** the owner has since played rc3 in fresh worlds. A3, A4 and A5 passed, A2 is a deferred known issue, and the logs show A8 and A10 working (one-trip collection). See [owner-playtest-03](owner-playtest-03.json). The remaining checks continue in [RC4-OWNER-PLAYTEST.md](RC4-OWNER-PLAYTEST.md) and [RC4-LAB.md](RC4-LAB.md).
+
 ## Install
 
 1. Check the file. In PowerShell, in the instance folder: `Get-FileHash dist\WinterBound-0.10.0-dev-rc3.zip` must print `FECB3BB08D9CE8D946AE602CF10663D10940F542AA91346AEC423D2A2043994C`.
