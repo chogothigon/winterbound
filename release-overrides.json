@@ -813,7 +813,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
-      "sha256": "12863311e7085120278ffd0ffc057bf0401d12d6ff69732974e3d23b8b374a46",
+      "sha256": "0314b561fe56bc6ed344bf2a715fff05f8893b58f4599612ecc5980d75d18b87",
       "targets": [
         "client",
         "server"
@@ -1500,7 +1500,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/u_collections.snbt",
-      "sha256": "1fd3ec323468741f471d3eb8d3d00d0df2b9eb8856d7260b64d64b947425053f",
+      "sha256": "c55059ca8e0952b8084b3995dd09d0cd1458a1dd7c0015b5b8c7f9fa9c4b6bc1",
       "targets": [
         "client",
         "server"
@@ -2169,7 +2169,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/a_home.snbt",
-      "sha256": "51b893504384ebf8b4b3aed8105c55d9ff9fd33bb3c3d635b4a02eadbc02d8bb",
+      "sha256": "87ec00e4bdf32cda3a25f9201e33860a3ce27db6a501f502e7fedd7a76ecbdf2",
       "targets": [
         "client",
         "server"
@@ -2359,7 +2359,7 @@
     },
     {
       "path": "kubejs/server_scripts/12_deepening_winter.js",
-      "sha256": "588b61c3cb1dac23982a4a304f3381b446a4417d58ef3976ea872117463a183d",
+      "sha256": "a10d1ce33d7a4be142d34ed6ee823792322cd9ec8e87bc7f401e1186d9c5ec86",
       "targets": [
         "client",
         "server"
@@ -2369,7 +2369,7 @@
     },
     {
       "path": "config/winterbound/deepening-winter.json",
-      "sha256": "8728f25a156d6320a6d317d6a1fb1618534b6e7108a3634029da8dabb897e12e",
+      "sha256": "4c8014c56496730a1108f7e1772757435f596af686d6b263b3100d3156217566",
       "targets": [
         "client",
         "server"
