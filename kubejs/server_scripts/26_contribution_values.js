@@ -23,6 +23,7 @@ global.WB_VALUES = {
     'create:framed_glass': 2, 'minecraft:polished_andesite': 1, 'minecraft:polished_deepslate': 1, 'minecraft:deepslate_bricks': 2,
     'minecraft:calcite': 2, 'minecraft:copper_block': 18, 'minecraft:cut_copper': 18, 'create:andesite_casing': 6,
     'minecraft:cobblestone_wall': 1, 'minecraft:stone_brick_wall': 2, 'minecraft:polished_blackstone_bricks': 2, 'minecraft:iron_bars': 1,
+    'minecraft:campfire': 6,
     // Food (bakery, pantry, feast)
     'minecraft:bread': 3, 'minecraft:cookie': 1, 'minecraft:cake': 14, 'minecraft:pumpkin_pie': 4, 'minecraft:baked_potato': 1,
     'minecraft:wheat': 1, 'minecraft:sugar': 1, 'minecraft:egg': 1, 'farmersdelight:wheat_dough': 1, 'snowyspirit:ginger': 1,

@@ -12,7 +12,7 @@ const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('Fak
  FTBQuestsEvents:{customTask(){},completed:f=>handlers.completed=f},Item:{exists:()=>true,of:(id,n=1)=>stack(id,n)},
  Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x,aqua:x=>x},console:{info(){},error(){}}});
 for(const file of ['25_campaign_definitions.js','26_contribution_values.js','30_progression_ledger.js'])vm.runInContext(fs.readFileSync('kubejs/server_scripts/'+file,'utf8'),context,{filename:file});
-const api=vm.runInContext('({wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbMarkCollected,wbBeginCollect,wbResolveCollect,wbSeen,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
+const api=vm.runInContext('({wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbBeginCollect:(st,p,u,t)=>wbBeginCollect(wbC(),st,p,u,t),wbFinishCollect,wbResolveCollect,wbSnapDelivery:(st,p)=>wbSnapDelivery(wbC(),st,p),wbDeliveryRemaining:(st,p)=>wbDeliveryRemaining(wbC(),st,p),wbComplete:(st,p)=>wbComplete(wbC(),st,p),wbSeen,wbSameStacks,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
 const results=[];
 function test(name,fn){fn();results.push(name);}
 const world=()=>({tickCount:20,day:0,persistentData:memory(),scoreboard:{getObjective:()=>null},overworld(){return {time:this.day*24000};},players:[]});
@@ -34,7 +34,7 @@ test('creative, spectator, fake and developer actors are ineligible',()=>{
  const fake=Object.assign(new FakePlayer(),p);assert.match(api.wbPlayerEligibility(s,fake),/Automated/);
  s.scoreboard.getObjective=()=>({});assert.match(api.wbPlayerEligibility(s,p),/Developer/);
 });
-const unlocked=()=>{const s=api.wbNewState();s.projects.last_hearth={total:600,reached:{last_hearth_lit:1}};return s;};
+const unlocked=()=>{const s=api.wbNewState();s.projects.last_hearth={total:4000,reached:{last_hearth_lit:1}};return s;};
 // Fill the Observatory through several routes over several game days (each route is share-limited).
 const fillObservatory=(s,p)=>{
  const kinds=[['winterbound:star_lens','winterbound:contrib/instruments',64],['minecraft:book','winterbound:contrib/library',64],['minecraft:echo_shard','winterbound:contrib/discoveries',13],['ars_nouveau:source_gem','winterbound:contrib/arcane',50],['minecraft:bricks','winterbound:contrib/masonry',37],['minecraft:glass','winterbound:contrib/glass',120]];
@@ -44,17 +44,35 @@ test('ambiguous goods require project selection without consumption',()=>{
  const s=world(),p=player(s);p.slots[0]=stack('minecraft:cookie',32,['winterbound:contrib/festive','winterbound:contrib/bakery']);api.wbSave(s,unlocked());
  assert.equal(api.wbContribute(s,p),false);assert.equal(p.slots[0].count,32);assert(p.messages.some(m=>m.includes('Choose the intended project')));
 });
-test('a capped first route does not hide the only other eligible project',()=>{
- const s=world(),p=player(s),ledger=unlocked();ledger.routeDay[`${p.uuid}|winter_market|festive`]={w:0,n:300};
- const offer=api.wbOfferPlan(context.global.WB_CAMPAIGN,ledger,p.uuid,()=>true,16,0,null);
- // Restrict acceptance to the overlapping food routes, not unrelated alternative routes.
+test('a route whose share is full does not hide the only other eligible project',()=>{
+ const s=world(),p=player(s),ledger=unlocked();ledger.projects.winter_market={total:3000,reached:{},routes:{festive:3000}};
  const actual=api.wbOfferPlan(context.global.WB_CAMPAIGN,ledger,p.uuid,t=>['winterbound:contrib/festive','winterbound:contrib/bakery'].includes(t),16,0,null);
  assert.equal(actual.target.pid,'great_bakery');
- p.slots[0]=stack('minecraft:cookie',16,['winterbound:contrib/festive','winterbound:contrib/bakery']);api.wbSave(s,ledger);assert(api.wbContribute(s,p));assert.equal(api.wbLoad(s).projects.great_bakery.total,16);assert(p.messages.some(m=>m.includes('daily route cap')));
+ p.slots[0]=stack('minecraft:cookie',16,['winterbound:contrib/festive','winterbound:contrib/bakery']);api.wbSave(s,ledger);assert(api.wbContribute(s,p));assert.equal(api.wbLoad(s).projects.great_bakery.total,16);assert(p.messages.some(m=>m.includes('has all it can use')));
 });
-test('explicit capped selection never redirects or takes goods',()=>{
- const s=world(),p=player(s),ledger=unlocked();ledger.routeDay[`${p.uuid}|winter_market|festive`]={w:0,n:300};api.wbSave(s,ledger);p.slots[0]=stack('minecraft:cookie',16,['winterbound:contrib/festive','winterbound:contrib/bakery']);
+test('explicit selection of a full route never redirects or takes goods',()=>{
+ const s=world(),p=player(s),ledger=unlocked();ledger.projects.winter_market={total:3000,reached:{},routes:{festive:3000}};api.wbSave(s,ledger);p.slots[0]=stack('minecraft:cookie',16,['winterbound:contrib/festive','winterbound:contrib/bakery']);
  assert.equal(api.wbContribute(s,p,'winter_market'),false);assert.equal(p.slots[0].count,16);assert(!api.wbLoad(s).projects.great_bakery);
+});
+test('no daily allowance: one player may give many stacks the same game day, and no text mentions an allowance',()=>{
+ const s=world(),p=player(s);api.wbSave(s,api.wbNewState());
+ for(let i=0;i<8;i++){p.slots[0]=stack('minecraft:stone_bricks',64,['winterbound:contrib/building']);s.tickCount+=20;assert(api.wbContribute(s,p,'last_hearth'));assert.equal(p.slots[0].count,0);}
+ assert.equal(api.wbLoad(s).projects.last_hearth.total,1024);
+ assert(!p.messages.some(m=>/allowance|daily|cap reached/i.test(m)));
+ const src=fs.readFileSync('kubejs/server_scripts/32_commission.js','utf8');assert(!/allowance today|daily route cap|capLeft/.test(src));
+ assert(Object.values(context.global.WB_CAMPAIGN.projects).every(d=>Object.values(d.routes||{}).every(r=>r.capPerDay===undefined)));
+});
+test('bulk offers take only identical stacks from the main inventory, never armour, the off hand or variants',()=>{
+ const s=world(),p=player(s);api.wbSave(s,api.wbNewState());
+ const brick=()=>stack('minecraft:stone_bricks',64,['winterbound:contrib/building']);
+ p.slots[0]=brick();p.slots[5]=brick();p.slots[20]=brick();p.slots[7]=Object.assign(brick(),{nbt:'{display:{Name:"x"}}'});
+ p.inventory.getItem=i=>i<36?p.slots[i]:(i===40?brick():stack());
+ const same=api.wbSameStacks(p);assert.deepEqual(Array.from(same,e=>e.i),[0,5,20]);
+ s.tickCount+=20;assert(api.wbContribute(s,p,'last_hearth',true));assert.equal(api.wbLoad(s).projects.last_hearth.total,384);
+ assert.equal(p.slots[0].count+p.slots[5].count+p.slots[20].count,0);assert.equal(p.slots[7].count,64,'the named variant stays');
+ // Only what the route share still needs is taken, from the held stack first.
+ const st=api.wbLoad(s);st.projects.last_hearth.routes.building=1990;st.projects.last_hearth.total=1990;api.wbSave(s,st);
+ p.slots[0]=brick();p.slots[5]=brick();s.tickCount+=20;assert(api.wbContribute(s,p,'last_hearth',true));assert.equal(p.slots[0].count,59);assert.equal(p.slots[5].count,64);
 });
 test('unknown explicit project and unreadable ledger preserve inventory',()=>{
  const s=world(),p=player(s);p.slots[0]=stack('minecraft:bread',16,['winterbound:contrib/bakery']);assert.equal(api.wbContribute(s,p,'typo'),false);assert.equal(p.slots[0].count,16);
@@ -121,27 +139,25 @@ test('contract pay is capped per player at 18 HC per seven game days and the ref
  assert(paid<=180,`paid ${paid} over 70 game days`);assert(paid/(70*20/60)<8);
 });
 test('northern railway opens only after market and bakery, values items by effort, bounds each route and reaches its milestones',()=>{
- const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();st.projects.winter_market={total:1600,reached:{winter_market_raised:1}};api.wbSave(s,st);
+ const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();st.projects.winter_market={total:6000,reached:{winter_market_raised:1}};api.wbSave(s,st);
  const give=(id,n,tag)=>{p.slots[0]=stack(id,n,[tag]);s.tickCount+=40;return api.wbContribute(s,p,'northern_railway');};
  assert.equal(give('create:track',10,'winterbound:contrib/railway_parts'),false);assert.equal(p.slots[0].count,10);
- const st2=api.wbLoad(s);st2.projects.great_bakery={total:1800,reached:{great_bakery_open:1}};api.wbSave(s,st2);
+ const st2=api.wbLoad(s);st2.projects.great_bakery={total:6500,reached:{great_bakery_open:1}};api.wbSave(s,st2);
  assert(give('create:track',64,'winterbound:contrib/railway_parts'));assert.equal(api.wbLoad(s).projects.northern_railway.total,192);
- assert(give('create:track_station',64,'winterbound:contrib/railway_parts'));assert.equal(p.slots[0].count,49);
- assert.equal(api.wbLoad(s).projects.northern_railway.total,492);
- // Daily cap reached for rails today; a new game day reopens it until the rails share (45% of 4000) is full.
- assert.equal(give('create:track_station',8,'winterbound:contrib/railway_parts'),false);assert.equal(p.slots[0].count,8);assert(p.messages.some(m=>m.includes('daily route cap')));
- for(let d=1;d<=3;d++){s.day=d;give('create:track_station',64,'winterbound:contrib/railway_parts');}
- let r=api.wbLoad(s).projects.northern_railway;assert.equal(r.routes.rails,1792);assert(r.reached.northern_railway_surveyed);
- s.day=4;assert(give('create:track',8,'winterbound:contrib/railway_parts'));assert.equal(p.slots[0].count,6);assert.equal(api.wbLoad(s).projects.northern_railway.routes.rails,1798);
+ // No daily allowance: stations go in at once until the rails share (45% of 12,000 = 5,400) is full.
+ for(let i=0;i<4;i++){assert(give('create:track_station',64,'winterbound:contrib/railway_parts'));assert.equal(p.slots[0].count,0);}
+ assert(give('create:track_station',64,'winterbound:contrib/railway_parts'));assert.equal(p.slots[0].count,60);
+ let r=api.wbLoad(s).projects.northern_railway;assert.equal(r.routes.rails,5392);assert(r.reached.northern_railway_surveyed);
+ assert(give('create:track',8,'winterbound:contrib/railway_parts'));assert.equal(p.slots[0].count,6);assert.equal(api.wbLoad(s).projects.northern_railway.routes.rails,5398);
  assert.equal(give('create:track',8,'winterbound:contrib/railway_parts'),false);assert.equal(p.slots[0].count,8);assert(p.messages.some(m=>m.includes('has all it can use')));
  // Plain bread is no longer accepted as crew food.
  p.slots[0]=stack('minecraft:bread',16,['winterbound:contrib/bakery']);s.tickCount+=40;assert.equal(api.wbContribute(s,p,'northern_railway'),false);assert.equal(p.slots[0].count,16);
  assert(give('winterbound:railway_ration',64,'winterbound:contrib/crew_food'));assert(give('minecraft:lantern',64,'winterbound:contrib/lighting'));
- assert(give('ars_nouveau:source_gem',40,'winterbound:contrib/arcane'));assert(give('lightmanscurrency:coin_copper',40,'winterbound:contrib/coins'));assert.equal(p.slots[0].count,10);
- assert.equal(api.wbLoad(s).projects.northern_railway.total,1798+256+256+240+30);
- for(let d=5;d<=7;d++){s.day=d;give('minecraft:stone_bricks',150,'winterbound:contrib/building');give('winterbound:railway_ration',64,'winterbound:contrib/crew_food');give('minecraft:lantern',64,'winterbound:contrib/lighting');give('ars_nouveau:source_gem',40,'winterbound:contrib/arcane');}
- r=api.wbLoad(s).projects.northern_railway;assert.equal(r.total,4000);assert(r.reached.northern_railway_connected);
- assert(r.routes.crews<=1000&&r.routes.lights<=1000&&r.routes.wards<=800&&r.routes.stations<=1200);
+ assert(give('ars_nouveau:source_gem',40,'winterbound:contrib/arcane'));assert(give('lightmanscurrency:coin_copper',40,'winterbound:contrib/coins'));assert.equal(p.slots[0].count,0);
+ assert.equal(api.wbLoad(s).projects.northern_railway.total,5398+256+256+240+40);
+ for(let d=5;d<=7;d++){s.day=d;give('minecraft:stone_bricks',600,'winterbound:contrib/building');give('winterbound:railway_ration',250,'winterbound:contrib/crew_food');give('minecraft:lantern',250,'winterbound:contrib/lighting');give('ars_nouveau:source_gem',130,'winterbound:contrib/arcane');}
+ r=api.wbLoad(s).projects.northern_railway;assert.equal(r.total,12000);assert(r.reached.northern_railway_connected);
+ assert(r.routes.crews<=3000&&r.routes.lights<=3000&&r.routes.wards<=2400&&r.routes.stations<=3600);
  assert.deepEqual(Array.from(C.projects.northern_observatory.requires),['northern_railway_connected']);
 });
 test('weekly contracts survive reload, refuse early/rollback windows and reopen after seven game days',()=>{
@@ -153,14 +169,14 @@ test('weekly contracts survive reload, refuse early/rollback windows and reopen 
 });
 test('Act IV: observatory opens after the railway; guard and fragments after the observatory',()=>{
  const s=world(),p=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();
- st.projects.winter_market={total:1600,reached:{winter_market_raised:1}};st.projects.great_bakery={total:1800,reached:{great_bakery_open:1}};api.wbSave(s,st);
+ st.projects.winter_market={total:6000,reached:{winter_market_raised:1}};st.projects.great_bakery={total:6500,reached:{great_bakery_open:1}};api.wbSave(s,st);
  const give=(pid,id,n,tag)=>{p.slots[0]=stack(id,n,[tag]);s.tickCount+=40;return api.wbContribute(s,p,pid);};
  assert.equal(give('northern_observatory','minecraft:glass',10,'winterbound:contrib/glass'),false);assert.equal(p.slots[0].count,10);
- const st2=api.wbLoad(s);st2.projects.northern_railway={total:4000,reached:{northern_railway_surveyed:1,northern_railway_connected:2}};api.wbSave(s,st2);
+ const st2=api.wbLoad(s);st2.projects.northern_railway={total:12000,reached:{northern_railway_surveyed:1,northern_railway_connected:2}};api.wbSave(s,st2);
  assert.equal(give('winter_guard','minecraft:shield',5,'winterbound:contrib/arms'),false);
  assert(give('northern_observatory','winterbound:star_lens',20,'winterbound:contrib/instruments'));assert.equal(api.wbLoad(s).projects.northern_observatory.total,240);assert.equal(p.slots[0].count,0);
  fillObservatory(s,p);
- let o=api.wbLoad(s).projects.northern_observatory;assert(o.reached.northern_observatory_lens_ground!==undefined);assert.equal(o.total,4500);assert(o.reached.northern_observatory_built!==undefined);
+ let o=api.wbLoad(s).projects.northern_observatory;assert(o.reached.northern_observatory_lens_ground!==undefined);assert.equal(o.total,12000);assert(o.reached.northern_observatory_built!==undefined);
  const L=api.wbLoad(s);assert.equal(L.fragments.frag_community_observatory.s,'applied');assert.equal(L.projects.star_fragments.total,1);
  assert(give('winter_guard','minecraft:shield',20,'winterbound:contrib/arms'));assert.equal(api.wbLoad(s).projects.winter_guard.total,200);
  assert.equal(Object.keys(C.projects.star_fragments.routes).length,0);
@@ -178,15 +194,15 @@ test('every contribution item with a route has an effort value or a deliberate f
  assert(V.items['create:precision_mechanism']>V.items['create:cogwheel']*10);
 });
 test('campaign profiles scale goals; choosing a profile never reopens or erases progress',()=>{
- const s=world(),C=context.global.WB_CAMPAIGN;const L=unlocked();L.projects.winter_market={total:900,reached:{},routes:{}};api.wbSave(s,L);
- assert.equal(api.wbGoalOf(L,'winter_market'),1600);
- const small=api.wbLoad(s);assert.equal(api.wbSetProfile(C,small,'small',0),'changed');assert.equal(api.wbGoalOf(small,'winter_market'),900);assert(small.projects.winter_market.reached.winter_market_raised!==undefined);
- assert.equal(api.wbSetProfile(C,small,'large',1),'changed');assert.equal(api.wbGoalOf(small,'winter_market'),2300);assert.equal(api.wbIsOpen(C,small,'winter_market'),false);assert.equal(small.projects.winter_market.total,900);
+ const s=world(),C=context.global.WB_CAMPAIGN;const L=unlocked();L.projects.winter_market={total:3300,reached:{},routes:{}};api.wbSave(s,L);
+ assert.equal(api.wbGoalOf(L,'winter_market'),6000);
+ const small=api.wbLoad(s);assert.equal(api.wbSetProfile(C,small,'small',0),'changed');assert.equal(api.wbGoalOf(small,'winter_market'),3300);assert(small.projects.winter_market.reached.winter_market_raised!==undefined);
+ assert.equal(api.wbSetProfile(C,small,'large',1),'changed');assert.equal(api.wbGoalOf(small,'winter_market'),8700);assert.equal(api.wbIsOpen(C,small,'winter_market'),false);assert.equal(small.projects.winter_market.total,3300);
  assert.equal(api.wbGoalOf(small,'star_fragments'),14);assert.equal(api.wbGoalOf(small,'longest_night'),1);
 });
 test('fragment quests credit the first eligible finder once; creative completions never count',()=>{
  const s=world(),a=player(s),b=player(s),C=context.global.WB_CAMPAIGN;const st=unlocked();
- st.projects.northern_observatory={total:4500,reached:{northern_observatory_built:1}};api.wbSave(s,st);
+ st.projects.northern_observatory={total:12000,reached:{northern_observatory_built:1}};api.wbSave(s,st);
  const done=(pl,q)=>handlers.completed({getObject:()=>({getCodeString:()=>q}),getPlayer:()=>pl});
  b.creative=true;done(b,C.fragmentSources.frag_tf_hydra.quest);assert(!api.wbLoad(s).fragments.frag_tf_hydra);b.creative=false;
  done(a,C.fragmentSources.frag_tf_hydra.quest);let L=api.wbLoad(s);assert.equal(L.fragments.frag_tf_hydra.u,a.uuid);assert.equal(L.projects.star_fragments.total,1);
@@ -199,41 +215,99 @@ test('echoes found before the Observatory wait and apply in discovery order when
  const done=q=>handlers.completed({getObject:()=>({getCodeString:()=>q}),getPlayer:()=>a});
  done(C.fragmentSources.frag_bs_two_skies.quest);done(C.fragmentSources.frag_ow_deep_dark.quest);
  let L=api.wbLoad(s);assert.equal(L.fragments.frag_bs_two_skies.s,'waiting');assert(!L.projects.star_fragments);
- L.projects.winter_market={total:1600,reached:{winter_market_raised:1}};L.projects.great_bakery={total:1800,reached:{great_bakery_open:1}};L.projects.northern_railway={total:4000,reached:{northern_railway_connected:1}};api.wbSave(s,L);
+ L.projects.winter_market={total:6000,reached:{winter_market_raised:1}};L.projects.great_bakery={total:6500,reached:{great_bakery_open:1}};L.projects.northern_railway={total:12000,reached:{northern_railway_connected:1}};api.wbSave(s,L);
  fillObservatory(s,player(s));
  L=api.wbLoad(s);assert.equal(L.projects.star_fragments.total,3);assert.equal(L.fragments.frag_bs_two_skies.s,'applied');assert.equal(L.fragments.frag_ow_deep_dark.s,'applied');
  assert(L.ent[a.uuid]['fragment:frag_bs_two_skies']);
 });
 // ---- 0.10: construction deliveries and personal gifts -------------------------------------------------------------
-test('Last Hearth delivery returns 25-40% of its value, scales with the profile, and is collected once by a helper or the host',()=>{
- const st=api.wbNewState(),C=api.C,V=context.global.WB_VALUES;
- const value=items=>items.reduce((t,e)=>t+e.count*(V.items[e.item]||(e.item.endsWith('_log')?4:e.item==='minecraft:campfire'?6:1)),0);
- const std=api.wbDeliveryItems(st,'last_hearth');const share=value(std)/C.projects.last_hearth.goal;
- assert(share>=0.25&&share<=0.40,'share '+share);
+const V0=context.global.WB_VALUES;
+const valOf=id=>{if(V0.items[id]!=null)return V0.items[id];if(/_log$/.test(id))return 4;if(/_wool$/.test(id))return 2;return null;};
+test('RC3 goals: Standard values from the owner brief; profiles keep their scale and round to 50',()=>{
+ const st=api.wbNewState();const want={last_hearth:4000,winter_market:6000,great_bakery:6500,northern_railway:12000,northern_observatory:12000,winter_guard:14000,santas_workshop:18000,christmas_festival:18000};
+ for(const [pid,g] of Object.entries(want)){assert.equal(api.wbGoalOf(st,pid),g,pid);const ms=api.C.projects[pid].milestones;assert.equal(ms[ms.length-1].at,g,pid+' final milestone');}
+ for(const prof of ['solo','small','large']){st.flags.profile=prof;for(const pid of Object.keys(want)){const g=api.wbGoalOf(st,pid);assert(g%50===0&&g>0,pid+' '+prof+' '+g);
+  // Every route can take at least the most expensive single item (60 EP) at every profile.
+  for(const r of Object.values(api.C.projects[pid].routes))assert(Math.floor(r.maxShare*g)>=60,pid+' '+prof+' share too small for one expensive item');}}
+ st.flags.profile='standard';
+});
+test('Last Hearth delivery: the owner brief counts, 50-65% of the goal, snapshotted when the project finishes',()=>{
+ const st=api.wbNewState(),C=api.C;
+ const std=api.wbDeliveryItems(st,'last_hearth');assert.deepEqual(Array.from(std,e=>[e.item,e.count]),[['minecraft:spruce_log',256],['minecraft:stone_bricks',512],['minecraft:lantern',32],['minecraft:campfire',8],['minecraft:glass_pane',128]]);
+ const share=std.reduce((t,e)=>t+e.count*valOf(e.item),0)/C.projects.last_hearth.goal;assert(share>=0.5&&share<=0.65,'share '+share);
  st.flags.profile='solo';const solo=api.wbDeliveryItems(st,'last_hearth');assert(solo.every((e,i)=>e.count>=1&&e.count<=std[i].count));st.flags.profile='standard';
  assert.equal(api.wbDeliveryState(st,'last_hearth'),'waiting');assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'waiting');
- api.wbAddPoints(st,'A','last_hearth',600);assert.equal(api.wbDeliveryState(st,'last_hearth'),'ready');
+ api.wbAddPoints(st,'A','last_hearth',4000);assert.equal(api.wbDeliveryState(st,'last_hearth'),'ready');assert.deepEqual(Array.from(st.shared.last_hearth.left),[256,512,32,8,128]);
  assert.equal(api.wbCollectRefusal(st,'B','last_hearth',false),'helpers');assert.equal(api.wbCollectRefusal(st,'B','last_hearth',true),null);assert.equal(api.wbCollectRefusal(st,'A','last_hearth',false),null);
- api.wbMarkCollected(st,'last_hearth','A');assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'collected');assert.equal(api.wbDeliveryState(st,'winter_market'),'waiting');
+ assert(api.wbBeginCollect(st,'last_hearth','A',[256,512,32,8,128]));assert.equal(api.wbFinishCollect(st,'last_hearth','A',[256,512,32,8,128]),'collected');
+ assert.equal(api.wbCollectRefusal(st,'A','last_hearth',true),'collected');assert.equal(api.wbBeginCollect(st,'last_hearth','A',[1,0,0,0,0]),false,'never twice');assert.equal(api.wbDeliveryState(st,'winter_market'),'waiting');
 });
-test('an interrupted collection is never reissued automatically; the host confirms or reissues it once',()=>{
- const st=api.wbNewState();api.wbAddPoints(st,'A','winter_market',1600);assert.equal(api.wbDeliveryState(st,'winter_market'),'ready');
- api.wbBeginCollect(st,'winter_market','A',7);assert.equal(api.wbDeliveryState(st,'winter_market'),'interrupted');
+test('large deliveries are collected over several trips with no duplication and nothing lost',()=>{
+ const st=api.wbNewState();api.wbAddPoints(st,'A','winter_guard',14000);const rec=st.shared.winter_guard;const total=rec.items.map(e=>e[1]);
+ let trips=0,got=rec.items.map(()=>0);
+ while(api.wbDeliveryState(st,'winter_guard')!=='collected'){
+  // One trip: 27 slots of 64 (single-chest sized), in snapshot order.
+  let slots=27;const take=rec.left.map(n=>{const t=Math.min(n,slots*64);slots-=Math.ceil(t/64);return t;});
+  assert(api.wbBeginCollect(st,'winter_guard','A',take));assert.equal(api.wbBeginCollect(st,'winter_guard','A',take),false,'no second trip while one is open');
+  take.forEach((n,i)=>got[i]+=n);api.wbFinishCollect(st,'winter_guard','A',take);trips++;
+  if(api.wbDeliveryState(st,'winter_guard')!=='collected')assert.equal(api.wbDeliveryState(st,'winter_guard'),'partial');
+  assert(trips<20);
+ }
+ assert(trips>1,'a 14,000 EP delivery needs more than one chest');assert.deepEqual(Array.from(got),Array.from(total));
+ assert.equal(api.wbBeginCollect(st,'winter_guard','A',total.map(()=>0)),false);
+});
+test('a full or refusing chest keeps the rest owed; a trip larger than what is left is refused',()=>{
+ const st=api.wbNewState();api.wbAddPoints(st,'A','great_bakery',6500);const rec=st.shared.great_bakery;const left0=rec.left.slice();
+ const over=left0.slice();over[0]+=1;assert.equal(api.wbBeginCollect(st,'great_bakery','A',over),false);
+ assert.equal(api.wbBeginCollect(st,'great_bakery','A',left0.map(()=>0)),false,'an empty trip is refused');
+ assert(api.wbBeginCollect(st,'great_bakery','A',left0));const moved=left0.map((n,i)=>i===0?n-10:n);
+ assert.equal(api.wbFinishCollect(st,'great_bakery','A',moved.map((n,i)=>i===1?n+999:n)),'partial','more than journalled is never credited');
+ assert.equal(rec.left[0],10);assert.equal(rec.left.slice(1).reduce((a,b)=>a+b,0),0);assert.equal(api.wbDeliveryState(st,'great_bakery'),'partial');
+ assert.deepEqual(Array.from(api.wbDeliveryRemaining(st,'great_bakery').filter(e=>e.count>0),e=>[e.item,e.count,e.total]),[['minecraft:bricks',10,128]]);
+});
+test('an interrupted trip is never reissued automatically; the host confirms or reissues that trip once',()=>{
+ const st=api.wbNewState();api.wbAddPoints(st,'A','winter_market',6000);assert.equal(api.wbDeliveryState(st,'winter_market'),'ready');
+ const take=st.shared.winter_market.left.map((n,i)=>i===0?64:0);
+ assert(api.wbBeginCollect(st,'winter_market','A',take));assert.equal(api.wbDeliveryState(st,'winter_market'),'interrupted');
  assert.equal(api.wbCollectRefusal(st,'A','winter_market',true),'interrupted','not even the host collects again without review');
- assert.equal(api.wbResolveCollect(st,'winter_market','HOST','reissue'),true);assert.equal(api.wbDeliveryState(st,'winter_market'),'ready');
+ assert.equal(api.wbResolveCollect(st,'winter_market','HOST','reissue'),true);assert.equal(api.wbDeliveryState(st,'winter_market'),'ready');assert.equal(st.shared.winter_market.left[0],256);
  assert.equal(api.wbResolveCollect(st,'winter_market','HOST','reissue'),false,'nothing left to review');
- api.wbBeginCollect(st,'winter_market','A',7);api.wbResolveCollect(st,'winter_market','HOST','confirm');assert.equal(api.wbDeliveryState(st,'winter_market'),'collected');
- api.wbBeginCollect(st,'great_bakery','A',3);api.wbMarkCollected(st,'great_bakery','A');assert.equal(api.wbDeliveryState(st,'great_bakery'),'collected');
+ assert(api.wbBeginCollect(st,'winter_market','A',take));api.wbResolveCollect(st,'winter_market','HOST','confirm');
+ assert.equal(api.wbDeliveryState(st,'winter_market'),'partial');assert.equal(st.shared.winter_market.left[0],192);
 });
-test('every material project has one delivery worth 25-40% of its goal, every item valued, and a small personal gift',()=>{
- const C=api.C,V=context.global.WB_VALUES,st=api.wbNewState();
- const val=id=>{if(V.items[id]!=null)return V.items[id];if(/_log$/.test(id))return 4;if(/_wool$/.test(id))return 2;if(id==='minecraft:campfire')return 6;return null;};
+test('0.10 delivery records and projects finished under the old goals keep their meaning',()=>{
+ const st=api.wbNewState();
+ st.projects.last_hearth={total:600,reached:{last_hearth_lit:3},routes:{}};st.projects.winter_market={total:1600,reached:{winter_market_raised:5},routes:{}};st.projects.great_bakery={total:1800,reached:{great_bakery_open:6},routes:{}};
+ st.shared.last_hearth={s:'collected',u:'A',op:4};st.shared.winter_market={s:'collecting',u:'A',op:7,n:7};
+ st.ent.A={last_hearth_lit:{s:'delivered',reward:{item:'minecraft:lantern',count:4},source:'milestone'}};
+ assert(api.wbComplete(st,'last_hearth')&&api.wbComplete(st,'great_bakery'),'finished projects stay finished under the new goals');
+ assert.equal(api.wbIsOpen(api.C,st,'last_hearth'),false);
+ api.wbReconcile(api.C,st,'A',0);
+ assert.equal(st.ent.A.last_hearth_lit.s,'delivered','a claimed reward is not reopened');assert.equal(st.projects.last_hearth.total,600,'contributions kept');
+ assert.equal(api.wbDeliveryState(st,'last_hearth'),'collected');assert.equal(st.shared.last_hearth.items,undefined,'a collected 0.10 delivery is not issued again');
+ assert.equal(api.wbDeliveryState(st,'winter_market'),'interrupted');assert.equal(api.wbResolveCollect(st,'winter_market','HOST','confirm'),true);assert.equal(api.wbDeliveryState(st,'winter_market'),'collected');
+ assert.equal(api.wbDeliveryState(st,'great_bakery'),'ready');assert(st.shared.great_bakery.items,'an uncollected finished project gets the new shipment');
+ const m2=api.wbNewState();m2.projects.winter_market={total:1600,reached:{winter_market_raised:5},routes:{}};m2.shared.winter_market={s:'collecting',u:'A',op:7,n:7};
+ assert.equal(api.wbResolveCollect(m2,'winter_market','HOST','reissue'),true);api.wbReconcile(api.C,m2,'A',0);assert.equal(api.wbDeliveryState(m2,'winter_market'),'ready');
+});
+test('a profile change never alters a snapshotted delivery; before completion the preview follows the profile',()=>{
+ const st=api.wbNewState(),C=api.C;assert.equal(api.wbDeliveryRemaining(st,'last_hearth')[0].count,256);
+ st.flags.profile='large';assert.equal(api.wbDeliveryRemaining(st,'last_hearth')[0].count,371);st.flags.profile='standard';
+ api.wbAddPoints(st,'A','last_hearth',4000);assert.equal(api.wbSetProfile(C,st,'large',1),'changed');
+ assert.equal(api.wbDeliveryRemaining(st,'last_hearth')[0].count,256);assert.equal(st.shared.last_hearth.profile,'standard');
+ // Lowering the profile finishes a project, which snapshots at the new profile.
+ st.projects.winter_market={total:1500,reached:{},routes:{}};assert.equal(api.wbSetProfile(C,st,'solo',2),'changed');assert(api.wbComplete(st,'winter_market'));
+ assert.equal(st.shared.winter_market.profile,'solo');assert.equal(st.shared.winter_market.items[0][1],64);
+});
+test('every material project has one delivery worth 50-65% of its goal, every item valued, and a small personal gift',()=>{
+ const C=api.C,st=api.wbNewState();
  for(const [pid,p] of Object.entries(C.projects)){
   const material=p.kind!=='event'&&p.kind!=='fragments';
   assert.equal(!!p.delivery,material,pid+': delivery presence');assert.equal(!!p.gift,material,pid+': gift presence');if(!material)continue;
-  let total=0;for(const e of api.wbDeliveryItems(st,pid)){const v=val(e.item);assert(v!=null,pid+': unvalued delivery item '+e.item);total+=v*e.count;}
-  const share=total/p.goal;assert(share>=0.25&&share<=0.40,pid+' share '+share.toFixed(3));
-  const keys=new Set();let gift=0;for(const r of p.gift.rewards){assert(!keys.has(r.key),pid+': duplicate gift key');keys.add(r.key);assert(r.count>=1&&r.count<=64);gift+=(val(r.item)||0)*r.count;}
+  let total=0;for(const e of api.wbDeliveryItems(st,pid)){const v=valOf(e.item);assert(v!=null,pid+': unvalued delivery item '+e.item);total+=v*e.count;}
+  const share=total/p.goal;assert(share>=0.50&&share<=0.65,pid+' share '+share.toFixed(3));
+  assert(!/old hall|old depot/i.test(p.delivery.story),pid+': delivery story claims stores that do not exist');
+  const keys=new Set();let gift=0;for(const r of p.gift.rewards){assert(!keys.has(r.key),pid+': duplicate gift key');keys.add(r.key);assert(r.count>=1&&r.count<=64);gift+=(valOf(r.item)||0)*r.count;}
   assert(gift<=2*C.giftMinPoints,pid+': gift worth '+gift+' EP is more than twice the qualifying help');
   st.flags.profile='solo';assert(api.wbDeliveryItems(st,pid).every(e=>e.count>=1));st.flags.profile='standard';
  }
@@ -241,7 +315,7 @@ test('every material project has one delivery worth 25-40% of its goal, every it
 test('personal gifts: 24 points to the project, once ever; a non-helper present at the time gets none; a late joiner catches up by helping anything',()=>{
  const st=api.wbNewState();
  st.ent.EARLY={};api.wbSeen(st,'EARLY');st.ent.HELPER={};api.wbSeen(st,'HELPER');st.ent.SMALL={};api.wbSeen(st,'SMALL');
- api.wbAddPoints(st,'SMALL','last_hearth',23);api.wbAddPoints(st,'HELPER','last_hearth',577);
+ api.wbAddPoints(st,'SMALL','last_hearth',23);api.wbAddPoints(st,'HELPER','last_hearth',3977);
  assert.equal(api.wbGiftEligible(st,'HELPER','last_hearth'),true);assert.equal(api.wbGiftEligible(st,'SMALL','last_hearth'),false);assert.equal(api.wbGiftEligible(st,'EARLY','last_hearth'),false);
  assert.equal(api.wbReconcile(api.C,st,'HELPER',0)>=2,true);const keys=Object.keys(st.ent.HELPER).filter(k=>k.startsWith('gift:last_hearth:'));assert.equal(keys.length,2);
  assert.equal(api.wbGrantGifts(st,'HELPER'),0,'never twice');
@@ -251,7 +325,7 @@ test('personal gifts: 24 points to the project, once ever; a non-helper present 
  const legacy=api.wbNewState();legacy.contrib.OLD={last_hearth:1};legacy.ops=50;assert.equal(api.wbSeen(legacy,'OLD'),0,'existing settlers are never late joiners');
 });
 test('gift rewards keep their name through delivery and wait in a full inventory',()=>{
- const s=world(),p=player(s);const st=api.wbNewState();st.ent[p.uuid]={};api.wbSeen(st,p.uuid);api.wbAddPoints(st,p.uuid,'last_hearth',600);api.wbSave(s,st);
+ const s=world(),p=player(s);const st=api.wbNewState();st.ent[p.uuid]={};api.wbSeen(st,p.uuid);api.wbAddPoints(st,p.uuid,'last_hearth',4000);api.wbSave(s,st);
  for(let i=0;i<36;i++)p.slots[i]=stack('minecraft:dirt',64);
  api.wbDeliver(s,p,api.wbLoad(s));let L=api.wbLoad(s);assert.equal(L.ent[p.uuid]['gift:last_hearth:keepsake'].s,'pending');
  for(let i=0;i<4;i++)p.slots[i]=stack();api.wbDeliver(s,p,api.wbLoad(s));L=api.wbLoad(s);

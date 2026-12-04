@@ -25,28 +25,32 @@ global.WB_CAMPAIGN = {
     large: { title: 'Large group (8-10 players)', scale: 1.45 }
   },
 
-  // Projects. routes: accepted item categories (item tags), a per-player daily cap in EP and maxShare, the largest
-  // fraction of the goal one route may supply, so no single cheap commodity can finish a project. Every project's
+  // Projects. routes: accepted item categories (item tags) and maxShare, the largest fraction of the goal one
+  // route may supply, so no single cheap commodity can finish a project. Every project's
   // routes are checked (tools/Test-Progression.mjs) so that the others still cover the goal without any one route:
   // a community without an engineer, a mage or a fighter can always finish. `points` is only the fallback value
   // for an item missing from 26_contribution_values.js (coins).
+  // There is no per-player daily allowance (removed in RC3 after the owner playtest): a player may give as much as
+  // the goal and the route's share still need, in one go.
   // milestones: thresholds (<= goal, Standard EP) with one entitlement per player. requires: every listed milestone must be reached.
+  // RC3 goals (owner brief): Standard 4,000 / 6,000 / 6,500 / 12,000 / 12,000 / 14,000 / 18,000 / 18,000 EP. A project
+  // finished under an earlier goal stays finished (wbComplete reads its final milestone).
+  // Construction deliveries (RC3): a themed shipment worth 50-65% of the project's Standard goal, counted with
+  // 26_contribution_values.js, snapshotted when the project finishes and collected in as many trips as the chests need.
   projects: {
     last_hearth: {
       title: 'Light the Last Hearth',
       story: 'One fire, kept by everyone, is where the North starts again.',
-      act: 'last_hearth', status: 'implemented', requires: [], goal: 600,
+      act: 'last_hearth', status: 'implemented', requires: [], goal: 4000,
       routes: {
-        bakery: { tag: 'winterbound:contrib/bakery', points: 1, capPerDay: 240, maxShare: 0.5 },
-        building: { tag: 'winterbound:contrib/building', points: 1, capPerDay: 240, maxShare: 0.5 },
-        manufactured: { tag: 'winterbound:contrib/manufactured', points: 1, capPerDay: 240, maxShare: 0.6 }
+        bakery: { tag: 'winterbound:contrib/bakery', points: 1, maxShare: 0.5 },
+        building: { tag: 'winterbound:contrib/building', points: 1, maxShare: 0.5 },
+        manufactured: { tag: 'winterbound:contrib/manufactured', points: 1, maxShare: 0.6 }
       },
-      milestones: [{ id: 'last_hearth_lit', at: 600, reward: { item: 'minecraft:lantern', count: 4 } }],
-      // 0.10 (owner brief): a shared construction delivery, issued once per world and collected at a Commission, and a
-      // personal gift for each player who helped. Delivery counts are Standard and follow the campaign profile.
-      // Value at Standard: 64 + 96 + 24 + 12 + 8 = 204 EP, 34% of the 600 EP goal (design/NORTHERN-CHRONICLE.md).
-      delivery: { title: 'Hearth hall supplies', story: 'Timber, stone and lights from the old hall stores, for the hall you build around the fire.',
-        items: [['minecraft:spruce_log', 16], ['minecraft:stone_bricks', 48], ['minecraft:lantern', 6], ['minecraft:campfire', 2], ['minecraft:glass_pane', 8]] },
+      milestones: [{ id: 'last_hearth_lit', at: 4000, reward: { item: 'minecraft:lantern', count: 4 } }],
+      // Standard value 1,024 + 1,024 + 128 + 48 + 128 = 2,352 EP, 59% of the 4,000 EP goal.
+      delivery: { title: 'Hearth hall supplies', story: 'Timber, stone, lights and glass sent by the Commission, for the hall you build around the fire.',
+        items: [['minecraft:spruce_log', 256], ['minecraft:stone_bricks', 512], ['minecraft:lantern', 32], ['minecraft:campfire', 8], ['minecraft:glass_pane', 128]] },
       gift: { title: 'Ember of the Last Hearth', rewards: [
         { key: 'keepsake', item: 'minecraft:lantern', count: 1, nbt: '{display:{Name:\'{"text":"Ember of the Last Hearth","color":"gold","italic":false}\',Lore:[\'{"text":"Kept alight by everyone who came to sit by it.","color":"gray"}\']}}' },
         { key: 'cocoa', item: 'farmersdelight:hot_cocoa', count: 4 }] },
@@ -55,17 +59,17 @@ global.WB_CAMPAIGN = {
     winter_market: {
       title: 'Raise the Winter Market',
       story: 'With warmth secured, neighbours trade what they make best.',
-      act: 'rebuilding_north', status: 'implemented', requires: ['last_hearth_lit'], goal: 1600,
+      act: 'rebuilding_north', status: 'implemented', requires: ['last_hearth_lit'], goal: 6000,
       routes: {
-        festive: { tag: 'winterbound:contrib/festive', points: 1, capPerDay: 300, maxShare: 0.5 },
-        timber: { tag: 'winterbound:contrib/timber', points: 1, capPerDay: 300, maxShare: 0.4 },
-        ironwork: { tag: 'winterbound:contrib/ironwork', points: 1, capPerDay: 300, maxShare: 0.5 },
-        patrons: { tag: 'winterbound:contrib/coins', points: 1, capPerDay: 30, maxShare: 0.1 }
+        festive: { tag: 'winterbound:contrib/festive', points: 1, maxShare: 0.5 },
+        timber: { tag: 'winterbound:contrib/timber', points: 1, maxShare: 0.4 },
+        ironwork: { tag: 'winterbound:contrib/ironwork', points: 1, maxShare: 0.5 },
+        patrons: { tag: 'winterbound:contrib/coins', points: 1, maxShare: 0.1 }
       },
-      milestones: [{ id: 'winter_market_raised', at: 1600, reward: { item: 'minecraft:bell', count: 1 } }],
-      // Standard value 128 + 128 + 64 + 64 + 48 + 48 + 32 = 512 EP, 32% of 1,600 EP.
-      delivery: { title: 'Market stall supplies', story: 'Timber, awning cloth, stone and lights for the covered market.',
-        items: [['minecraft:spruce_log', 32], ['minecraft:stone_bricks', 64], ['minecraft:white_wool', 32], ['minecraft:lantern', 16], ['minecraft:chain', 16], ['christmasfestivity:garland', 12], ['minecraft:glass_pane', 32]] },
+      milestones: [{ id: 'winter_market_raised', at: 6000, reward: { item: 'minecraft:bell', count: 1 } }],
+      // Standard value 1,024 + 1,024 + 384 + 256 + 192 + 192 + 192 = 3,264 EP, 54% of 6,000 EP.
+      delivery: { title: 'Market stall supplies', story: 'Timber, awning cloth, stone, chain and lights for a covered market hall.',
+        items: [['minecraft:spruce_log', 256], ['minecraft:stone_bricks', 512], ['minecraft:white_wool', 192], ['minecraft:lantern', 64], ['minecraft:chain', 64], ['christmasfestivity:garland', 48], ['minecraft:glass_pane', 192]] },
       gift: { title: 'A Market Purse', rewards: [
         { key: 'purse', item: 'lightmanscurrency:wallet_leather', count: 1, nbt: '{display:{Name:\'{"text":"Market Purse","color":"gold","italic":false}\',Lore:[\'{"text":"Stitched for everyone who raised the Winter Market.","color":"gray"}\']}}' },
         { key: 'coins', item: 'lightmanscurrency:coin_copper', count: 8 }] },
@@ -74,17 +78,17 @@ global.WB_CAMPAIGN = {
     great_bakery: {
       title: 'Establish the Great Bakery',
       story: 'Ovens that never go cold feed the whole settlement through the long nights.',
-      act: 'rebuilding_north', status: 'implemented', requires: ['last_hearth_lit'], goal: 1800,
+      act: 'rebuilding_north', status: 'implemented', requires: ['last_hearth_lit'], goal: 6500,
       routes: {
-        baked: { tag: 'winterbound:contrib/bakery', points: 1, capPerDay: 300, maxShare: 0.55 },
-        pantry: { tag: 'winterbound:contrib/pantry', points: 1, capPerDay: 200, maxShare: 0.3 },
-        kitchen: { tag: 'winterbound:contrib/kitchen', points: 1, capPerDay: 160, maxShare: 0.3 },
-        feast: { tag: 'winterbound:contrib/feast', points: 1, capPerDay: 300, maxShare: 0.3 }
+        baked: { tag: 'winterbound:contrib/bakery', points: 1, maxShare: 0.55 },
+        pantry: { tag: 'winterbound:contrib/pantry', points: 1, maxShare: 0.3 },
+        kitchen: { tag: 'winterbound:contrib/kitchen', points: 1, maxShare: 0.3 },
+        feast: { tag: 'winterbound:contrib/feast', points: 1, maxShare: 0.3 }
       },
-      milestones: [{ id: 'great_bakery_open', at: 1800, reward: { item: 'minecraft:cake', count: 1 } }],
-      // Standard value 192 + 128 + 64 + 40 + 32 + 32 + 32 + 24 + 20 + 12 = 576 EP, 32% of 1,800 EP.
-      delivery: { title: 'Bakery fittings and flour', story: 'Brick for the ovens, kitchen tools and a full larder for the first bake.',
-        items: [['minecraft:bricks', 24], ['minecraft:wheat', 128], ['minecraft:sugar', 64], ['farmersdelight:cooking_pot', 2], ['minecraft:egg', 32], ['snowyspirit:ginger', 32], ['create_confectionery:cocoa_powder', 16], ['minecraft:smoker', 3], ['farmersdelight:skillet', 2], ['farmersdelight:cutting_board', 4]] },
+      milestones: [{ id: 'great_bakery_open', at: 6500, reward: { item: 'minecraft:cake', count: 1 } }],
+      // Standard value 1,024 + 512 + 512 + 576 + 256 + 128 + 128 + 128 + 80 + 64 + 40 + 48 = 3,496 EP, 54% of 6,500 EP.
+      delivery: { title: 'Bakery fittings and flour', story: 'Brick and stone for the ovens, kitchen tools, bread for the builders and a full larder for the first bake.',
+        items: [['minecraft:bricks', 128], ['minecraft:stone_bricks', 256], ['minecraft:wheat', 512], ['minecraft:bread', 192], ['minecraft:sugar', 256], ['minecraft:egg', 128], ['snowyspirit:ginger', 128], ['create_confectionery:cocoa_powder', 64], ['farmersdelight:cooking_pot', 4], ['minecraft:smoker', 8], ['farmersdelight:skillet', 4], ['farmersdelight:cutting_board', 16]] },
       gift: { title: 'A Basket of Festive Breads', rewards: [
         { key: 'panettone', item: 'christmasfestivity:panettone', count: 1, nbt: '{display:{Name:\'{"text":"Marta’s First Loaf","color":"gold","italic":false}\',Lore:[\'{"text":"From the first bake of the Great Bakery.","color":"gray"}\']}}' },
         { key: 'bread', item: 'minecraft:bread', count: 4 },
@@ -94,23 +98,23 @@ global.WB_CAMPAIGN = {
     northern_railway: {
       title: 'Build the Northern Railway',
       story: 'Supplies for the line between homesteads: engineers prepare rails, builders stations, cooks feed crews and mages ward the line. The track itself is laid in the world.',
-      act: 'rebuilding_north', status: 'implemented', requires: ['winter_market_raised', 'great_bakery_open'], goal: 4000,
+      act: 'rebuilding_north', status: 'implemented', requires: ['winter_market_raised', 'great_bakery_open'], goal: 12000,
       routes: {
-        rails: { tag: 'winterbound:contrib/railway_parts', points: 1, capPerDay: 500, maxShare: 0.45, role: 'engineering' },
-        stations: { tag: 'winterbound:contrib/building', points: 1, capPerDay: 300, maxShare: 0.3 },
-        crews: { tag: 'winterbound:contrib/crew_food', points: 1, capPerDay: 300, maxShare: 0.25 },
-        lights: { tag: 'winterbound:contrib/lighting', points: 1, capPerDay: 300, maxShare: 0.25 },
-        wards: { tag: 'winterbound:contrib/arcane', points: 1, capPerDay: 300, maxShare: 0.2, role: 'magic' },
-        patrons: { tag: 'winterbound:contrib/coins', points: 1, capPerDay: 30, maxShare: 0.05 }
+        rails: { tag: 'winterbound:contrib/railway_parts', points: 1, maxShare: 0.45, role: 'engineering' },
+        stations: { tag: 'winterbound:contrib/building', points: 1, maxShare: 0.3 },
+        crews: { tag: 'winterbound:contrib/crew_food', points: 1, maxShare: 0.25 },
+        lights: { tag: 'winterbound:contrib/lighting', points: 1, maxShare: 0.25 },
+        wards: { tag: 'winterbound:contrib/arcane', points: 1, maxShare: 0.2, role: 'magic' },
+        patrons: { tag: 'winterbound:contrib/coins', points: 1, maxShare: 0.05 }
       },
       // Stable IDs: northern_railway_connected predates 0.4.0. northern_railway_surveyed is a new intermediate milestone.
       milestones: [
-        { id: 'northern_railway_surveyed', at: 1600, reward: { item: 'winterbound:railway_ration', count: 4 } },
-        { id: 'northern_railway_connected', at: 4000, reward: { item: 'create:schedule', count: 1 } }
+        { id: 'northern_railway_surveyed', at: 4800, reward: { item: 'winterbound:railway_ration', count: 4 } },
+        { id: 'northern_railway_connected', at: 12000, reward: { item: 'create:schedule', count: 1 } }
       ],
-      // Standard value 384 + 192 + 192 + 192 + 96 + 96 + 80 + 40 + 20 = 1,292 EP, 32% of 4,000 EP.
-      delivery: { title: 'Station and line supplies', story: 'Track, girders, casing and signals from the old depot, for the station and a second line.',
-        items: [['create:track', 128], ['create:metal_girder', 64], ['create:railway_casing', 32], ['minecraft:stone_bricks', 96], ['minecraft:lantern', 24], ['create:metal_bracket', 32], ['create:track_signal', 4], ['create:track_station', 2], ['create:controls', 1]] },
+      // Standard value 1,536 + 768 + 768 + 1,024 + 1,024 + 384 + 384 + 384 + 320 + 80 + 40 = 6,712 EP, 56% of 12,000 EP.
+      delivery: { title: 'Station and line supplies', story: 'Track, girders, casing, timber and signals, for a proper station and a second line.',
+        items: [['create:track', 512], ['create:metal_girder', 256], ['create:railway_casing', 128], ['minecraft:stone_bricks', 512], ['minecraft:spruce_log', 256], ['minecraft:lantern', 96], ['create:metal_bracket', 128], ['create:andesite_casing', 64], ['create:track_signal', 16], ['create:track_station', 4], ['create:controls', 2]] },
       gift: { title: "A Conductor's Pocket Watch", rewards: [
         { key: 'watch', item: 'minecraft:clock', count: 1, nbt: '{display:{Name:\'{"text":"Conductor’s Pocket Watch","color":"gold","italic":false}\',Lore:[\'{"text":"The trains run on time again.","color":"gray"}\']}}' }] },
       questTask: '5A27C4B18E933100'
@@ -120,23 +124,23 @@ global.WB_CAMPAIGN = {
     northern_observatory: {
       title: 'Establish the Northern Observatory',
       story: 'Masons, glassmakers, scholars and mages raise a place to watch the sky and find where the Northern Star fell.',
-      act: 'echoes_of_star', status: 'implemented', requires: ['northern_railway_connected'], goal: 4500,
+      act: 'echoes_of_star', status: 'implemented', requires: ['northern_railway_connected'], goal: 12000,
       routes: {
-        masonry: { tag: 'winterbound:contrib/masonry', points: 1, capPerDay: 300, maxShare: 0.25 },
-        glass: { tag: 'winterbound:contrib/glass', points: 1, capPerDay: 240, maxShare: 0.15 },
-        instruments: { tag: 'winterbound:contrib/instruments', points: 1, capPerDay: 400, maxShare: 0.35 },
-        library: { tag: 'winterbound:contrib/library', points: 1, capPerDay: 300, maxShare: 0.25 },
-        wards: { tag: 'winterbound:contrib/arcane', points: 1, capPerDay: 300, maxShare: 0.15, role: 'magic' },
-        discoveries: { tag: 'winterbound:contrib/discoveries', points: 1, capPerDay: 400, maxShare: 0.3, role: 'exploration' },
-        patrons: { tag: 'winterbound:contrib/coins', points: 1, capPerDay: 30, maxShare: 0.05 }
+        masonry: { tag: 'winterbound:contrib/masonry', points: 1, maxShare: 0.25 },
+        glass: { tag: 'winterbound:contrib/glass', points: 1, maxShare: 0.15 },
+        instruments: { tag: 'winterbound:contrib/instruments', points: 1, maxShare: 0.35 },
+        library: { tag: 'winterbound:contrib/library', points: 1, maxShare: 0.25 },
+        wards: { tag: 'winterbound:contrib/arcane', points: 1, maxShare: 0.15, role: 'magic' },
+        discoveries: { tag: 'winterbound:contrib/discoveries', points: 1, maxShare: 0.3, role: 'exploration' },
+        patrons: { tag: 'winterbound:contrib/coins', points: 1, maxShare: 0.05 }
       },
       milestones: [
-        { id: 'northern_observatory_lens_ground', at: 2000, reward: { item: 'winterbound:star_chart', count: 4 } },
-        { id: 'northern_observatory_built', at: 4500, reward: { item: 'winterbound:frost_token', count: 1 } }
+        { id: 'northern_observatory_lens_ground', at: 5400, reward: { item: 'winterbound:star_chart', count: 4 } },
+        { id: 'northern_observatory_built', at: 12000, reward: { item: 'winterbound:frost_token', count: 1 } }
       ],
-      // Standard value 288 + 256 + 192 + 192 + 128 + 72 + 64 + 64 + 32 + 32 + 28 + 28 = 1,376 EP, 31% of 4,500 EP.
-      delivery: { title: 'Observatory instruments and stone', story: "Glass, copper, calcite and Corwin's spare books and charts, for the dome and the library.",
-        items: [['minecraft:glass', 128], ['minecraft:copper_block', 16], ['minecraft:calcite', 96], ['minecraft:book', 48], ['minecraft:polished_deepslate', 128], ['minecraft:map', 8], ['minecraft:amethyst_shard', 32], ['minecraft:glass_pane', 64], ['minecraft:spyglass', 4], ['winterbound:star_chart', 8], ['minecraft:clock', 2], ['minecraft:compass', 2]] },
+      // Standard value 1,024 + 1,152 + 768 + 512 + 512 + 1,024 + 384 + 144 + 256 + 256 + 64 + 128 + 56 + 56 = 6,336 EP, 53% of 12,000 EP.
+      delivery: { title: 'Observatory instruments and stone', story: "Glass, copper, calcite, deepslate and Corwin's spare books and charts, for the dome and the library.",
+        items: [['minecraft:glass', 512], ['minecraft:copper_block', 64], ['minecraft:calcite', 384], ['minecraft:book', 128], ['minecraft:polished_deepslate', 512], ['minecraft:deepslate_bricks', 512], ['minecraft:tinted_glass', 64], ['minecraft:map', 16], ['minecraft:amethyst_shard', 128], ['minecraft:glass_pane', 256], ['minecraft:spyglass', 8], ['winterbound:star_chart', 32], ['minecraft:clock', 4], ['minecraft:compass', 4]] },
       gift: { title: "Corwin's Spyglass", rewards: [
         { key: 'spyglass', item: 'minecraft:spyglass', count: 1, nbt: '{display:{Name:\'{"text":"Corwin’s Spyglass","color":"gold","italic":false}\',Lore:[\'{"text":"Polished for everyone who raised the Observatory.","color":"gray"}\']}}' }] },
       questTask: '5A27C4B18E933108'
@@ -144,23 +148,23 @@ global.WB_CAMPAIGN = {
     winter_guard: {
       title: 'Prepare the Winter Guard',
       story: 'Arms, warm clothes, food and healing so the North is ready for the Longest Night. No settlement is attacked.',
-      act: 'echoes_of_star', status: 'implemented', requires: ['northern_observatory_built'], goal: 4000,
+      act: 'echoes_of_star', status: 'implemented', requires: ['northern_observatory_built'], goal: 14000,
       routes: {
-        arms: { tag: 'winterbound:contrib/arms', points: 1, capPerDay: 400, maxShare: 0.35, role: 'combat' },
-        munitions: { tag: 'winterbound:contrib/munitions', points: 1, capPerDay: 120, maxShare: 0.1, role: 'combat' },
-        healing: { tag: 'winterbound:contrib/healing', points: 1, capPerDay: 300, maxShare: 0.25 },
-        provisions: { tag: 'winterbound:contrib/crew_food', points: 1, capPerDay: 300, maxShare: 0.25 },
-        warmth: { tag: 'winterbound:contrib/warmth', points: 1, capPerDay: 300, maxShare: 0.25 },
-        fortification: { tag: 'winterbound:contrib/fortification', points: 1, capPerDay: 240, maxShare: 0.2 },
-        patrons: { tag: 'winterbound:contrib/coins', points: 1, capPerDay: 30, maxShare: 0.05 }
+        arms: { tag: 'winterbound:contrib/arms', points: 1, maxShare: 0.35, role: 'combat' },
+        munitions: { tag: 'winterbound:contrib/munitions', points: 1, maxShare: 0.1, role: 'combat' },
+        healing: { tag: 'winterbound:contrib/healing', points: 1, maxShare: 0.25 },
+        provisions: { tag: 'winterbound:contrib/crew_food', points: 1, maxShare: 0.25 },
+        warmth: { tag: 'winterbound:contrib/warmth', points: 1, maxShare: 0.25 },
+        fortification: { tag: 'winterbound:contrib/fortification', points: 1, maxShare: 0.2 },
+        patrons: { tag: 'winterbound:contrib/coins', points: 1, maxShare: 0.05 }
       },
       milestones: [
-        { id: 'winter_guard_mustered', at: 1800, reward: { item: 'minecraft:golden_carrot', count: 6 } },
-        { id: 'winter_guard_ready', at: 4000, reward: { item: 'winterbound:frost_token', count: 1 } }
+        { id: 'winter_guard_mustered', at: 6300, reward: { item: 'minecraft:golden_carrot', count: 6 } },
+        { id: 'winter_guard_ready', at: 14000, reward: { item: 'winterbound:frost_token', count: 1 } }
       ],
-      // Standard value 384 + 256 + 192 + 128 + 96 + 64 + 64 + 40 + 32 + 20 + 16 = 1,292 EP, 32% of 4,000 EP.
+      // Standard value 2,048 + 1,024 + 1,024 + 768 + 768 + 768 + 384 + 384 + 256 + 80 + 128 + 40 + 32 = 7,704 EP, 55% of 14,000 EP.
       delivery: { title: 'Fortification and field supplies', story: 'Stone, walls, bars, arrows and field rations for the fort around the Star Ward.',
-        items: [['minecraft:stone_bricks', 192], ['minecraft:stone_brick_wall', 128], ['minecraft:golden_carrot', 32], ['minecraft:arrow', 128], ['minecraft:lantern', 24], ['minecraft:iron_bars', 64], ['cold_sweat:goat_fur', 16], ['minecraft:shield', 4], ['minecraft:honey_bottle', 16], ['minecraft:crossbow', 2], ['cold_sweat:filled_waterskin', 4]] },
+        items: [['minecraft:stone_bricks', 1024], ['minecraft:stone_brick_wall', 512], ['minecraft:polished_blackstone_bricks', 512], ['minecraft:golden_carrot', 128], ['minecraft:bread', 256], ['minecraft:arrow', 768], ['minecraft:lantern', 96], ['minecraft:iron_bars', 384], ['cold_sweat:goat_fur', 64], ['minecraft:shield', 8], ['minecraft:honey_bottle', 64], ['minecraft:crossbow', 4], ['cold_sweat:filled_waterskin', 8]] },
       gift: { title: 'A Winter Guard Hood', rewards: [
         { key: 'hood', item: 'cold_sweat:goat_fur_helmet', count: 1, nbt: '{display:{Name:\'{"text":"Winter Guard Hood","color":"gold","italic":false}\',Lore:[\'{"text":"Worn by those who readied the Guard.","color":"gray"}\']}}' },
         { key: 'carrots', item: 'minecraft:golden_carrot', count: 4 }] },
@@ -195,25 +199,25 @@ global.WB_CAMPAIGN = {
     santas_workshop: {
       title: "Restore Santa's Workshop",
       story: 'Toys, wrapping, machines, magic and treats bring the old workshop back to life. Every craft has a bench here.',
-      act: 'christmas_reborn', status: 'implemented', requires: ['longest_night_survived'], goal: 6500,
+      act: 'christmas_reborn', status: 'implemented', requires: ['longest_night_survived'], goal: 18000,
       routes: {
-        handmade_toys: { tag: 'winterbound:contrib/toys', points: 1, capPerDay: 500, maxShare: 0.4 },
-        workshop_parts: { tag: 'winterbound:contrib/workshop_parts', points: 1, capPerDay: 200, maxShare: 0.1 },
-        wrapping: { tag: 'winterbound:contrib/wrapping', points: 1, capPerDay: 200, maxShare: 0.1 },
-        gifts: { tag: 'winterbound:contrib/gifts', points: 1, capPerDay: 500, maxShare: 0.4 },
-        machinery: { tag: 'winterbound:contrib/workshop_machinery', points: 1, capPerDay: 400, maxShare: 0.25, role: 'engineering' },
-        ornaments: { tag: 'winterbound:contrib/ornaments', points: 1, capPerDay: 300, maxShare: 0.2 },
-        magic: { tag: 'winterbound:contrib/arcane', points: 1, capPerDay: 300, maxShare: 0.15, role: 'magic' },
-        treats: { tag: 'winterbound:contrib/festive', points: 1, capPerDay: 300, maxShare: 0.2 },
-        construction: { tag: 'winterbound:contrib/workshop_building', points: 1, capPerDay: 300, maxShare: 0.15 }
+        handmade_toys: { tag: 'winterbound:contrib/toys', points: 1, maxShare: 0.4 },
+        workshop_parts: { tag: 'winterbound:contrib/workshop_parts', points: 1, maxShare: 0.1 },
+        wrapping: { tag: 'winterbound:contrib/wrapping', points: 1, maxShare: 0.1 },
+        gifts: { tag: 'winterbound:contrib/gifts', points: 1, maxShare: 0.4 },
+        machinery: { tag: 'winterbound:contrib/workshop_machinery', points: 1, maxShare: 0.25, role: 'engineering' },
+        ornaments: { tag: 'winterbound:contrib/ornaments', points: 1, maxShare: 0.2 },
+        magic: { tag: 'winterbound:contrib/arcane', points: 1, maxShare: 0.15, role: 'magic' },
+        treats: { tag: 'winterbound:contrib/festive', points: 1, maxShare: 0.2 },
+        construction: { tag: 'winterbound:contrib/workshop_building', points: 1, maxShare: 0.15 }
       },
       milestones: [
-        { id: 'santas_workshop_tooled', at: 2800, reward: { item: 'winterbound:wooden_rocking_horse', count: 1 } },
-        { id: 'santas_workshop_restored', at: 6500, reward: { item: 'winterbound:workshop_plaque', count: 1 } }
+        { id: 'santas_workshop_tooled', at: 7800, reward: { item: 'winterbound:wooden_rocking_horse', count: 1 } },
+        { id: 'santas_workshop_restored', at: 18000, reward: { item: 'winterbound:workshop_plaque', count: 1 } }
       ],
-      // Standard value 256 + 256 + 192 + 192 + 192 + 160 + 128 + 128 + 128 + 128 + 64 + 64 + 64 = 1,952 EP, 30% of 6,500 EP.
+      // Standard value 2,048 + 1,024 + 512 + 768 + 768 + 768 + 640 + 512 + 320 + 512 + 512 + 512 + 256 + 256 + 128 = 9,536 EP, 53% of 18,000 EP.
       delivery: { title: 'Workshop benches and materials', story: 'Timber, brick, machine parts and a mountain of wrapping, for the production hall and the wrapping room.',
-        items: [['minecraft:spruce_log', 64], ['minecraft:bricks', 32], ['winterbound:toy_parts', 192], ['winterbound:wrapping_paper', 96], ['winterbound:ribbon', 96], ['create:mechanical_crafter', 8], ['winterbound:clockwork_spring', 64], ['minecraft:lantern', 32], ['christmasfestivity:light_bulb', 32], ['christmasfestivity:garland', 32], ['create:cogwheel', 32], ['minecraft:red_wool', 32], ['create:shaft', 64]] },
+        items: [['minecraft:spruce_log', 512], ['minecraft:bricks', 128], ['minecraft:stone_bricks', 256], ['winterbound:toy_parts', 768], ['winterbound:wrapping_paper', 384], ['winterbound:ribbon', 384], ['create:mechanical_crafter', 32], ['winterbound:clockwork_spring', 256], ['create:precision_mechanism', 8], ['minecraft:lantern', 128], ['christmasfestivity:light_bulb', 128], ['christmasfestivity:garland', 128], ['create:cogwheel', 128], ['minecraft:red_wool', 128], ['create:shaft', 128]] },
       gift: { title: 'A Wrapped Toy', rewards: [
         { key: 'toy', item: 'winterbound:wrapped_gift', count: 1, nbt: '{Toy:"winterbound:toy_train"}' }] },
       questTask: '5A27C4B2000B1000'
@@ -221,22 +225,22 @@ global.WB_CAMPAIGN = {
     christmas_festival: {
       title: 'Prepare the Christmas Festival',
       story: 'Decorations, a feast, music and lights for the whole North. Supplies prepare the festival; the square is yours to build.',
-      act: 'christmas_reborn', status: 'implemented', requires: ['santas_workshop_restored'], goal: 6000,
+      act: 'christmas_reborn', status: 'implemented', requires: ['santas_workshop_restored'], goal: 18000,
       routes: {
-        decorations: { tag: 'winterbound:contrib/decorations', points: 1, capPerDay: 400, maxShare: 0.3 },
-        feast: { tag: 'winterbound:contrib/feast', points: 1, capPerDay: 400, maxShare: 0.3 },
-        toys_gifts: { tag: 'winterbound:contrib/gifts', points: 1, capPerDay: 400, maxShare: 0.3 },
-        lighting: { tag: 'winterbound:contrib/lighting', points: 1, capPerDay: 300, maxShare: 0.2 },
-        music: { tag: 'winterbound:contrib/music', points: 1, capPerDay: 300, maxShare: 0.2 },
-        building: { tag: 'winterbound:contrib/building', points: 1, capPerDay: 300, maxShare: 0.15 },
-        manufactured: { tag: 'winterbound:contrib/manufactured_decor', points: 1, capPerDay: 300, maxShare: 0.2 },
-        magical: { tag: 'winterbound:contrib/magic_ornaments', points: 1, capPerDay: 300, maxShare: 0.15, role: 'magic' }
+        decorations: { tag: 'winterbound:contrib/decorations', points: 1, maxShare: 0.3 },
+        feast: { tag: 'winterbound:contrib/feast', points: 1, maxShare: 0.3 },
+        toys_gifts: { tag: 'winterbound:contrib/gifts', points: 1, maxShare: 0.3 },
+        lighting: { tag: 'winterbound:contrib/lighting', points: 1, maxShare: 0.2 },
+        music: { tag: 'winterbound:contrib/music', points: 1, maxShare: 0.2 },
+        building: { tag: 'winterbound:contrib/building', points: 1, maxShare: 0.15 },
+        manufactured: { tag: 'winterbound:contrib/manufactured_decor', points: 1, maxShare: 0.2 },
+        magical: { tag: 'winterbound:contrib/magic_ornaments', points: 1, maxShare: 0.15, role: 'magic' }
       },
-      milestones: [{ id: 'christmas_festival_ready', at: 6000, reward: { item: 'winterbound:festive_ornament', count: 4 } }],
-      // Standard value 256 + 256 + 192 + 192 + 160 + 160 + 144 + 128 + 128 + 96 + 60 + 48 = 1,820 EP, 30% of 6,000 EP.
+      milestones: [{ id: 'christmas_festival_ready', at: 18000, reward: { item: 'winterbound:festive_ornament', count: 4 } }],
+      // Standard value 2,048 + 1,024 + 1,024 + 768 + 768 + 640 + 640 + 576 + 512 + 512 + 384 + 160 + 192 + 256 + 256 = 9,760 EP, 54% of 18,000 EP.
       // The last material project: nothing later accepts these, so they can only be built with.
-      delivery: { title: 'Festival square decorations', story: 'Trees, lights, garlands, music and a feast for the square.',
-        items: [['minecraft:spruce_log', 64], ['christmas_culinary_decorations:fairylights', 64], ['christmasfestivity:christmas_tree', 8], ['christmasfestivity:garland', 48], ['christmasfestivity:christmas_pudding', 16], ['christmasfestivity:little_christmas_tree', 16], ['christmasfestivity:yule_log', 12], ['winterbound:festive_ornament', 64], ['minecraft:lantern', 32], ['snowyspirit:eggnog', 24], ['christmasfestivity:christmas_bells', 6], ['minecraft:note_block', 8]] },
+      delivery: { title: 'Festival square decorations', story: 'Trees, lights, garlands, stone for the square, music and a feast.',
+        items: [['minecraft:spruce_log', 512], ['minecraft:stone_bricks', 512], ['christmas_culinary_decorations:fairylights', 256], ['christmasfestivity:christmas_tree', 32], ['christmasfestivity:garland', 192], ['christmasfestivity:christmas_pudding', 64], ['christmasfestivity:little_christmas_tree', 64], ['christmasfestivity:yule_log', 48], ['winterbound:festive_ornament', 256], ['minecraft:lantern', 128], ['snowyspirit:eggnog', 96], ['christmasfestivity:christmas_bells', 16], ['minecraft:note_block', 32], ['minecraft:red_wool', 128], ['minecraft:white_wool', 128]] },
       gift: { title: 'An Ornament Set', rewards: [
         { key: 'ornaments', item: 'winterbound:festive_ornament', count: 6, nbt: '{display:{Name:\'{"text":"Festival Ornament","color":"red","italic":false}\',Lore:[\'{"text":"Hung in the square on the night of the festival.","color":"gray"}\']}}' },
         { key: 'cookies', item: 'snowyspirit:gingerbread_cookie', count: 4 }] },
@@ -393,7 +397,7 @@ ServerEvents.tags('item', event => {
   event.add('winterbound:contrib/lighting', ['minecraft:lantern', 'minecraft:soul_lantern', 'minecraft:redstone_lamp', 'minecraft:sea_lantern', '#winterbound:glow_lights'])
   event.add('winterbound:glow_lights', ['snowyspirit:glow_lights_red', 'snowyspirit:glow_lights_green', 'snowyspirit:glow_lights_white', 'snowyspirit:glow_lights_yellow', 'snowyspirit:glow_lights_blue', 'snowyspirit:glow_lights_prismatic'])
   event.add('winterbound:contrib/arcane', ['ars_nouveau:source_gem', 'ars_nouveau:magebloom_fiber', 'irons_spellbooks:arcane_essence'])
-  // Coin sink: copper Hearth Coins offered to a project are destroyed (1 HC = 1 point, capped daily).
+  // Coin sink: copper Hearth Coins offered to a project are destroyed (1 HC = 1 point, bounded by the route's share of the goal).
   event.add('winterbound:contrib/coins', ['lightmanscurrency:coin_copper'])
   // Act IV routes (0.5.0)
   event.add('winterbound:contrib/masonry', ['minecraft:stone_bricks', 'minecraft:polished_andesite', 'minecraft:polished_deepslate', 'minecraft:deepslate_bricks', 'minecraft:calcite', 'minecraft:copper_block', 'minecraft:cut_copper', 'minecraft:bricks', 'create:andesite_casing'])

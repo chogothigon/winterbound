@@ -33,11 +33,11 @@ check('new project mirrors are accepted directly from campaign data',i=>{
  const prefix=i.ids.allocations.north.prefix;
  const c={file:'z_test_north.json',range:'north',group:'our_winter',id:prefix+'0000',icon:'minecraft:bread',order:9,title:'Test',quests:[{id:prefix+'0001',scope:'community',title:'Test station',x:0,y:0,description:['Fixture'],tasks:[{id:prefix+'1000',type:'custom',tags:['winterbound_test_station']}]}]};
  i.chapters.push(c);for(const [id,kind] of [[c.id,'chapter'],[c.quests[0].id,'quest'],[c.quests[0].tasks[0].id,'task']])i.history.owners[id]=kind+':north';
- i.campaign.projects.test_station={status:'implemented',act:'rebuilding_north',goal:50,requires:[],routes:{food:{tag:'winterbound:contrib/bakery',points:1,capPerDay:10}},milestones:[{id:'test_station_ready',at:50}],questTask:c.quests[0].tasks[0].id};i.campaign.projectOrder.push('test_station');
+ i.campaign.projects.test_station={status:'implemented',act:'rebuilding_north',goal:50,requires:[],routes:{food:{tag:'winterbound:contrib/bakery',points:1}},milestones:[{id:'test_station_ready',at:50}],questTask:c.quests[0].tasks[0].id};i.campaign.projectOrder.push('test_station');
 });
 check('possession quests cannot yield Star Fragments',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.tasks.some(t=>t.type==='item'));i.campaign.fragmentSources.frag_test={quest:q.id,category:'festive',combat:false,label:'Test'};},/not activity evidence/);
 check('unverified advancements cannot yield Frost Tokens',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.tasks.some(t=>t.type==='advancement'&&!i.campaign.activityAdvancements.includes(t.advancement)));i.campaign.frostTokens.test={quest:q.id,count:1};},/verified activity list/);
-check('fragment projects accept no material routes',i=>{i.campaign.projects.star_fragments.routes={x:{tag:'winterbound:contrib/bakery',points:1,capPerDay:10}};},/no material routes/);
+check('fragment projects accept no material routes',i=>{i.campaign.projects.star_fragments.routes={x:{tag:'winterbound:contrib/bakery',points:1}};},/no material routes/);
 check('noncombat sources alone must reach the fragment goal',i=>{for(const f of Object.values(i.campaign.fragmentSources))f.combat=true;},/noncombat sources alone/);
 check('one quest cannot yield two fragments',i=>{const a=i.campaign.fragmentSources;a.frag_dup={...a.frag_tf_hydra};},/only one fragment/);
 check('boss participation tags must name a listed boss',i=>{i.chapters.find(c=>c.range==='twilight').quests.find(q=>q.tasks[0].type==='custom').tasks[0].tags=['winterbound_boss_unknown_beast'];},/unknown custom-task tag/);

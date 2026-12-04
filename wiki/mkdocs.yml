@@ -102,5 +102,6 @@ nav:
     - "Field Guide":
         - "Field Guide": questbook/k-field-guide.md
   - Reference:
+    - "Community projects": reference/projects.md
     - Controls: reference/controls.md
     - Mods: reference/mods.md

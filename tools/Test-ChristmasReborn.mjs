@@ -41,13 +41,13 @@ test('Act VI is open after the Longest Night (gate opened in 0.8.0), never befor
 });
 test('the workshop reaches its tooled and restored milestones, then opens the festival', () => {
   const s = actV(); s.flags['preview:christmas_reborn'] = true;
-  api.wbAddPoints(C, s, 'u1', 'santas_workshop', 2800, 0, { k: 't' }); assert(api.wbReached(s, 'santas_workshop_tooled')); assert.equal(api.wbIsOpen(C, s, 'christmas_festival'), false);
-  api.wbAddPoints(C, s, 'u2', 'santas_workshop', 3700, 0, { k: 't' }); assert.equal(s.projects.santas_workshop.total, 6500); assert(api.wbReached(s, 'santas_workshop_restored'));
+  api.wbAddPoints(C, s, 'u1', 'santas_workshop', 7800, 0, { k: 't' }); assert(api.wbReached(s, 'santas_workshop_tooled')); assert.equal(api.wbIsOpen(C, s, 'christmas_festival'), false);
+  api.wbAddPoints(C, s, 'u2', 'santas_workshop', 10200, 0, { k: 't' }); assert.equal(s.projects.santas_workshop.total, 18000); assert(api.wbReached(s, 'santas_workshop_restored'));
   assert.equal(api.wbIsOpen(C, s, 'christmas_festival'), true); assert.equal(api.wbIsOpen(C, s, 'santas_workshop'), false);
 });
 test('festival supplies do not celebrate by themselves; the celebration and the star are single recorded events', () => {
-  const s = actV(); s.flags['preview:christmas_reborn'] = true; s.projects.santas_workshop = { total: 6500, reached: { santas_workshop_restored: 1 } };
-  api.wbAddPoints(C, s, 'u1', 'christmas_festival', 6000, 0, { k: 't' }); assert(api.wbReached(s, 'christmas_festival_ready')); assert.equal(api.wbReached(s, 'christmas_festival_celebrated'), false);
+  const s = actV(); s.flags['preview:christmas_reborn'] = true; s.projects.santas_workshop = { total: 18000, reached: { santas_workshop_restored: 1 } };
+  api.wbAddPoints(C, s, 'u1', 'christmas_festival', 18000, 0, { k: 't' }); assert(api.wbReached(s, 'christmas_festival_ready')); assert.equal(api.wbReached(s, 'christmas_festival_celebrated'), false);
   assert.equal(api.wbRecordEventVictory(C, s, 'northern_star', 0), 'closed');
   assert.equal(api.wbRecordEventVictory(C, s, 'festival_celebration', 0), 'applied'); assert.equal(api.wbRecordEventVictory(C, s, 'festival_celebration', 0), 'duplicate');
   assert.equal(api.wbRecordEventVictory(C, s, 'northern_star', 0), 'applied'); assert(api.wbReached(s, 'northern_star_restored')); assert.equal(api.wbRecordEventVictory(C, s, 'northern_star', 1), 'duplicate');

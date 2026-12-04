@@ -4,7 +4,7 @@
 // This is a model, not a measurement. Its inputs are explicit assumptions, printed with every run:
 //   * a player's delivery rate in EP per real hour of play (three bands below; NOT measured),
 //   * how many hours each player plays per week,
-//   * one Minecraft day = 20 real minutes (daily caps reset per game day),
+//   * one Minecraft day = 20 real minutes (the loop steps one game day at a time; RC3 removed the daily allowance),
 //   * event and fragment gates (Star Fragments, the Longest Night, the Festival celebration) are treated as passed
 //     the moment they open, so the result covers material contribution time only,
 //   * players spread their effort over the routes their roles allow, cheapest-capacity first.
@@ -39,7 +39,6 @@ function simulate({ players, profile, rate, excludeRole = null, maxDays = 5000 }
   const uuids = Array.from({ length: players }, (_, i) => 'sim-' + i);
   const done = {};
   let day = 0, spent = 0, wasted = 0;
-  const capBound = {};
   for (; day < maxDays; day++) {
     for (const [pid, m] of Object.entries(GATES)) if (L.wbIsUnlocked(C, state, pid) && !L.wbProject(state, pid).reached[m]) { L.wbProject(state, pid).reached[m] = state.ops; L.wbProject(state, pid).total = L.wbGoal(C, state, pid); }
     const open = C.projectOrder.filter(pid => isMaterial(pid) && L.wbIsOpen(C, state, pid));
@@ -54,7 +53,7 @@ function simulate({ players, profile, rate, excludeRole = null, maxDays = 5000 }
         for (const [route] of routes) {
           if (budget <= 0 || !L.wbIsOpen(C, state, pid)) break;
           const plan = L.wbPlan(C, state, u, pid, route, Math.floor(budget), day, 1);
-          if (plan.used <= 0) { if (plan.capLeft <= 0) capBound[pid + '/' + route] = (capBound[pid + '/' + route] || 0) + 1; continue; }
+          if (plan.used <= 0) continue;
           const added = L.wbApply(C, state, u, pid, route, plan, day);
           L.wbCheckMilestones(C, state, pid, day);
           budget -= plan.used; spent += plan.used; wasted += plan.used - added;
@@ -68,7 +67,7 @@ function simulate({ players, profile, rate, excludeRole = null, maxDays = 5000 }
   const days = day;
   return { players, profile, rate, excludeRole, finished, days, totalGoal, perPlayerEP: Math.round(spent / players),
     perPlayerHours: +(spent / players / rate).toFixed(1), realHoursAtCaps: +(days * MINUTES_PER_GAME_DAY / 60).toFixed(1),
-    weeks: +((spent / players / rate) / HOURS_PER_WEEK).toFixed(1), done, capBoundRoutes: Object.keys(capBound).length };
+    weeks: +((spent / players / rate) / HOURS_PER_WEEK).toFixed(1), done };
 }
 
 const PROFILE_FOR = { 1: 'solo', 2: 'solo', 4: 'small', 6: 'standard', 10: 'large' };

@@ -7,9 +7,12 @@
 // Operator commands: /winterbound log | selftest (permission 2), resetledger confirm (permission 4)
 //
 // Design rules (documented in PROGRESSION-PROTOTYPE.md "Ledger rules"):
-//  * Only accepted items are consumed, never more than the remaining goal or the player's daily route cap.
-//  * Rounding: an item is consumed only if its full value fits the daily cap; the last item toward a goal is
-//    consumed even if it overshoots, but the project total is clamped to the goal (excess points are discarded).
+//  * Only accepted items are consumed, never more than the remaining goal or the route's share of it. There is no
+//    per-player daily allowance (removed in RC3); old routeDay records are kept in saves but no longer read.
+//  * Rounding: an item is consumed only if its full value fits the route's remaining share; the last item toward a
+//    goal is consumed even if it overshoots, but the project total is clamped to the goal (excess points are discarded).
+//  * Bulk offers (RC3) take only identical stacks (same item, same NBT) from the 36 main inventory slots: never
+//    armour, the off hand, other variants or the contents of backpacks.
 //  * Creative and spectator players, fake players and submissions faster than one per 10 ticks are refused.
 //  * Rewards are entitlements: pending until the player has free inventory space, then delivered and marked
 //    in the same server tick. Ledger and inventories are saved by the same world save; see residual risks.
@@ -130,19 +133,15 @@ const wbPlan = (C, state, uuid, pid, route, count, window, value) => {
   const def = C.projects[pid]
   const r = def.routes[route]
   const v = value > 0 ? value : (r.points > 0 ? r.points : 1)
-  const rec = state.routeDay[`${uuid}|${pid}|${route}`]
-  const usedToday = rec && rec.w >= window ? rec.n : 0
-  const capLeft = Math.max(0, r.capPerDay - usedToday)
   const goal = wbGoal(C, state, pid)
   const project = wbProject(state, pid)
   const goalLeft = Math.max(0, goal - project.total)
   // A route's share of the goal is bounded, so one commodity cannot finish a project on its own.
   const shareLeft = r.maxShare > 0 ? Math.max(0, Math.floor(r.maxShare * goal) - (project.routes[route] || 0)) : goalLeft
-  const byCap = Math.floor(capLeft / v)
   const byShare = r.maxShare > 0 ? Math.floor(shareLeft / v) : Infinity
   const byGoal = Math.ceil(goalLeft / v)
-  const used = Math.max(0, Math.min(count, byCap, byGoal, byShare))
-  return { used: used, credited: Math.min(used * v, goalLeft), capLeft: capLeft, goalLeft: goalLeft, shareLeft: shareLeft, value: v }
+  const used = Math.max(0, Math.min(count, byGoal, byShare))
+  return { used: used, credited: Math.min(used * v, goalLeft), goalLeft: goalLeft, shareLeft: shareLeft, value: v }
 }
 
 const wbCheckMilestones = (C, state, pid, window) => {
@@ -151,6 +150,7 @@ const wbCheckMilestones = (C, state, pid, window) => {
   ;(C.projects[pid].milestones || []).forEach(m => {
     if (project.total >= wbAt(C, state, pid, m) && !project.reached[m.id]) { project.reached[m.id] = state.ops; wbLog(state, { k: 'milestone', p: pid, m: m.id, w: window }); reachedNow.push(m.id) }
   })
+  if (reachedNow.length) wbSnapDelivery(C, state, pid)
   // A milestone may itself be a Star Fragment source, and may open the fragment project for waiting echoes.
   reachedNow.forEach(mid => Object.keys(C.fragmentSources || {}).forEach(fid => { if (C.fragmentSources[fid].milestone === mid) wbRecordFragment(C, state, fid, null, '', window) }))
   if (reachedNow.length) wbApplyFragments(C, state, window)
@@ -252,10 +252,6 @@ const wbAddPoints = (C, state, uuid, pid, points, window, logEntry) => {
 // Apply a material contribution that has already been validated (open project, accepted route).
 const wbApply = (C, state, uuid, pid, route, plan, window) => {
   if (plan.used <= 0) return 0
-  const key = `${uuid}|${pid}|${route}`
-  const rec = state.routeDay[key] && state.routeDay[key].w === window ? state.routeDay[key] : { w: window, n: 0 }
-  rec.n += plan.used * (plan.value > 0 ? plan.value : C.projects[pid].routes[route].points)
-  state.routeDay[key] = rec
   const added = wbAddPoints(C, state, uuid, pid, plan.credited, window, { k: 'credit', u: uuid, p: pid, r: route, w: window })
   const project = wbProject(state, pid)
   project.routes[route] = (project.routes[route] || 0) + added
@@ -273,7 +269,7 @@ const wbTarget = (C, state, accepts) => {
 }
 
 // Never silently redirect an explicit selection. Automatic offers may choose only one eligible
-// project; multiple matches require a named selection. Capped routes do not hide other choices.
+// project; multiple matches require a named selection. A route whose share is full does not hide other choices.
 const wbOfferPlan = (C, state, uuid, accepts, count, window, selected, itemId) => {
   const choices = []
   C.projectOrder.forEach(pid => {
@@ -284,8 +280,7 @@ const wbOfferPlan = (C, state, uuid, accepts, count, window, selected, itemId) =
       const open = wbIsOpen(C, state, pid)
       const r = def.routes[route]
       const plan = wbPlan(C, state, uuid, pid, route, count, window, itemId ? wbItemValue(C, r, itemId, accepts) : 0)
-      const full = plan.shareLeft <= 0 || (plan.shareLeft < plan.value && plan.capLeft >= plan.value)
-      choices.push({ pid: pid, route: route, plan: plan, reason: !open ? 'locked or complete' : plan.used > 0 ? 'accepts your items' : full ? 'has all it can use of this kind; try another kind of help' : 'daily route cap reached' })
+      choices.push({ pid: pid, route: route, plan: plan, reason: !open ? 'locked or complete' : plan.used > 0 ? 'accepts your items' : 'has all it can use of this kind; try another kind of help' })
     })
   })
   const eligible = choices.filter(x => x.reason === 'accepts your items')
@@ -385,13 +380,35 @@ const wbDeliveryItems = (C, state, pid) => {
   const scale = wbProfileScale(C, state)
   return def.delivery.items.map(e => ({ item: e[0], count: Math.max(1, Math.round(e[1] * scale)) }))
 }
+// RC3: the delivery is snapshotted (items and counts) when the project finishes, so a later profile or definition change
+// never alters what is owed. state.shared[pid] = { s: 'ready' | 'collecting' | 'collected', items: [[id, count]],
+// left: [count], profile, op, pending: { u, take: [count], op } }. A project finished before RC3 is snapshotted on the next
+// login reconcile or collection. Records from 0.10 without items ({ s: 'collected' } or { s: 'collecting' }) keep their meaning.
+const wbSnapDelivery = (C, state, pid) => {
+  const def = C.projects[pid]
+  if (!def || !def.delivery || state.shared[pid] || !wbComplete(C, state, pid)) return state.shared[pid] || null
+  const items = wbDeliveryItems(C, state, pid)
+  state.shared[pid] = { s: 'ready', items: items.map(e => [e.item, e.count]), left: items.map(e => e.count), profile: state.flags.profile, op: state.ops }
+  state.ops += 1
+  wbLog(state, { k: 'delivery-ready', p: pid })
+  return state.shared[pid]
+}
+// What is still owed: [{ item, count, total }]. Before the snapshot exists this previews the current profile's counts.
+const wbDeliveryRemaining = (C, state, pid) => {
+  const rec = state.shared[pid]
+  if (rec && rec.items) return rec.items.map((e, i) => ({ item: e[0], count: rec.left[i], total: e[1] }))
+  if (rec && rec.s === 'collected') return []
+  return wbDeliveryItems(C, state, pid).map(e => ({ item: e.item, count: e.count, total: e.count }))
+}
 const wbDeliveryState = (C, state, pid) => {
   const def = C.projects[pid]
   if (!def || !def.delivery) return 'none'
-  if (state.shared[pid] && state.shared[pid].s === 'collected') return 'collected'
+  const rec = state.shared[pid]
+  if (rec && rec.s === 'collected') return 'collected'
   // A collection that started but never finished (server stopped or a container failed mid-transfer). Never reissued
   // automatically: the host checks the chest and either confirms it or reissues it (32_commission.js recover).
-  if (state.shared[pid] && state.shared[pid].s === 'collecting') return 'interrupted'
+  if (rec && rec.s === 'collecting') return 'interrupted'
+  if (rec && rec.items) return rec.left.some(n => n > 0) ? (rec.left.some((n, i) => n < rec.items[i][1]) ? 'partial' : 'ready') : 'collected'
   return wbComplete(C, state, pid) ? 'ready' : 'waiting'
 }
 // Anyone who helped the project may collect it, or the host. Returns a refusal reason or null.
@@ -404,26 +421,42 @@ const wbCollectRefusal = (C, state, uuid, pid, isHost) => {
   if (!isHost && !(((state.contrib[uuid] || {})[pid] || 0) > 0)) return 'helpers'
   return null
 }
-// Journal the start of a collection before any item moves; wbMarkCollected closes it.
-const wbBeginCollect = (state, pid, uuid, stacks) => {
-  state.shared[pid] = { s: 'collecting', u: uuid, op: state.ops, n: stacks }
+// Journal one trip before any item moves: take[i] items of snapshot entry i. Refuses a trip larger than what is left.
+const wbBeginCollect = (C, state, pid, uuid, take) => {
+  const rec = wbSnapDelivery(C, state, pid)
+  if (!rec || !rec.items || rec.s !== 'ready' || !Array.isArray(take) || take.length !== rec.items.length) return false
+  if (take.some((n, i) => !(n >= 0) || n > rec.left[i]) || !take.some(n => n > 0)) return false
+  rec.s = 'collecting'
+  rec.pending = { u: uuid, take: take.slice(), op: state.ops }
   state.ops += 1
   wbLog(state, { k: 'collect-start', u: uuid, p: pid })
+  return true
 }
-// Host decision on an interrupted collection: 'confirm' keeps it collected, 'reissue' makes it ready again.
+// Close a trip with what actually went into the chests (never more than was journalled). Returns 'collected' or 'partial'.
+const wbFinishCollect = (state, pid, uuid, moved) => {
+  const rec = state.shared[pid]
+  if (!rec || rec.s !== 'collecting' || !rec.pending || !rec.items) return null
+  rec.items.forEach((e, i) => { rec.left[i] = Math.max(0, rec.left[i] - Math.max(0, Math.min(rec.pending.take[i], moved[i] || 0))) })
+  delete rec.pending
+  rec.s = rec.left.some(n => n > 0) ? 'ready' : 'collected'
+  rec.u = uuid
+  state.ops += 1
+  wbLog(state, { k: rec.s === 'collected' ? 'collect' : 'collect-part', u: uuid, p: pid })
+  return rec.s === 'collected' ? 'collected' : 'partial'
+}
+// Host decision on an interrupted trip: 'confirm' counts the journalled trip as delivered, 'reissue' leaves it owed.
+// A 0.10 record without items: 'confirm' keeps it collected, 'reissue' makes the whole delivery ready again.
 const wbResolveCollect = (state, pid, uuid, decision) => {
   const cur = state.shared[pid]
   if (!cur || cur.s !== 'collecting') return false
-  if (decision === 'reissue') delete state.shared[pid]
+  if (cur.items && cur.pending) {
+    if (decision === 'reissue') { delete cur.pending; cur.s = 'ready' } else wbFinishCollect(state, pid, cur.pending.u, cur.pending.take)
+    cur.reviewedBy = uuid
+  } else if (decision === 'reissue') delete state.shared[pid]
   else state.shared[pid] = { s: 'collected', u: cur.u, op: state.ops, reviewedBy: uuid }
   state.ops += 1
   wbLog(state, { k: 'collect-review', u: uuid, p: pid, m: decision })
   return true
-}
-const wbMarkCollected = (state, pid, uuid) => {
-  state.shared[pid] = { s: 'collected', u: uuid, op: state.ops }
-  state.ops += 1
-  wbLog(state, { k: 'collect', u: uuid, p: pid })
 }
 
 // Create pending entitlements for reached milestones and retry waiting accomplishments.
@@ -438,6 +471,7 @@ const wbReconcile = (C, state, uuid, window) => {
     if (m.reward && wbReached(state, m.id) && !state.ent[uuid][m.id]) { state.ent[uuid][m.id] = { s: 'pending', reward: { item: m.reward.item, count: m.reward.count }, source: 'milestone' }; added++ }
   }))
   added += wbGrantGifts(C, state, uuid)
+  Object.keys(C.projects).forEach(pid => wbSnapDelivery(C, state, pid))
   Object.keys(state.ent[uuid]).forEach(id => {
     const rec = state.ent[uuid][id]
     if (rec && rec.source === 'contract' && rec.s === 'delivered' && rec.w < window - 28) delete state.ent[uuid][id]
@@ -657,7 +691,24 @@ const wbStatusLine = (C, state, pid) => {
 
 // Shared by the command and the Northern Commission desk (formerly the Hearth Offering Box). Desks are interchangeable anywhere in the world: every
 // box feeds the same server-wide ledger, so a homestead far from spawn can still help.
-const wbContribute = (server, player, explicit) => {
+// Main-inventory slots holding the same item and NBT as the main hand, the held slot first. Armour (36-39) and the off
+// hand (40) are never included, nor items inside backpacks or other containers.
+const wbSameStacks = player => {
+  const held = player.mainHandItem
+  if (!held || held.isEmpty()) return []
+  const sel = Number(player.inventory.selected) >= 0 ? Number(player.inventory.selected) : 0
+  const key = st => String(st.id) + '|' + (st.nbt ? String(st.nbt) : '')
+  const want = key(held)
+  const out = [{ i: sel, n: Number(held.count) }]
+  for (let i = 0; i < 36; i++) {
+    if (i === sel) continue
+    let st = player.inventory.getItem(i)
+    if (st && !st.isEmpty() && key(st) === want) out.push({ i: i, n: Number(st.count) })
+  }
+  return out
+}
+
+const wbContribute = (server, player, explicit, bulk) => {
   const C = wbC()
   const refusal = wbEligible(server, player)
   if (refusal) { player.tell(refusal); return false }
@@ -669,7 +720,9 @@ const wbContribute = (server, player, explicit) => {
   const uuid = String(player.uuid)
   const selected = explicit || String(player.persistentData.getString('winterbound_offer_target'))
   if (selected && C.projectOrder.indexOf(selected) < 0) { player.tell('Unknown project. Use /winterbound project for stable project names.'); return false }
-  const offer = wbOfferPlan(C, state, uuid, tag => stack.hasTag(tag), stack.count, window, selected, String(stack.id))
+  const slots = bulk ? wbSameStacks(player) : null
+  const count = slots ? slots.reduce((t, e) => t + e.n, 0) : stack.count
+  const offer = wbOfferPlan(C, state, uuid, tag => stack.hasTag(tag), count, window, selected, String(stack.id))
   const target = offer.target
   if (!target) {
     offer.choices.forEach(x => player.tell(`${C.projects[x.pid].title} (${x.pid}), ${x.route}: ${x.reason}.`))
@@ -681,7 +734,10 @@ const wbContribute = (server, player, explicit) => {
   offer.choices.filter(x => x.reason !== 'accepts your items').forEach(x => player.tell(`${C.projects[x.pid].title}: ${x.reason}; offering to ${def.title}.`))
   if (plan.used <= 0) { player.tell(`${def.title} has all the ${target.route} help it can use right now. Nothing was taken.`); return false }
   const credited = wbApply(C, state, uuid, target.pid, target.route, plan, window)
-  stack.shrink(plan.used)
+  if (slots) {
+    let left = plan.used
+    slots.forEach(e => { if (left <= 0) return; const take = Math.min(left, e.n); (e.i === slots[0].i ? stack : player.inventory.getItem(e.i)).shrink(take); left -= take })
+  } else stack.shrink(plan.used)
   wbSave(server, state)
   console.info(`[WinterBound ledger] ${player.username} gave ${plan.used} via ${target.route} to ${target.pid} for ${credited} points`)
   player.tell(Text.green(`Thank you! +${credited} points (${target.route}, ${plan.value} each). ${wbStatusLine(C, state, target.pid)}`))
@@ -822,16 +878,19 @@ global.wbLedgerApi = {
   // Northern Commission (32_commission.js, 0.10)
   eligibility: (server, player) => wbPlayerEligibility(server, player),
   offerPlan: (state, uuid, accepts, count, window, selected, itemId) => wbOfferPlan(wbC(), state, uuid, accepts, count, window, selected, itemId),
-  contribute: (server, player, pid) => wbContribute(server, player, pid),
+  contribute: (server, player, pid, bulk) => wbContribute(server, player, pid, bulk),
   itemValue: (pid, route, itemId, hasTag) => wbItemValue(wbC(), wbC().projects[pid].routes[route], itemId, hasTag),
   plan: (state, uuid, pid, route, count, window, value) => wbPlan(wbC(), state, uuid, pid, route, count, window, value),
   total: (state, pid) => wbProject(state, pid).total,
   given: (state, uuid, pid) => ((state.contrib[uuid] || {})[pid] || 0),
   deliveryItems: (state, pid) => wbDeliveryItems(wbC(), state, pid),
+  deliveryRemaining: (state, pid) => wbDeliveryRemaining(wbC(), state, pid),
+  snapDelivery: (state, pid) => wbSnapDelivery(wbC(), state, pid),
+  sameStacks: player => wbSameStacks(player),
   deliveryState: (state, pid) => wbDeliveryState(wbC(), state, pid),
   collectRefusal: (state, uuid, pid, isHost) => wbCollectRefusal(wbC(), state, uuid, pid, isHost),
-  markCollected: (state, pid, uuid) => wbMarkCollected(state, pid, uuid),
-  beginCollect: (state, pid, uuid, stacks) => wbBeginCollect(state, pid, uuid, stacks),
+  beginCollect: (state, pid, uuid, take) => wbBeginCollect(wbC(), state, pid, uuid, take),
+  finishCollect: (state, pid, uuid, moved) => wbFinishCollect(state, pid, uuid, moved),
   resolveCollect: (state, pid, uuid, decision) => wbResolveCollect(state, pid, uuid, decision),
   giftEligible: (state, uuid, pid) => wbGiftEligible(wbC(), state, uuid, pid),
   hasGift: (state, uuid, pid) => wbHasGift(state, uuid, pid),
@@ -851,8 +910,8 @@ const wbSelfTest = () => {
   const C = {
     projectOrder: ['a', 'b'],
     projects: {
-      a: { status: 'implemented', requires: [], goal: 300, routes: { food: { tag: 'f', points: 2, capPerDay: 120 }, wood: { tag: 'w', points: 1, capPerDay: 120 }, part: { tag: 'p', points: 3, capPerDay: 120 } }, milestones: [{ id: 'a_done', at: 300, reward: { item: 'x', count: 1 } }] },
-      b: { status: 'implemented', requires: ['a_done'], goal: 100, routes: { food: { tag: 'f', points: 3, capPerDay: 150 } }, milestones: [{ id: 'b_done', at: 100, reward: { item: 'y', count: 1 } }] },
+      a: { status: 'implemented', requires: [], goal: 300, routes: { food: { tag: 'f', points: 2 }, wood: { tag: 'w', points: 1 }, part: { tag: 'p', points: 3 } }, milestones: [{ id: 'a_done', at: 300, reward: { item: 'x', count: 1 } }] },
+      b: { status: 'implemented', requires: ['a_done'], goal: 100, routes: { food: { tag: 'f', points: 3 } }, milestones: [{ id: 'b_done', at: 100, reward: { item: 'y', count: 1 } }] },
       c: { status: 'future', requires: [], goal: 10, routes: {}, milestones: [] }
     },
     accomplishments: { acc: { quest: 'Q', label: 'L', points: 25, projects: ['b'] } },
@@ -863,12 +922,12 @@ const wbSelfTest = () => {
   let s = wbNewState()
   check('route credit', give(s, 'A', 'a', 'food', 20, 0) === 40 && s.projects.a.total === 40)
   check('alternate routes share one total', give(s, 'B', 'a', 'wood', 30, 0) === 30 && give(s, 'B', 'a', 'part', 10, 0) === 30 && s.projects.a.total === 100)
-  check('daily route cap', give(s, 'A', 'a', 'food', 100, 0) === 80 && give(s, 'A', 'a', 'food', 5, 0) === 0)
-  check('cap resets next window', give(s, 'A', 'a', 'food', 5, 1) === 10)
+  check('no daily allowance: a large offering is taken at once', give(s, 'A', 'a', 'food', 40, 0) === 80)
+  check('more offerings the same day still count', give(s, 'A', 'a', 'food', 5, 0) === 10)
   check('personal contribution separate from total', s.contrib.A.a === 130 && s.contrib.B.a === 60 && s.projects.a.total === 190)
   let p = wbPlan(C, s, 'C', 'a', 'part', 64, 1)
   check('plan consumes only what the goal needs', p.used === 37 && p.credited === 110)
-  check('plan honours daily cap first', wbPlan(C, s, 'C', 'a', 'wood', 500, 1).used === 110)
+  check('plan takes only what the goal still needs', wbPlan(C, s, 'C', 'a', 'wood', 500, 1).used === 110)
   check('total clamped to goal', wbApply(C, s, 'C', 'a', 'part', p, 1) === 110 && s.projects.a.total === 300)
   check('milestone reached once', !!s.projects.a.reached.a_done)
   check('closed project refuses plans', !wbIsOpen(C, s, 'a') && wbTarget(C, s, t => t === 'w') === null)
@@ -878,7 +937,7 @@ const wbSelfTest = () => {
   check('rejects items no route accepts', wbTarget(C, s, t => t === 'nothing') === null)
   let s2 = wbNewState()
   s2.routeDay['D|a|part'] = { w: 0, n: 119 }
-  check('cap smaller than one item consumes nothing', wbPlan(C, s2, 'D', 'a', 'part', 5, 0).used === 0 && wbPlan(C, s2, 'D', 'a', 'part', 5, 1).used === 5)
+  check('old daily records are ignored', wbPlan(C, s2, 'D', 'a', 'part', 5, 0).used === 5 && wbPlan(C, s2, 'D', 'a', 'part', 5, 1).used === 5)
   check('entitlement created once', wbReconcile(C, s, 'A', 2) === 1 && wbReconcile(C, s, 'A', 2) === 0)
   check('no free slot keeps reward pending', wbTakePending(C, s, 'A', 0).length === 0 && wbEntStatus(s.ent.A.a_done) === 'pending')
   check('reward delivered once with space', wbTakePending(C, s, 'A', 5).length === 1 && wbTakePending(C, s, 'A', 5).length === 0)
@@ -910,7 +969,7 @@ const wbSelfTest = () => {
   const F = {
     projectOrder: ['obs', 'frag'],
     projects: {
-      obs: { status: 'implemented', requires: [], goal: 10, routes: { glass: { tag: 'g', points: 1, capPerDay: 100 } }, milestones: [{ id: 'obs_built', at: 10, reward: { item: 'x', count: 1 } }] },
+      obs: { status: 'implemented', requires: [], goal: 10, routes: { glass: { tag: 'g', points: 1 } }, milestones: [{ id: 'obs_built', at: 10, reward: { item: 'x', count: 1 } }] },
       frag: { status: 'implemented', kind: 'fragments', requires: ['obs_built'], goal: 3, routes: {}, milestones: [{ id: 'frag_found', at: 3, reward: { item: 'y', count: 1 } }] }
     },
     fragmentSources: { frag_a: { quest: 'QA' }, frag_b: { quest: 'QB' }, frag_c: { quest: 'QC' }, frag_d: { quest: 'QD' }, frag_obs: { milestone: 'obs_built' } },
@@ -938,7 +997,7 @@ const wbSelfTest = () => {
   const P = {
     projectOrder: ['p'], profiles: { small: { scale: 0.5 }, standard: { scale: 1 } },
     values: { items: { 'x:log': 4 }, tags: [['#x:planks', 1]] },
-    projects: { p: { status: 'implemented', requires: [], goal: 1000, routes: { wood: { tag: 'w', points: 1, capPerDay: 1000, maxShare: 0.4 }, food: { tag: 'f', points: 2, capPerDay: 1000 } },
+    projects: { p: { status: 'implemented', requires: [], goal: 1000, routes: { wood: { tag: 'w', points: 1, maxShare: 0.4 }, food: { tag: 'f', points: 2 } },
       milestones: [{ id: 'p_half', at: 400, reward: { item: 'x', count: 1 } }, { id: 'p_done', at: 1000, reward: { item: 'y', count: 1 } }] } }
   }
   let ps = wbNewState()

@@ -7,6 +7,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import vm from 'node:vm'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const wiki = path.join(root, 'wiki')
@@ -87,6 +88,51 @@ write('docs/reference/mods.md', ['# Mods in the pack', '', `WinterBound ${md(pac
   '| Mod | Version | What it is for | Installed on |', '|---|---|---|---|',
   ...mods.map(m => `| ${md(m.name)} | ${md(m.version)} | ${md((m.purpose || 'library').replace(/-/g, ' ').replace(/\band\b/g, 'and'))} | ${m.side === 'client' ? 'Client only' : m.side === 'unreviewed' ? 'Both (unreviewed)' : 'Both'} |`)].join('\n'))
 
+// Community projects (RC3): goals per campaign profile, kinds of help, milestones, construction deliveries and gifts,
+// read from the campaign definitions and contribution values the server runs (no runtime state).
+{
+  const ctx = vm.createContext({ global: {}, ServerEvents: { tags() {}, recipes() {} } })
+  for (const file of ['25_campaign_definitions.js', '26_contribution_values.js']) vm.runInContext(fs.readFileSync(path.join(root, 'kubejs/server_scripts', file), 'utf8'), ctx)
+  const C = ctx.global.WB_CAMPAIGN, V = ctx.global.WB_VALUES
+  const profs = Object.keys(C.profiles)
+  const scale = p => C.profiles[p].scale
+  const goal = (d, p) => Math.max(1, Math.round(d.goal * scale(p) / 50) * 50)
+  const count = (n, p) => Math.max(1, Math.round(n * scale(p)))
+  const val = id => V.items[id] ?? (/_log$/.test(id) ? 4 : /_wool$/.test(id) ? 2 : 0)
+  const n = x => x.toLocaleString('en-US')
+  const short = p => C.profiles[p].title.split(' (')[0]
+  const material = C.projectOrder.filter(pid => C.projects[pid].delivery)
+  const lines = ['# Community projects', '',
+    'Generated from the campaign definitions the server runs. Points are effort points (EP): roughly one plank or one cobblestone is 1 EP, and every item is worth what it costs to make, so a log counts 4 and a precision mechanism 40. The Commission desk shows the value of what you hold before you give it.', '',
+    '## How giving works', '',
+    '- There is **no daily limit**. Give as much as you like, as often as you like, until the project or that kind of help is full.',
+    '- Each kind of help may supply only part of a project (its share below), so no single cheap item can finish it. When one kind is full, the desk says so and takes nothing; give a different kind.',
+    '- Hold a stack and use the desk to preview it. If you carry more stacks of exactly the same item, the preview offers **[Preview all identical stacks]**, which gives every matching stack in your main inventory at once. It never takes armour, your off hand, items with a different name or enchantment, or anything inside a backpack.',
+    '- A host picks the campaign size once per world with the command shown in *Hosting a world*. A project already finished stays finished, contributions are never erased and claimed rewards are never issued again.', '',
+    '## Goals by campaign size', '',
+    '| Project | ' + profs.map(p => C.profiles[p].title).join(' | ') + ' |', '|---|' + profs.map(() => '---:').join('|') + '|',
+    ...material.map(pid => '| ' + md(C.projects[pid].title) + ' | ' + profs.map(p => n(goal(C.projects[pid], p))).join(' | ') + ' |'), '']
+  for (const pid of material) {
+    const d = C.projects[pid]
+    lines.push('## ' + md(d.title), '', md(d.story), '', 'Standard goal: **' + n(d.goal) + ' EP**.', '', '| Kind of help | Share of the goal |', '|---|---:|')
+    for (const r of Object.values(d.routes)) lines.push('| ' + md(pretty(r.tag.replace('winterbound:contrib/', 'winterbound:'))) + ' | ' + Math.round(r.maxShare * 100) + '% |')
+    lines.push('', 'Milestones: ' + d.milestones.map(m => n(m.at) + ' EP (everyone receives ' + m.reward.count + ' ' + md(pretty(m.reward.item)) + ')').join('; ') + '. Milestones scale with the campaign size.', '')
+    const items = d.delivery.items, worth = items.reduce((t, e) => t + e[1] * val(e[0]), 0)
+    lines.push('**Construction delivery: ' + md(d.delivery.title) + '.** ' + md(d.delivery.story) + ' Worth about ' + Math.round(100 * worth / d.goal) + '% of the goal at Standard.', '',
+      '| Item | ' + profs.map(short).join(' | ') + ' |', '|---|' + profs.map(() => '---:').join('|') + '|',
+      ...items.map(e => '| ' + md(pretty(e[0])) + ' | ' + profs.map(p => n(count(e[1], p))).join(' | ') + ' |'), '',
+      '**Personal gift:** ' + md(d.gift.title) + ' (' + d.gift.rewards.map(r => r.count + ' ' + md(pretty(r.item))).join(', ') + ') for ' + (C.giftMinPoints || 24) + '+ EP of help.', '')
+  }
+  lines.push('## Collecting a delivery', '',
+    'When a project is finished its delivery is fixed: its contents no longer change, even if the host changes the campaign size later. Anyone who helped the project, or the host, collects it at any Commission desk.', '',
+    '1. Place empty chests, trapped chests or barrels against the desk (any side, including above and below). A double chest counts as two halves of 27 slots.',
+    '2. Open the desk and click **[Collect supplies]**.',
+    '3. The desk fills the empty slots it finds. Nothing goes into your inventory and nothing is dropped.',
+    '4. If the delivery does not fit, the rest stays owed: the project page lists what is still to collect. Empty the chests or add more, then click **[Collect the rest]**. Repeat until the desk announces that the delivery was collected.', '',
+    'Large deliveries need several trips: at Standard the Last Hearth delivery is about 16 stacks and the Winter Guard delivery about 80. If a trip is interrupted (for example the server stopped mid-transfer), nobody can collect until the host checks the chests and chooses **[Confirm collected]** or **[Reissue]** for that trip.')
+  write('docs/reference/projects.md', lines.join('\n'))
+}
+
 // Controls and host guide come from the repository docs; links to repository files become plain text.
 const delink = s => s.replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, '$1')
 write('docs/reference/controls.md', delink(fs.readFileSync(path.join(root, 'docs/CONTROLS.md'), 'utf8')))
@@ -158,6 +204,7 @@ nav:
   - "Questbook (${questTotal} quests)":
 ${yamlNav(nav, '    ')}
   - Reference:
+    - "Community projects": reference/projects.md
     - Controls: reference/controls.md
     - Mods: reference/mods.md
 `)

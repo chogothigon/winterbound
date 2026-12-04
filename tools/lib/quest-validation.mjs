@@ -54,7 +54,7 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   if(!(p.goal>0))err(`${pid}: invalid goal`);
   const thresholds=new Set();
   for(const m of p.milestones||[]){if(milestones.has(m.id))err(`Duplicate milestone ID ${m.id}`);if(!/^[a-z][a-z0-9_]*$/.test(m.id))err(`Invalid milestone ID ${m.id}`);milestones.set(m.id,pid);if(m.at<=0||m.at>p.goal||thresholds.has(m.at))err(`${pid}: invalid milestone threshold ${m.id}`);thresholds.add(m.at);if(m.reward)resource(m.reward.item,'item',`milestone ${m.id}`);}
-  for(const [route,r] of Object.entries(p.routes||{})){resource(r.tag,'itemTag',`${pid}/${route}`);if(!(r.points>0&&r.capPerDay>=r.points))err(`${pid}/${route}: invalid exchange/cap`);}
+  for(const [route,r] of Object.entries(p.routes||{})){resource(r.tag,'itemTag',`${pid}/${route}`);if(!(r.points>0))err(`${pid}/${route}: invalid exchange`);if(r.capPerDay!==undefined)err(`${pid}/${route}: capPerDay was removed in RC3`);}
   if(p.status==='implemented'&&(!p.questTask||!(p.milestones||[]).length||(!['fragments','event'].includes(p.kind)&&!Object.keys(p.routes||{}).length)))err(`${pid}: incomplete implemented project`);
  }
  for(const [pid,p] of Object.entries(projects))for(const dep of p.requires||[])if(!milestones.has(dep))err(`${pid}: unknown milestone prerequisite ${dep}`);

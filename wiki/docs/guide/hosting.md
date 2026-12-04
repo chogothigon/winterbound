@@ -15,6 +15,10 @@ Pick the profile that matches your group on day one with `/winterbound scale <pr
 
 You can change it later. Nothing contributed is lost, finished projects stay finished and no reward is given twice. A smaller profile can finish an open project at once. A group left on the wrong profile has far more (or less) to do per person; see campaign simulation.
 
+A construction delivery is fixed when its project finishes, at the profile in force then; changing the profile afterwards does not change what is owed. Goals and deliveries per profile are listed in the player wiki under *Community projects*.
+
+**Interrupted delivery trips.** Deliveries are collected into chests and barrels next to a Commission desk, in as many trips as the chests need. If a trip is interrupted (the server stopped or a container failed mid-transfer), nobody can collect that delivery until you review it: open the desk, click **[Review]** next to the project, check the chests and choose **[Confirm collected]** if that trip's supplies arrived or **[Reissue]** if they did not. Only that trip is affected; earlier trips stay collected.
+
 ## Events and community
 
 | Command | Who | What it does |
