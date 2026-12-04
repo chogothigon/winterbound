@@ -14,7 +14,8 @@ Updated **2026-12-04**. This is the single roadmap. Current: **0.10.0-dev, The N
 | F | Release lock, client export, fresh CurseForge import, hashes recorded | After D |
 | G | Dedicated server and multiplayer beta | **Needs the owner's approval**; plan only |
 | H | Owner playtest (no cheats), fixes, 1.0 tag | In progress: rc1 and rc2 played and answered (rc2, rc3); rc3 owner test owed |
-| H3 | RC3 community expansion: no daily allowance, 4,000-18,000 EP goals, large shipments collected in trips, bulk offer (ADR-063) | Done (static); owner checks A8-A11 and lab Part B owed |
+| H3 | RC3 community expansion: no daily allowance, 4,000-18,000 EP goals, large shipments collected in trips, bulk offer (ADR-063) | Done; owner rc3 logs show large offers and a one-trip collection; multi-trip collection and A8-A11 in a copied world owed |
+| H4 | Owner rc3 playtest fixes: desk script fault, shift-click lining quest, boiler strength (ADR-064) | Done (static); re-check in the next export |
 
 Earlier stages are below for history.
 

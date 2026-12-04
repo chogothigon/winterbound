@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0-dev rc3 owner playtest fixes (2026-12-04, unreleased)
+
+From the owner's play of the rc3 import ([owner-playtest-03](docs/testing/owner-playtest-03.json)) and the agent's reading of that profile's logs. Skis in JEI and the questbook, *Heat for the Whole House* and *Light on Powder Snow* passed. The changes below are **static-validated**; no new export was built.
+
+- **Commission desk script fault fixed**: sneaking and using the desk (the all-projects status list) threw a Rhino "redeclaration of var state" error. Two more spots had the same fault (a player's first sighting by the ledger, a refused contract) and would have thrown for the second new player and the second refusal. `tools/validate.mjs` now rejects any `const` inside a nested block (ADR-064).
+- **Lined for the Long Night** completes when any armour you carry or wear has a lining, however you took it from the sewing table (shift-click no longer skips it). Same task ID.
+- **Boiler at full strength**: Cold Sweat boiler warmth 5 -> 10, equal to the hearth, so a lit boiler keeps a closed home warm through the early nights. Campfires are unchanged and fall behind as the winter deepens.
+- **Team play answered**: party members share FTB Quests progress and each claims every reward, later joiners included; recorded as a deferred two-client test.
+- **Known issue (deferred)**: the thermometer display is still wrong; low priority for the beta, cause not yet identified.
+- Logs from the rc3 profile: all KubeJS scripts load with 0 errors; the Last Hearth took 4,000 points in six large offers with no daily limit and its 16-stack shipment was collected in one trip.
+
 ## 0.10.0-dev rc3, owner playtest corrections and community expansion (2026-12-04)
 
 Response to the owner's play of rc2 ([owner-playtest-02](docs/testing/owner-playtest-02.json), owner-reported). Everything below is **static-validated** ([rc3-01](docs/testing/rc3-01.json)); no client was run for RC3. The early game is unchanged.

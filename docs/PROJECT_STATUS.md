@@ -2,6 +2,20 @@
 
 Updated **2026-12-04**. Phase: **0.10.0-dev, The Northern Chronicle, client release candidate rc3 "Owner Playtest Corrections and Community Expansion"** (pack status `northern-chronicle-client-candidate-rc3`). The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
 
+## Owner rc3 playtest and fixes (2026-12-04)
+
+Input: the owner played the rc3 import in the CurseForge profile `WinterBound (8)` (fresh singleplayer worlds) and sent notes; the agent read that profile's KubeJS and game logs. Record: [owner-playtest-03](testing/owner-playtest-03.json). Accepted decision: [ADR-064](DECISIONS.md).
+
+- **Passed (owner-reported):** skis listed and craftable with questbook R lookup; *Heat for the Whole House* recipe lookup and completion with a lit boiler; *Light on Powder Snow*.
+- **Observed in logs (agent-read, singleplayer):** 8/8 startup, 2/2 client and 18/18 server scripts load with 0 errors; Last Hearth reached 4,000 points in six offers, single confirms of 500 and 384 items, with no daily limit; its 16-stack shipment was collected in one trip; Winter Market offers recorded.
+- **Failed, fixed (static):** a Rhino "redeclaration of var state" error when sneak-using the Commission desk (30_progression_ledger.js:788), with two sibling faults (lines 338 and 761) that would hit the second new player and the second contract refusal; all nested-block `const` changed to `let`, and `tools/validate.mjs` now rejects the pattern (`tools/lib/rhino-scope.mjs`). *Lined for the Long Night* was skipped when the sewing table output was shift-clicked; the task (same ID) now reads the linings on any carried or worn armour.
+- **Balance (static):** the boiler let the temperature fall below 50 on early nights; Cold Sweat `Boiler Warmth Strength` 5 -> 10 (maximum, as the hearth). Campfires unchanged, so they suffice only early.
+- **Known issue, deferred by the owner:** the thermometer display is still wrong after the RC3 HUD fix; low priority for the beta; cause not identified (the shipped Inventory HUD+ rows were applied).
+- **Team sharing (owner question):** FTB Quests progress is per party and rewards are claimed per player (`default_reward_team: false`), so one member completing a quest completes it for the party and each member, including later joiners, claims the rewards; joining a party is the opt-in. Read from configuration and FTB Quests 2001.4.17 class identifiers, not tested; two-client checks added to [MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md) (deferred, ADR-017).
+- **Tests (pass):** validate (with the new Rhino check), validate --instance, Build-Questbook --check, Build-Wiki --check, Test-Questbook 37, Test-Progression 40 + 57, Test-Commission 5, Test-LongestNight 30, Test-ChristmasReborn 20, Test-DeepeningWinter 10, recipe audit 613 tasks 0 flagged.
+- **Unrun:** the three fixes in a client (no new export was built; rc3 `fecb3bb0…` remains the latest ZIP); Part A in a copied rc2 world (A6-A9, A11); multi-trip collection, full containers and trip review; lock approval; Standard siege safety; presets.
+- **Next:** build rc4 for the owner's re-check of the boiler (early night and later), shift-clicked linings and sneak-use of the desk; continue the rest of [RC3-OWNER-PLAYTEST.md](testing/RC3-OWNER-PLAYTEST.md).
+
 ## RC3: owner playtest corrections and community expansion (2026-12-04)
 
 Input: the owner's play of the rc2 import ([owner-playtest-02](testing/owner-playtest-02.json), owner-reported with one HUD screenshot). Evidence for this batch: [rc3-01](testing/rc3-01.json), **static only** (no client was started: the owner was playing rc2 in another profile). Accepted decisions: [ADR-062](DECISIONS.md) (presentation and quests) and [ADR-063](DECISIONS.md) (community economy). The early game (pace, grace, starter sheep, clothing, armour, Deepening Winter, shelter, personal progression) is unchanged.

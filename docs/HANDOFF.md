@@ -1,3 +1,9 @@
+# WinterBound handoff — 2026-12-04, after the owner's rc3 playtest
+
+State: the owner played the rc3 import (profile `WinterBound (8)`, fresh worlds) and reported ([owner-playtest-03](testing/owner-playtest-03.json)). Passed: skis, heating quest, powder snow; logs show clean script loads, 4,000 points given without a daily limit and the 16-stack Last Hearth shipment collected in one trip. Fixed since rc3 (static, ADR-064): Rhino nested-const fault on the desk's sneak branch and two siblings, plus a validator check; *Lined for the Long Night* reads linings on the armour (shift-click safe); boiler warmth 5 -> 10. Thermometer display: known issue, deferred by the owner. Team quest sharing answered from FTB Quests' configuration and recorded as a deferred two-client test. No new export was built; rc3 remains the latest ZIP.
+
+Next: build rc4 when the owner wants to re-check (boiler on an early night and later, shift-clicked linings, sneak-use of the desk), then the rest of RC3-OWNER-PLAYTEST (Part A in a copied world, multi-trip collection); lock approval; Standard siege safety run; presets.
+
 # WinterBound handoff — 2026-12-04 (0.10.0-dev, client release candidate rc3)
 
 State: RC3 answers the owner's play of rc2 ([owner-playtest-02](testing/owner-playtest-02.json)): HUD overlap (Inventory HUD+ config), ski/sled/snowboard JEI variants, manual boiler, 33 advancement-to-item conversions, any raw fish, honest narrative, no daily contribution allowance, 4,000-18,000 EP goals, large shipments collected in journalled trips, opt-in bulk offer (ADR-062, ADR-063). **Static only** ([rc3-01](testing/rc3-01.json)): no client was started because the owner was playing rc2 in `WinterBound (7)` at the time. The rc3 ZIP is built locally at `dist/WinterBound-0.10.0-dev-rc3.zip` (SHA-256 `fecb3bb08d9ce8d946ae602cf10663d10940f542aa91346aec423d2a2043994c`, reproducible); rc2 and rc1 are kept.

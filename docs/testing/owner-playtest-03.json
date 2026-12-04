@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "version": "0.10.0-dev rc3",
+  "batch": "owner-playtest-03",
+  "observer": "owner (creative director) played and reported the findings; the agent read the profile's logs afterwards and did not watch the session",
+  "evidenceKind": "owner-reported play of the rc3 import, plus agent-read KubeJS and game logs from the same profile",
+  "environment": {
+    "build": "dist/WinterBound-0.10.0-dev-rc3.zip (SHA-256 fecb3bb08d9ce8d946ae602cf10663d10940f542aa91346aec423d2a2043994c) imported into CurseForge as the profile 'WinterBound (8)' on the owner's machine. Agent check: the profile's 30_progression_ledger.js, 32_commission.js and 51_skiing_jei.js are byte-identical to commit 3f13956.",
+    "runtime": "Minecraft 1.20.1, Forge 47.4.6, Java 17.0.21.1 (Eclipse Adoptium), Windows 11",
+    "mode": "singleplayer; two new worlds ('New World', opened briefly, and 'New World (1)', played 09:49-10:40 local time)",
+    "limits": "Owner notes do not map every finding to an exact world, GUI scale or step. The worlds stay private on the owner's machine. Part A (natural, copied rc2 world) was not run as written; findings came from fresh worlds. No multiplayer, no dedicated server."
+  },
+  "logs": {
+    "startup": "Loaded 8/8 KubeJS startup scripts with 0 errors and 0 warnings",
+    "client": "Loaded 2/2 KubeJS client scripts with 0 errors and 0 warnings (includes 51_skiing_jei.js)",
+    "server": "Loaded 18/18 KubeJS server scripts with 0 errors and 0 warnings; every questbook mirror bound (12 projects); InvWrapper loaded at the first collection",
+    "runtimeErrors": [
+      {
+        "time": "10:27:36",
+        "error": "30_progression_ledger.js#788: Error in 'BlockEvents.rightClicked': TypeError: redeclaration of var state",
+        "cause": "Rhino treats const as function-scoped; a const declared inside the sneak branch of the Commission desk handler throws when that branch runs. Sneak-use of the desk (the all-projects status list) did nothing.",
+        "fix": "let in nested blocks (30_progression_ledger.js lines 338, 761, 788; 90_dev_probe.js line 36). 338 (first sight of a player) and 761 (refused contract) had the same fault and would have thrown for the second new player and the second refusal. New validator check tools/lib/rhino-scope.mjs flags any const in a nested block; it reports all three in the rc3 file and none after the fix."
+      }
+    ],
+    "otherErrors": "Only inherited, known noise: FTB Chunks map NullPointerException, unknown items in inherited data-pack recipes and loot tables, update-check timeouts. Nothing from WinterBound scripts."
+  },
+  "observedInLogs": [
+    { "check": "B3 bulk offer and no daily limit", "result": "pass (singleplayer)", "evidence": "Last Hearth received 144 + 126 + 1,536 + 2,000 + 192 + 2 = 4,000 points in six offers inside three minutes, including 500 items via building for 2,000 points and 384 via bakery for 1,536 in single confirms; no offer was refused for a daily allowance." },
+    { "check": "B4 / A10 delivery collection", "result": "pass (singleplayer, one trip)", "evidence": "'collected 16 stacks of the last_hearth delivery (collected, 0 stacks left)': the RC3 Last Hearth shipment (256 spruce logs, 512 stone bricks, 32 lanterns, 8 campfires, 128 glass panes) is exactly 16 stacks. Multi-trip collection, a full container and the interrupted-trip review were not exercised." },
+    { "check": "Winter Market offers", "result": "pass (singleplayer)", "evidence": "8 items via ironwork (32 points) and 62 via festive (62 points) recorded after the Last Hearth finished." }
+  ],
+  "feedback": [
+    { "id": "thermometer", "check": "A2", "result": "fail, deferred", "report": "The thermometer is still broken. Low impact: add it as a to-do for later and ignore it for the rest of the beta.", "response": "Recorded as a low-priority known issue in docs/RELEASE-READINESS.md. The rc3 Inventory HUD+ rows were applied as shipped (invPosY and arrPosY 88 in the profile), so the remaining fault is not that overlap; its exact cause is not yet identified. No change made." },
+    { "id": "skis", "check": "A3", "result": "pass", "report": "Skis work, and the recipe through the questbook is great." },
+    { "id": "heating-quest", "check": "A4", "result": "pass", "report": "The heating recipe works great (Heat for the Whole House, R lookup on boiler and smokestack)." },
+    { "id": "powder-snow", "check": "A5", "result": "pass", "report": "The snow achievement works." },
+    { "id": "insulation-shift-click", "check": "Lined for the Long Night", "result": "fail, fixed (static)", "report": "The lining quest is skipped when a player shift-clicks to apply a lot of insulation at once; only taking one result by hand counts, which could be frustrating.", "response": "Cold Sweat 2.4.5 fires cold_sweat:armor_insulated from SewingContainer.onTake, which a shift-click (quick move) does not call. Task 5A27C4B18E93B100 keeps its ID but becomes the custom task winterbound_armor_lined: it completes when any armour you carry or wear has at least one lining (ItemInsulationManager.getAppliedArmorInsulators), however it left the sewing table. Owner re-check owed." },
+    { "id": "boiler-strength", "check": "A4", "result": "balance change (static)", "report": "The boiler system works great but may be too weak: on early nights the temperature still falls below 50 with the boiler running. Campfires should barely work for the first few days; after that a boiler should be required for homes.", "response": "Boiler Warmth Strength 5 -> 10 (Cold Sweat's maximum, equal to the hearth). Campfires are unchanged (+25 F within 7 blocks), so the Deepening Winter's growing offset makes them fall behind while a lit boiler holds a closed home. Owner re-check owed on an early night and after the winter deepens." },
+    { "id": "team-sync", "check": "question", "result": "answered; multiplayer test deferred", "report": "Check that players on the same team share quest progress, so only one has to complete a quest and both get the rewards, including someone who joins later. Could be optional when joining a team.", "response": "FTB Quests 2001.4.17 stores quest progress per FTB team, and rewards are claimed per player (data.snbt default_reward_team false; no WinterBound quest sets team_reward). A party's members therefore share completions, and each member, including a later joiner, claims every reward once. The bytecode contains the party-join handling (ServerQuestFile: PartyTeam, copyData, mergeData, mergeClaimedRewards), so a joiner's earlier solo progress should be merged rather than lost; this is read from class identifiers, not a test. It is optional by construction: a player who never joins a party keeps their own progress. Exceptions by design: personal participation rewards granted by WinterBound code (accomplishments, Frost Tokens, personal medals) go to the player who did the deed. Two-client test added to docs/MULTIPLAYER-ACCEPTANCE.md and deferred to the server phase (ADR-017)." }
+  ],
+  "result": "rc3 is partially owner-tested: skis, heating quest and powder snow pass; one runtime script fault and the lining quest are fixed (static); the boiler is rebalanced (static); the thermometer is a deferred low-priority issue. Part A in a copied rc2 world, multi-trip collection, A6-A9 and A11 were not reported. Team sharing is a deferred multiplayer test."
+}

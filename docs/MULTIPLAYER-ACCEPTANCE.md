@@ -82,3 +82,10 @@ Run exact LC2.3.0.6 plus current authored settings with two real identities: cus
 - [ ] Secret Santa with 3–10 players: private assignments, delivery only to the assigned recipient, a member leaving mid-exchange, an offline giver, cancellation.
 - [ ] Snowball rounds between two or more players: bystanders never score or are scored on; rounds end and clean up; cups once per season.
 - [ ] Building competition: submissions, votes, host award; no self-award.
+
+## Team quest sharing — deferred until server phase (2026-12-04, owner question in owner-playtest-03)
+
+- [ ] Two players in one FTB party: one completes a quest; it shows complete for both; each claims its item rewards once (`default_reward_team: false`).
+- [ ] A player who joins the party later sees the party's completed quests, claims each reward once, and keeps the progress they made solo before joining.
+- [ ] A player who leaves the party keeps or regains their own progress and cannot claim a reward twice by leaving and rejoining.
+- [ ] Code-granted personal rewards (accomplishments, Frost Tokens, personal medals) go only to the player who did the deed, not to the whole party.
