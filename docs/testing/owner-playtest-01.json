@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "version": "0.10.0-dev rc1",
+  "batch": "owner-playtest-01",
+  "observer": "owner (creative director), reported to the agent; the agent did not observe this session",
+  "evidenceKind": "owner-reported natural progression; timings are the owner's own estimates in minutes from the previous milestone",
+  "environment": {
+    "build": "dist/WinterBound-0.10.0-dev-rc1.zip imported into CurseForge (owner's machine)",
+    "mode": "singleplayer, fresh world",
+    "limits": "No logs, screenshots or save were supplied; exact Cold Sweat readings, biome and armour at each moment are unknown."
+  },
+  "timingsMinutes": {
+    "launchToMenu": 5,
+    "worldCreationToSpawn": 3,
+    "shelter": 5,
+    "cookedMeal": 5,
+    "winterClothing": 25,
+    "iron": 25,
+    "theFirstWinter": 40,
+    "permanentHome": 60
+  },
+  "pacingVerdict": "Owner finds the early pacing solid; RC2 must preserve it (no new early gates, no slower clothing or iron).",
+  "feedback": [
+    { "id": "campfire-insufficient", "report": "A campfire alone is not enough to stay warm.", "rc2": "Measured (docs/testing/rc2-01.json). An open campfire only holds a bare player within about one block at night in a forest; an enclosed cabin with a fire did not quite hold. RC2 adds a +3 C shelter bonus to the Deepening Winter modifier for players under a roof with walls on four sides, which makes a closed cabin with a fire a dependable recovery point in lowland forest. Open fires stay temporary relief." },
+    { "id": "temperature-progression", "report": "Temperature should progressively decrease.", "rc2": "The Deepening Winter: an Overworld-only Cold Sweat modifier driven by active play time (curve +4 C at 0 h to -12 C at 40 h)." },
+    { "id": "armour-insulation-confusing", "report": "Armour insulation is confusing.", "rc2": "Field Guide V2 temperature pages, a sewing-table tutorial, rabbit hide now insulates against cold, wiki page on ambient versus body temperature." },
+    { "id": "hud-overlap", "report": "The thermometer number overlaps the number beside the backpack icon.", "rc2": "Not reproduced by the agent at GUI scales 2 and 3 (1600x900) with a thermometer and a backpack in the hotbar; no offset changed blindly. The second playtest asks for a screenshot (F2) of the overlap." },
+    { "id": "boiler", "report": "The boiler did not heat and its achievement did not complete.", "rc2": "Automatic Boiler is on. In automatic mode the boiler only fuels and heats when a player inside its area is actually colder than their comfortable range, so it looks idle in a mild room. Heat for the Whole House is now a custom task (under a roof, within 16 blocks of a boiler you placed, smokestack on top, fuel inside) and was completed in the client once its prerequisite was done." },
+    { "id": "ski-icon", "report": "Glide Over Snow needs a ski icon.", "rc2": "Ski icon added." },
+    { "id": "ski-recipe", "report": "Skis seem to have no recipe.", "rc2": "Native recipes exist for every wood (stair, then two planks going diagonally down-right). JEI R on skis shows it (checked in the client). The quest accepts skis of any wood." },
+    { "id": "recipe-access", "report": "Quest items need convenient recipe access.", "rc2": "Corrected JEI keys everywhere (R = recipe, U = uses) and an audit of all 610 quest tasks; every item without a recipe now names its source." }
+  ]
+}

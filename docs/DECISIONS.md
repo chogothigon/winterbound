@@ -1,5 +1,9 @@
 # Decision log
 
+## ADR-061 — The Deepening Winter and the shelter bonus (accepted, 2026-12-03)
+
+Context: the first owner playtest asked for temperature that gets colder over time and found a campfire alone insufficient, while the early pacing was judged right. Decision: one bounded Cold Sweat world modifier (KubeJS `ColdSweatEvents.registerTempModifiers`, placed after the biome modifier) adds an Overworld-only offset that follows a provisional curve of active play time (+4 C at 0-1 h to -12 C at 40 h; 3 C relief after the Northern Star; winter never ends). The clock counts only while a Survival or Adventure player is present; sleep, `/time`, wall-clock time and an empty server do not move it; worlds that predate it start at 6 h. Hosts may change the curve within -20..10 C. A +3 C shelter bonus applies under a roof with walls on four sides, which makes a closed cabin with a fire a lowland recovery point without making open fires sufficient. The boiler runs in Cold Sweat's automatic mode (fuel only while someone is cold). Consequences: survivability was measured with full goat fur at -31 C (about an hour to the damage line); multiplayer clock behaviour (empty server, late joiners) is deferred to Batch G. Evidence: [rc2-01](testing/rc2-01.json).
+
 ## ADR-060 — Final mod audit and removal batch m10-final-01 (accepted, 2026-12-03)
 
 Every JAR gets one audit row, generated from the inventory, curation, install sides, mods.toml dependencies, tracked references and the JAR's own contents (`tools/Audit-Mods.mjs`). Final decisions and their reasons live in `docs/inventory/final-decisions.json`, and Update-Curation applies them, so curation cannot drift.

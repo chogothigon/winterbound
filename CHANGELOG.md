@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0-dev rc2, The Deepening Winter (2026-12-03)
+
+Response to the first owner playtest ([owner-playtest-01](docs/testing/owner-playtest-01.json)): launch to menu 5 min, world to spawn 3, shelter 5, cooked meal 5, winter clothing 25, iron 25, *The First Winter* 40, permanent home 60. The owner found the pacing solid; nothing below slows it. Runtime evidence in [rc2-01](docs/testing/rc2-01.json) (singleplayer, agent-observed) unless marked static.
+
+- **The Deepening Winter** (runtime-tested): an Overworld-only Cold Sweat world-temperature modifier driven by active play time, +4 C at the start to -12 C after 40 hours, smoothed; 3 C relief after the Northern Star; host-configurable in `config/winterbound/deepening-winter.json`; journal messages at 3, 6, 12, 20, 30 and 40 h; `/winterbound climate`. Existing worlds start at 6 h. Two Rhino faults found in the client and fixed (the offset was silently 0; the unit conversion was 7% short).
+- **Shelter bonus** (runtime-tested): +3 C for a player under a roof with walls on all four sides, so a closed lowland cabin with a campfire is a dependable recovery point; an open campfire stays temporary relief. Measured campfire, cabin, taiga and mountain results are in the evidence file.
+- **Boiler** (runtime-tested): Automatic Boiler on. It heats (Warmth IV) and burns fuel only while a player in its area is colder than their comfortable range, which is why it looked idle in the first playtest. *Heat for the Whole House* is now a custom task (indoors, within 16 blocks of a boiler you placed, smokestack on top, fuel inside) and completed in the client; quest text has a troubleshooting note.
+- **Insulation** (static, values measured): rabbit hide now insulates against cold (1) and heat (0.5); Field Guide V2 explains air versus body temperature, grace, insulation and the sewing table; veterans receive the revised guide once (a plain book, nothing farmable).
+- **Skis** (partly runtime-tested): ski icon on *Glide Over Snow*; native recipes exist for every wood and JEI R shows them; the task accepts any wood. Controls text made generic; riding is a second-playtest step.
+- **JEI keys** corrected everywhere: R shows recipes, U shows uses.
+- **Recipe access audit**: `tools/Audit-QuestRecipeAccess.mjs` classifies all 610 quest tasks (recipe, variant, found or traded, advancement, custom) and flags any item without a recipe or a stated source. The last nine (TaCZ firearms and ammunition, four Twilight trophies, Frostfall, two Longest Night keepsakes) now say where they come from; 0 flagged. Report: [docs/QUEST-RECIPE-ACCESS.md](docs/QUEST-RECIPE-ACCESS.md).
+- **Wiki**: new pages on staying warm (temperature, insulation, campfire, sewing table), the boiler with troubleshooting, the Deepening Winter, skiing and finding recipes. Strict MkDocs build passes.
+- HUD overlap between the thermometer and the backpack number was **not reproduced** at GUI scales 2 and 3; no offset changed. The second playtest asks for a screenshot.
+- Client export rc2 (static; not yet imported): `dist/WinterBound-0.10.0-dev-rc2.zip`, SHA-256 `54454e323927d413896c964ff9199b8eefefd9d1da0a29330372298c48e81a62`, reproducible. rc1 is kept unchanged.
+
 ## 0.10.0-dev, final client acceptance and rc1 (2026-12-02)
 
 Runtime-tested in singleplayer unless stated; evidence in [final-acceptance-01](docs/testing/final-acceptance-01.json).

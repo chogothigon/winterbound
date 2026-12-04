@@ -1,3 +1,11 @@
+# WinterBound handoff — 2026-12-03 (0.10.0-dev, client release candidate rc2)
+
+State: RC2 "The Deepening Winter" answers the first owner playtest ([owner-playtest-01](testing/owner-playtest-01.json)); evidence in [rc2-01](testing/rc2-01.json). The rc2 ZIP is built locally at `dist/WinterBound-0.10.0-dev-rc2.zip` (SHA-256 `54454e323927d413896c964ff9199b8eefefd9d1da0a29330372298c48e81a62`); rebuild it with `node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc2.zip` after `node tools/Build-ReleaseLock.mjs`. rc1 is kept beside it.
+
+Harness notes: the private `91_longest_night_dev.js` has `/wbdev temp <label> [seconds core]` (clears grace, sets body temperature through Cold Sweat's API and logs every trait after N seconds) and `/wbdev climateprobe`; `/winterbound climate lab <hours|off>` previews a climate stage in a `wb_dev` world. Production quest tasks stay closed while `wb_dev` exists. Background input cannot hold movement keys, so walking and skiing need a person. Launching the client rewrites seven Euphoria Patches shader language files and `config/embeddium-options.json`; restore them from the latest baseline before `validate --instance`.
+
+Next: owner imports rc2 and plays the second playtest in a fresh world ([OWNER-PLAYTEST.md](testing/OWNER-PLAYTEST.md)); lock approval; Standard siege safety run; presets.
+
 # WinterBound handoff — 2026-12-02 (0.10.0-dev, client release candidate rc1)
 
 State: final client acceptance is partly done ([evidence](testing/final-acceptance-01.json)); the open list is [RELEASE-READINESS.md](RELEASE-READINESS.md). The rc1 ZIP is built locally at `dist/WinterBound-0.10.0-dev-rc1.zip` (SHA-256 `2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b`); rebuild it byte-for-byte with `node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc1.zip`. After any mod or override change run `node tools/Build-ReleaseLock.mjs` first: the export builder refuses to run when the inventory and the lock differ.

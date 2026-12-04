@@ -1,6 +1,6 @@
 # WinterBound release checklist
 
-This is the single authoritative list. It was updated **2026-12-02** at 0.10.0-dev, "The Northern Chronicle", after the resumed final client acceptance (evidence: [final-acceptance-01](testing/final-acceptance-01.json)). Feature classes and the reasons behind them are in [FINAL-AUDIT.md](FINAL-AUDIT.md). Historical evidence stays in `docs/testing/`.
+This is the single authoritative list. It was updated **2026-12-03** at 0.10.0-dev rc2, "The Deepening Winter", after the first owner playtest ([owner-playtest-01](testing/owner-playtest-01.json)) and the RC2 client checks ([rc2-01](testing/rc2-01.json)); earlier evidence: [final-acceptance-01](testing/final-acceptance-01.json). Feature classes and the reasons behind them are in [FINAL-AUDIT.md](FINAL-AUDIT.md). Historical evidence stays in `docs/testing/`.
 
 Status words:
 
@@ -10,7 +10,7 @@ Status words:
 - **Unrun**
 - **Deferred**: belongs to the server and multiplayer phase (ADR-017).
 
-**Verdict: not ready for release.** The client release candidate `dist/WinterBound-0.10.0-dev-rc1.zip` is built from an exact candidate lock. Still owed: a fresh CurseForge import of it (B8), the owner's natural playtest (B9), the ChristmasPack rights decision (B10), the owner's approval of the lock, and the important items below. Multiplayer is deferred to Batch G.
+**Verdict: not ready for release.** The client release candidate `dist/WinterBound-0.10.0-dev-rc2.zip` (SHA-256 `54454e323927d413896c964ff9199b8eefefd9d1da0a29330372298c48e81a62`) is built from an exact candidate lock; rc1 is kept. Still owed: a fresh CurseForge import of it (B8), the owner's natural playtest (B9), the ChristmasPack rights decision (B10), the owner's approval of the lock, and the important items below. Multiplayer is deferred to Batch G.
 
 ## Blocking (no release candidate without these)
 
@@ -22,9 +22,9 @@ Status words:
 | B4 | Questbook in the client: all 42 chapters open, no missing icons, armour quests accept any single piece | Partial: armour passed; 31 of 42 chapters inspected, two missing icons and a stray line fixed; the rest checked statically ([final-acceptance-01](testing/final-acceptance-01.json)) | Open each chapter at GUI scale 3. Hand in one fur piece and one gold piece. |
 | B5 | Northern Commission in a fresh world | Passed in a seeded disposable world, not a new one ([final-acceptance-01](testing/final-acceptance-01.json)) | Open the desk. Preview, confirm and collect into a chest. Check that a stale preview is refused, that the contracts page links work, and that host recovery works after an interrupted collection. |
 | B6 | Construction delivery and gift for one project, end to end | Passed ([final-acceptance-01](testing/final-acceptance-01.json)) | Use the Winter Market on a small profile. The delivery lands, the gift is given once, and a re-log grants nothing new. |
-| B7 | Release lock and client export | Partial: candidate lock and rc1 export built (SHA-256 `2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b`); the owner approves the lock and its 18 open issues, then `pack.json` `releaseLock` is set | `node tools/Build-ReleaseLock.mjs`, then `node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc1.zip`. The builder refuses any difference from the lock. |
+| B7 | Release lock and client export | Partial: candidate lock and rc2 export built (SHA-256 `54454e323927d413896c964ff9199b8eefefd9d1da0a29330372298c48e81a62`; rc1 `2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b` kept); the owner approves the lock and its 18 open issues, then `pack.json` `releaseLock` is set | `node tools/Build-ReleaseLock.mjs`, then `node tools/Build-ClientExport.mjs --out dist/WinterBound-0.10.0-dev-rc1.zip`. The builder refuses any difference from the lock. |
 | B8 | Fresh CurseForge import of that export reaches a new world | Unrun | Use 8 GB. Record the time to the title screen and the time to spawn. |
-| B9 | Owner natural-progression playtest (no cheats), first 60 minutes | Unrun | Follow [testing/OWNER-PLAYTEST.md](testing/OWNER-PLAYTEST.md). |
+| B9 | Owner natural-progression playtest (no cheats), first 60 minutes | Partial: first playtest of rc1 done, pacing accepted, feedback answered in rc2 ([owner-playtest-01](testing/owner-playtest-01.json)); second playtest of rc2 in a fresh world owed | Follow [testing/OWNER-PLAYTEST.md](testing/OWNER-PLAYTEST.md). |
 | B10 | Rights for the inherited ChristmasPack textures | Open | The owner decides: keep with evidence, or replace or remove them. |
 
 ## Important (before the public announcement)
@@ -32,7 +32,7 @@ Status words:
 | # | Item | Status |
 |---|---|---|
 | I1 | One Standard Longest Night on the 0.9.1 siege, including the Herald's second phase and an evoker's vexes (Legendary, or a cheats-on lab) | Static (siege-safety fixes in FINAL-AUDIT section 3) |
-| I2 | GUI scales 2 to 4: the Tips box overlapping the hearts at scale 4; the JEI keys shown in the quests (U and R) | Partial: Tips box narrowed and clear at scale 3; scale 4 needs a 1080p window (analysis only); scale 2 unseen; JEI keys match |
+| I2 | GUI scales 2 to 4: the Tips box overlapping the hearts at scale 4; the JEI keys shown in the quests (R and U); the thermometer and backpack HUD overlap the owner reported | Partial: Tips box clear at scales 2 and 3; JEI keys corrected (R recipes, U uses); HUD overlap not reproduced at scales 2 and 3; scale 4 unseen |
 | I3 | Cozy and Performance presets, with frame time and memory measured with spark | Unrun (one startup sample: 85 s from launch to in-world at 8 GB) |
 | I4 | Nether expedition, played once through trades only, with no portal | Static |
 | I5 | Investigate list: structure density per hour of travel, AI-Improvements and mobtimizations during the siege, and the lootintegrations tables | Unrun |

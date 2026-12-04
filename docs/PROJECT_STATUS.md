@@ -1,6 +1,19 @@
 # WinterBound project status
 
-Updated **2026-12-02**. Phase: **0.10.0-dev, The Northern Chronicle, client release candidate rc1** (pack status `northern-chronicle-client-candidate-rc1`). The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
+Updated **2026-12-03**. Phase: **0.10.0-dev, The Northern Chronicle, client release candidate rc2 "The Deepening Winter"** (pack status `northern-chronicle-client-candidate-rc2`). The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
+
+## RC2: The Deepening Winter (2026-12-03)
+
+Input: the first owner playtest of rc1 ([owner-playtest-01](testing/owner-playtest-01.json), owner-reported): menu 5 min, spawn 3, shelter 5, cooked meal 5, winter clothing 25, iron 25, *The First Winter* 40, permanent home 60. Pacing judged solid and preserved. Evidence for this batch: [rc2-01](testing/rc2-01.json) (agent, singleplayer, 289-JAR dev client, Cold Sweat 2.4.5, world `WB-RC2-Lab-01`).
+
+- **Passed in the client:** the Deepening Winter modifier (Overworld only, curve applied, clock persists over save and reload); the +3 C shelter bonus; manual and automatic boiler (automatic heats only when a player is actually cold; Warmth IV at the 40 h stage after a plain reload); *Heat for the Whole House* completes once its prerequisite is done and `wb_dev` is removed; ski recipes load and JEI R shows them; skis of any wood complete *Glide Over Snow*; Tips box at GUI scale 2.
+- **Measured:** campfire, cabin, taiga and frozen-peak temperatures at noon and midnight, distances 1/3/5, no armour, one leather piece, full leather, iron and goat fur. Accepted decision ([ADR-061](DECISIONS.md)): closed lowland cabin with a fire is a dependable recovery point; open fires are temporary relief; full fur survives about an hour at -31 C.
+- **Static:** rabbit-hide insulation; Field Guide V2 and tutorials; JEI key text; recipe-access audit (610 tasks, 0 flagged, [report](QUEST-RECIPE-ACCESS.md)); wiki pages (strict build passes).
+- **Not reproduced:** the thermometer/backpack HUD overlap (GUI 2 and 3, 1600x900). No offset changed.
+- **Unrun:** a brand-new world starting at 0 h in the client; boiler doors and second-room coverage; skiing motion (the harness cannot hold movement keys); GUI scale 4 and other resolutions; the RC1 backlog (11 chapter inspections, Standard siege safety, creeper and vex ownership, Herald phases, presets, Nether trade-only route); fresh CurseForge import of rc2. Multiplayer and the dedicated server stay deferred (Batch G).
+- **Release candidate:** candidate lock refreshed (290 artifacts, 244 overrides, 18 open issues; not approved, `releaseLock` null). Export `dist/WinterBound-0.10.0-dev-rc2.zip` (local, gitignored), SHA-256 `54454e323927d413896c964ff9199b8eefefd9d1da0a29330372298c48e81a62`, reproducible. rc1 (`2c22e1ce347fd18787895a1bd3c4298d157b87adbf4341387e0e71aa40b7ec8b`) kept.
+- **Tests:** validate and validate --instance pass; Test-DeepeningWinter 10, Test-Questbook 37, Test-Progression 33 + 57, Test-LongestNight 30, Test-ChristmasReborn 20; Build-Questbook --check passes.
+- **Next:** the owner imports rc2 into a new profile and plays a fresh world ([OWNER-PLAYTEST.md](testing/OWNER-PLAYTEST.md), RC2 checks); approve or amend the lock; Standard siege safety run.
 
 ## Final client acceptance (2026-12-02, resumed session)
 

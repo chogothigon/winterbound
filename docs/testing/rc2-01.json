@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "version": "0.10.0-dev rc2 (candidate)",
+  "batch": "rc2-deepening-winter-01",
+  "sourceCommit": "ef7e43a (plus this session's uncommitted climate, quest and audit changes, committed with this file)",
+  "observer": "agent (Claude Code); input through tools/dev/GameInput.ps1 in background mode; readings from Cold Sweat's own API through a private probe",
+  "environment": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": "17 (CurseForge java-runtime-gamma)",
+    "jarCount": 289,
+    "coldSweat": "ColdSweat-2.4.5.jar",
+    "mode": "offline developer launcher (player WBTester), integrated singleplayer, survival, Normal difficulty",
+    "world": "WB-RC2-Lab-01 (disposable, cheats on)",
+    "method": "Private /wbdev temp <label> [seconds core] (gitignored 91_longest_night_dev.js): clears cold_sweat:grace, sets CORE through com.momosoftworks.coldsweat.api.util.Temperature, then logs WORLD, CORE, BODY, BASE, RATE, FREEZING_POINT, COLD_RESISTANCE and COLD_DAMPENING, biome, day time, sky access, armour, effects, the Deepening Winter offset and the shelter check. /temp debug @s world confirmed the modifier chain: biomes, winterbound:deepening_winter, sereneseasons, shade, elevation, cave_biomes, blocks, entities, inventory_items.",
+    "units": "Cold Sweat internal units converted with F = MC*42+32. Body (core) runs from -150 to +150; damage begins at -100.",
+    "limits": "Cold Sweat acclimation moved the freezing point from 3.7 C down to about -4 C during the session, so later trials are slightly kinder than earlier ones. Each trial was 60-75 s. One player, singleplayer; multiplayer is deferred. The input harness cannot hold movement keys in background mode, so walking and skiing motion were not observed."
+  },
+  "tests": [
+    {
+      "id": "deepening-winter-modifier",
+      "result": "passed",
+      "observed": "The modifier registers through KubeJS ColdSweatEvents and appears in /temp debug after the biome modifier. Overworld only (returns 0 elsewhere). Laboratory previews at 6, 12 and 40 h moved outdoor air by the configured curve (0, -3 and -12 C). Two script faults found and fixed in the client: entity.level() is not callable in Rhino (offset silently 0), and the unit conversion divided by 25 instead of 42*5/9 (offset -11.2 instead of -12 C)."
+    },
+    {
+      "id": "deepening-winter-clock",
+      "result": "partial",
+      "observed": "Active-play clock advanced only while a survival player was present and persisted across save, quit to title and reload (7.0 h after reload). The lab world started at 6.0 h because migration treated it as an existing world. A brand-new world starting at 0 h was not observed in the client; it is covered by node tools/Test-DeepeningWinter.mjs and by the second playtest."
+    },
+    {
+      "id": "shelter-bonus",
+      "result": "passed",
+      "observed": "shelterBonusC 3: a player with a solid block 2-9 above and a wall within 6 blocks on all four sides gets +3 C. Cabin centre read sheltered=true; standing in the open read false. The first version threw on an ambiguous BlockPos.relative overload and dropped the whole offset; rewritten with integer coordinates and isolated so a failure only removes the bonus (warned once)."
+    },
+    {
+      "id": "campfire-forest-midnight",
+      "result": "measured",
+      "observed": "Forest, Deepening Winter about 0 C (6 h stage), no armour, before the shelter bonus. Open, no fire: -10.3 C air, body -25/min. Open fire at 1 block: 4.7-5.4 C, body holds or recovers +42/min. At 3 blocks: 1.1 C, -8.4/min. At 5 blocks: -2.5 C, -16.2/min. Closed cabin with a fire, centre: 1.3-2.4 C, -8.4/min; far corner -3.9 C. Noon: open 0.8 C, cabin 9.5 C, open fire at 3 blocks 9.1 C."
+    },
+    {
+      "id": "campfire-cabin-with-shelter-bonus",
+      "result": "passed",
+      "observed": "Same cabin with the +3 C bonus, midnight: centre 3.9 C, body recovers +42/min; far corner -1.1 C, -8.4/min. Early stage (+4 C): 7.7 C, +43.5/min. 12 h stage: 1.3 C, holds (0/min, acclimated). Open fire at 3 blocks stays unsheltered (1.4 C). Result: a closed lowland cabin with a fire is a dependable recovery point; an open fire is temporary relief."
+    },
+    {
+      "id": "campfire-colder-regions",
+      "result": "measured",
+      "observed": "Taiga (about 378, -9): open midnight -12.8 C; cabin with fire and bonus 1.0 C; cabin noon 9.5 C; open noon -1.0 C. Frozen peaks (1242, 250, -1096): open midnight -31 C (later -20 C); cabin with fire -7.6 C; cabin noon 0.3 C; open noon -11.8 C. In the mountains a campfire cabin slows the cold but does not hold a bare player; that needs clothing or the boiler, as intended."
+    },
+    {
+      "id": "armour-insulation",
+      "result": "measured",
+      "observed": "Open forest about -7 C at night, body change per minute: no armour -25; one leather helmet -18.3; full leather -4.5; full iron -7.9; three goat-fur pieces with a leather chest -1.3; full leather in the cabin with a fire -1.5. Full goat fur at the frozen peaks: -1.8/min at both the 6 h stage (-20 C air) and the 40 h lab stage (-30.9 C), and in the peak cabin at 40 h (-16.9 C): about 55 minutes from 0 to the damage line, so late winter stays survivable for a dressed player."
+    },
+    {
+      "id": "boiler-manual",
+      "result": "passed",
+      "observed": "Player-placed boiler at (-552, 81, -170) with a smokestack on top, 16 coal (HotFuel 880), warm-up to InsulationLevel 1200. Redstone-powered: lit, fuel drains, body +42/min."
+    },
+    {
+      "id": "boiler-automatic",
+      "result": "passed",
+      "observed": "Automatic Boiler = true. After a plain save, quit to title and reload (no /coldsweat reload): at the 6-7 h stage the cabin was already above the player's freezing point, so the boiler stayed idle with no Warmth and no fuel use (fuel 878 unchanged) while the body recovered from -50 at +42/min on its own. With the 40 h lab climate (-9 C sheltered air) the boiler switched on by itself: Warmth IV, cabin air 2.5 C, body from -30 to 0 in 75 s. The earlier 'not heating' observations match this: smart mode only spends fuel when a player inside its area is actually cold. It does not show the lit texture while heating in smart mode."
+    },
+    {
+      "id": "boiler-quest",
+      "result": "passed",
+      "observed": "Heat for the Whole House (5A27C4B18E93B004) stayed incomplete while the wb_dev objective existed (production eligibility gate, correct) and while its prerequisite A Door That Shuts was incomplete. After completing the prerequisite and removing wb_dev, the custom task winterbound_boiler_heating completed within one check while standing in the heated cabin (team data: completed=true). The vanilla Getting Cozy advancement (use_smokestack) was also granted."
+    },
+    {
+      "id": "boiler-doors-coverage",
+      "result": "unrun",
+      "observed": "Door open versus closed and room coverage were not measured separately."
+    },
+    {
+      "id": "skis",
+      "result": "partial",
+      "observed": "Native Skiing 1.0.1 recipes for every wood load (/recipe give skiing:skis/spruce_planks_ski and oak_planks_ski unlocked). JEI R on oak skis in the inventory shows the shaped recipe: stair top-left, planks centre and bottom-right. Oak skis completed Glide Over Snow although the task item shows spruce (FTB Quests ignores the NBT here), so any wood counts. A summoned ski can be mounted. Gliding was not observed because the harness cannot hold movement keys; the controls text was made generic and the ride is a second-playtest step."
+    },
+    {
+      "id": "hud-overlap",
+      "result": "not-reproduced",
+      "observed": "Thermometer and Sophisticated Backpack in the hotbar, thermometer held, at GUI scale 3 and 2 on a 1600x900 window: the world temperature gauge sits right of the hotbar and the body readout above it; nothing overlapped. Inventory HUD's armour and item displays are all off. Scale 4, 1920x1080 and laptop resolutions were not observed. No offset was changed without a reproduction."
+    },
+    {
+      "id": "tips-box-gui2",
+      "result": "passed",
+      "observed": "Pause-menu Tips box at GUI scale 2 clears the hearts and the menu."
+    }
+  ],
+  "unrun": [
+    "Fresh world starting at 0 h in the client",
+    "Boiler with door open versus closed, coverage of a second room",
+    "Skiing motion, ski placement by hand",
+    "HUD at GUI scale 4, 1920x1080 and a laptop resolution; the owner's overlap",
+    "RC1 backlog: remaining 11 chapter inspections, Standard siege safety, creeper and vex ownership, Herald phases, Cozy and Performance presets, Nether trade-only route",
+    "Fresh CurseForge import of the RC2 ZIP"
+  ],
+  "deferred": [
+    "Dedicated server and multiplayer behaviour of the Deepening Winter clock (empty-server pause, late joiners) - Batch G"
+  ]
+}

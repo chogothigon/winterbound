@@ -1,6 +1,6 @@
 # Development roadmap
 
-Updated **2026-12-02**. This is the single roadmap. Current: **0.10.0-dev, The Northern Chronicle, client release candidate rc1** (exit: lock approved, fresh import, Standard siege safety run, owner playtest; then Batch G, the dedicated-server Beta, on the owner's approval). Feature classes are in [FINAL-AUDIT.md](FINAL-AUDIT.md), and the release gate is in [RELEASE-READINESS.md](RELEASE-READINESS.md) (Blocking, Important, Optional).
+Updated **2026-12-03**. This is the single roadmap. Current: **0.10.0-dev, The Northern Chronicle, client release candidate rc2 "The Deepening Winter"** (first owner playtest done; exit: lock approved, fresh import of rc2, Standard siege safety run, second owner playtest in a fresh world; then Batch G, the dedicated-server Beta, on the owner's approval). Feature classes are in [FINAL-AUDIT.md](FINAL-AUDIT.md), and the release gate is in [RELEASE-READINESS.md](RELEASE-READINESS.md) (Blocking, Important, Optional).
 
 ## Path to 1.0
 
