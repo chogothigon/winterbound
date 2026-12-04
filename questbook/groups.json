@@ -1,29 +1,147 @@
 {
+  "note": "Chapter groups in panel order. FTB Quests 2001.4.17 groups are flat (no nesting); \"section\" nests them on the wiki only. Each chapter names its group key and its order inside the group; \"chapters\" lists the same order and is checked against the chapter files.",
   "groups": [
     {
       "key": "start",
       "id": "5A27C4B18E931001",
-      "title": "&6The Northern Chronicle"
+      "title": "&6Act I: A Cold Beginning",
+      "section": "The Northern Chronicle",
+      "chapters": [
+        "a_welcome",
+        "a_home",
+        "a_land",
+        "b_survival"
+      ]
     },
     {
-      "key": "your_craft",
-      "id": "5A27C4B18E931003",
-      "title": "&bProfessions"
+      "key": "act2",
+      "id": "5A27C4B18E931006",
+      "title": "&6Act II: The Last Hearth",
+      "section": "The Northern Chronicle",
+      "chapters": [
+        "c_settlement",
+        "c_hearth",
+        "c_neighbours",
+        "c_town"
+      ]
+    },
+    {
+      "key": "act3",
+      "id": "5A27C4B18E931007",
+      "title": "&6Act III: Rebuilding the North",
+      "section": "The Northern Chronicle",
+      "chapters": [
+        "c_our_winter",
+        "c_bakery",
+        "c_industry",
+        "c_railway"
+      ]
+    },
+    {
+      "key": "act4",
+      "id": "5A27C4B18E931008",
+      "title": "&6Act IV: Echoes of the Star",
+      "section": "The Northern Chronicle",
+      "chapters": [
+        "c_observatory",
+        "c_mountains",
+        "c_shards",
+        "c_guard"
+      ]
+    },
+    {
+      "key": "act5",
+      "id": "5A27C4B18E931009",
+      "title": "&6Act V: The Longest Night",
+      "section": "The Northern Chronicle",
+      "chapters": [
+        "v_storm",
+        "v_fortress",
+        "v_preparations",
+        "v_longest_night"
+      ]
+    },
+    {
+      "key": "act6",
+      "id": "5A27C4B18E93100A",
+      "title": "&6Act VI: Christmas Reborn",
+      "section": "The Northern Chronicle",
+      "chapters": [
+        "w_christmas_reborn",
+        "w_gifts",
+        "w_festival",
+        "w_star"
+      ]
+    },
+    {
+      "key": "homesteading",
+      "id": "5A27C4B18E93100B",
+      "title": "&bHomesteading",
+      "section": "Professions",
+      "chapters": [
+        "e_craft_hearth",
+        "f_craft_architecture",
+        "q_wildlife"
+      ]
+    },
+    {
+      "key": "industry",
+      "id": "5A27C4B18E93100C",
+      "title": "&bIndustry and Commerce",
+      "section": "Professions",
+      "chapters": [
+        "g_craft_engineering",
+        "p_storage_logistics",
+        "o_craft_market"
+      ]
+    },
+    {
+      "key": "steel_sorcery",
+      "id": "5A27C4B18E93100D",
+      "title": "&bSteel and Sorcery",
+      "section": "Professions",
+      "chapters": [
+        "i_craft_steel",
+        "j_craft_powder",
+        "h_craft_sorcery"
+      ]
     },
     {
       "key": "expeditions",
       "id": "5A27C4B18E931005",
-      "title": "&aExpeditions"
+      "title": "&aExpeditions",
+      "chapters": [
+        "l_expeditions",
+        "r_twilight",
+        "s_skies",
+        "t_hunts"
+      ]
     },
     {
       "key": "our_winter",
       "id": "5A27C4B18E931002",
-      "title": "&cChristmas"
+      "title": "&cChristmas Traditions",
+      "chapters": [
+        "d_christmas_spirit",
+        "x_traditions",
+        "u_collections"
+      ]
+    },
+    {
+      "key": "beyond",
+      "id": "5A27C4B18E93100E",
+      "title": "&eBeyond the Star",
+      "chapters": [
+        "y_beyond_the_star"
+      ]
     },
     {
       "key": "field_guide",
       "id": "5A27C4B18E931004",
-      "title": "&fField Guide"
+      "title": "&fField Guide",
+      "chapters": [
+        "k_field_guide"
+      ]
     }
   ]
 }

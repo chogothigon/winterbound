@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "v_fortress"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931009"
 	icon: "minecraft:stone_brick_wall"
 	id: "5A27C4B2001D0000"
-	order_index: 17
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -157,6 +157,7 @@
 			]
 			description: [
 				"The ward stands inside walls the whole town built. Now the stations."
+				"{\"text\":\"» Continue the story: The Final Preparations\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001E0001\"}}"
 			]
 			icon: "minecraft:stone_brick_wall"
 			id: "5A27C4B2001D0007"

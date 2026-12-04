@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_industry"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931007"
 	icon: "create:brass_ingot"
 	id: "5A27C4B200160000"
-	order_index: 10
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
@@ -15,6 +15,7 @@
 			description: [
 				"The railway needs machines: water wheels, shafts, presses and, for everything precise, brass. Brass needs heat no forge in the North can make. Tobias found it underground, through a portal of black glass."
 				"Not everyone has to go. Read the whole chapter: everything the Nether gives can also be traded from someone who went."
+				"{\"text\":\"» Learn the machines step by step: Engineering\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E938001\"}}"
 			]
 			icon: "minecraft:paper"
 			id: "5A27C4B200160001"
@@ -441,6 +442,7 @@
 			description: [
 				"Wheels turn, presses stamp and brass comes out of the mixer. The town makes things nobody could make by hand."
 				"Tobias's second letter is waiting at the Commission: the track can be laid."
+				"{\"text\":\"» Continue the story: The Forgotten Railway\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200170001\"}}"
 			]
 			icon: "create:cogwheel"
 			id: "5A27C4B200160012"

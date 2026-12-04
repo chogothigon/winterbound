@@ -2,11 +2,39 @@
 	chapter_groups: [
 		{
 			id: "5A27C4B18E931001"
-			title: "&6The Northern Chronicle"
+			title: "&6Act I: A Cold Beginning"
 		}
 		{
-			id: "5A27C4B18E931003"
-			title: "&bProfessions"
+			id: "5A27C4B18E931006"
+			title: "&6Act II: The Last Hearth"
+		}
+		{
+			id: "5A27C4B18E931007"
+			title: "&6Act III: Rebuilding the North"
+		}
+		{
+			id: "5A27C4B18E931008"
+			title: "&6Act IV: Echoes of the Star"
+		}
+		{
+			id: "5A27C4B18E931009"
+			title: "&6Act V: The Longest Night"
+		}
+		{
+			id: "5A27C4B18E93100A"
+			title: "&6Act VI: Christmas Reborn"
+		}
+		{
+			id: "5A27C4B18E93100B"
+			title: "&bHomesteading"
+		}
+		{
+			id: "5A27C4B18E93100C"
+			title: "&bIndustry and Commerce"
+		}
+		{
+			id: "5A27C4B18E93100D"
+			title: "&bSteel and Sorcery"
 		}
 		{
 			id: "5A27C4B18E931005"
@@ -14,7 +42,11 @@
 		}
 		{
 			id: "5A27C4B18E931002"
-			title: "&cChristmas"
+			title: "&cChristmas Traditions"
+		}
+		{
+			id: "5A27C4B18E93100E"
+			title: "&eBeyond the Star"
 		}
 		{
 			id: "5A27C4B18E931004"

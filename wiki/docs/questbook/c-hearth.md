@@ -148,6 +148,8 @@ The fire in the hall burns day and night again, and people come in from the cold
 
 The town is alive. Now it needs to be a town: neighbours, roads and trade.
 
+[» Continue the story: Neighbours in the Snow](c-neighbours.md)
+
 **To do:**
 
 - The hearth is lit

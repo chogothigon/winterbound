@@ -132,6 +132,8 @@ Late arrivals earn it by helping the current project.
 
 The bakery smells of bread from dawn to dusk. Crews will need feeding when the railway starts, and now there is enough to feed them.
 
+[» Continue the story: An Age of Industry](c-industry.md)
+
 **To do:**
 
 - The bakery ovens are lit

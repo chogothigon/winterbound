@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "w_festival"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E93100A"
 	icon: "christmasfestivity:christmas_tree"
 	id: "5A27C4B200200000"
-	order_index: 22
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
@@ -332,6 +332,7 @@
 			]
 			description: [
 				"Be in the square when the celebration starts. Everyone there shares a Gift Hamper."
+				"{\"text\":\"» Continue the story: The Northern Star\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000B0016\"}}"
 			]
 			icon: "winterbound:festival_ribbon"
 			id: "5A27C4B2000B0015"

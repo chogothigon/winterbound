@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B2000A0000",
   "range": "night",
-  "group": "start",
-  "order": 19,
+  "group": "act5",
+  "order": 3,
   "title": "&6The Longest Night",
   "subtitle": "Raise the Star Ward, give everyone a station, and hold the light until dawn.",
   "icon": "winterbound:lantern_of_the_longest_night",
@@ -289,7 +289,8 @@
       "icon": "minecraft:sunflower",
       "description": [
         "Dawn. The Herald is gone, the ward still burns and everyone is still standing. The winter has not ended; it will not end tonight. But the dark lost.",
-        "In the morning, someone finds a path through the snow north of town that was not there yesterday. It leads to a workshop."
+        "In the morning, someone finds a path through the snow north of town that was not there yesterday. It leads to a workshop.",
+        "{\"text\":\"» Continue the story: The Forgotten Workshop\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000B0005\"}}"
       ],
       "tasks": [
         {

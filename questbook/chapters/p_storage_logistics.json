@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200010000",
   "range": "storage",
-  "group": "your_craft",
-  "order": 3,
+  "group": "industry",
+  "order": 1,
   "title": "&bStorage and Logistics",
   "subtitle": "Turn a pile of chests into a storeroom that sorts itself and delivers to your door.",
   "icon": "sophisticatedstorage:iron_chest",

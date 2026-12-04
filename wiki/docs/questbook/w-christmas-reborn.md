@@ -26,6 +26,8 @@ Behind a snowdrift taller than a house stands the workshop the old stories talk 
 
 Every craft has a bench here. Hand-carved toys count as much as a factory line, and cooks, builders and mages are needed too.
 
+[» Festive making: The Toy Workshop (Christmas Spirit)](d-christmas-spirit.md)
+
 **To do:**
 
 - I've read the workshop's story
@@ -124,6 +126,8 @@ Make a toy soldier, a toy train, a plush bear and a rocking horse, by hand or in
 Saws whirr, springs coil, paper rustles. Santa walks the benches with a mug of cocoa, checking every toy, and says it is the best work this workshop has done in a long time.
 
 Then he asks who the toys are for. All of them, it turns out: every villager and every settler in the North.
+
+[» Continue the story: Gifts for the North](w-gifts.md)
 
 **To do:**
 

@@ -94,6 +94,8 @@ People wave when you walk past. There is work to do and coin to earn, and the ma
 
 The Commission Clerk has written a new entry in the register: a list.
 
+[» Continue the story: A Town Worth Saving](c-town.md)
+
 **To do:**
 
 - Our town has neighbours who know each other

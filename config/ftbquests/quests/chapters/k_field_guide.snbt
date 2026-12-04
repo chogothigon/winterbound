@@ -167,7 +167,9 @@
 			description: [
 				"&lRounded squares&r are steps for you. &lCircles&r are side trips worth knowing about. &lDiamonds&r are community projects the whole server fills together. &lHexagons&r are long goals for people who want more."
 				""
-				"The chapter list has five groups: the &6Northern Chronicle&r is the story, &bProfessions&r are crafts you can specialise in, &aExpeditions&r go further afield, &cChristmas&r is festive making, and this &fField Guide&r answers questions."
+				"The chapter list is grouped. The story runs through six acts, &6Act I&r to &6Act VI&r, four chapters each. &bHomesteading&r, &bIndustry and Commerce&r and &bSteel and Sorcery&r are crafts you can specialise in, &aExpeditions&r go further afield, &cChristmas Traditions&r is festive making, &eBeyond the Star&r is for after the story, and this &fField Guide&r answers questions."
+				""
+				"Click a group's name to fold it away or open it again. The last step of each story chapter has a gold link that opens the next chapter, and some story steps link to the craft that teaches the same machines."
 				""
 				"You never need to finish everything."
 			]

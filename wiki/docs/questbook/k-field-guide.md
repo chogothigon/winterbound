@@ -98,7 +98,9 @@ Right-click the ward's core for its status. Enemies come only from the edge of t
 
 Rounded squares are steps for you. Circles are side trips worth knowing about. Diamonds are community projects the whole server fills together. Hexagons are long goals for people who want more.
 
-The chapter list has five groups: the Northern Chronicle is the story, Professions are crafts you can specialise in, Expeditions go further afield, Christmas is festive making, and this Field Guide answers questions.
+The chapter list is grouped. The story runs through six acts, Act I to Act VI, four chapters each. Homesteading, Industry and Commerce and Steel and Sorcery are crafts you can specialise in, Expeditions go further afield, Christmas Traditions is festive making, Beyond the Star is for after the story, and this Field Guide answers questions.
+
+Click a group's name to fold it away or open it again. The last step of each story chapter has a gold link that opens the next chapter, and some story steps link to the craft that teaches the same machines.
 
 You never need to finish everything.
 

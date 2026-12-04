@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B2001D0000",
   "range": "fortress",
-  "group": "start",
-  "order": 17,
+  "group": "act5",
+  "order": 1,
   "style": 2,
   "title": "&6A Fortress in the Snow",
   "subtitle": "Act V, part two. Walls, a gate, towers and the one rule about paths.",
@@ -161,7 +161,8 @@
       "subtitle": "Walls, gate and towers",
       "icon": "minecraft:stone_brick_wall",
       "description": [
-        "The ward stands inside walls the whole town built. Now the stations."
+        "The ward stands inside walls the whole town built. Now the stations.",
+        "{\"text\":\"» Continue the story: The Final Preparations\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001E0001\"}}"
       ],
       "tasks": [
         {

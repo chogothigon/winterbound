@@ -130,6 +130,8 @@ Dawn. The Herald is gone, the ward still burns and everyone is still standing. T
 
 In the morning, someone finds a path through the snow north of town that was not there yesterday. It leads to a workshop.
 
+[» Continue the story: The Forgotten Workshop](w-christmas-reborn.md)
+
 **To do:**
 
 - We held the ward until dawn

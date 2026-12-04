@@ -167,6 +167,28 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
  for(const [id,t] of Object.entries(campaign.frostTokens||{})){if(!/^[a-z][a-z0-9_]*$/.test(id)||!(t.count>=1&&t.count<=3))err(`Invalid frost token source ${id}`);evidenceOnly('token '+id,t.quest);}
  for(const [key,b] of Object.entries(campaign.bosses||{})){if(!/^[a-z][a-z0-9_]*$/.test(key))err(`Invalid boss key ${key}`);resource(b.entity,'entity','boss '+key);}
  for(const [id,owner] of Object.entries(history?.owners||{}))if(!seen.has(id)&&!(ids.retiredIds||[]).includes(id)&&!(ids.retiredPrefixes||[]).some(p=>id.startsWith(p)))err(`Previously allocated ${owner} ID disappeared without retirement: ${id}`);
+ // RC4 navigation: every group lists its chapters in panel order; chapter group/order fields must agree with it.
+ const listed=new Map();
+ for(const g of groups.groups){
+  if(!Array.isArray(g.chapters)||!g.chapters.length){err(`group ${g.key}: lists no chapters`);continue;}
+  if(!/^(&[0-9a-fk-or])*[^&]{1,30}$/.test(g.title||''))err(`group ${g.key}: title must be 1-30 visible characters with at most a leading colour code`);
+  const members=chapters.filter(c=>c.group===g.key).sort((a,b)=>a.order-b.order).map(c=>c.file.replace(/\.json$/,''));
+  if(JSON.stringify(members)!==JSON.stringify(g.chapters))err(`group ${g.key}: chapters ${JSON.stringify(g.chapters)} do not match the chapter files ${JSON.stringify(members)}`);
+  chapters.filter(c=>c.group===g.key).forEach(c=>{if(!Number.isInteger(c.order)||c.order<0||c.order>=g.chapters.length)err(`chapter ${c.file}: order ${c.order} is not 0-${g.chapters.length-1} in group ${g.key}`);});
+  for(const stem of g.chapters){if(listed.has(stem))err(`chapter ${stem} listed in groups ${listed.get(stem)} and ${g.key}`);listed.set(stem,g.key);}
+ }
+ for(const c of chapters)if(!listed.has(c.file.replace(/\.json$/,'')))err(`chapter ${c.file} is in no group list`);
+ // Clickable description lines (FTB raw JSON text, '{"' at the start): must parse, and a change_page link must target a quest.
+ for(const c of chapters)for(const q of c.quests||[])for(const line of q.description||[]){
+  if(!/^[{\[]\s*"/.test(line))continue;
+  let j;try{j=JSON.parse(line);}catch(e){err(`${c.file} quest ${q.id}: description JSON does not parse`);continue;}
+  for(const part of [].concat(j)){
+   if(typeof part.text!=='string'||!part.text.trim())err(`${c.file} quest ${q.id}: link text missing`);
+   const ce=part.clickEvent;if(!ce)continue;
+   if(ce.action!=='change_page'||!allQuests.has(ce.value))err(`${c.file} quest ${q.id}: link must be change_page to an existing quest ID (${ce.value})`);
+   else if(ce.value===q.id)err(`${c.file} quest ${q.id}: link points to itself`);
+  }
+ }
  for(const kind of ['item','advancement','entity','dimension','biome','stat'])if(!registries[kind])warnings.push(`${kind} registry unavailable; only reference syntax validated.`);
  return {errors,warnings,seen,allQuests};
 }

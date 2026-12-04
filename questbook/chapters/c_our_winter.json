@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B18E933000",
   "range": "community",
-  "group": "start",
-  "order": 8,
+  "group": "act3",
+  "order": 0,
   "title": "&6The Winter Market",
   "subtitle": "Act III, part one. The market charter, the first stalls and the bell in the square.",
   "icon": "minecraft:bell",
@@ -233,7 +233,8 @@
       "icon": "minecraft:bell",
       "description": [
         "The bell in the square rings for the first market day in a generation. Somebody sells soup. Somebody sells maps. Somebody sells a slightly lopsided chair, and someone buys it.",
-        "Tobias was right: now there is a reason to run trains."
+        "Tobias was right: now there is a reason to run trains.",
+        "{\"text\":\"» Continue the story: The Great Bakery\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200150001\"}}"
       ],
       "tasks": [
         {

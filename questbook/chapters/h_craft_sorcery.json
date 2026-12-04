@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B18E934000",
   "range": "sorcery",
-  "group": "your_craft",
-  "order": 4,
+  "group": "steel_sorcery",
+  "order": 2,
   "title": "&bMagic",
   "subtitle": "Gather Source, write your own spells, and set up rituals and familiars that work for the settlement.",
   "icon": "ars_nouveau:novice_spell_book",
@@ -18,7 +18,8 @@
       "description": [
         "Source is the energy behind Ars Nouveau's magic. Your Worn Notebook (in the welcome kit, or crafted from a book) explains everything; this is the short version.",
         "",
-        "Craft an imbuement chamber, place it, and put a piece of lapis inside. Wait: the chamber soaks up magic from the air and turns the lapis into a Source Gem."
+        "Craft an imbuement chamber, place it, and put a piece of lapis inside. Wait: the chamber soaks up magic from the air and turns the lapis into a Source Gem.",
+        "{\"text\":\"« Back to the story: The Silent Observatory\",\"color\":\"gray\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200180001\"}}"
       ],
       "tasks": [
         {

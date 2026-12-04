@@ -36,9 +36,11 @@ Spread linings across the whole set. Four lightly lined pieces do more than one 
 
 *Where to go from here*
 
-You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the Professions and Expeditions chapters and try the first step of anything that looks fun.
+You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the Homesteading, Industry and Commerce, Steel and Sorcery and Expeditions groups and try the first step of anything that looks fun.
 
 The journal page talks about a hall and a hearth. When you're ready, the story continues in A Forgotten Settlement.
+
+[» Continue the story: A Forgotten Settlement](c-settlement.md)
 
 **To do:**
 
@@ -76,7 +78,7 @@ Any piece of armour counts: an iron helmet is a good first one, because it is ch
 
 Hang a string of glow lights in your home. They need amethyst, so they wait until you're mining underground.
 
-Out here, Christmas isn't a date on the calendar. The Christmas chapters have baking, gifts, sleds and decorations whenever you want them.
+Out here, Christmas isn't a date on the calendar. The Christmas Traditions chapters have baking, gifts, sleds and decorations whenever you want them.
 
 **To do:**
 

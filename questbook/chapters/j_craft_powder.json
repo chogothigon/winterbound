@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B18E936000",
   "range": "powder",
-  "group": "your_craft",
-  "order": 6,
+  "group": "steel_sorcery",
+  "order": 1,
   "title": "&bFirearms",
   "subtitle": "Build firearms from Create parts, practise safely, and arm the Winter Guard.",
   "icon": "tacz:gun_smith_table",
@@ -16,7 +16,8 @@
       "subtitle": "Iron sheets",
       "icon": "create:iron_sheet",
       "description": [
-        "Every gun here is built from Create parts. Press eight iron sheets (see &bEngineering&r), or trade for them with an engineer."
+        "Every gun here is built from Create parts. Press eight iron sheets (see &bEngineering&r), or trade for them with an engineer.",
+        "{\"text\":\"« Back to the story: Preparing the Winter Guard\",\"color\":\"gray\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001B0001\"}}"
       ],
       "tasks": [
         {
@@ -140,7 +141,13 @@
       "y": -2.5,
       "title": "The Ammunition Bench",
       "subtitle": "Rounds by the box",
-      "icon": { "id": "tacz:workbench_a", "Count": 1, "tag": { "BlockId": "tacz:ammo_workbench" } },
+      "icon": {
+        "id": "tacz:workbench_a",
+        "Count": 1,
+        "tag": {
+          "BlockId": "tacz:ammo_workbench"
+        }
+      },
       "description": [
         "Place an ammunition workbench. It's where rounds are made, from Create sheets and gunpowder."
       ],
@@ -186,7 +193,13 @@
       "y": 2.5,
       "title": "The Attachment Bench",
       "subtitle": "Sights and grips",
-      "icon": { "id": "tacz:workbench_c", "Count": 1, "tag": { "BlockId": "tacz:attachment_workbench" } },
+      "icon": {
+        "id": "tacz:workbench_c",
+        "Count": 1,
+        "tag": {
+          "BlockId": "tacz:attachment_workbench"
+        }
+      },
       "description": [
         "Place an attachment workbench. Scopes, grips, stocks and suppressors are made here."
       ],

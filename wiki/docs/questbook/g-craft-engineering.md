@@ -10,6 +10,8 @@
 
 Combine andesite with iron nuggets (or zinc nuggets) in a crafting grid. Shafts, cogwheels, casings and most early machines are made from it.
 
+[« Back to the story: An Age of Industry](c-industry.md)
+
 **To do:**
 
 - Andesite alloy

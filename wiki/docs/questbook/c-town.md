@@ -94,6 +94,8 @@ The roads are clear and lit, the well runs, and the board is full of notices. A 
 
 One is from Tobias Fenn, the last engineer of the Northern Railway. The line south is not lost. The Commission opens three new projects: the Winter Market, the Great Bakery and, when both are done, the Railway.
 
+[» Continue the story: The Winter Market](c-our-winter.md)
+
 **To do:**
 
 - Our town has roads, lights, water and a notice board

@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B2001C0000",
   "range": "storm",
-  "group": "start",
-  "order": 16,
+  "group": "act5",
+  "order": 0,
   "style": 2,
   "title": "&6The Coming Storm",
   "subtitle": "Act V, part one. Omens, the Star Ward and the place you choose to stand.",
@@ -172,7 +172,8 @@
         "",
         "Everything inside is yours to fortify: walls, ditches, towers, before the night or between waves. The one rule is that monsters must always have at least one walkable path to the ward (1 wide, 2 tall). The night will not start without one, a wave waits for one, and a walled-in ward weakens.",
         "",
-        "From Standard up, monsters break walls they are stuck against, and that damage stays."
+        "From Standard up, monsters break walls they are stuck against, and that damage stays.",
+        "{\"text\":\"» Continue the story: A Fortress in the Snow\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001D0001\"}}"
       ],
       "tasks": [
         {

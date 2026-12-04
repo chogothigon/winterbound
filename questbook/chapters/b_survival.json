@@ -74,9 +74,10 @@
       "subtitle": "Where to go from here",
       "icon": "minecraft:compass",
       "description": [
-        "You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the &bProfessions&r and &aExpeditions&r chapters and try the first step of anything that looks fun.",
+        "You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the &bHomesteading&r, &bIndustry and Commerce&r, &bSteel and Sorcery&r and &aExpeditions&r groups and try the first step of anything that looks fun.",
         "",
-        "The journal page talks about a hall and a hearth. When you're ready, the story continues in &6A Forgotten Settlement&r."
+        "The journal page talks about a hall and a hearth. When you're ready, the story continues in &6A Forgotten Settlement&r.",
+        "{\"text\":\"» Continue the story: A Forgotten Settlement\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200100001\"}}"
       ],
       "tasks": [
         {
@@ -153,7 +154,7 @@
       "description": [
         "Hang a string of glow lights in your home. They need amethyst, so they wait until you're mining underground.",
         "",
-        "Out here, Christmas isn't a date on the calendar. The &eChristmas&r chapters have baking, gifts, sleds and decorations whenever you want them."
+        "Out here, Christmas isn't a date on the calendar. The &cChristmas Traditions&r chapters have baking, gifts, sleds and decorations whenever you want them."
       ],
       "tasks": [
         {

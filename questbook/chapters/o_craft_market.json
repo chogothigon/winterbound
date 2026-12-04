@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200030000",
   "range": "market",
-  "group": "your_craft",
-  "order": 7,
+  "group": "industry",
+  "order": 2,
   "title": "&bTrade",
   "subtitle": "Earn Hearth Coins for useful work and run a stall your neighbours want to visit.",
   "icon": "lightmanscurrency:coin_copper",

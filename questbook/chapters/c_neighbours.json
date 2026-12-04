@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200120000",
   "range": "neighbours",
-  "group": "start",
-  "order": 6,
+  "group": "act2",
+  "order": 2,
   "style": 2,
   "title": "&6Neighbours in the Snow",
   "subtitle": "Act II, part three. Warmth brings people out of their houses.",
@@ -167,7 +167,8 @@
       "icon": "minecraft:bell",
       "description": [
         "People wave when you walk past. There is work to do and coin to earn, and the map in the hall shows where everyone lives.",
-        "The Commission Clerk has written a new entry in the register: a list."
+        "The Commission Clerk has written a new entry in the register: a list.",
+        "{\"text\":\"» Continue the story: A Town Worth Saving\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200130001\"}}"
       ],
       "tasks": [
         {

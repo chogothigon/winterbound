@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B2001E0000",
   "range": "preparations",
-  "group": "start",
-  "order": 18,
+  "group": "act5",
+  "order": 2,
   "style": 2,
   "title": "&6The Final Preparations",
   "subtitle": "Act V, part three. Five stations, five roles and a difficulty.",
@@ -42,7 +42,8 @@
       "subtitle": "The night can begin",
       "icon": "minecraft:bell",
       "description": [
-        "Every station built, every role covered, a difficulty agreed. When everyone is ready, the host begins the night at the ward."
+        "Every station built, every role covered, a difficulty agreed. When everyone is ready, the host begins the night at the ward.",
+        "{\"text\":\"» Continue the story: The Longest Night\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000A0005\"}}"
       ],
       "tasks": [
         {

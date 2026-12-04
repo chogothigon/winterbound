@@ -61,7 +61,9 @@ A sewing table adds a lining to any armour piece. It is crafted from 2 wool over
 
 1. Place the sewing table and open it.
 2. Put the armour piece in the first slot and the lining in the second.
-3. Take the lined piece out. Its tooltip now shows extra blue cold insulation.
+3. Take the lined piece out, by hand or with shift-click; both work. Its tooltip now shows extra blue cold insulation.
+
+The quest *Lined for the Long Night* completes once any armour piece you wear or carry has at least one lining.
 
 Good linings: **goat fur** (best for cold), **wool**, and **rabbit hide** (a little cold and a little heat). Each piece has a limited number of lining slots.
 

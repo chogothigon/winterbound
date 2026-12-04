@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200170000",
   "range": "railwaystory",
-  "group": "start",
-  "order": 11,
+  "group": "act3",
+  "order": 3,
   "style": 2,
   "title": "&6The Forgotten Railway",
   "subtitle": "Act III, part four. Track, a station, a train and the clock that starts again.",
@@ -19,7 +19,8 @@
       "icon": "create:track",
       "description": [
         "Tobias Fenn's letter says the Northern Railway was never destroyed, only snowed in. Nothing of the old line survives in your world, so you will lay it anew, and the letter tells you what it needs.",
-        "The Commission opens the Northern Railway once the market and bakery are done. Engineers prepare rails, builders stations, cooks feed crews and mages ward the line."
+        "The Commission opens the Northern Railway once the market and bakery are done. Engineers prepare rails, builders stations, cooks feed crews and mages ward the line.",
+        "{\"text\":\"» How trains work: Laying Track (Engineering)\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E938014\"}}"
       ],
       "tasks": [
         {
@@ -193,7 +194,8 @@
       "icon": "minecraft:clock",
       "description": [
         "The first train pulls out of the station, and over the platform the old clock gives a cough and starts ticking. It was a gift to the town from the astronomer Corwin Hale. Nobody has said his name in years.",
-        "In the clock case is a note in his writing, and a key to the Observatory on the hill."
+        "In the clock case is a note in his writing, and a key to the Observatory on the hill.",
+        "{\"text\":\"» Continue the story: The Silent Observatory\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200180001\"}}"
       ],
       "tasks": [
         {

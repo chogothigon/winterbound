@@ -31,8 +31,8 @@ for(const [type,field,kind] of [['advancement','advancement','advancement'],['ki
 }
 check('new project mirrors are accepted directly from campaign data',i=>{
  const prefix=i.ids.allocations.north.prefix;
- const c={file:'z_test_north.json',range:'north',group:'our_winter',id:prefix+'0000',icon:'minecraft:bread',order:9,title:'Test',quests:[{id:prefix+'0001',scope:'community',title:'Test station',x:0,y:0,description:['Fixture'],tasks:[{id:prefix+'1000',type:'custom',tags:['winterbound_test_station']}]}]};
- i.chapters.push(c);for(const [id,kind] of [[c.id,'chapter'],[c.quests[0].id,'quest'],[c.quests[0].tasks[0].id,'task']])i.history.owners[id]=kind+':north';
+ const c={file:'z_test_north.json',range:'north',group:'our_winter',id:prefix+'0000',icon:'minecraft:bread',order:3,title:'Test',quests:[{id:prefix+'0001',scope:'community',title:'Test station',x:0,y:0,description:['Fixture'],tasks:[{id:prefix+'1000',type:'custom',tags:['winterbound_test_station']}]}]};
+ i.chapters.push(c);i.groups.groups.find(g=>g.key==='our_winter').chapters.push('z_test_north');for(const [id,kind] of [[c.id,'chapter'],[c.quests[0].id,'quest'],[c.quests[0].tasks[0].id,'task']])i.history.owners[id]=kind+':north';
  i.campaign.projects.test_station={status:'implemented',act:'rebuilding_north',goal:50,requires:[],routes:{food:{tag:'winterbound:contrib/bakery',points:1}},milestones:[{id:'test_station_ready',at:50}],questTask:c.quests[0].tasks[0].id};i.campaign.projectOrder.push('test_station');
 });
 check('possession quests cannot yield Star Fragments',i=>{const q=i.chapters.flatMap(c=>c.quests).find(q=>q.tasks.some(t=>t.type==='item'));i.campaign.fragmentSources.frag_test={quest:q.id,category:'festive',combat:false,label:'Test'};},/not activity evidence/);
@@ -52,5 +52,12 @@ check('style 2: retired template headings fail',i=>{const c=v2(i);c.quests[0].de
 check('style 2: implementation words fail',i=>{const c=v2(i);c.quests[0].description=['The ledger records it.'];},/retired template/);
 check('style 2: chapter titles drop group prefixes',i=>{const c=v2(i);c.title='&6Your Craft: Test';},/group prefix/);
 check('style 2: staged chapters need all five milestones',i=>{const c=v2(i);c.stages=true;},/introduction milestone/);
+check('RC4 navigation: a chapter missing from its group list fails',i=>{const g=i.groups.groups.find(g=>g.key==='act2');g.chapters.pop();},/do not match|in no group list/);
+check('RC4 navigation: duplicate or out-of-range chapter order fails',i=>{i.chapters.find(c=>c.file==='c_hearth.json').order=7;},/order 7|do not match/);
+check('RC4 navigation: an empty group fails',i=>{i.groups.groups.push({key:'act2',id:'5A27C4B18E931006',title:'Empty',chapters:[]});},/lists no chapters|Duplicate group key/);
+check('RC4 navigation: a group title too long for the chapter panel fails',i=>{i.groups.groups[0].title='&6Act I: A Very Long Cold Beginning Indeed';},/1-30 visible/);
+check('RC4 navigation: a chapter link must target an existing quest',i=>{const q=i.chapters.find(c=>c.file==='a_welcome.json').quests[0];q.description.push('{"text":"x","clickEvent":{"action":"change_page","value":"5A27C4B18E93FFFF"}}');},/existing quest ID/);
+check('RC4 navigation: a malformed link line fails',i=>{i.chapters[0].quests[0].description.push('{"text":"x",');},/does not parse/);
+check('RC4 navigation: removing a group without retiring its ID fails',i=>{const c=i.chapters.find(c=>c.file==='y_beyond_the_star.json');c.group='act6';c.order=4;i.groups.groups.find(g=>g.key==='act6').chapters.push('y_beyond_the_star');i.groups.groups=i.groups.groups.filter(g=>g.key!=='beyond');},/disappeared without retirement/);
 assert.deepEqual(obsoleteChapters(base.chapters,['orphaned.snbt',base.chapters[0].file.replace('.json','.snbt'),'README.md']),['orphaned.snbt']);results.push('obsolete output files are reported');
 console.log(`PASS: ${results.length} quest/campaign validation fixtures; original and expanded ID spaces remain separate.`);

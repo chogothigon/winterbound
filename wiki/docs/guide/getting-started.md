@@ -8,6 +8,7 @@ WinterBound is installed through the CurseForge app. Give it **8 GB of memory** 
 
 - When you spawn, a timer shows that the cold cannot hurt you for the first 30 minutes. Use that time to build a roof and light a fire.
 - Open the questbook with **L**. *The First Winter* has four short lanes you can do in any order: shelter and fire, warm clothes, tools, and a covered garden.
+- The chapter list on the left is grouped: six story acts, then the crafts (Homesteading, Industry and Commerce, Steel and Sorcery), Expeditions, Christmas Traditions, Beyond the Star and the Field Guide. Click a group name to fold it away. The last quest of each story chapter has a gold link that opens the next chapter.
 - Wool is the safe way to warm clothes. Leather means hunting at night.
 - Crops grow all year, but open water freezes. Put a roof over your water, and use glass to let the light in.
 

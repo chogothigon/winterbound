@@ -36,6 +36,8 @@ The Commission Clerk adds one more entry to the register, and for once does not 
 
 There is no new campaign after the Star. Beyond the Star collects the hardest hunts, the grandest builds and the yearly traditions for anyone who wants to keep going.
 
+[» Continue the story: Beyond the Star](y-beyond-the-star.md)
+
 **To do:**
 
 - I know where to go next

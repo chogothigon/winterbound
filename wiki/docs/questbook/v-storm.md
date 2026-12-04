@@ -94,6 +94,8 @@ Everything inside is yours to fortify: walls, ditches, towers, before the night 
 
 From Standard up, monsters break walls they are stuck against, and that damage stays.
 
+[» Continue the story: A Fortress in the Snow](v-fortress.md)
+
 **To do:**
 
 - A confirmed Star Ward site

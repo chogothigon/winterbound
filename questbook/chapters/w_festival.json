@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200200000",
   "range": "festivalstory",
-  "group": "start",
-  "order": 22,
+  "group": "act6",
+  "order": 2,
   "style": 2,
   "title": "&6The Christmas Festival",
   "subtitle": "Act VI, part three. The square, the feast, the music and the lights.",
@@ -344,7 +344,8 @@
       "subtitle": "Be in the square",
       "icon": "winterbound:festival_ribbon",
       "description": [
-        "Be in the square when the celebration starts. Everyone there shares a Gift Hamper."
+        "Be in the square when the celebration starts. Everyone there shares a Gift Hamper.",
+        "{\"text\":\"» Continue the story: The Northern Star\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000B0016\"}}"
       ],
       "tasks": [
         {

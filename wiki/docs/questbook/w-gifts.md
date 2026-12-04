@@ -84,6 +84,8 @@ Santa reads the list one last time, ticks the last name, and says the festival c
 
 Tick this when everyone on your town's list, settlers and villagers alike, has received a gift.
 
+[» Continue the story: The Christmas Festival](w-festival.md)
+
 **To do:**
 
 - Every name on our list has a gift

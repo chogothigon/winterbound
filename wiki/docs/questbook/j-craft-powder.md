@@ -10,6 +10,8 @@
 
 Every gun here is built from Create parts. Press eight iron sheets (see Engineering), or trade for them with an engineer.
 
+[« Back to the story: Preparing the Winter Guard](c-guard.md)
+
 **To do:**
 
 - 8 × Iron sheet (create)

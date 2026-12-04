@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_our_winter"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931007"
 	icon: "minecraft:bell"
 	id: "5A27C4B18E933000"
-	order_index: 8
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
@@ -232,6 +232,7 @@
 			description: [
 				"The bell in the square rings for the first market day in a generation. Somebody sells soup. Somebody sells maps. Somebody sells a slightly lopsided chair, and someone buys it."
 				"Tobias was right: now there is a reason to run trains."
+				"{\"text\":\"» Continue the story: The Great Bakery\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200150001\"}}"
 			]
 			icon: "minecraft:bell"
 			id: "5A27C4B18E93301A"

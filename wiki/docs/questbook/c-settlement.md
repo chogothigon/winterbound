@@ -92,6 +92,8 @@ Hold what you want to give, right-click the desk and it shows how much it's wort
 
 Your reward is the second page of the Warden's journal.
 
+[» Continue the story: Lighting the Hearth](c-hearth.md)
+
 **To do:**
 
 - Deliver something at the Commission

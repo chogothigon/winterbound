@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B2000B0000",
   "range": "reborn",
-  "group": "start",
-  "order": 20,
+  "group": "act6",
+  "order": 0,
   "title": "&6The Forgotten Workshop",
   "subtitle": "Act VI, part one. Santa’s Workshop found cold, and brought back to life.",
   "icon": "winterbound:northern_star_keepsake",
@@ -49,7 +49,8 @@
       "description": [
         "Behind a snowdrift taller than a house stands the workshop the old stories talk about. The roof still holds, and the benches are waiting.",
         "",
-        "Every craft has a bench here. Hand-carved toys count as much as a factory line, and cooks, builders and mages are needed too."
+        "Every craft has a bench here. Hand-carved toys count as much as a factory line, and cooks, builders and mages are needed too.",
+        "{\"text\":\"» Festive making: The Toy Workshop (Christmas Spirit)\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E939009\"}}"
       ],
       "tasks": [
         {
@@ -251,7 +252,8 @@
       "icon": "winterbound:workshop_plaque",
       "description": [
         "Saws whirr, springs coil, paper rustles. Santa walks the benches with a mug of cocoa, checking every toy, and says it is the best work this workshop has done in a long time.",
-        "Then he asks who the toys are for. All of them, it turns out: every villager and every settler in the North."
+        "Then he asks who the toys are for. All of them, it turns out: every villager and every settler in the North.",
+        "{\"text\":\"» Continue the story: Gifts for the North\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001F0001\"}}"
       ],
       "tasks": [
         {

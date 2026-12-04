@@ -127,6 +127,8 @@ A roof, a fire, warm clothes, bread from your own garden. That's more than most 
 
 Tick the box when you feel settled. Settling In comes next: iron, a properly heated house, and meeting the settlement.
 
+[» Continue the story: A Place to Call Home](a-home.md)
+
 **To do:**
 
 - I'm warm, fed and sheltered

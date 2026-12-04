@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "h_craft_sorcery"
-	group: "5A27C4B18E931003"
+	group: "5A27C4B18E93100D"
 	icon: "ars_nouveau:novice_spell_book"
 	id: "5A27C4B18E934000"
-	order_index: 4
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
@@ -13,6 +13,7 @@
 				"Source is the energy behind Ars Nouveau's magic. Your Worn Notebook (in the welcome kit, or crafted from a book) explains everything; this is the short version."
 				""
 				"Craft an imbuement chamber, place it, and put a piece of lapis inside. Wait: the chamber soaks up magic from the air and turns the lapis into a Source Gem."
+				"{\"text\":\"« Back to the story: The Silent Observatory\",\"color\":\"gray\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200180001\"}}"
 			]
 			icon: "ars_nouveau:source_gem"
 			id: "5A27C4B18E934001"

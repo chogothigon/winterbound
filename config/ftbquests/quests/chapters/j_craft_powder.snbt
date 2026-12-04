@@ -2,15 +2,16 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "j_craft_powder"
-	group: "5A27C4B18E931003"
+	group: "5A27C4B18E93100D"
 	icon: "tacz:gun_smith_table"
 	id: "5A27C4B18E936000"
-	order_index: 6
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
 			description: [
 				"Every gun here is built from Create parts. Press eight iron sheets (see &bEngineering&r), or trade for them with an engineer."
+				"{\"text\":\"« Back to the story: Preparing the Winter Guard\",\"color\":\"gray\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001B0001\"}}"
 			]
 			icon: "create:iron_sheet"
 			id: "5A27C4B18E936001"

@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200100000",
   "range": "settlement",
-  "group": "start",
-  "order": 4,
+  "group": "act2",
+  "order": 0,
   "title": "&6A Forgotten Settlement",
   "subtitle": "Choose a place for a new hall, meet the villagers and open the Commission register again.",
   "icon": "minecraft:bell",
@@ -192,7 +192,8 @@
       "description": [
         "Hold what you want to give, right-click the desk and it shows how much it's worth before anything is taken. Click &aConfirm&r to deliver it. Bread, planks, stone bricks and lanterns all help the first project.",
         "",
-        "Your reward is the second page of the Warden's journal."
+        "Your reward is the second page of the Warden's journal.",
+        "{\"text\":\"» Continue the story: Lighting the Hearth\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E933004\"}}"
       ],
       "tasks": [
         {

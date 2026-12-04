@@ -12,6 +12,8 @@ The Observatory key opens a cold tower on the hill. On the desk is Corwin Hale's
 
 He saw the Northern Star break, and he tracked where its pieces fell. The Commission opens the Observatory.
 
+[» Study magic and research: Magic](h-craft-sorcery.md)
+
 **To do:**
 
 - I've read Corwin's journal
@@ -47,6 +49,8 @@ Everyone who gave at least 24 points to the Observatory receives a polished, nam
 With the lens ground and the sky charted, the Observatory shows what Corwin saw: faint trails across the sky, each ending somewhere far away. Beyond the mountains. In other worlds.
 
 Someone has to go and look.
+
+[» Continue the story: Beyond the Mountains](c-mountains.md)
 
 **To do:**
 

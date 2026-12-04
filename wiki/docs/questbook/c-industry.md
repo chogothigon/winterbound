@@ -12,6 +12,8 @@ The railway needs machines: water wheels, shafts, presses and, for everything pr
 
 Not everyone has to go. Read the whole chapter: everything the Nether gives can also be traded from someone who went.
 
+[» Learn the machines step by step: Engineering](g-craft-engineering.md)
+
 **To do:**
 
 - I've read Tobias's list
@@ -248,6 +250,8 @@ Make one. Tobias calls it "the first thing worth putting in a train".
 Wheels turn, presses stamp and brass comes out of the mixer. The town makes things nobody could make by hand.
 
 Tobias's second letter is waiting at the Commission: the track can be laid.
+
+[» Continue the story: The Forgotten Railway](c-railway.md)
 
 **To do:**
 

@@ -1228,6 +1228,15 @@
     "5A27C4B18E93B113": "task:survival",
     "5A27C4B18E93B114": "task:survival",
     "5A27C4B200108000": "reward:settlement",
-    "5A27C4B18E93311A": "task:community"
+    "5A27C4B18E93311A": "task:community",
+    "5A27C4B18E931006": "group:act2",
+    "5A27C4B18E931007": "group:act3",
+    "5A27C4B18E931008": "group:act4",
+    "5A27C4B18E931009": "group:act5",
+    "5A27C4B18E93100A": "group:act6",
+    "5A27C4B18E93100B": "group:homesteading",
+    "5A27C4B18E93100C": "group:industry",
+    "5A27C4B18E93100D": "group:steel_sorcery",
+    "5A27C4B18E93100E": "group:beyond"
   }
 }

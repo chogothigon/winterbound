@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200110000",
   "range": "hearthstory",
-  "group": "start",
-  "order": 5,
+  "group": "act2",
+  "order": 1,
   "title": "&6Lighting the Hearth",
   "subtitle": "Light the town fire again, together, and build a hall around it.",
   "icon": "minecraft:campfire",
@@ -283,7 +283,8 @@
       "description": [
         "The fire in the hall burns day and night again, and people come in from the cold to sit by it. Your reward is the last page of the Warden's journal.",
         "",
-        "The town is alive. Now it needs to be a town: neighbours, roads and trade."
+        "The town is alive. Now it needs to be a town: neighbours, roads and trade.",
+        "{\"text\":\"» Continue the story: Neighbours in the Snow\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200120001\"}}"
       ],
       "tasks": [
         {

@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_observatory"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931008"
 	icon: "minecraft:spyglass"
 	id: "5A27C4B200180000"
-	order_index: 12
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
@@ -15,6 +15,7 @@
 			description: [
 				"The Observatory key opens a cold tower on the hill. On the desk is Corwin Hale's observing journal. The last entries are short, and the handwriting is not steady."
 				"He saw the Northern Star break, and he tracked where its pieces fell. The Commission opens the Observatory."
+				"{\"text\":\"» Study magic and research: Magic\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E934001\"}}"
 			]
 			icon: "minecraft:writable_book"
 			id: "5A27C4B200180001"
@@ -114,6 +115,7 @@
 			description: [
 				"With the lens ground and the sky charted, the Observatory shows what Corwin saw: faint trails across the sky, each ending somewhere far away. Beyond the mountains. In other worlds."
 				"Someone has to go and look."
+				"{\"text\":\"» Continue the story: Beyond the Mountains\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200190001\"}}"
 			]
 			icon: "winterbound:star_lens"
 			id: "5A27C4B200180004"

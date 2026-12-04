@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200210000",
   "range": "starstory",
-  "group": "start",
-  "order": 23,
+  "group": "act6",
+  "order": 3,
   "style": 2,
   "title": "&6The Northern Star",
   "subtitle": "Act VI, part four. The Star set back in the sky. The winter remains.",
@@ -82,7 +82,8 @@
       "subtitle": "For those who want more",
       "icon": "minecraft:compass",
       "description": [
-        "There is no new campaign after the Star. &6Beyond the Star&r collects the hardest hunts, the grandest builds and the yearly traditions for anyone who wants to keep going."
+        "There is no new campaign after the Star. &6Beyond the Star&r collects the hardest hunts, the grandest builds and the yearly traditions for anyone who wants to keep going.",
+        "{\"text\":\"» Continue the story: Beyond the Star\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000D0001\"}}"
       ],
       "tasks": [
         {

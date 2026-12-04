@@ -16,3 +16,8 @@ WinterBound is a cosy, cooperative Minecraft 1.20.1 modpack set in a winter that
 ## About this wiki
 
 Every questbook page and the mod list are generated from the pack's own source files. They match the version of WinterBound that the wiki was built from. The pages show quest text and tasks, so they contain spoilers.
+
+## Known issues
+
+- The thermometer's temperature display may show the wrong value. It is a known, low-priority issue in this test version and has not been diagnosed yet.
+- Multiplayer behaviour, including party quest sharing, has not yet been tested on a dedicated server.

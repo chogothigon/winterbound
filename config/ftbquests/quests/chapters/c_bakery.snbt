@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_bakery"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931007"
 	icon: "minecraft:bread"
 	id: "5A27C4B200150000"
-	order_index: 9
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -259,6 +259,7 @@
 			]
 			description: [
 				"The bakery smells of bread from dawn to dusk. Crews will need feeding when the railway starts, and now there is enough to feed them."
+				"{\"text\":\"» Continue the story: An Age of Industry\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200160001\"}}"
 			]
 			icon: "minecraft:bread"
 			id: "5A27C4B20015000A"

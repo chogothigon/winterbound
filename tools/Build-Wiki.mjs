@@ -51,7 +51,19 @@ const taskText = t => {
 }
 const scopeLabel = { personal: '', optional: 'Optional', community: 'Community project', mastery: 'Mastery' }
 
+// Quest ID -> chapter page, for the questbook's clickable navigation lines (FTB raw JSON text with change_page).
+const questPage = new Map(chapters.flatMap(c => c.quests.map(q => [q.id, slug(c.file) + '.md'])))
+const linkLine = (line, here) => {
+  if (!/^[{[]\s*"/.test(line)) return null
+  const parts = [].concat(JSON.parse(line))
+  return parts.map(p => {
+    const t = md(p.text), page = p.clickEvent && questPage.get(p.clickEvent.value)
+    return page && page !== here ? `[${t}](${page})` : t
+  }).join('')
+}
+// FTB Quests groups are flat; groups that share a "section" are nested under it on the wiki.
 const nav = []
+const sections = new Map()
 let questTotal = 0
 for (const g of groups) {
   const list = chapters.filter(c => c.group === g.key).sort((a, b) => a.order - b.order)
@@ -67,7 +79,13 @@ for (const g of groups) {
       lines.push(`## ${md(q.title)}${tag ? ` <small>${tag}</small>` : ''}`, '')
       if (q.subtitle) lines.push(`*${md(q.subtitle)}*`, '')
       // Each description line is its own paragraph; numbered steps stay a list.
-      for (const p of (q.description || []).map(plain).filter(Boolean)) lines.push(/^\d+\. /.test(p) ? p.replace(/^(\d+)\. (.*)$/, (m, n, r) => `${n}. ${md(r)}`) : md(p), '')
+      // Clickable navigation lines become links to the target chapter's page (pages sit side by side).
+      for (const raw of q.description || []) {
+        const link = linkLine(raw, slug(c.file) + '.md')
+        if (link !== null) { lines.push(link, ''); continue }
+        const p = plain(raw)
+        if (p) lines.push(/^\d+\. /.test(p) ? p.replace(/^(\d+)\. (.*)$/, (m, n, r) => `${n}. ${md(r)}`) : md(p), '')
+      }
       if (q.tasks?.length) lines.push('**To do:**', '', ...q.tasks.map(t => '- ' + taskText(t)), '')
       const deps = (q.deps || []).map(d => titleOf.get(d)).filter(Boolean)
       if (deps.length) lines.push(`**After:** ${deps.map(md).join(', ')}`, '')
@@ -75,7 +93,9 @@ for (const g of groups) {
     write('docs/' + rel, lines.join('\n'))
     section.push({ [plain(c.title)]: rel })
   }
-  nav.push({ [plain(g.title)]: section })
+  if (!g.section) { nav.push({ [plain(g.title)]: section }); continue }
+  if (!sections.has(g.section)) { const list = []; sections.set(g.section, list); nav.push({ [g.section]: list }) }
+  sections.get(g.section).push({ [plain(g.title)]: section })
 }
 
 // Mod list: what stays in the pack, from the audit CSV (removed and quarantined mods are not listed).

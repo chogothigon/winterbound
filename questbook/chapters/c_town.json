@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200130000",
   "range": "townstory",
-  "group": "start",
-  "order": 7,
+  "group": "act2",
+  "order": 3,
   "style": 2,
   "title": "&6A Town Worth Saving",
   "subtitle": "Act II, part four. Roads, lights, water and a hall: the Clerk's list.",
@@ -174,7 +174,8 @@
       "icon": "minecraft:paper",
       "description": [
         "The roads are clear and lit, the well runs, and the board is full of notices. A trader on the south road stops at the hall and leaves a bundle of letters for \"whoever runs the Commission now\".",
-        "One is from Tobias Fenn, the last engineer of the Northern Railway. The line south is not lost. The Commission opens three new projects: the Winter Market, the Great Bakery and, when both are done, the Railway."
+        "One is from Tobias Fenn, the last engineer of the Northern Railway. The line south is not lost. The Commission opens three new projects: the Winter Market, the Great Bakery and, when both are done, the Railway.",
+        "{\"text\":\"» Continue the story: The Winter Market\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E933013\"}}"
       ],
       "tasks": [
         {

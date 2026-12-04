@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200160000",
   "range": "industry",
-  "group": "start",
-  "order": 10,
+  "group": "act3",
+  "order": 2,
   "style": 2,
   "title": "&6An Age of Industry",
   "subtitle": "Act III, part three. Tobias's list, a journey below and the step into brass.",
@@ -19,7 +19,8 @@
       "icon": "minecraft:paper",
       "description": [
         "The railway needs machines: water wheels, shafts, presses and, for everything precise, brass. Brass needs heat no forge in the North can make. Tobias found it underground, through a portal of black glass.",
-        "Not everyone has to go. Read the whole chapter: everything the Nether gives can also be traded from someone who went."
+        "Not everyone has to go. Read the whole chapter: everything the Nether gives can also be traded from someone who went.",
+        "{\"text\":\"» Learn the machines step by step: Engineering\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E938001\"}}"
       ],
       "tasks": [
         {
@@ -441,7 +442,8 @@
       "icon": "create:cogwheel",
       "description": [
         "Wheels turn, presses stamp and brass comes out of the mixer. The town makes things nobody could make by hand.",
-        "Tobias's second letter is waiting at the Commission: the track can be laid."
+        "Tobias's second letter is waiting at the Commission: the track can be laid.",
+        "{\"text\":\"» Continue the story: The Forgotten Railway\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200170001\"}}"
       ],
       "tasks": [
         {

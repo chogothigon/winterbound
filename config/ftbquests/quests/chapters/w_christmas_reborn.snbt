@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "w_christmas_reborn"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E93100A"
 	icon: "winterbound:northern_star_keepsake"
 	id: "5A27C4B2000B0000"
-	order_index: 20
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
@@ -47,6 +47,7 @@
 				"Behind a snowdrift taller than a house stands the workshop the old stories talk about. The roof still holds, and the benches are waiting."
 				""
 				"Every craft has a bench here. Hand-carved toys count as much as a factory line, and cooks, builders and mages are needed too."
+				"{\"text\":\"» Festive making: The Toy Workshop (Christmas Spirit)\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E939009\"}}"
 			]
 			icon: "winterbound:toy_parts"
 			id: "5A27C4B2000B0005"
@@ -251,6 +252,7 @@
 			description: [
 				"Saws whirr, springs coil, paper rustles. Santa walks the benches with a mug of cocoa, checking every toy, and says it is the best work this workshop has done in a long time."
 				"Then he asks who the toys are for. All of them, it turns out: every villager and every settler in the North."
+				"{\"text\":\"» Continue the story: Gifts for the North\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001F0001\"}}"
 			]
 			icon: "winterbound:workshop_plaque"
 			id: "5A27C4B2000B0019"

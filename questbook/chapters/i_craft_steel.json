@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B18E935000",
   "range": "steel",
-  "group": "your_craft",
-  "order": 5,
+  "group": "steel_sorcery",
+  "order": 0,
   "title": "&bArms and Armour",
   "subtitle": "Learn to swing, block and smith steel until you can hold the line against the North's worst.",
   "icon": "simplyswords:iron_longsword",
@@ -18,7 +18,8 @@
       "description": [
         "Craft an iron longsword. Every weapon type swings differently here: axes sweep, spears thrust, twin blades are quick and two-handers are slow and heavy. Try a few and keep the one that suits you.",
         "",
-        "Let each swing finish before the next. Mashing the button does far less damage."
+        "Let each swing finish before the next. Mashing the button does far less damage.",
+        "{\"text\":\"« Back to the story: Preparing the Winter Guard\",\"color\":\"gray\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001B0001\"}}"
       ],
       "tasks": [
         {
@@ -198,7 +199,7 @@
       "subtitle": "A full steel armet",
       "icon": "magistuarmory:armet",
       "description": [
-        "Craft an armet, a full steel helm. Line it with wool (see &6Settling In&r) or the cold gets in."
+        "Craft an armet, a full steel helm. Line it with wool (see &6The First Workshop&r) or the cold gets in."
       ],
       "tasks": [
         {

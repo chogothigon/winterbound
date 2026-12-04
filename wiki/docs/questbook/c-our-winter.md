@@ -126,6 +126,8 @@ The bell in the square rings for the first market day in a generation. Somebody 
 
 Tobias was right: now there is a reason to run trains.
 
+[» Continue the story: The Great Bakery](c-bakery.md)
+
 **To do:**
 
 - The market bell rings

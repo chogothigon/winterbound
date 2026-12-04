@@ -276,7 +276,8 @@
       "description": [
         "A roof, a fire, warm clothes, bread from your own garden. That's more than most travellers manage on their first night in the North.",
         "",
-        "Tick the box when you feel settled. &6Settling In&r comes next: iron, a properly heated house, and meeting the settlement."
+        "Tick the box when you feel settled. &6Settling In&r comes next: iron, a properly heated house, and meeting the settlement.",
+        "{\"text\":\"» Continue the story: A Place to Call Home\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000E0001\"}}"
       ],
       "tasks": [
         {

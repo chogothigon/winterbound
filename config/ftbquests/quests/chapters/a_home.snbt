@@ -293,6 +293,7 @@
 				"Stand inside with the door shut. If the walls are stone, the windows are glass and the heater keeps the room warm through the night, you have a home."
 				""
 				"A good first house is about seven by nine blocks inside, with the heater in the middle wall, beds on one side and chests on the other. Leave room to grow: you'll want a workshop next door soon."
+				"{\"text\":\"» Continue the story: Living off the Land\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000F0001\"}}"
 			]
 			icon: "minecraft:lantern"
 			id: "5A27C4B2000E0005"

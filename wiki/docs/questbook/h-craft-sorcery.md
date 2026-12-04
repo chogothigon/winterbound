@@ -12,6 +12,8 @@ Source is the energy behind Ars Nouveau's magic. Your Worn Notebook (in the welc
 
 Craft an imbuement chamber, place it, and put a piece of lapis inside. Wait: the chamber soaks up magic from the air and turns the lapis into a Source Gem.
 
+[« Back to the story: The Silent Observatory](c-observatory.md)
+
 **To do:**
 
 - Source gem (ars\_nouveau)

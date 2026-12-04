@@ -44,4 +44,13 @@ The quest *Heat for the Whole House* completes when you stand under a roof withi
 
 ## Later: the hearth
 
-The Cold Sweat **hearth** in Act III (*A Hearth for the Hall*) heats a larger area and can also cool. It needs nether brick and soul sand, which can be traded for. Like the boiler, it runs while it has a redstone signal.
+The Cold Sweat **hearth** in Act III (*A Hearth for the Hall*) is the step up. It needs nether brick and soul sand, which can be traded for. Like the boiler, it runs while it has a redstone signal.
+
+| | Boiler | Hearth |
+|---|---|---|
+| Warmth when lit | Full | Full |
+| Air it can fill | About 2,000 blocks: an ordinary house | About 12,000 blocks: a hall, a workshop or several connected rooms |
+| Reach from the block or a pipe end | 16 blocks | 20 blocks |
+| Cools in hot places too | No | Yes |
+
+A boiler is enough for a home. Build a hearth for the shared hall, large workshops, or heating piped through a bigger building.

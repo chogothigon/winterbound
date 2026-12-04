@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_guard"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931008"
 	icon: "minecraft:shield"
 	id: "5A27C4B2001B0000"
-	order_index: 15
+	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
@@ -15,6 +15,8 @@
 			description: [
 				"The Observatory has seen the Longest Night coming. The town will not wait to be attacked: it will choose its ground, build a ward and hold it."
 				"Nobody has to fight. A cook's rations, a tailor's furs and a mage's healing count as much as a smith's blades."
+				"{\"text\":\"» Arms and Armour\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E935001\"}}"
+				"{\"text\":\"» Firearms\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E936001\"}}"
 			]
 			icon: "minecraft:bell"
 			id: "5A27C4B2001B0001"
@@ -196,6 +198,7 @@
 			]
 			description: [
 				"Armour on, quivers full, food packed, the wall stone stacked. The Guard is ready. The night is coming."
+				"{\"text\":\"» Continue the story: The Coming Storm\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001C0001\"}}"
 			]
 			icon: "minecraft:shield"
 			id: "5A27C4B2001B0008"

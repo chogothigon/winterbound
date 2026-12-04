@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B2000D0000",
   "range": "beyond",
-  "group": "start",
-  "order": 24,
+  "group": "beyond",
+  "order": 0,
   "title": "&6Beyond the Star",
   "subtitle": "Long goals for after the story, for anyone who wants a bigger challenge.",
   "icon": "winterbound:northern_star_topper",

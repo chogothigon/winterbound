@@ -144,6 +144,8 @@ Stand inside with the door shut. If the walls are stone, the windows are glass a
 
 A good first house is about seven by nine blocks inside, with the heater in the middle wall, beds on one side and chests on the other. Leave room to grow: you'll want a workshop next door soon.
 
+[» Continue the story: Living off the Land](a-land.md)
+
 **To do:**
 
 - My home has stone walls, glass windows, a door and steady heat

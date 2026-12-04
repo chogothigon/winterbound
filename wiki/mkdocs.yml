@@ -55,50 +55,60 @@ nav:
     - "Hosting a world": guide/hosting.md
   - "Questbook (514 quests)":
     - "The Northern Chronicle":
-        - "The First Winter": questbook/a-welcome.md
-        - "A Place to Call Home": questbook/a-home.md
-        - "Living off the Land": questbook/a-land.md
-        - "The First Workshop": questbook/b-survival.md
-        - "A Forgotten Settlement": questbook/c-settlement.md
-        - "Lighting the Hearth": questbook/c-hearth.md
-        - "Neighbours in the Snow": questbook/c-neighbours.md
-        - "A Town Worth Saving": questbook/c-town.md
-        - "The Winter Market": questbook/c-our-winter.md
-        - "The Great Bakery": questbook/c-bakery.md
-        - "An Age of Industry": questbook/c-industry.md
-        - "The Forgotten Railway": questbook/c-railway.md
-        - "The Silent Observatory": questbook/c-observatory.md
-        - "Beyond the Mountains": questbook/c-mountains.md
-        - "Shards of the Fallen Star": questbook/c-shards.md
-        - "Preparing the Winter Guard": questbook/c-guard.md
-        - "The Coming Storm": questbook/v-storm.md
-        - "A Fortress in the Snow": questbook/v-fortress.md
-        - "The Final Preparations": questbook/v-preparations.md
-        - "The Longest Night": questbook/v-longest-night.md
-        - "The Forgotten Workshop": questbook/w-christmas-reborn.md
-        - "Gifts for the North": questbook/w-gifts.md
-        - "The Christmas Festival": questbook/w-festival.md
-        - "The Northern Star": questbook/w-star.md
-        - "Beyond the Star": questbook/y-beyond-the-star.md
+        - "Act I: A Cold Beginning":
+            - "The First Winter": questbook/a-welcome.md
+            - "A Place to Call Home": questbook/a-home.md
+            - "Living off the Land": questbook/a-land.md
+            - "The First Workshop": questbook/b-survival.md
+        - "Act II: The Last Hearth":
+            - "A Forgotten Settlement": questbook/c-settlement.md
+            - "Lighting the Hearth": questbook/c-hearth.md
+            - "Neighbours in the Snow": questbook/c-neighbours.md
+            - "A Town Worth Saving": questbook/c-town.md
+        - "Act III: Rebuilding the North":
+            - "The Winter Market": questbook/c-our-winter.md
+            - "The Great Bakery": questbook/c-bakery.md
+            - "An Age of Industry": questbook/c-industry.md
+            - "The Forgotten Railway": questbook/c-railway.md
+        - "Act IV: Echoes of the Star":
+            - "The Silent Observatory": questbook/c-observatory.md
+            - "Beyond the Mountains": questbook/c-mountains.md
+            - "Shards of the Fallen Star": questbook/c-shards.md
+            - "Preparing the Winter Guard": questbook/c-guard.md
+        - "Act V: The Longest Night":
+            - "The Coming Storm": questbook/v-storm.md
+            - "A Fortress in the Snow": questbook/v-fortress.md
+            - "The Final Preparations": questbook/v-preparations.md
+            - "The Longest Night": questbook/v-longest-night.md
+        - "Act VI: Christmas Reborn":
+            - "The Forgotten Workshop": questbook/w-christmas-reborn.md
+            - "Gifts for the North": questbook/w-gifts.md
+            - "The Christmas Festival": questbook/w-festival.md
+            - "The Northern Star": questbook/w-star.md
     - "Professions":
-        - "Farming and Cooking": questbook/e-craft-hearth.md
-        - "Building": questbook/f-craft-architecture.md
-        - "Engineering": questbook/g-craft-engineering.md
-        - "Storage and Logistics": questbook/p-storage-logistics.md
-        - "Magic": questbook/h-craft-sorcery.md
-        - "Arms and Armour": questbook/i-craft-steel.md
-        - "Firearms": questbook/j-craft-powder.md
-        - "Trade": questbook/o-craft-market.md
-        - "Animals and Companions": questbook/q-wildlife.md
+        - "Homesteading":
+            - "Farming and Cooking": questbook/e-craft-hearth.md
+            - "Building": questbook/f-craft-architecture.md
+            - "Animals and Companions": questbook/q-wildlife.md
+        - "Industry and Commerce":
+            - "Engineering": questbook/g-craft-engineering.md
+            - "Storage and Logistics": questbook/p-storage-logistics.md
+            - "Trade": questbook/o-craft-market.md
+        - "Steel and Sorcery":
+            - "Arms and Armour": questbook/i-craft-steel.md
+            - "Firearms": questbook/j-craft-powder.md
+            - "Magic": questbook/h-craft-sorcery.md
     - "Expeditions":
         - "Exploring the North": questbook/l-expeditions.md
         - "The Twilight Forest": questbook/r-twilight.md
         - "The Skylands": questbook/s-skies.md
         - "Legendary Hunts": questbook/t-hunts.md
-    - "Christmas":
+    - "Christmas Traditions":
         - "Christmas Spirit": questbook/d-christmas-spirit.md
         - "Christmas Traditions": questbook/x-traditions.md
         - "Collections of the North": questbook/u-collections.md
+    - "Beyond the Star":
+        - "Beyond the Star": questbook/y-beyond-the-star.md
     - "Field Guide":
         - "Field Guide": questbook/k-field-guide.md
   - Reference:

@@ -12,6 +12,10 @@ The Observatory has seen the Longest Night coming. The town will not wait to be 
 
 Nobody has to fight. A cook's rations, a tailor's furs and a mage's healing count as much as a smith's blades.
 
+[» Arms and Armour](i-craft-steel.md)
+
+[» Firearms](j-craft-powder.md)
+
 **To do:**
 
 - I've joined the Winter Guard
@@ -93,6 +97,8 @@ Everyone who gave at least 24 points to the Guard receives a fur hood and a few 
 *The Guard stands ready*
 
 Armour on, quivers full, food packed, the wall stone stacked. The Guard is ready. The night is coming.
+
+[» Continue the story: The Coming Storm](v-storm.md)
 
 **To do:**
 

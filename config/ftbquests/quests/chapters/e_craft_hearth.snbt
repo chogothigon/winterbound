@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "e_craft_hearth"
-	group: "5A27C4B18E931003"
+	group: "5A27C4B18E93100B"
 	icon: "farmersdelight:cooking_pot"
 	id: "5A27C4B18E937000"
 	order_index: 0

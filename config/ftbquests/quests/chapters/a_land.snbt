@@ -272,6 +272,7 @@
 			]
 			description: [
 				"Fill a chest with food of every kind you've learned to make. When a storm keeps you indoors for three days, this is what you'll eat."
+				"{\"text\":\"» Continue the story: The First Workshop\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93B00C\"}}"
 			]
 			icon: "minecraft:barrel"
 			id: "5A27C4B2000F000A"

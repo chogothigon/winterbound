@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_mountains"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931008"
 	icon: "sophisticatedbackpacks:backpack"
 	id: "5A27C4B200190000"
-	order_index: 13
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -206,6 +206,7 @@
 			description: [
 				"Corwin's journal says pieces of the Northern Star fell beyond the mountains and into other worlds, warm to the touch and glowing faintly."
 				"The Observatory confirms it: a piece of the Northern Star. There are more. &aExpeditions&r covers the other worlds."
+				"{\"text\":\"» Continue the story: Shards of the Fallen Star\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001A0001\"}}"
 			]
 			icon: "winterbound:star_shard"
 			id: "5A27C4B200190008"

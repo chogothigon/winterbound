@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_neighbours"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931006"
 	icon: "minecraft:bell"
 	id: "5A27C4B200120000"
-	order_index: 6
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
@@ -165,6 +165,7 @@
 			description: [
 				"People wave when you walk past. There is work to do and coin to earn, and the map in the hall shows where everyone lives."
 				"The Commission Clerk has written a new entry in the register: a list."
+				"{\"text\":\"» Continue the story: A Town Worth Saving\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200130001\"}}"
 			]
 			icon: "minecraft:bell"
 			id: "5A27C4B200120007"

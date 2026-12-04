@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "v_longest_night"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931009"
 	icon: "winterbound:lantern_of_the_longest_night"
 	id: "5A27C4B2000A0000"
-	order_index: 19
+	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
@@ -292,6 +292,7 @@
 			description: [
 				"Dawn. The Herald is gone, the ward still burns and everyone is still standing. The winter has not ended; it will not end tonight. But the dark lost."
 				"In the morning, someone finds a path through the snow north of town that was not there yesterday. It leads to a workshop."
+				"{\"text\":\"» Continue the story: The Forgotten Workshop\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2000B0005\"}}"
 			]
 			icon: "minecraft:sunflower"
 			id: "5A27C4B2000A001A"

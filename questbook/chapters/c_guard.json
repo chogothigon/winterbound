@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B2001B0000",
   "range": "guardstory",
-  "group": "start",
-  "order": 15,
+  "group": "act4",
+  "order": 3,
   "style": 2,
   "title": "&6Preparing the Winter Guard",
   "subtitle": "Act IV, part four. Arms, healing, warmth and food for the Longest Night.",
@@ -19,7 +19,9 @@
       "icon": "minecraft:bell",
       "description": [
         "The Observatory has seen the Longest Night coming. The town will not wait to be attacked: it will choose its ground, build a ward and hold it.",
-        "Nobody has to fight. A cook's rations, a tailor's furs and a mage's healing count as much as a smith's blades."
+        "Nobody has to fight. A cook's rations, a tailor's furs and a mage's healing count as much as a smith's blades.",
+        "{\"text\":\"» Arms and Armour\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E935001\"}}",
+        "{\"text\":\"» Firearms\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E936001\"}}"
       ],
       "tasks": [
         {
@@ -198,7 +200,8 @@
       "subtitle": "The Guard stands ready",
       "icon": "minecraft:shield",
       "description": [
-        "Armour on, quivers full, food packed, the wall stone stacked. The Guard is ready. The night is coming."
+        "Armour on, quivers full, food packed, the wall stone stacked. The Guard is ready. The night is coming.",
+        "{\"text\":\"» Continue the story: The Coming Storm\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001C0001\"}}"
       ],
       "tasks": [
         {

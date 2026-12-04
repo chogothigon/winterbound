@@ -168,6 +168,8 @@ Tree, lights, stalls, a table, music and a place for gifts. Tick the box when th
 
 Be in the square when the celebration starts. Everyone there shares a Gift Hamper.
 
+[» Continue the story: The Northern Star](w-star.md)
+
 **To do:**
 
 - Attend the Christmas Festival

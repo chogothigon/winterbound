@@ -110,6 +110,8 @@ Corwin's journal says pieces of the Northern Star fell beyond the mountains and 
 
 The Observatory confirms it: a piece of the Northern Star. There are more. Expeditions covers the other worlds.
 
+[» Continue the story: Shards of the Fallen Star](c-shards.md)
+
 **To do:**
 
 - I know how to travel far and come home

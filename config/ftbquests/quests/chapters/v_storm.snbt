@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "v_storm"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931009"
 	icon: "winterbound:star_ward"
 	id: "5A27C4B2001C0000"
-	order_index: 16
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
@@ -166,6 +166,7 @@
 				"Everything inside is yours to fortify: walls, ditches, towers, before the night or between waves. The one rule is that monsters must always have at least one walkable path to the ward (1 wide, 2 tall). The night will not start without one, a wave waits for one, and a walled-in ward weakens."
 				""
 				"From Standard up, monsters break walls they are stuck against, and that damage stays."
+				"{\"text\":\"» Continue the story: A Fortress in the Snow\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001D0001\"}}"
 			]
 			icon: "minecraft:bell"
 			id: "5A27C4B2000A0003"

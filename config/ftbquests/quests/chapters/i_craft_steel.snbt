@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "i_craft_steel"
-	group: "5A27C4B18E931003"
+	group: "5A27C4B18E93100D"
 	icon: "simplyswords:iron_longsword"
 	id: "5A27C4B18E935000"
-	order_index: 5
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
@@ -13,6 +13,7 @@
 				"Craft an iron longsword. Every weapon type swings differently here: axes sweep, spears thrust, twin blades are quick and two-handers are slow and heavy. Try a few and keep the one that suits you."
 				""
 				"Let each swing finish before the next. Mashing the button does far less damage."
+				"{\"text\":\"« Back to the story: Preparing the Winter Guard\",\"color\":\"gray\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001B0001\"}}"
 			]
 			icon: "simplyswords:iron_longsword"
 			id: "5A27C4B18E935001"
@@ -192,7 +193,7 @@
 				"5A27C4B18E935007"
 			]
 			description: [
-				"Craft an armet, a full steel helm. Line it with wool (see &6Settling In&r) or the cold gets in."
+				"Craft an armet, a full steel helm. Line it with wool (see &6The First Workshop&r) or the cold gets in."
 			]
 			icon: "magistuarmory:armet"
 			id: "5A27C4B18E935008"

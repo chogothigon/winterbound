@@ -66,6 +66,8 @@ With the shards together, the last page of the journal finally makes sense: the 
 
 Something in the dark wants it to stay broken. The Winter Guard has to be ready.
 
+[» Continue the story: Preparing the Winter Guard](c-guard.md)
+
 **To do:**
 
 - I've read Corwin's last entry

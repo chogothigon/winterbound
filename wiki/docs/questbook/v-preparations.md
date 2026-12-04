@@ -22,6 +22,8 @@ Fighters defend. Healers heal, engineers repair, cooks feed and lantern bearers 
 
 Every station built, every role covered, a difficulty agreed. When everyone is ready, the host begins the night at the ward.
 
+[» Continue the story: The Longest Night](v-longest-night.md)
+
 **To do:**
 
 - We are ready to begin the Longest Night

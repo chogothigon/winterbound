@@ -130,6 +130,8 @@ Craft a waterskin and fill it at open water (break any ice first). Warm it besid
 
 Fill a chest with food of every kind you've learned to make. When a storm keeps you indoors for three days, this is what you'll eat.
 
+[» Continue the story: The First Workshop](b-survival.md)
+
 **To do:**
 
 - 16 × Bread

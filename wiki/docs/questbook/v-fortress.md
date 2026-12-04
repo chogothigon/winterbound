@@ -92,6 +92,8 @@ Bring 16 lanterns.
 
 The ward stands inside walls the whole town built. Now the stations.
 
+[» Continue the story: The Final Preparations](v-preparations.md)
+
 **To do:**
 
 - Our fort is ready for the stations

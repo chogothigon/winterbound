@@ -103,6 +103,31 @@ test('a 14,000 EP shipment fills a part-full chest, keeps the rest owed, and fin
   assert.equal(c.slots.filter(s => s.id === 'minecraft:dirt').length, 5, 'existing chest contents untouched');
 });
 
+test('a shipment survives a save and reload between trips, finishes exactly once, and a repeated claim is refused', () => {
+  const c = chest(0, 64, 1), w = world([c]), p = player(w, false);
+  for (let i = 0; i < 20; i++) c.slots[i] = stack('minecraft:dirt', 64);
+  finished(w, 'winter_market', p.uuid);
+  const total = owed(w, 'winter_market');
+  desk.collect(w.server, p, 'winter_market');
+  assert.equal(api.deliveryState(api.load(w.server), 'winter_market'), 'partial');
+  const got = {};
+  const take = () => { for (let i = 0; i < c.slots.length; i++) { const s = c.slots[i]; if (!s.isEmpty() && s.id !== 'minecraft:dirt') { got[s.id] = (got[s.id] || 0) + s.count; c.slots[i] = EMPTY(); } } };
+  take();
+  // "Reload": a new server whose persistent data holds only the saved ledger string, as after a restart.
+  const saved = w.server.persistentData.getString('winterbound_campaign');
+  assert(saved.length > 0, 'the ledger is saved as a string');
+  const w2 = world([c]); w2.server.persistentData.putString('winterbound_campaign', saved);
+  const p2 = player(w2, false); p2.uuid = p.uuid; context.global.wbCommissionMem.desk[p.uuid] = { dim: 'minecraft:overworld', x: 0, y: 64, z: 0, at: 0 };
+  for (let i = 0; i < 20; i++) c.slots[i] = EMPTY();
+  let trips = 0;
+  while (api.deliveryState(api.load(w2.server), 'winter_market') !== 'collected') { desk.collect(w2.server, p2, 'winter_market'); take(); assert(++trips < 10); }
+  assert.deepEqual(got, total, 'every item arrives exactly once across the reload');
+  desk.collect(w2.server, p2, 'winter_market');
+  take();
+  assert.deepEqual(got, total, 'a repeated claim moves nothing');
+  assert(p2.messages.some(m => m.includes('already been collected')));
+});
+
 test('a full chest moves nothing and records nothing; a chest that refuses a real insert keeps that stack owed', () => {
   const c = chest(-1, 64, 0), w = world([c]), p = player(w, true);
   for (let i = 0; i < 27; i++) c.slots[i] = stack('minecraft:dirt', 64);

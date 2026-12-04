@@ -12,6 +12,8 @@ Tobias Fenn's letter says the Northern Railway was never destroyed, only snowed 
 
 The Commission opens the Northern Railway once the market and bakery are done. Engineers prepare rails, builders stations, cooks feed crews and mages ward the line.
 
+[» How trains work: Laying Track (Engineering)](g-craft-engineering.md)
+
 **To do:**
 
 - I've read about the old line
@@ -103,6 +105,8 @@ Everyone who gave at least 24 points to the railway receives a named pocket watc
 The first train pulls out of the station, and over the platform the old clock gives a cough and starts ticking. It was a gift to the town from the astronomer Corwin Hale. Nobody has said his name in years.
 
 In the clock case is a note in his writing, and a key to the Observatory on the hill.
+
+[» Continue the story: The Silent Observatory](c-observatory.md)
 
 **To do:**
 

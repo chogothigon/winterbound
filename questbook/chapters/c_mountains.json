@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200190000",
   "range": "mountains",
-  "group": "start",
-  "order": 13,
+  "group": "act4",
+  "order": 1,
   "style": 2,
   "title": "&6Beyond the Mountains",
   "subtitle": "Act IV, part two. Kit, a way home and the first distant lands.",
@@ -210,7 +210,8 @@
       "icon": "winterbound:star_shard",
       "description": [
         "Corwin's journal says pieces of the Northern Star fell beyond the mountains and into other worlds, warm to the touch and glowing faintly.",
-        "The Observatory confirms it: a piece of the Northern Star. There are more. &aExpeditions&r covers the other worlds."
+        "The Observatory confirms it: a piece of the Northern Star. There are more. &aExpeditions&r covers the other worlds.",
+        "{\"text\":\"» Continue the story: Shards of the Fallen Star\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001A0001\"}}"
       ],
       "tasks": [
         {

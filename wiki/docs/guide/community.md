@@ -19,4 +19,19 @@ The Commission desk is where you help. Use the desk to open its menu, then choos
 
 ## Personal and community quests
 
-In the questbook, a diamond marks a community quest, which shows the shared project. Your own quests in the Chronicle track what *you* did: your contributions, your gifts and the deliveries you collected. Progress stays personal even though the projects are shared.
+In the questbook, a diamond marks a community quest, which shows the shared project for the whole server. Your own quests track what you did: your contributions, your gifts and the deliveries you collected.
+
+Sneak and use the desk to see every project at once: what is open, what is finished and what is still to collect.
+
+## Playing in a party
+
+Quest progress belongs to your FTB party (create or join one with the FTB Teams button beside your inventory, or the `/ftbteams party` commands). On your own, your progress is yours alone. When players share a party:
+
+- a quest one member completes is complete for the whole party;
+- every member claims that quest's rewards for themselves, once each;
+- a player who joins later sees the party's finished quests and claims their own rewards.
+
+Joining is optional; nobody is put in a party automatically. Personal rewards that the pack grants for a deed, such as accomplishments, Frost Tokens and personal medals, still go to the player who did it. Community projects are shared by the whole server whether or not you are in a party.
+
+!!! note
+    Party sharing comes from FTB Quests and the pack's settings. It has not yet been tested with two players on a server; that test is planned for the multiplayer phase.

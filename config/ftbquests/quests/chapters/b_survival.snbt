@@ -67,9 +67,10 @@
 				"5A27C4B2000F000A"
 			]
 			description: [
-				"You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the &bProfessions&r and &aExpeditions&r chapters and try the first step of anything that looks fun."
+				"You can survive here now. What you do next is up to you: grow and cook, build, run machines, study magic, fight, trade or explore. Open the &bHomesteading&r, &bIndustry and Commerce&r, &bSteel and Sorcery&r and &aExpeditions&r groups and try the first step of anything that looks fun."
 				""
 				"The journal page talks about a hall and a hearth. When you're ready, the story continues in &6A Forgotten Settlement&r."
+				"{\"text\":\"» Continue the story: A Forgotten Settlement\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200100001\"}}"
 			]
 			icon: "minecraft:compass"
 			id: "5A27C4B18E93A00A"
@@ -146,7 +147,7 @@
 			description: [
 				"Hang a string of glow lights in your home. They need amethyst, so they wait until you're mining underground."
 				""
-				"Out here, Christmas isn't a date on the calendar. The &eChristmas&r chapters have baking, gifts, sleds and decorations whenever you want them."
+				"Out here, Christmas isn't a date on the calendar. The &cChristmas Traditions&r chapters have baking, gifts, sleds and decorations whenever you want them."
 			]
 			icon: "snowyspirit:glow_lights_red"
 			id: "5A27C4B18E93A008"

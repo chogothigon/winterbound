@@ -12,6 +12,8 @@ Craft an iron longsword. Every weapon type swings differently here: axes sweep, 
 
 Let each swing finish before the next. Mashing the button does far less damage.
 
+[« Back to the story: Preparing the Winter Guard](c-guard.md)
+
 **To do:**
 
 - Iron longsword (simplyswords)
@@ -102,7 +104,7 @@ Make steel rings and craft a set of steel chainmail. It's the step between leath
 
 *A full steel armet*
 
-Craft an armet, a full steel helm. Line it with wool (see Settling In) or the cold gets in.
+Craft an armet, a full steel helm. Line it with wool (see The First Workshop) or the cold gets in.
 
 **To do:**
 

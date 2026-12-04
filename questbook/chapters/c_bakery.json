@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B200150000",
   "range": "bakerystory",
-  "group": "start",
-  "order": 9,
+  "group": "act3",
+  "order": 1,
   "style": 2,
   "title": "&6The Great Bakery",
   "subtitle": "Act III, part two. Marta Brightloaf's recipe cards and ovens that never go cold.",
@@ -260,7 +260,8 @@
       "subtitle": "Bread for the whole North",
       "icon": "minecraft:bread",
       "description": [
-        "The bakery smells of bread from dawn to dusk. Crews will need feeding when the railway starts, and now there is enough to feed them."
+        "The bakery smells of bread from dawn to dusk. Crews will need feeding when the railway starts, and now there is enough to feed them.",
+        "{\"text\":\"» Continue the story: An Age of Industry\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200160001\"}}"
       ],
       "tasks": [
         {

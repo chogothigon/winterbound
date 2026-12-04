@@ -1,8 +1,8 @@
 {
   "id": "5A27C4B18E938000",
   "range": "engineering",
-  "group": "your_craft",
-  "order": 2,
+  "group": "industry",
+  "order": 0,
   "title": "&bEngineering",
   "subtitle": "Build Create machines that press, mix, carry and deliver while you get on with other things.",
   "icon": "create:mechanical_press",
@@ -16,7 +16,8 @@
       "subtitle": "The base of every early machine",
       "icon": "create:andesite_alloy",
       "description": [
-        "Combine andesite with iron nuggets (or zinc nuggets) in a crafting grid. Shafts, cogwheels, casings and most early machines are made from it."
+        "Combine andesite with iron nuggets (or zinc nuggets) in a crafting grid. Shafts, cogwheels, casings and most early machines are made from it.",
+        "{\"text\":\"« Back to the story: An Age of Industry\",\"color\":\"gray\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200160001\"}}"
       ],
       "tasks": [
         {

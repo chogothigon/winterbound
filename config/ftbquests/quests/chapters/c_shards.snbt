@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "c_shards"
-	group: "5A27C4B18E931001"
+	group: "5A27C4B18E931008"
 	icon: "winterbound:star_shard"
 	id: "5A27C4B2001A0000"
-	order_index: 14
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
@@ -111,6 +111,7 @@
 			description: [
 				"With the shards together, the last page of the journal finally makes sense: the Star broke on the Longest Night, and that night comes round again."
 				"Something in the dark wants it to stay broken. The Winter Guard has to be ready."
+				"{\"text\":\"» Continue the story: Preparing the Winter Guard\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B2001B0001\"}}"
 			]
 			icon: "minecraft:writable_book"
 			id: "5A27C4B2001A0005"
