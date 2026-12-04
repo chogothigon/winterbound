@@ -36,7 +36,7 @@ const WDW_JOURNAL = [
 const wdwValidate = raw => {
   const errors = []
   const cfg = JSON.parse(JSON.stringify(WDW_DEFAULT))
-  if (raw == null) return { config: cfg, errors }
+  if (raw == null) return { config: cfg, errors: errors }
   if (typeof raw !== 'object') return { config: cfg, errors: ['config is not an object'] }
   if ('enabled' in raw) { if (typeof raw.enabled === 'boolean') cfg.enabled = raw.enabled; else errors.push('enabled must be true or false') }
   if ('journal' in raw) { if (typeof raw.journal === 'boolean') cfg.journal = raw.journal; else errors.push('journal must be true or false') }
@@ -50,7 +50,7 @@ const wdwValidate = raw => {
   if ('starReliefC' in raw) { const v = raw.starReliefC; if (typeof v === 'number' && v >= 0 && v <= 10) cfg.starReliefC = v; else errors.push('starReliefC must be 0 to 10') }
   if ('shelterBonusC' in raw) { const v = raw.shelterBonusC; if (typeof v === 'number' && v >= 0 && v <= 8) cfg.shelterBonusC = v; else errors.push('shelterBonusC must be 0 to 8') }
   if ('migrationStartHours' in raw) { const v = raw.migrationStartHours; if (typeof v === 'number' && v >= 0 && v <= 10000) cfg.migrationStartHours = v; else errors.push('migrationStartHours must be 0 to 10000') }
-  return { config: cfg, errors }
+  return { config: cfg, errors: errors }
 }
 // Offset in °C after `hours` of active play.
 const wdwOffset = (cfg, hours, starRestored) => {

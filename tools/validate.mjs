@@ -96,6 +96,24 @@ try {
     try { console.log(execFileSync(process.execPath, [path.join(root, tool), '--check'], { cwd: root, encoding: 'utf8' }).trim()); }
     catch (e) { errors.push(`${tool} --check failed: ` + String(e.stderr || e.stdout || e.message).trim()); }
   }
+  // KubeJS 6 runs scripts in Rhino, which rejects shorthand object properties ({ a, b: 1 }) at load time (RC2 finding:
+  // 12_deepening_winter.js silently failed to load). Flag a bare name next to a key: value pair in one object literal.
+  {
+    const topParts = body => { const out = []; let depth = 0, cur = ''; for (const ch of body) { if ('([{'.includes(ch)) depth++; if (')]}'.includes(ch)) depth--; if (ch === ',' && depth === 0) { out.push(cur); cur = '' } else cur += ch } out.push(cur); return out };
+    for (const dir of ['kubejs/server_scripts', 'kubejs/startup_scripts', 'kubejs/client_scripts']) {
+      const full = path.join(root, dir);
+      if (!fs.existsSync(full)) continue;
+      for (const f of fs.readdirSync(full).filter(f => f.endsWith('.js'))) fs.readFileSync(path.join(full, f), 'utf8').split('\n').forEach((line, i) => {
+        const s = line.replace(/\/\/.*$/, '').replace(/(["'`])(?:\\.|(?!\1).)*\1/g, '""');
+        for (const m of s.matchAll(/\{([^{}]*)\}/g)) {
+          const before = s.slice(0, m.index);
+          if (/(?:const|let|var)\s*$/.test(before) || /\(\s*$/.test(before)) continue; // destructuring
+          const parts = topParts(m[1]);
+          if (parts.some(x => /^\s*[A-Za-z_$][\w$]*\s*$/.test(x)) && parts.some(x => /^\s*[\w$'"]+\s*:/.test(x))) errors.push(`Rhino cannot load shorthand object properties: ${dir}/${f}:${i + 1}`);
+        }
+      });
+    }
+  }
   // Generated chapters must match the source (rebuild with node tools/Build-Questbook.mjs).
   for (const f of fs.readdirSync(path.join(root, 'questbook/chapters')).filter(f => f.endsWith('.json'))) check(fs.existsSync(path.join(root, 'config/ftbquests/quests/chapters', f.replace(/\.json$/, '.snbt'))), `Generated chapter missing for questbook/chapters/${f}`);
   console.log(`Source checks: ${inventory.mods.length} JAR records, ${overrides.files.length} release overrides, ${gitFiles.length} Git-eligible files.`);

@@ -2359,7 +2359,7 @@
     },
     {
       "path": "kubejs/server_scripts/12_deepening_winter.js",
-      "sha256": "5b485fa0fce486e2139c4c6b062bf25a749179f24ee637e9edb4c6f1d5c58abe",
+      "sha256": "588b61c3cb1dac23982a4a304f3381b446a4417d58ef3976ea872117463a183d",
       "targets": [
         "client",
         "server"
