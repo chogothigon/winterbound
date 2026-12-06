@@ -1,0 +1,4232 @@
+{
+  "schemaVersion": 2,
+  "name": "WinterBound",
+  "packVersion": "0.10.0-beta.1",
+  "status": "private-beta-server-candidate",
+  "note": "Built from the exact candidate lock. Install sides of the twelve JARs reviewed in Batch G stay provisional until a dedicated-server boot and a real client join confirm them. No third-party JAR is bundled.",
+  "source": {
+    "repository": "https://github.com/chogothigon/winterbound",
+    "commit": "(recorded in the built bundle)",
+    "lock": "mods.lock.json",
+    "lockSha256": "291fecd9504ffb09a0b41abd03b2cbcbea19f9533eb9bb7fcf09cef262eb5033",
+    "lockStatus": "client-candidate"
+  },
+  "platform": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.6",
+    "java": 17
+  },
+  "forge": {
+    "filename": "forge-1.20.1-47.4.6-installer.jar",
+    "downloadUrl": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.6/forge-1.20.1-47.4.6-installer.jar",
+    "sha1": "c256d27349c6ce4b3a527fa61a89498997251ebb",
+    "sha256": "6e8f645d75fe712e24e5c7eec0ede65735302b31e0954b309e81a639c8d84105",
+    "hashEvidence": "Official Forge Maven SHA-1 matched before installing in isolated staging."
+  },
+  "counts": {
+    "serverMods": 246,
+    "downloads": 242,
+    "manual": 4,
+    "excludedClientArtifacts": 44,
+    "overrides": 181
+  },
+  "mods": [
+    {
+      "filename": "AdditionalStructures-1.20.x-(v.4.2.2).jar",
+      "sha256": "8be39b94ea6f77fbd6ce795f9180638cdc31e0d929bee1aec0f508fcf2cab35e",
+      "bytes": 1521981,
+      "modIds": [
+        "additionalstructures"
+      ],
+      "projectId": 297680,
+      "fileId": 5690527,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5690/527/AdditionalStructures-1.20.x-(v.4.2.2).jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "addonslib-1.20.1-1.6.jar",
+      "sha256": "7b2a6b214f7d2627cdb5c4e48a6fc5fe75671bdace8deffe33491ffd157f20ab",
+      "bytes": 136968,
+      "modIds": [
+        "addonslib"
+      ],
+      "projectId": 1090999,
+      "fileId": 7250697,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7250/697/addonslib-1.20.1-1.6.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "adorable_eggs-Forge-1.20.1-1.0.2.jar",
+      "sha256": "7a8d2a43fa6ef83a08892ef5993aadcb3c53d86d2eeb7ad603cda562cbc2d257",
+      "bytes": 1002795,
+      "modIds": [
+        "adorable_eggs"
+      ],
+      "projectId": 1257245,
+      "fileId": 7023645,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7023/645/adorable_eggs-Forge-1.20.1-1.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "AI-Improvements-1.20-0.5.2.jar",
+      "sha256": "575a4a8e00f982c064d54bb3e73e5cda2d14414de054a471a3daf3f58bdf560a",
+      "bytes": 29553,
+      "modIds": [
+        "aiimprovements"
+      ],
+      "projectId": 233019,
+      "fileId": 4578262,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4578/262/AI-Improvements-1.20-0.5.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "alexscaves-2.0.2.jar",
+      "sha256": "131e205ce3eed384d701b336d8a0d4a671108ed56b6eff6014f0e407db2997f0",
+      "bytes": 74871657,
+      "modIds": [
+        "alexscaves"
+      ],
+      "projectId": 924854,
+      "fileId": 5848216,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5848/216/alexscaves-2.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "alexsdelight-1.5.jar",
+      "sha256": "439da92c904959e805c2237ebda9e96db60870dd3b58b4b402547d494fa0057a",
+      "bytes": 55398,
+      "modIds": [
+        "alexsdelight"
+      ],
+      "projectId": 556448,
+      "fileId": 5028450,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5028/450/alexsdelight-1.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "alexsmobs-1.22.9.jar",
+      "sha256": "16bc5bcc19db9029c24f951346ec71098e6f5b0afef96e61894a2e9407aad37c",
+      "bytes": 26350793,
+      "modIds": [
+        "alexsmobs"
+      ],
+      "projectId": 426558,
+      "fileId": 5698791,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5698/791/alexsmobs-1.22.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "alternate_current-mc1.20-1.7.0.jar",
+      "sha256": "9dfa5365ef170323612d6ada820b7cac12e05135f00f16d0f627488426f59565",
+      "bytes": 36703,
+      "modIds": [
+        "alternate_current"
+      ],
+      "projectId": 548115,
+      "fileId": 4721662,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4721/662/alternate_current-mc1.20-1.7.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "amendments-1.20-2.2.3.jar",
+      "sha256": "4161147b086952e584e58f90f49ae7def049abf74beeb2e2e7bd5ddd6d68a86a",
+      "bytes": 1294274,
+      "modIds": [
+        "amendments"
+      ],
+      "projectId": 896746,
+      "fileId": 7240735,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7240/735/amendments-1.20-2.2.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "appleskin-forge-mc1.20.1-2.5.1.jar",
+      "sha256": "e12419e43e3babc810af289403c5cd96bd7f09809b389acc6bb2f122b4b2a426",
+      "bytes": 47428,
+      "modIds": [
+        "appleskin"
+      ],
+      "projectId": 248787,
+      "fileId": 4770828,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4770/828/appleskin-forge-mc1.20.1-2.5.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "appliedenergistics2-forge-15.4.12.jar",
+      "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d",
+      "bytes": 8501298,
+      "modIds": [
+        "ae2"
+      ],
+      "projectId": 223794,
+      "fileId": 9357405,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/XxWD5pD3/versions/QRpVsqDI/appliedenergistics2-forge-15.4.12.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Aquaculture-1.20.1-2.5.7.jar",
+      "sha256": "4c96cf0dd3363a8e15f9ef6b6bfc00ac7d4791e8e9eeebe19b8092c59e800f8f",
+      "bytes": 601839,
+      "modIds": [
+        "aquaculture"
+      ],
+      "projectId": 60028,
+      "fileId": 7331172,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7331/172/Aquaculture-1.20.1-2.5.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "architectury-9.2.14-forge.jar",
+      "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
+      "bytes": 580602,
+      "modIds": [
+        "architectury"
+      ],
+      "projectId": 419699,
+      "fileId": 5137938,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5137/938/architectury-9.2.14-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ars_nouveau-1.20.1-4.12.7-all.jar",
+      "sha256": "1f1debc282a0c379c1141f2840ea294eede6f6b544c589663f40bbe17b59a1af",
+      "bytes": 12430237,
+      "modIds": [
+        "ars_nouveau"
+      ],
+      "projectId": 401955,
+      "fileId": 6688854,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/TKB6INcv/versions/Hw2aD01e/ars_nouveau-1.20.1-4.12.7-all.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "artifacts-forge-9.5.16.jar",
+      "sha256": "b39b1aa5882b81f4a53710f841232e25c2eecb577bbde2f399c34bba5fee6e04",
+      "bytes": 850457,
+      "modIds": [
+        "artifacts"
+      ],
+      "projectId": 312353,
+      "fileId": 6399828,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6399/828/artifacts-forge-9.5.16.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "AttributeFix-Forge-1.20.1-21.0.4.jar",
+      "sha256": "5d8cc8928ce480288d5b504663bb13104df56ac72ce5bf36f2743ec27c701112",
+      "bytes": 19471,
+      "modIds": [
+        "attributefix"
+      ],
+      "projectId": 280510,
+      "fileId": 4911084,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4911/84/AttributeFix-Forge-1.20.1-21.0.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "bagus_lib-1.20.1-5.6.1.jar",
+      "sha256": "aeca001b9692235beb2a7c46cb110d55fc9ada0dbc8acff61dfa2f9e39158ffb",
+      "bytes": 185510,
+      "modIds": [
+        "bagus_lib"
+      ],
+      "projectId": 866533,
+      "fileId": 6944371,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6944/371/bagus_lib-1.20.1-5.6.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "balm-forge-1.20.1-7.3.37-all.jar",
+      "sha256": "7f10f01866c8316edfc1ffbc49baf1154923beac637e2d7b5399d26508fdd914",
+      "bytes": 590486,
+      "modIds": [
+        "balm"
+      ],
+      "projectId": 531761,
+      "fileId": 7087245,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7087/245/balm-forge-1.20.1-7.3.37-all.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "BarteringStation-v8.0.0-1.20.1-Forge.jar",
+      "sha256": "b9b3606522e1242364773bcb5a68fa241699cfbebda23d9d976ac671b91e8e59",
+      "bytes": 116777,
+      "modIds": [
+        "barteringstation"
+      ],
+      "projectId": 666940,
+      "fileId": 4613543,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4613/543/BarteringStation-v8.0.0-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BEB-Forge-1.20.1-6.0.0.jar",
+      "sha256": "f6b0bf62ca159c17473a8c79d32c27c6bed20d4120900d98e88a61641586a358",
+      "bytes": 1884205,
+      "modIds": [
+        "beb"
+      ],
+      "projectId": 1083202,
+      "fileId": 7268147,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7268/147/BEB-Forge-1.20.1-6.0.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "betterarcheology-1.2.1-1.20.1.jar",
+      "sha256": "4180f72ec4b69690ec160ac50e48c087f0fe7c98681dcd1f70d82ed5cbfeec9e",
+      "bytes": 982838,
+      "modIds": [
+        "betterarcheology"
+      ],
+      "projectId": 835687,
+      "fileId": 5693368,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5693/368/betterarcheology-1.2.1-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BetterBurning-Forge-1.20.1-9.0.2.jar",
+      "sha256": "b11f58e21ecb8cda643ed66ba60c1bab32a37d6a8a11c4b0160cb02022115211",
+      "bytes": 12861,
+      "modIds": [
+        "betterburning"
+      ],
+      "projectId": 353434,
+      "fileId": 4714733,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4714/733/BetterBurning-Forge-1.20.1-9.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "bettercombat-forge-1.9.0+1.20.1.jar",
+      "sha256": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1",
+      "bytes": 1054339,
+      "modIds": [
+        "bettercombat"
+      ],
+      "projectId": 639842,
+      "fileId": 7287334,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/5sy6g3kz/versions/rnhiaw3t/bettercombat-forge-1.9.0%2B1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "blue_skies-1.20.1-1.3.31.jar",
+      "sha256": "dda5351a7d75f8074e9878912140fd5ab2fe4e74d7678d4f9c52c0b86bce9748",
+      "bytes": 83564111,
+      "modIds": [
+        "blue_skies"
+      ],
+      "projectId": 312918,
+      "fileId": 5010316,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/DOSy3C4M/versions/YGq4rvX4/blue_skies-1.20.1-1.3.31.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BoatBreakFix-Universal-1.0.2.jar",
+      "sha256": "c3085a8ab45025ff581dbdeba334514611b68d41995cb8685264a595029de969",
+      "bytes": 6866,
+      "modIds": [
+        "boatbreakfix"
+      ],
+      "projectId": 709585,
+      "fileId": 4791722,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4791/722/BoatBreakFix-Universal-1.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Bookshelf-Forge-1.20.1-20.2.13.jar",
+      "sha256": "c31fed2c1a1c0d72d3ef996bb84521b7d6a8fbd3115c89c001f13a7ffd56f64b",
+      "bytes": 343962,
+      "modIds": [
+        "bookshelf"
+      ],
+      "projectId": 228525,
+      "fileId": 5423987,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5423/987/Bookshelf-Forge-1.20.1-20.2.13.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BTP-Forge-1.20.1-1.0.2.jar",
+      "sha256": "eb7fbe1069aa44b756ca537a3574c7cfa1f5ac235b457a33736201aaa335a7db",
+      "bytes": 817839,
+      "modIds": [
+        "beautiful_potions"
+      ],
+      "projectId": 1298070,
+      "fileId": 7264992,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7264/992/BTP-Forge-1.20.1-1.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "carryon-forge-1.20.1-2.1.2.7.jar",
+      "sha256": "d7470921fc5ff988788d43409083f62478aecc91f4b81d7e6b63c80c933d4613",
+      "bytes": 439457,
+      "modIds": [
+        "carryon"
+      ],
+      "projectId": 274259,
+      "fileId": 4882500,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4882/500/carryon-forge-1.20.1-2.1.2.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "CerbonsApi-Forge-1.20.1-1.0.0.jar",
+      "sha256": "b764f411ddcf4612b27774166d227d3bc92741e1a89ac0590aa3dbba432ab249",
+      "bytes": 134593,
+      "modIds": [
+        "cerbons_api"
+      ],
+      "projectId": 955605,
+      "fileId": 4992038,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4992/38/CerbonsApi-Forge-1.20.1-1.0.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "chipped-forge-1.20.1-3.0.7.jar",
+      "sha256": "300e02535342b710fb34409821de9d097b0d8b17f56a57a17d75d05c4c1c5b63",
+      "bytes": 15060263,
+      "modIds": [
+        "chipped"
+      ],
+      "projectId": 456956,
+      "fileId": 5813138,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5813/138/chipped-forge-1.20.1-3.0.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "christmas_culinary_decorations-2.0.0-forge-1.20.1.jar",
+      "sha256": "6014591368f32ca37700529e1a2aa34a1eb91245e05990b975c8d917fe4b10f9",
+      "bytes": 3612066,
+      "modIds": [
+        "christmas_culinary_decorations"
+      ],
+      "projectId": 946010,
+      "fileId": 7213365,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7213/365/christmas_culinary_decorations-2.0.0-forge-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "christmasfestivity-1.20.1-1.6.3-forge.jar",
+      "sha256": "b7fc1749af768da86798285d8a52218818756904bc425e98fd8d3187ccb67421",
+      "bytes": 4722536,
+      "modIds": [
+        "christmasfestivity"
+      ],
+      "projectId": 282604,
+      "fileId": 4973892,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4973/892/christmasfestivity-1.20.1-1.6.3-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "christmasmusicdiscs-1.20.1-v1.3.jar",
+      "sha256": "0f02dccca7de793712fa6e6ebaa90e8871cbd48b20b626387d991f50061daece",
+      "bytes": 27901395,
+      "modIds": [
+        "christmasmusicdiscs"
+      ],
+      "projectId": 1135456,
+      "fileId": 5936160,
+      "delivery": "manual",
+      "officialPage": "https://www.curseforge.com/minecraft/mc-mods/christmas-music-discs/files/5936160",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "chunksending-1.20.1-2.8.jar",
+      "sha256": "54207d488545db565838bad97db7978800f5171e02c4ab7741b9ee5cd8ab5001",
+      "bytes": 11734,
+      "modIds": [
+        "chunksending"
+      ],
+      "projectId": 831663,
+      "fileId": 4894789,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4894/789/chunksending-1.20.1-2.8.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "citadel-2.6.2-1.20.1.jar",
+      "sha256": "bba058ed903670e81cb98996725dbe328ba147fb72cc10cfc9e39aee59cf0824",
+      "bytes": 3185379,
+      "modIds": [
+        "citadel"
+      ],
+      "projectId": 331936,
+      "fileId": 6702068,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6702/68/citadel-2.6.2-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "cleanswing-1.20-1.8.jar",
+      "sha256": "beb67f1af48b8ba77a8de1a48ea08d97a520a32b490bb4fd9a0da1dfd485a699",
+      "bytes": 8305,
+      "modIds": [
+        "cleanswing"
+      ],
+      "projectId": 915308,
+      "fileId": 5962530,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5962/530/cleanswing-1.20-1.8.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "cloth-config-11.1.136-forge.jar",
+      "sha256": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2",
+      "bytes": 1181413,
+      "modIds": [
+        "cloth_config"
+      ],
+      "projectId": 348521,
+      "fileId": 5729105,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5729/105/cloth-config-11.1.136-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Clumps-forge-1.20.1-12.0.0.4.jar",
+      "sha256": "1d1cfcf386f182b1d0bdbe4bd4fc57b96234e8c7468e95e1575ad4dd6433243a",
+      "bytes": 20299,
+      "modIds": [
+        "clumps"
+      ],
+      "projectId": 256717,
+      "fileId": 5278538,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5278/538/Clumps-forge-1.20.1-12.0.0.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "ColdSweat-2.4.5.jar",
+      "sha256": "ffc9b21804ae8dd66bfdb57136c62dd77716a21d01a3841453920dc2119e6f1f",
+      "bytes": 2739282,
+      "modIds": [
+        "cold_sweat"
+      ],
+      "projectId": 506194,
+      "fileId": 9391559,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/uXhSmPjd/versions/z3qJDJxm/ColdSweat-2.4.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "collective-1.20.1-8.13.jar",
+      "sha256": "80dd754b75c530768904e912ace11e0cf4deac7d1784b883dbeaead082469cd2",
+      "bytes": 665169,
+      "modIds": [
+        "collective"
+      ],
+      "projectId": 342584,
+      "fileId": 7148968,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7148/968/collective-1.20.1-8.13.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "comforts-forge-6.4.0+1.20.1.jar",
+      "sha256": "56398103e0e3821c98f21a5b556d57deb0686b9f50868b4278ecb73cc9d2f42c",
+      "bytes": 382083,
+      "modIds": [
+        "comforts"
+      ],
+      "projectId": 276951,
+      "fileId": 5503516,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5503/516/comforts-forge-6.4.0%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "companions-forge-1.20.1-1.2.0.jar",
+      "sha256": "0751dc3aeaacf5c736a4ea00fa224a10a6bd4b2bd3f623c53056f07fb2e8ea06",
+      "bytes": 7016455,
+      "modIds": [
+        "companions"
+      ],
+      "projectId": 1300341,
+      "fileId": 7271494,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7271/494/companions-forge-1.20.1-1.2.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "configured-forge-1.20.1-2.2.3.jar",
+      "sha256": "05dceddd57825f911135c929504ef320b75953d05e7dc918dba58a0574e5315f",
+      "bytes": 418929,
+      "modIds": [
+        "configured"
+      ],
+      "projectId": 457570,
+      "fileId": 5180900,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5180/900/configured-forge-1.20.1-2.2.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "connectedglass-1.1.14-forge-mc1.20.1.jar",
+      "sha256": "a00e37b978c6d73110157879373fe3e97784bbf0c8d4e5fc8dbd9f00e1113fc0",
+      "bytes": 873714,
+      "modIds": [
+        "connectedglass"
+      ],
+      "projectId": 383129,
+      "fileId": 6811804,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6811/804/connectedglass-1.1.14-forge-mc1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "connectivity-1.20.1-7.2.jar",
+      "sha256": "4b7278a0c5f9a13371ad08d235a91bc94c0783ec62f0be0103ba91a01106188a",
+      "bytes": 112268,
+      "modIds": [
+        "connectivity"
+      ],
+      "projectId": 470193,
+      "fileId": 7032387,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7032/387/connectivity-1.20.1-7.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "Corgilib-Forge-1.20.1-4.0.3.4.jar",
+      "sha256": "9e638c7e73d997bb4ecba4aa40de90e89dd15fdbc4235fb997eed9ad43c10cd3",
+      "bytes": 360700,
+      "modIds": [
+        "corgilib"
+      ],
+      "projectId": 693313,
+      "fileId": 6616784,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6616/784/Corgilib-Forge-1.20.1-4.0.3.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "coroutil-forge-1.20.1-1.3.7.jar",
+      "sha256": "11448808a42c17425cf2ea39701841008683d6ad6e2838a34eef0253251a870f",
+      "bytes": 64187,
+      "modIds": [
+        "coroutil"
+      ],
+      "projectId": 237749,
+      "fileId": 5096038,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5096/38/coroutil-forge-1.20.1-1.3.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "cozy-1.1.1-forge.jar",
+      "sha256": "828272bc5a16bfb03014ace4683f90aa1d387d72f3ecabf5b56adac3df959463",
+      "bytes": 712374,
+      "modIds": [
+        "cozy"
+      ],
+      "projectId": 625281,
+      "fileId": 4728204,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4728/204/cozy-1.1.1-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "create-1.20.1-6.0.8.jar",
+      "sha256": "6fbb910c367dbce8e4fc7e5bf64b6edd4de980906ed00af8e47e4af843c0d9b0",
+      "bytes": 19170905,
+      "modIds": [
+        "create"
+      ],
+      "projectId": 328085,
+      "fileId": 7178761,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7178/761/create-1.20.1-6.0.8.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "create-confectionery1.20.1_v1.1.0.jar",
+      "sha256": "a30a1e4d31e329e354ace5dbf1173c587d98f9a1aa56fddc065c9a7fc6bf79fe",
+      "bytes": 2123089,
+      "modIds": [
+        "create_confectionery"
+      ],
+      "projectId": 531834,
+      "fileId": 4835793,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4835/793/create-confectionery1.20.1_v1.1.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "createaddition-1.20.1-1.3.3.jar",
+      "sha256": "9bf3ae15d86ec95d128542caf10e4b5498e49ca02f725b9302d6daecd5eae1db",
+      "bytes": 1577313,
+      "modIds": [
+        "createaddition"
+      ],
+      "projectId": 439890,
+      "fileId": 7208610,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7208/610/createaddition-1.20.1-1.3.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "createdeco-2.0.3-1.20.1-forge.jar",
+      "sha256": "7d6dd0094d18d6bab64fcd7de680ea736015d1a1ffc472d3fe03122bc7aa0864",
+      "bytes": 3509013,
+      "modIds": [
+        "createdeco"
+      ],
+      "projectId": 509285,
+      "fileId": 6373226,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6373/226/createdeco-2.0.3-1.20.1-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "CreativeCore_FORGE_v2.12.32_mc1.20.1.jar",
+      "sha256": "3d2271f7d9d2e32fca46d19f3b6ab4372d30e0ea3eb26c809c23366e8d503e16",
+      "bytes": 1158417,
+      "modIds": [
+        "creativecore"
+      ],
+      "projectId": 257814,
+      "fileId": 6383884,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6383/884/CreativeCore_FORGE_v2.12.32_mc1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "crittersandcompanions-forge-1.20.1-2.3.5.jar",
+      "sha256": "d7be3f0ed78eb4d0f8f607c969a600f45644da5b3cf5bf4e89c977c4af452701",
+      "bytes": 1594359,
+      "modIds": [
+        "crittersandcompanions"
+      ],
+      "projectId": 574913,
+      "fileId": 7147523,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7147/523/crittersandcompanions-forge-1.20.1-2.3.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Croptopia-1.20.1-FORGE-3.0.4.jar",
+      "sha256": "9725bf9c127760214e6e087130d9660daef1b50905de5b8c060ec49fc095cd53",
+      "bytes": 2099945,
+      "modIds": [
+        "croptopia"
+      ],
+      "projectId": 415438,
+      "fileId": 4997459,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4997/459/Croptopia-1.20.1-FORGE-3.0.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "cupboard-1.20.1-2.7.jar",
+      "sha256": "63a1b6e8e9cffd53f283fae04f64b8d63dcaaa99fe0e383bb664f23ec87d395f",
+      "bytes": 25983,
+      "modIds": [
+        "cupboard"
+      ],
+      "projectId": 326652,
+      "fileId": 5470032,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5470/32/cupboard-1.20.1-2.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "curios-forge-5.14.1+1.20.1.jar",
+      "sha256": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f",
+      "bytes": 398066,
+      "modIds": [
+        "curios"
+      ],
+      "projectId": 309927,
+      "fileId": 6418456,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6418/456/curios-forge-5.14.1%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "deuf-1.20.1-1.3.jar",
+      "sha256": "cc208a8eb0f9d3a4a4774ee190656954d93ae50b8d49886484cd955dbe8ec8b4",
+      "bytes": 13643,
+      "modIds": [
+        "deuf"
+      ],
+      "projectId": 296646,
+      "fileId": 4598640,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4598/640/deuf-1.20.1-1.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "DiagonalFences-v8.1.5-1.20.1-Forge.jar",
+      "sha256": "03ae31ac7f33a8c396560bf00188ec3fe78febf77d6930dd814cf18a14a29477",
+      "bytes": 182476,
+      "modIds": [
+        "diagonalfences"
+      ],
+      "projectId": 458048,
+      "fileId": 5918173,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5918/173/DiagonalFences-v8.1.5-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "DiagonalWalls-v8.0.4-1.20.1-Forge.jar",
+      "sha256": "683d681b285167193fc6017a422c3cf08332993dda1a92f64088ca4fa9a8597c",
+      "bytes": 173567,
+      "modIds": [
+        "diagonalwalls"
+      ],
+      "projectId": 969422,
+      "fileId": 5918171,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5918/171/DiagonalWalls-v8.0.4-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "DiagonalWindows-v8.1.5-1.20.1-Forge.jar",
+      "sha256": "8cfc28e4e054b17e1492c86356c97cd5bc29773c1b29e30a5b56de2ed526e329",
+      "bytes": 183094,
+      "modIds": [
+        "diagonalwindows"
+      ],
+      "projectId": 891328,
+      "fileId": 5918168,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5918/168/DiagonalWindows-v8.1.5-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "doubledoors-1.20.1-7.2.jar",
+      "sha256": "1847baf0f97a3ebc07735743b0e226c45dd7c289cd03214bcfc7f49ed44ccb1e",
+      "bytes": 54300,
+      "modIds": [
+        "doubledoors"
+      ],
+      "projectId": 348831,
+      "fileId": 7143840,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7143/840/doubledoors-1.20.1-7.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "dummmmmmy-1.20-2.0.9.jar",
+      "sha256": "bfbda7e454cd2cc547578208b3c42a2526a2615b155c76952f6981ba3da0fe89",
+      "bytes": 363044,
+      "modIds": [
+        "dummmmmmy"
+      ],
+      "projectId": 225738,
+      "fileId": 6860192,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6860/192/dummmmmmy-1.20-2.0.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "dungeons-and-taverns-3.0.3.f[Forge].jar",
+      "sha256": "251b531ff2882c61a4c2eba3bd7b1683aa22b6c2d459e27bfde04a2948c99e1e",
+      "bytes": 13161907,
+      "modIds": [
+        "mr_dungeons_andtaverns"
+      ],
+      "projectId": 853794,
+      "fileId": 5206484,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5206/484/dungeons-and-taverns-3.0.3.f%5bForge%5d.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "dynamiclights-1.20.1.2.jar",
+      "sha256": "ccde9eb51e4a56016b8e0d817d4a8afdc7779f25749cc4bdb07166e296853fd7",
+      "bytes": 49564,
+      "modIds": [
+        "dynamiclights"
+      ],
+      "projectId": 227874,
+      "fileId": 4861183,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4861/183/dynamiclights-1.20.1.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "DynamicTrees-1.20.1-1.4.9.jar",
+      "sha256": "6f61bc838fd0f1a95ddbfe4408885d0e186bb2433a12ce89e7978b6d570ef631",
+      "bytes": 3753802,
+      "modIds": [
+        "dynamictrees"
+      ],
+      "projectId": 252818,
+      "fileId": 7340373,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7340/373/DynamicTrees-1.20.1-1.4.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ecologics-forge-1.20.1-2.2.2.jar",
+      "sha256": "4819b14149cbbaf4b2e7d7c33a921806397e2f34cdc84a37d923ba70eace32db",
+      "bytes": 1809159,
+      "modIds": [
+        "ecologics"
+      ],
+      "projectId": 570463,
+      "fileId": 6733908,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6733/908/ecologics-forge-1.20.1-2.2.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Emojiful-Forge-1.20.1-4.2.0.jar",
+      "sha256": "5c9a41d6a1744bf65695dbe3473c0f5e60f8616b146afd6353f802b25454efe7",
+      "bytes": 262412,
+      "modIds": [
+        "emojiful"
+      ],
+      "projectId": 284324,
+      "fileId": 4672310,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4672/310/Emojiful-Forge-1.20.1-4.2.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "EnchantmentDescriptions-Forge-1.20.1-17.1.20.jar",
+      "sha256": "9df231bf96a153d9ecef9eca5de0e9fafc51564d90b2b5c4e5284f1b7a3db26a",
+      "bytes": 69480,
+      "modIds": [
+        "enchdesc"
+      ],
+      "projectId": 250419,
+      "fileId": 7336071,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7336/71/EnchantmentDescriptions-Forge-1.20.1-17.1.20.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "EpheroLib-1.20.1-FORGE-1.2.0.jar",
+      "sha256": "8924a015f28348c806e6680addc2d5a8bcaf8439dd51ce48ce3b2f2b0e522407",
+      "bytes": 756864,
+      "modIds": [
+        "epherolib"
+      ],
+      "projectId": 885449,
+      "fileId": 4889101,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4889/101/EpheroLib-1.20.1-FORGE-1.2.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "epic-knights-1.20.1-forge-10.15.jar",
+      "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d",
+      "bytes": 2904252,
+      "modIds": [
+        "magistuarmory"
+      ],
+      "projectId": 509041,
+      "fileId": 8931670,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/L6jvzao4/versions/gJ59URg4/epic-knights-1.20.1-forge-10.15.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "ExplorersCompass-1.20.1-1.3.3-forge.jar",
+      "sha256": "1bc2ee02e3fafd90255a76c90b097008dc563e863118d202adcbd5cdc7e54c21",
+      "bytes": 155257,
+      "modIds": [
+        "explorerscompass"
+      ],
+      "projectId": 491794,
+      "fileId": 4712194,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4712/194/ExplorersCompass-1.20.1-1.3.3-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Explorify v1.6.4 f15-88.mod.jar",
+      "sha256": "dcc5340dc771c61358f53b9818594e9e588d9af81c0a1e906c373fb14d9be7a3",
+      "bytes": 951495,
+      "modIds": [
+        "explorify"
+      ],
+      "projectId": 698309,
+      "fileId": 7092252,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7092/252/Explorify%20v1.6.4%20f15-88.mod.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "fancymenu_forge_3.8.1_MC_1.20.1.jar",
+      "sha256": "ba1ddf0f61def8ea87e7757ebb45f1390e1da0f7ebce1aff299b0a169b045858",
+      "bytes": 4472193,
+      "modIds": [
+        "fancymenu"
+      ],
+      "projectId": 367706,
+      "fileId": 7256735,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7256/735/fancymenu_forge_3.8.1_MC_1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "farmers_croptopia-1.20.1-3.2.0.jar",
+      "sha256": "9293be83849dbf0b76737cc02e736f1dbfd2cb387f3f44534c57de6556d11a33",
+      "bytes": 304811,
+      "modIds": [
+        "farmers_croptopia"
+      ],
+      "projectId": 1132546,
+      "fileId": 7181384,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7181/384/farmers_croptopia-1.20.1-3.2.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "farmers_delight_christmas_edition-V1.0.2-forge-1.20.1.jar",
+      "sha256": "0a601d894e9b91196dd9f0d1c01da7f7bd1d24bd80f1d351efd998fa1eb0f54f",
+      "bytes": 442161,
+      "modIds": [
+        "farmers_delight_christmas_editon"
+      ],
+      "projectId": 1134366,
+      "fileId": 7149224,
+      "delivery": "manual",
+      "officialPage": "https://www.curseforge.com/minecraft/mc-mods/christmas-delight/files/7149224",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "FarmersDelight-1.20.1-1.2.9.jar",
+      "sha256": "45e8e4daf04283fc5a7fec955e6a1e622ee0e9d4e1b5e79dbcf5b095bb510082",
+      "bytes": 2978080,
+      "modIds": [
+        "farmersdelight"
+      ],
+      "projectId": 398521,
+      "fileId": 6917255,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6917/255/FarmersDelight-1.20.1-1.2.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "fastpaintings-1.20-1.2.7.jar",
+      "sha256": "cb7e71c87abb53d9bf66836ff3a9036dde261594e25ecbe3e140fe3153ce4358",
+      "bytes": 309400,
+      "modIds": [
+        "fastpaintings"
+      ],
+      "projectId": 883287,
+      "fileId": 5324825,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5324/825/fastpaintings-1.20-1.2.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ferritecore-6.0.1-forge.jar",
+      "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54",
+      "bytes": 123034,
+      "modIds": [
+        "ferritecore"
+      ],
+      "projectId": 429235,
+      "fileId": 4810975,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4810/975/ferritecore-6.0.1-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Festive_Delight_1.3_Forge_1.20.1.jar",
+      "sha256": "81289aeaf2325ec747bcda81c767c410251b614112c8c73148f2a6586656cfe7",
+      "bytes": 250492,
+      "modIds": [
+        "festive_delight"
+      ],
+      "projectId": 711672,
+      "fileId": 4954516,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4954/516/Festive_Delight_1.3_Forge_1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "forge-startinv-1.0.0-1.20.1.jar",
+      "sha256": "de6e6c25e6d52bd60d1cdfaaeed44bd616e605a4ceddb2a0822ed1e56d4e4887",
+      "bytes": 8801,
+      "modIds": [
+        "startinv"
+      ],
+      "projectId": 944149,
+      "fileId": 4909754,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4909/754/forge-startinv-1.0.0-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "framework-forge-1.20.1-0.7.15.jar",
+      "sha256": "0c29b9bab2ca7209a6cc8d80b2cd06daa4be2da81b636f7292cebebfaaea6c08",
+      "bytes": 309560,
+      "modIds": [
+        "framework"
+      ],
+      "projectId": 549225,
+      "fileId": 6531428,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6531/428/framework-forge-1.20.1-0.7.15.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "frosted-friends-1.20.1-1.0.7.jar",
+      "sha256": "0bcefdccf4776669135c2784cb48e524baf92a5d63a86c1c1e82ae6782473820",
+      "bytes": 505081,
+      "modIds": [
+        "frosted_friends"
+      ],
+      "projectId": 355720,
+      "fileId": 4703584,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4703/584/frosted-friends-1.20.1-1.0.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ftb-chunks-forge-2001.3.6.jar",
+      "sha256": "caaa40aea64bba6f113fbddcabf77962b4b4e03bf57cbabace07ab05d28b38f9",
+      "bytes": 1158842,
+      "modIds": [
+        "ftbchunks"
+      ],
+      "projectId": 314906,
+      "fileId": 6431735,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6431/735/ftb-chunks-forge-2001.3.6.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ftb-library-forge-2001.2.12.jar",
+      "sha256": "f09335944fff8ca3ef37a40e0b125ffb6707759ede258c73f9ce9bac61bfbf96",
+      "bytes": 780523,
+      "modIds": [
+        "ftblibrary"
+      ],
+      "projectId": 404465,
+      "fileId": 7296748,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7296/748/ftb-library-forge-2001.2.12.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "ftb-quests-forge-2001.4.17.jar",
+      "sha256": "0c9e8a8a0cbeb2f77f9f50a412758e66fb01d638c8b43feef7262d8c2cedd60d",
+      "bytes": 1227820,
+      "modIds": [
+        "ftbquests"
+      ],
+      "projectId": 289412,
+      "fileId": 7260736,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7260/736/ftb-quests-forge-2001.4.17.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "ftb-teams-forge-2001.3.1.jar",
+      "sha256": "d6e3cf8d0bdae7f848764428c613ae2528aecf9d275b4169eb8e15da87b41863",
+      "bytes": 248592,
+      "modIds": [
+        "ftbteams"
+      ],
+      "projectId": 404468,
+      "fileId": 6130786,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6130/786/ftb-teams-forge-2001.3.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "ftb-xmod-compat-forge-2.1.3.jar",
+      "sha256": "16a8eb9de88d5c33d29cb076cc39dfb337b2c54348e1ef1efe9dd60cf85e5f72",
+      "bytes": 129725,
+      "modIds": [
+        "ftbxmodcompat"
+      ],
+      "projectId": 889915,
+      "fileId": 6402486,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6402/486/ftb-xmod-compat-forge-2.1.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+      "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+      "bytes": 2397175,
+      "modIds": [
+        "fzzy_config"
+      ],
+      "projectId": 1005914,
+      "fileId": 8883366,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "geckolib-forge-1.20.1-4.8.2.jar",
+      "sha256": "a2e4bcc986ce360f4e85d545a86b04c8c9350543ebd17069b6a44c0a8939ffdc",
+      "bytes": 1038979,
+      "modIds": [
+        "geckolib"
+      ],
+      "projectId": 388172,
+      "fileId": 7025129,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7025/129/geckolib-forge-1.20.1-4.8.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Geophilic v3.4.5.mod.jar",
+      "sha256": "3524137a24838b5e7c9c170bb1f69a0d8f68a73b801731428416a86250ef5f82",
+      "bytes": 750576,
+      "modIds": [
+        "geophilic"
+      ],
+      "projectId": 711216,
+      "fileId": 7317837,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7317/837/Geophilic%20v3.4.5.mod.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "GlitchCore-forge-1.20.1-0.0.1.1.jar",
+      "sha256": "e42a8b513da08a910c133caeafad9fc2fcc22fdaaa2eb3e2516e9112a5a0db61",
+      "bytes": 87550,
+      "modIds": [
+        "glitchcore"
+      ],
+      "projectId": 955399,
+      "fileId": 5787839,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5787/839/GlitchCore-forge-1.20.1-0.0.1.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "goblintraders-forge-1.20.1-1.11.5.jar",
+      "sha256": "05362605ea68a0b45a12b796a6787f30430bd55e462959f0a43ccd63ca14438a",
+      "bytes": 328727,
+      "modIds": [
+        "goblintraders"
+      ],
+      "projectId": 363703,
+      "fileId": 6891922,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6891/922/goblintraders-forge-1.20.1-1.11.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "guideme-20.1.15.jar",
+      "sha256": "cf8052ab3da121012efc59a20e731c24bfe7488dfa556c9b88809f42dea3b24a",
+      "bytes": 9414827,
+      "modIds": [
+        "guideme"
+      ],
+      "projectId": 1173950,
+      "fileId": 8204776,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/i7Tp1AHw/guideme-20.1.15.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "handcrafted-forge-1.20.1-3.0.6.jar",
+      "sha256": "1da3c7c524bfb656bb370757af55f08f1678e8e1cb934e1c4c04aa773ed64a79",
+      "bytes": 7111059,
+      "modIds": [
+        "handcrafted"
+      ],
+      "projectId": 538214,
+      "fileId": 5118729,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5118/729/handcrafted-forge-1.20.1-3.0.6.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "hunters_return-1.20.1-11.8.0.jar",
+      "sha256": "ae6e61c376af510926a967563d633308dc1aa7767b06062ed9ca6dc2418144eb",
+      "bytes": 521616,
+      "modIds": [
+        "hunters_return"
+      ],
+      "projectId": 318857,
+      "fileId": 6941296,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6941/296/hunters_return-1.20.1-11.8.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Iceberg-1.20.1-forge-1.1.25.jar",
+      "sha256": "91ad6b459e0c7a16a9f3dc90230248a696600ceec6646aa23263559b8648dbc3",
+      "bytes": 134551,
+      "modIds": [
+        "iceberg"
+      ],
+      "projectId": 520110,
+      "fileId": 5838149,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5838/149/Iceberg-1.20.1-forge-1.1.25.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "IllagerInvasion-v8.0.7-1.20.1-Forge.jar",
+      "sha256": "790d52067b30e85ff0dcc4131cf709f9f45c619bdc6b6ff11ed8ac4e3f61acda",
+      "bytes": 2341695,
+      "modIds": [
+        "illagerinvasion"
+      ],
+      "projectId": 891324,
+      "fileId": 6192869,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6192/869/IllagerInvasion-v8.0.7-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "immersive_melodies-0.6.0+1.20.1-forge.jar",
+      "sha256": "7625e0cf725b4316a61a30bc2fd3a50c80f29001502e3fd90852e573263d937a",
+      "bytes": 5517578,
+      "modIds": [
+        "immersive_melodies"
+      ],
+      "projectId": 904471,
+      "fileId": 6744792,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6744/792/immersive_melodies-0.6.0%2b1.20.1-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "interiors-1.20.1-forge-0.6.0.jar",
+      "sha256": "22d256df6dc6249e3421c0cffd1aa4454434fe840401171d288baa2da7dfd441",
+      "bytes": 489265,
+      "modIds": [
+        "interiors"
+      ],
+      "projectId": 906239,
+      "fileId": 7338640,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7338/640/interiors-1.20.1-forge-0.6.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "irons_lib-1.20.1-2.4.0.jar",
+      "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d",
+      "bytes": 1152936,
+      "modIds": [
+        "irons_lib"
+      ],
+      "projectId": 1492763,
+      "fileId": 9687937,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/9nfaJPtX/versions/GxKHQobH/irons_lib-1.20.1-2.4.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "irons_spellbooks-1.20.1-3.16.4.jar",
+      "sha256": "fcb035bb4041d4d9b0288da31ee770535c51aa6fa1f79476428e50a116dba20c",
+      "bytes": 15553271,
+      "modIds": [
+        "irons_spellbooks"
+      ],
+      "projectId": 855414,
+      "fileId": 9702213,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/s4OWxYQQ/versions/cBUZsds9/irons_spellbooks-1.20.1-3.16.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "item-filters-forge-2001.1.0-build.59.jar",
+      "sha256": "99417b1342ba51ccb9611b17ab01fc1299971aa34e8f9d2a8b3c63df5713eb49",
+      "bytes": 110191,
+      "modIds": [
+        "itemfilters"
+      ],
+      "projectId": 309674,
+      "fileId": 4838266,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4838/266/item-filters-forge-2001.1.0-build.59.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "Jade-1.20.1-Forge-11.13.2.jar",
+      "sha256": "31949971a7a8d5a5bc95ad9d400cbedfd2d65ffbfb3cea7c0b2fa3b47431a0a5",
+      "bytes": 552486,
+      "modIds": [
+        "jade"
+      ],
+      "projectId": 324717,
+      "fileId": 6855440,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6855/440/Jade-1.20.1-Forge-11.13.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "jamlib-forge-1.3.5+1.20.1.jar",
+      "sha256": "6cf002544fdafe198410db7685e0d85dec9a06aae49250828e2bddb4d1ba2b28",
+      "bytes": 191327,
+      "modIds": [
+        "jamlib"
+      ],
+      "projectId": 623764,
+      "fileId": 6421940,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6421/940/jamlib-forge-1.3.5%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "jei-1.20.1-forge-15.20.0.127.jar",
+      "sha256": "86f42646317ec85c2e70a96d9b980dc2072c709b5e52fb97a7fe53879116fab8",
+      "bytes": 1409495,
+      "modIds": [
+        "jei"
+      ],
+      "projectId": 238222,
+      "fileId": 7270446,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7270/446/jei-1.20.1-forge-15.20.0.127.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "journeymap-1.20.1-5.10.3-forge.jar",
+      "sha256": "8b2679b7b4881e0aa430fd24345ea446de919faf8a45bd2a71d37c7e8ff6ae1e",
+      "bytes": 7160405,
+      "modIds": [
+        "journeymap"
+      ],
+      "projectId": 32274,
+      "fileId": 5789363,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5789/363/journeymap-1.20.1-5.10.3-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "JustEnoughProfessions-forge-1.20.1-3.0.1.jar",
+      "sha256": "13e2012375d16663192cf67f5e4139335e5dcbeaf2adf7e8a4816b013802f96a",
+      "bytes": 24607,
+      "modIds": [
+        "justenoughprofessions"
+      ],
+      "projectId": 417645,
+      "fileId": 4587024,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4587/24/JustEnoughProfessions-forge-1.20.1-3.0.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "Kiwi-1.20.1-Forge-11.9.2.jar",
+      "sha256": "f423d37c2c7e209c7775e487c550561a8c6e8df061a4cb6e63ff781660a8d4ba",
+      "bytes": 1661318,
+      "modIds": [
+        "kiwi"
+      ],
+      "projectId": 303657,
+      "fileId": 6907020,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6907/20/Kiwi-1.20.1-Forge-11.9.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "kleeslabs-forge-1.20.1-15.0.9.jar",
+      "sha256": "79798cf5c8fe8b56660ea9dcb7013a5528e38bfc6b2e84143b5b028a2f58a424",
+      "bytes": 307944,
+      "modIds": [
+        "kleeslabs"
+      ],
+      "projectId": 241895,
+      "fileId": 6868042,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6868/42/kleeslabs-forge-1.20.1-15.0.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "knightlib-forge-1.20.1-1.4.2.jar",
+      "sha256": "793d51bebffc8c910b8fdb95d8acdb0665f5ad4718a345cab9b321c5fdbcf133",
+      "bytes": 252408,
+      "modIds": [
+        "knightlib"
+      ],
+      "projectId": 1105855,
+      "fileId": 7134672,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7134/672/knightlib-forge-1.20.1-1.4.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "Kobolds-2.12.0.jar",
+      "sha256": "f5f5dd31ab42e3bda1a1148b91ae62c07daafb9e52905d263c0bbcfbdf9cbabe",
+      "bytes": 2435938,
+      "modIds": [
+        "kobolds"
+      ],
+      "projectId": 484967,
+      "fileId": 5605622,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5605/622/Kobolds-2.12.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+      "sha256": "e78686b92c3761ec26eb9d3c53efdd3d6ca77981cbd3723995e1163b7103ae0b",
+      "bytes": 625185,
+      "modIds": [
+        "konkrete"
+      ],
+      "projectId": 410295,
+      "fileId": 5028413,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5028/413/konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "kotlinforforge-4.12.0-all.jar",
+      "sha256": "6a66c6a68ec09f8717cdbf06883394f0ee24d7cd826b7134a0f81839e8e720ae",
+      "bytes": 7442998,
+      "modIds": [],
+      "projectId": 351264,
+      "fileId": 7291067,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7291/67/kotlinforforge-4.12.0-all.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "KryptonReforged-0.2.3.jar",
+      "sha256": "9b281428d0e7560b7b6e74cdc808c0ffd7a8e662ba84d1a12a6616b49cedec10",
+      "bytes": 206758,
+      "modIds": [
+        "krypton"
+      ],
+      "projectId": 549394,
+      "fileId": 4606534,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4606/534/KryptonReforged-0.2.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "kubejs-forge-2001.6.5-build.26.jar",
+      "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb",
+      "bytes": 1658792,
+      "modIds": [
+        "kubejs"
+      ],
+      "projectId": 238086,
+      "fileId": 8020595,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/umyGl7zF/versions/hVR2xUSr/kubejs-forge-2001.6.5-build.26.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "L_Enders_Cataclysm-3.16.jar",
+      "sha256": "ac1028f4bfaa2629d80ce3c1f26e28ceec2e6f2aaaac3bb03dd8957856d2e7ca",
+      "bytes": 127993805,
+      "modIds": [
+        "cataclysm"
+      ],
+      "projectId": 551586,
+      "fileId": 6906993,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6906/993/L_Enders_Cataclysm-3.16.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "lapisreserve-1.0.8F.jar",
+      "sha256": "bb41c07b3d6ffe7cdaf1dd422848db0ca98db6274922e9d0bfa175bcd822dcea",
+      "bytes": 7362,
+      "modIds": [
+        "lapisreserve"
+      ],
+      "projectId": 399679,
+      "fileId": 3787247,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/3787/247/lapisreserve-1.0.8F.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "lightmanscurrency-1.20.1-2.3.0.6.jar",
+      "sha256": "cf232aedaa4ac553a9e5f2bd8571a10306bfcd39aff7e689d13cb1a0de636d1e",
+      "bytes": 10445573,
+      "modIds": [
+        "lightmanscurrency"
+      ],
+      "projectId": 472521,
+      "fileId": 9048567,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/wvMc8AJt/versions/CmqiNDe3/lightmanscurrency-1.20.1-2.3.0.6.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "lionfishapi-2.4-Fix.jar",
+      "sha256": "7f54de417aae331bf39f2847d3029d0976b90b50f217f9b4cc856433d34aee6f",
+      "bytes": 162767,
+      "modIds": [
+        "lionfishapi"
+      ],
+      "projectId": 1001614,
+      "fileId": 5922047,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5922/47/lionfishapi-2.4-Fix.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "lithostitched-forge-1.20.1-1.4.11.jar",
+      "sha256": "c19a5a36c0e6cb3782cf7ca5b9648fb1bce5fc41fd737bed423a1f4971bccf75",
+      "bytes": 476347,
+      "modIds": [
+        "lithostitched"
+      ],
+      "projectId": 936015,
+      "fileId": 6742615,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/XaDC71GB/versions/srPoHKt8/lithostitched-forge-1.20.1-1.4.11.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "lootintegrations_yungs-1.4.jar",
+      "sha256": "f6995b8c9824287df7dc65cdde8fe50badea509d2d6811d61ed3901404112aa9",
+      "bytes": 5946,
+      "modIds": [
+        "lootintegrations_yungs"
+      ],
+      "projectId": 1012211,
+      "fileId": 6510287,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6510/287/lootintegrations_yungs-1.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "lootintegrations-1.20.1-4.7.jar",
+      "sha256": "88dc2701f90c04a4fa343be11ea0c21cbda1d675cba514f201946dcd8eae17ea",
+      "bytes": 42220,
+      "modIds": [
+        "lootintegrations"
+      ],
+      "projectId": 580689,
+      "fileId": 6640968,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6640/968/lootintegrations-1.20.1-4.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "lootjs-forge-1.20.1-2.13.1.jar",
+      "sha256": "c1672330605a691b8a91b3a4d252f2d3a280f252874f1fc5fdd7cad07d13b719",
+      "bytes": 242267,
+      "modIds": [
+        "lootjs"
+      ],
+      "projectId": 570630,
+      "fileId": 7551186,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/fJFETWDN/versions/wltVDhRB/lootjs-forge-1.20.1-2.13.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "lootr-forge-1.20-0.7.35.94.jar",
+      "sha256": "01200ee5889e6bcc3c5fa8f32b7b49a4bd58e653699eeb655c6f2dd314e3ce51",
+      "bytes": 463485,
+      "modIds": [
+        "lootr"
+      ],
+      "projectId": 361276,
+      "fileId": 7263076,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7263/76/lootr-forge-1.20-0.7.35.94.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "maidensmerrymaking-1.20.1-9.jar",
+      "sha256": "47e5b8d879fadd3fb9ae1d84c38aa52c6aa039c5afe40673b9eebca812e707fc",
+      "bytes": 40371906,
+      "modIds": [
+        "maidensmerrymaking"
+      ],
+      "projectId": 430867,
+      "fileId": 7234238,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7234/238/maidensmerrymaking-1.20.1-9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "ManyIdeasChristmas-1.20.1-1.0.0.jar",
+      "sha256": "c4895db131d78fd5a17bb18858d2c7f7abdcac94a790dd4d09216f5bbf7dd49f",
+      "bytes": 643072,
+      "modIds": [
+        "manyideas_christmas"
+      ],
+      "projectId": 736753,
+      "fileId": 4628700,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4628/700/ManyIdeasChristmas-1.20.1-1.0.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ManyIdeasCore-1.20.1-1.4.2.jar",
+      "sha256": "723002fef1e7a8f008602e57598efd2d603a07a4b7fa0a4f4574ce03ad340e1c",
+      "bytes": 933519,
+      "modIds": [
+        "manyideas_core"
+      ],
+      "projectId": 433642,
+      "fileId": 4628679,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4628/679/ManyIdeasCore-1.20.1-1.4.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-bridges-3.1.0-mc1.20.1forge.jar",
+      "sha256": "beaefe9bf9ce1b28d2e6a9957d31ad0c7c0d047b856eecd29ffc2731824fd926",
+      "bytes": 684392,
+      "modIds": [
+        "mcwbridges"
+      ],
+      "projectId": 351725,
+      "fileId": 6528751,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6528/751/mcw-bridges-3.1.0-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-doors-1.1.2-mc1.20.1forge.jar",
+      "sha256": "ca3f93a513f692b28456d1df0bb562ff27564539307618602462ef0d262384a0",
+      "bytes": 1250199,
+      "modIds": [
+        "mcwdoors"
+      ],
+      "projectId": 378646,
+      "fileId": 6146379,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6146/379/mcw-doors-1.1.2-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-furniture-3.4.1-mc1.20.1forge.jar",
+      "sha256": "9f068315ac5ae7c4b76a6ac0679cde9be59d5cbf37488a477f13b95fe1cbc37d",
+      "bytes": 2174615,
+      "modIds": [
+        "mcwfurnitures"
+      ],
+      "projectId": 359540,
+      "fileId": 7255630,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7255/630/mcw-furniture-3.4.1-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-holidays-1.1.2-mc1.20.1forge.jar",
+      "sha256": "47f33b62170b45a8a4195f83b50e9df468f65027c7e309fc583e9acaeae844cc",
+      "bytes": 1054907,
+      "modIds": [
+        "mcwholidays"
+      ],
+      "projectId": 930232,
+      "fileId": 7304461,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7304/461/mcw-holidays-1.1.2-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-lights-1.1.5-mc1.20.1forge.jar",
+      "sha256": "174437555ff8b3938b5af8fa3f6efcc528fc101e90e35b89570323e4a3726f0a",
+      "bytes": 547779,
+      "modIds": [
+        "mcwlights"
+      ],
+      "projectId": 502372,
+      "fileId": 7304117,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7304/117/mcw-lights-1.1.5-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
+      "sha256": "10deb617769e9674a767a3991af4c46afd081b5de42cee326f71ef2700a14313",
+      "bytes": 708634,
+      "modIds": [
+        "mcwfences"
+      ],
+      "projectId": 453925,
+      "fileId": 7308423,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7308/423/mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-mcwpaths-1.1.1-mc1.20.1forge.jar",
+      "sha256": "9a809897462ca11c1920748b0fdf4555f05ef3650db1bd82016906795d068c9f",
+      "bytes": 812573,
+      "modIds": [
+        "mcwpaths"
+      ],
+      "projectId": 629153,
+      "fileId": 7029554,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7029/554/mcw-mcwpaths-1.1.1-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-mcwstairs-1.0.2-mc1.20.1forge.jar",
+      "sha256": "c952bf7b9eec89071d05da79f73459565847c65187b2f342fa0933c46605bfea",
+      "bytes": 554055,
+      "modIds": [
+        "mcwstairs"
+      ],
+      "projectId": 1119394,
+      "fileId": 7317580,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7317/580/mcw-mcwstairs-1.0.2-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-mcwwindows-2.4.2-mc1.20.1forge.jar",
+      "sha256": "7674d829d5a38d91ca68061e087fded92e976e3e461edcf75117e37a257e8f10",
+      "bytes": 1320692,
+      "modIds": [
+        "mcwwindows"
+      ],
+      "projectId": 363569,
+      "fileId": 7317714,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7317/714/mcw-mcwwindows-2.4.2-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-paintings-1.0.5-1.20.1forge.jar",
+      "sha256": "15cbcb45eee018bc0ceb87497834a18eb9bf372961f9e95e823054580cadfa61",
+      "bytes": 72181,
+      "modIds": [
+        "mcwpaintings"
+      ],
+      "projectId": 438116,
+      "fileId": 4848151,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4848/151/mcw-paintings-1.0.5-1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-roofs-2.3.2-mc1.20.1forge.jar",
+      "sha256": "3554317ad8d082a3d9fb5d8b387f5206e545323b4387ed1b93b7b3bf889def3f",
+      "bytes": 1864023,
+      "modIds": [
+        "mcwroofs"
+      ],
+      "projectId": 352039,
+      "fileId": 6494466,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6494/466/mcw-roofs-2.3.2-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcw-trapdoors-1.1.5-mc1.20.1forge.jar",
+      "sha256": "c2abff58334d79ea61278c6dffd941a4f4ceb5cffadf889359fd45a003738217",
+      "bytes": 604510,
+      "modIds": [
+        "mcwtrpdoors"
+      ],
+      "projectId": 400933,
+      "fileId": 7256186,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7256/186/mcw-trapdoors-1.1.5-mc1.20.1forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mcwbyg-1.20.1-1.4.jar",
+      "sha256": "41dccee239ffe557e849f3d35191161b020851ec646861e538c588f6ad89700a",
+      "bytes": 13324693,
+      "modIds": [
+        "mcwbyg"
+      ],
+      "projectId": 535960,
+      "fileId": 7253079,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7253/79/mcwbyg-1.20.1-1.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "medieval_buildings-1.20.1-1.1.3-forge.jar",
+      "sha256": "1e45593b718dbdb04a4ab228cf165afc27840e605bc44a65e0b0730b1ec1c178",
+      "bytes": 313635,
+      "modIds": [
+        "medieval_buildings"
+      ],
+      "projectId": 924590,
+      "fileId": 7251122,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7251/122/medieval_buildings-1.20.1-1.1.3-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
+      "sha256": "933e2a7e79c4594f965f7f7d00b1f28a98ec2a180ad8f9f90310a266fe5cf5d8",
+      "bytes": 37178,
+      "modIds": [
+        "melody"
+      ],
+      "projectId": 938643,
+      "fileId": 5109692,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5109/692/melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "memorysettings-1.20.1-5.9.jar",
+      "sha256": "90c2d5093da73a2dbffcf3981f02303444fbbf8371184ca9103a4d438246f2ee",
+      "bytes": 23538,
+      "modIds": [
+        "memorysettings"
+      ],
+      "projectId": 526901,
+      "fileId": 6120515,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6120/515/memorysettings-1.20.1-5.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "mes-1.4.6-1.20.jar",
+      "sha256": "222bdb29ff0ac45712b40888b83a32bbda52b1e040e429b169c591c9a7d19a61",
+      "bytes": 1140667,
+      "modIds": [
+        "mes"
+      ],
+      "projectId": 892382,
+      "fileId": 6915265,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6915/265/mes-1.4.6-1.20.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "minecraft-comes-alive-7.6.13+1.20.1-universal.jar",
+      "sha256": "b50b8fd0cc3a3e8247d5bc120dfe132eade1edc02e99458b6e008bfc6b40aecc",
+      "bytes": 13028743,
+      "modIds": [
+        "mca"
+      ],
+      "projectId": 535291,
+      "fileId": 7278627,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7278/627/minecraft-comes-alive-7.6.13%2b1.20.1-universal.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "MOAdecor HOLIDAYS 1.20.1.jar",
+      "sha256": "7f0a30e97b1a37972b468cf0b510b0dd76da64b06960289ad51d36692a0964a0",
+      "bytes": 1189873,
+      "modIds": [
+        "moa_decor_holidays"
+      ],
+      "projectId": 920001,
+      "fileId": 4784147,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4784/147/MOAdecor%20HOLIDAYS%201.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "mobtimizations-forge-1.20.1-1.0.0.jar",
+      "sha256": "660413c817a9e4081979bf4fde7ecb802490933383e4eba67ab9d33ca7f60c54",
+      "bytes": 22739,
+      "modIds": [
+        "mobtimizations"
+      ],
+      "projectId": 974401,
+      "fileId": 5135998,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5135/998/mobtimizations-forge-1.20.1-1.0.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "modernfix-forge-5.25.2+mc1.20.1.jar",
+      "sha256": "6da98d88031f2f5377c0e66fb7ebfd8da8be64c6e46a2d1b1fcf8c717b040653",
+      "bytes": 895444,
+      "modIds": [
+        "modernfix"
+      ],
+      "projectId": 790626,
+      "fileId": 7306749,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7306/749/modernfix-forge-5.25.2%2bmc1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "monolib-forge-1.20.1-2.1.0.jar",
+      "sha256": "56dad99fa50735b2ab6875717c6234e1fec05cc45d004ba44e3065b1130616de",
+      "bytes": 173882,
+      "modIds": [
+        "monolib"
+      ],
+      "projectId": 968432,
+      "fileId": 6544057,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6544/57/monolib-forge-1.20.1-2.1.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "moogs_structure_lib-1.1.0-1.20-1.20.4-forge.jar",
+      "sha256": "284e25e4b216bebf6aa2b3859bad7c0f47aa23281e658f0725484f994f85eac4",
+      "bytes": 259848,
+      "modIds": [
+        "moogs_structures"
+      ],
+      "projectId": 1337167,
+      "fileId": 7238548,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7238/548/moogs_structure_lib-1.1.0-1.20-1.20.4-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "MoogsNetherStructures-1.20-2.0.2.jar",
+      "sha256": "47654996f272b25c8f46f02f01d7dcfdf71dddaaf8752e0b180a7ead55283fc0",
+      "bytes": 1323432,
+      "modIds": [
+        "mns"
+      ],
+      "projectId": 967466,
+      "fileId": 7228596,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7228/596/MoogsNetherStructures-1.20-2.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "MoogsVoyagerStructures-1.20-5.0.3.jar",
+      "sha256": "c227a7ff54fc5a1371f011f13b6743c110b8c00437d47b6f764acc929bdfec6e",
+      "bytes": 2656217,
+      "modIds": [
+        "mvs"
+      ],
+      "projectId": 656977,
+      "fileId": 7311820,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7311/820/MoogsVoyagerStructures-1.20-5.0.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "moonlight-1.20-2.16.16-forge.jar",
+      "sha256": "6a6eedadf09f1133c44db37fa5eb5ee37aaa9c40df9fbe6ea36bc5123415b4f7",
+      "bytes": 1333455,
+      "modIds": [
+        "moonlight"
+      ],
+      "projectId": 499980,
+      "fileId": 7191950,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7191/950/moonlight-1.20-2.16.16-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "more_beautiful_torches-merged-1.20.1-3.0.0.jar",
+      "sha256": "af5b8d69675b5c50e87b024bcaa73778b32fad3b52ea6e44dadf30bc7fe2b8ee",
+      "bytes": 3806741,
+      "modIds": [
+        "more_beautiful_torches"
+      ],
+      "projectId": 860325,
+      "fileId": 5263631,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5263/631/more_beautiful_torches-merged-1.20.1-3.0.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "mowziesmobs-1.7.3.jar",
+      "sha256": "4d54374808bb4c91dc2660d67a2558dd4a79eb56ae4eeeec4e4d7446973cb0ba",
+      "bytes": 35239406,
+      "modIds": [
+        "mowziesmobs"
+      ],
+      "projectId": 250498,
+      "fileId": 6586086,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6586/86/mowziesmobs-1.7.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "MutantMonsters-v8.0.8-1.20.1-Forge.jar",
+      "sha256": "9a1835dd388a04c37acb1384e7c39650804103b3dd9d4b3910fd49022d18a4bf",
+      "bytes": 1335037,
+      "modIds": [
+        "mutantmonsters"
+      ],
+      "projectId": 852665,
+      "fileId": 7232503,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7232/503/MutantMonsters-v8.0.8-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "naturalist-5.0pre2+forge-1.20.1.jar",
+      "sha256": "2bdf7df54d5d0287016aa0f4228e426be74ce83a4ef30c7107d3010056a1d4d2",
+      "bytes": 3793857,
+      "modIds": [
+        "naturalist"
+      ],
+      "projectId": 627986,
+      "fileId": 6322818,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6322/818/naturalist-5.0pre2%2bforge-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "NaturesCompass-1.20.1-1.11.2-forge.jar",
+      "sha256": "28e05589c9e4021d9504c9eea387ed4e80adcdcd0626a9623a53754cfa69f7bf",
+      "bytes": 215119,
+      "modIds": [
+        "naturescompass"
+      ],
+      "projectId": 252848,
+      "fileId": 4712189,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4712/189/NaturesCompass-1.20.1-1.11.2-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Necronomicon-Forge-1.6.0+1.20.1.jar",
+      "sha256": "403b23457288c624a55feb90d5e813c88c23a611bc42cda397c4bfac94b4c3a3",
+      "bytes": 33251,
+      "modIds": [
+        "necronomicon"
+      ],
+      "projectId": 586157,
+      "fileId": 5772681,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5772/681/Necronomicon-Forge-1.6.0%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Neruina-2.1.2-forge+1.20.1.jar",
+      "sha256": "668f473decda11ae55facd47248476bfbaac428fd90661a28b48b7c262d1ab36",
+      "bytes": 3086403,
+      "modIds": [
+        "neruina"
+      ],
+      "projectId": 851046,
+      "fileId": 5666519,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5666/519/Neruina-2.1.2-forge%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "netherportalfix-forge-1.20-13.0.1.jar",
+      "sha256": "06f1354664aee53d4c32c83f76ed94bb72426a75b7e0eb8e415abfba3634cf4e",
+      "bytes": 217831,
+      "modIds": [
+        "netherportalfix"
+      ],
+      "projectId": 241160,
+      "fileId": 4939735,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4939/735/netherportalfix-forge-1.20-13.0.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "new_slab_variants-merged-1.20.1-3.0.1.jar",
+      "sha256": "2f30ee3fc64b35b0cd5e968b62fbd221eaa02b0076b2925b01c31abadd57e35d",
+      "bytes": 880881,
+      "modIds": [
+        "new_slab_variants"
+      ],
+      "projectId": 896385,
+      "fileId": 5725924,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5725/924/new_slab_variants-merged-1.20.1-3.0.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "oceansdelight-1.0.2-1.20.jar",
+      "sha256": "ea6ae6bd1459046b7d7fd2c515a80b6966ff2c629bdf22d6298f0a73432b932d",
+      "bytes": 90353,
+      "modIds": [
+        "oceansdelight"
+      ],
+      "projectId": 841262,
+      "fileId": 4652060,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4652/60/oceansdelight-1.0.2-1.20.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "OctoLib-FORGE-0.5.0.1+1.20.1.jar",
+      "sha256": "5bb146c691f2c5054752f006a61aab6335ecb1cd9718a9643733de5367971047",
+      "bytes": 424035,
+      "modIds": [
+        "octolib"
+      ],
+      "projectId": 916747,
+      "fileId": 6274623,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6274/623/OctoLib-FORGE-0.5.0.1%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Oh-The-Biomes-Weve-Gone-Forge-1.7.2.jar",
+      "sha256": "ada84adc2331606cb99c06e6717e3a9c210413a132a46ab164441483c2e33cf8",
+      "bytes": 19292442,
+      "modIds": [
+        "biomeswevegone"
+      ],
+      "projectId": 1070751,
+      "fileId": 7304438,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7304/438/Oh-The-Biomes-Weve-Gone-Forge-1.7.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Oh-The-Trees-Youll-Grow-forge-1.20.1-1.4.2.jar",
+      "sha256": "dd760642d8ab4720977e45cdceabfeec20343c6f597f54c95c5fef8098c7dbd5",
+      "bytes": 140928,
+      "modIds": [
+        "ohthetreesyoullgrow"
+      ],
+      "projectId": 962544,
+      "fileId": 7096323,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7096/323/Oh-The-Trees-Youll-Grow-forge-1.20.1-1.4.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Patchouli-1.20.1-84.1-FORGE.jar",
+      "sha256": "9cc38ebb5e29b350222e337b7a5a2ba238c802230a89434ce00e90ee3026d056",
+      "bytes": 642711,
+      "modIds": [
+        "patchouli"
+      ],
+      "projectId": 306770,
+      "fileId": 6164575,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6164/575/Patchouli-1.20.1-84.1-FORGE.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "PickUpNotifier-v8.0.0-1.20.1-Forge.jar",
+      "sha256": "b343d2068413d895deb45417f56d2c823fe07b173879c1b03575eebfc189011d",
+      "bytes": 102164,
+      "modIds": [
+        "pickupnotifier"
+      ],
+      "projectId": 351441,
+      "fileId": 4613538,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4613/538/PickUpNotifier-v8.0.0-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Ping-Wheel-1.12.0-forge-1.20.1.jar",
+      "sha256": "4745558853426ce9e118b584d59812c8e407819bedf17cce3467fcf061156973",
+      "bytes": 156783,
+      "modIds": [
+        "pingwheel"
+      ],
+      "projectId": 734339,
+      "fileId": 7138103,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7138/103/Ping-Wheel-1.12.0-forge-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Placebo-1.20.1-8.6.3.jar",
+      "sha256": "1cdf906cfbcbb5e5be2ef1bb721f79a24b01bd2ac559c8cdbfb7693f62421571",
+      "bytes": 282474,
+      "modIds": [
+        "placebo"
+      ],
+      "projectId": 283644,
+      "fileId": 6274231,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6274/231/Placebo-1.20.1-8.6.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Platform-forge-1.20.1-1.4.2.jar",
+      "sha256": "90a8dbe620614f4be677e43071cfaf01bbad382ad3354088d6caaf182fca7166",
+      "bytes": 1197800,
+      "modIds": [
+        "platform"
+      ],
+      "projectId": 997634,
+      "fileId": 9318515,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/9318/515/Platform-forge-1.20.1-1.4.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+      "bytes": 181437,
+      "modIds": [
+        "playeranimator"
+      ],
+      "projectId": 658587,
+      "fileId": 4587214,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "polymorph-forge-0.49.10+1.20.1.jar",
+      "sha256": "cbe63a0a1cb6ae8dbc0e29bb96d149a137cd4e714b295fa49d230994091d157f",
+      "bytes": 299601,
+      "modIds": [
+        "polymorph"
+      ],
+      "projectId": 388800,
+      "fileId": 6450982,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6450/982/polymorph-forge-0.49.10%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "puffish_attributes-0.8.0-1.20-forge.jar",
+      "sha256": "3bc82feca01bf6dfffcdf1f66eb1d3556152418cfbc25005ec4650ef15a5ea54",
+      "bytes": 235433,
+      "modIds": [
+        "puffish_attributes"
+      ],
+      "projectId": 991341,
+      "fileId": 7311412,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7311/412/puffish_attributes-0.8.0-1.20-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "puffish_skills-0.19.2-1.20-forge.jar",
+      "sha256": "b5df0b2d3561486076bdfa9318cf143d05b3eab0ccb93a009b396eee1312ca8d",
+      "bytes": 646512,
+      "modIds": [
+        "puffish_skills"
+      ],
+      "projectId": 835091,
+      "fileId": 9101387,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/hqQqvaa4/versions/zfbPzmtb/puffish_skills-0.19.2-1.20-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "PuzzlesLib-v8.1.33-1.20.1-Forge.jar",
+      "sha256": "f3077a9f817629b8e8929c1951042d1a1adc62d30b72adebd54d2b074a4faf4f",
+      "bytes": 1342987,
+      "modIds": [
+        "puzzleslib"
+      ],
+      "projectId": 495476,
+      "fileId": 6918565,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6918/565/PuzzlesLib-v8.1.33-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "radium-mc1.20.1-0.12.4+git.26c9d8e.jar",
+      "sha256": "b42584e2672d6b5329959ec2b0f342395b19389fed0ee4d86ea71072f42f77a0",
+      "bytes": 713454,
+      "modIds": [
+        "radium"
+      ],
+      "projectId": 570017,
+      "fileId": 5706069,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5706/69/radium-mc1.20.1-0.12.4%2bgit.26c9d8e.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "realmrpg_skeletons-1.1.0-forge-1.20.1.jar",
+      "sha256": "5206c8117f3869f6ea894c034f4a18d4def40ef8b0da106eb662ebd4e8ebbf36",
+      "bytes": 652022,
+      "modIds": [
+        "realmrpg_skeletons"
+      ],
+      "projectId": 916895,
+      "fileId": 6058824,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6058/824/realmrpg_skeletons-1.1.0-forge-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "refurbished_furniture-forge-1.20.1-1.0.20.jar",
+      "sha256": "480546202aa21fa07e6b1571f3e3263e5690e9804afb7c35984642bcf473bc6e",
+      "bytes": 6689588,
+      "modIds": [
+        "refurbished_furniture"
+      ],
+      "projectId": 897116,
+      "fileId": 7110922,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7110/922/refurbished_furniture-forge-1.20.1-1.0.20.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "resourcefullib-forge-1.20.1-2.1.29.jar",
+      "sha256": "b13afb95231d88e1caea5a045967e0fc291b29020b0d26ad39e6f9e9a551fee8",
+      "bytes": 432753,
+      "modIds": [
+        "resourcefullib"
+      ],
+      "projectId": 570073,
+      "fileId": 5659871,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5659/871/resourcefullib-forge-1.20.1-2.1.29.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "rhino-forge-2001.2.3-build.10.jar",
+      "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6",
+      "bytes": 1798244,
+      "modIds": [
+        "rhino"
+      ],
+      "projectId": 416294,
+      "fileId": 6186971,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/sk9knFPE/versions/uNALdylI/rhino-forge-2001.2.3-build.10.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "rightclickharvest-forge-4.6.0+1.20.1.jar",
+      "sha256": "1ed28fb16e43bd72c5ecc35f6fd0062a09f1509a86351155b175db8da240e131",
+      "bytes": 288225,
+      "modIds": [
+        "rightclickharvest"
+      ],
+      "projectId": 452834,
+      "fileId": 7025572,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7025/572/rightclickharvest-forge-4.6.0%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "SereneSeasons-forge-1.20.1-9.1.0.2.jar",
+      "sha256": "c4f1b6bcbd2c4fd8c54866cc217f455d2e8262e35ac218f8fb628c79bc76ff8e",
+      "bytes": 160887,
+      "modIds": [
+        "sereneseasons"
+      ],
+      "projectId": 291874,
+      "fileId": 6398227,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6398/227/SereneSeasons-forge-1.20.1-9.1.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "simple_villager_follow-forge-1.20.1-1.0.0.jar",
+      "sha256": "537e9328aa342eef68ece7919191a10dff4a1dd33b43edc5061ea95dd22c7ee0",
+      "bytes": 11436,
+      "modIds": [
+        "simple_villager_follow"
+      ],
+      "projectId": 1295438,
+      "fileId": 6701731,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6701/731/simple_villager_follow-forge-1.20.1-1.0.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+      "bytes": 15765792,
+      "modIds": [
+        "simplyswords"
+      ],
+      "projectId": 659887,
+      "fileId": 8746028,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "sit-1.20.1-1.3.5.jar",
+      "sha256": "e036518b740ab399e153241d73919d9650bb9d8ba0d205a32f5995a69468c6bc",
+      "bytes": 14510,
+      "modIds": [
+        "sit"
+      ],
+      "projectId": 278717,
+      "fileId": 5378497,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5378/497/sit-1.20.1-1.3.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Skiing-forge-1.20.1-1.0.1.jar",
+      "sha256": "7d937ad0f7e834327f8700b5a5357d0cb948ebe762b7cf631f9355880cfdd08e",
+      "bytes": 220780,
+      "modIds": [
+        "skiing"
+      ],
+      "projectId": 1260068,
+      "fileId": 6945224,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6945/224/Skiing-forge-1.20.1-1.0.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "skinned_lanterns-1.20.1-1.3.5.jar",
+      "sha256": "d2f79397138007e4f9332a0753242f7b9c0b69497a6d2295397ebc07c03caf92",
+      "bytes": 557294,
+      "modIds": [
+        "skinnedlanterns"
+      ],
+      "projectId": 414154,
+      "fileId": 4656953,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4656/953/skinned_lanterns-1.20.1-1.3.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "sliceanddice-forge-3.6.0.jar",
+      "sha256": "bafdcbeda044603b59eb16059829a6698c1a58d1ce865b8658e598f2718d315a",
+      "bytes": 588268,
+      "modIds": [
+        "sliceanddice"
+      ],
+      "projectId": 659674,
+      "fileId": 7184951,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/GmjmRQ0A/versions/KWLI8Ng7/sliceanddice-forge-3.6.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snowballsfreezemobs-1.20.1-3.8.jar",
+      "sha256": "18888b287fb7408e249025c7b416feec972b286b934e03e911d858108d896ee4",
+      "bytes": 30243,
+      "modIds": [
+        "snowballsfreezemobs"
+      ],
+      "projectId": 344436,
+      "fileId": 6185133,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6185/133/snowballsfreezemobs-1.20.1-3.8.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snowmancy-1.20-1.1.jar",
+      "sha256": "d557a1cefa14cbc0570119cf9e96e2562199d448984dfd95655f2085403296b3",
+      "bytes": 67327,
+      "modIds": [
+        "snowmancy"
+      ],
+      "projectId": 310088,
+      "fileId": 4582332,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4582/332/snowmancy-1.20-1.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snowpig-1.20.1-6.0.3.jar",
+      "sha256": "4101e6e136568d383fe74d51c43a383ce04055fe82a038be818cc13fb5600178",
+      "bytes": 7133502,
+      "modIds": [
+        "snowpig"
+      ],
+      "projectId": 410500,
+      "fileId": 5301670,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5301/670/snowpig-1.20.1-6.0.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "SnowRealMagic-1.20.1-Forge-10.6.5.jar",
+      "sha256": "02dbdb449bc38e3dcf33771a8cc75d50be1ebc0818080cd0e2e33a0be0231eec",
+      "bytes": 345846,
+      "modIds": [
+        "snowrealmagic"
+      ],
+      "projectId": 308663,
+      "fileId": 6888541,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6888/541/SnowRealMagic-1.20.1-Forge-10.6.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snowundertrees-1.20.1-1.4.12.jar",
+      "sha256": "5c310b07efe17072d4bd87b85a4d11b086af6d4c30217936033954e6087c4f09",
+      "bytes": 28536,
+      "modIds": [
+        "snowundertrees"
+      ],
+      "projectId": 353942,
+      "fileId": 6751711,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6751/711/snowundertrees-1.20.1-1.4.12.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snowy_tents-1.0.0 forge 1.20.1.jar",
+      "sha256": "0c7badaa4003f9aababc0b14274b2af48da42c5d1af5e3c5c72f7b9bf122fd18",
+      "bytes": 11457,
+      "modIds": [
+        "snowy_tents"
+      ],
+      "projectId": 1107833,
+      "fileId": 5748263,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5748/263/snowy_tents-1.0.0%20forge%201.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snowy-forge-2.2.1+1.20.1.jar",
+      "sha256": "5ce826dd842421d88397a2a502d717204701c6edb818ad04879e800f6f893dd0",
+      "bytes": 16900,
+      "modIds": [
+        "snowy"
+      ],
+      "projectId": 423429,
+      "fileId": 4583779,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4583/779/snowy-forge-2.2.1%2b1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snowyspirit-1.20-3.0.10.jar",
+      "sha256": "7de7c0b4b397b5675279c9c7bae630e27eb3dc4754ae7a268c59d3f24eb58138",
+      "bytes": 5362591,
+      "modIds": [
+        "snowyspirit"
+      ],
+      "projectId": 566142,
+      "fileId": 5928029,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5928/29/snowyspirit-1.20-3.0.10.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "snuffles-1.0.7.jar",
+      "sha256": "fa44292e0a649d1405b193d8c85e05dc6f774a46ee70a1c31f93056b1ef020ce",
+      "bytes": 219393,
+      "modIds": [
+        "snuffles"
+      ],
+      "projectId": 556372,
+      "fileId": 4579538,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4579/538/snuffles-1.0.7.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "sophisticatedbackpacks-1.20.1-3.24.15.1445.jar",
+      "sha256": "8ca8de627a7aefc3e2266218f01284dd5165b0c400245d71c622f47e9cdaee68",
+      "bytes": 983464,
+      "modIds": [
+        "sophisticatedbackpacks"
+      ],
+      "projectId": 422301,
+      "fileId": 7329597,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7329/597/sophisticatedbackpacks-1.20.1-3.24.15.1445.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "sophisticatedcore-1.20.1-1.2.112.1296.jar",
+      "sha256": "e15ff504b4cf56e4e750e5beae427ff3a9e70dbed4dd40d5709665839e6e8ae6",
+      "bytes": 1445838,
+      "modIds": [
+        "sophisticatedcore"
+      ],
+      "projectId": 618298,
+      "fileId": 7337962,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7337/962/sophisticatedcore-1.20.1-1.2.112.1296.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "sophisticatedstorage-1.20.1-1.4.16.1387.jar",
+      "sha256": "29c86d3c1ac7fdb818ff61038f0110e42e6df9de6ef09e1d337a670cec6d77e1",
+      "bytes": 1673642,
+      "modIds": [
+        "sophisticatedstorage"
+      ],
+      "projectId": 619320,
+      "fileId": 7326299,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7326/299/sophisticatedstorage-1.20.1-1.4.16.1387.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "sound-physics-remastered-forge-1.20.1-1.4.10.jar",
+      "sha256": "57ce3c7d5abe724d9fb82f3d068b7717a56b94b7d3ea98f90a2f9ca61c8f57b1",
+      "bytes": 203819,
+      "modIds": [
+        "sound_physics_remastered"
+      ],
+      "projectId": 535489,
+      "fileId": 6352920,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6352/920/sound-physics-remastered-forge-1.20.1-1.4.10.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "spark-1.10.53-forge.jar",
+      "sha256": "eba275ba9bb0cb5b542913c3138c6eeff6a752898266d63d125d185f26ac99ed",
+      "bytes": 3114590,
+      "modIds": [
+        "spark"
+      ],
+      "projectId": 361579,
+      "fileId": 4738952,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4738/952/spark-1.10.53-forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "stackable_stew_and_soup-merged-1.20.1-2.0.1.jar",
+      "sha256": "8a3bf445d0016d768fae8cf2ce955b1f02ed52cb6ca0a026e5dd65c5dfc3d7fb",
+      "bytes": 224882,
+      "modIds": [
+        "stackable_stew_and_soup"
+      ],
+      "projectId": 886735,
+      "fileId": 5982840,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5982/840/stackable_stew_and_soup-merged-1.20.1-2.0.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Steam_Rails-1.7.3+forge-mc1.20.1.jar",
+      "sha256": "0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf",
+      "bytes": 17042037,
+      "modIds": [
+        "railways"
+      ],
+      "projectId": 688231,
+      "fileId": 8745475,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/ZzjhlDgM/versions/7Uk6lWkU/Steam_Rails-1.7.3%2Bforge-mc1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "StrongerSnowballs-Forge-1.20.1-13.0.2.jar",
+      "sha256": "adedc837a8e8a1a73b5cdb5d2e1d3ec46ba117092323a0296a0abc6e13953cd0",
+      "bytes": 13452,
+      "modIds": [
+        "strongersnowballs"
+      ],
+      "projectId": 377548,
+      "fileId": 4714785,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4714/785/StrongerSnowballs-Forge-1.20.1-13.0.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "structure_gel-1.20.1-2.16.2.jar",
+      "sha256": "1584a5aed31c0f63e53c29d53cf4e069cdabf358e785240cc500702dc5918e3e",
+      "bytes": 966028,
+      "modIds": [
+        "structure_gel"
+      ],
+      "projectId": 378802,
+      "fileId": 5278429,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5278/429/structure_gel-1.20.1-2.16.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "structureessentials-1.20.1-4.8.jar",
+      "sha256": "fdc7cdf075d4d32bbc96760be0695aee88d0e635eeab5da3e2e7777cb08135c3",
+      "bytes": 63134,
+      "modIds": [
+        "structureessentials"
+      ],
+      "projectId": 832882,
+      "fileId": 6732854,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6732/854/structureessentials-1.20.1-4.8.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "supermartijn642configlib-1.1.8-forge-mc1.20.jar",
+      "sha256": "bea425ef7e9cd27a7fc0f4b89e00cbd0a1ee050f071ecaa9f28f7238f400f0a3",
+      "bytes": 206584,
+      "modIds": [
+        "supermartijn642configlib"
+      ],
+      "projectId": 438332,
+      "fileId": 4715408,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4715/408/supermartijn642configlib-1.1.8-forge-mc1.20.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "supermartijn642corelib-1.1.18-forge-mc1.20.1.jar",
+      "sha256": "b89c7703f909c75bff8981be7a3c7219138e01549666bd5cd5c47a1d6330489e",
+      "bytes": 515362,
+      "modIds": [
+        "supermartijn642corelib"
+      ],
+      "projectId": 454372,
+      "fileId": 6034718,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6034/718/supermartijn642corelib-1.1.18-forge-mc1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "supplementaries-1.20-3.1.41.jar",
+      "sha256": "592eaac4d90b4d75516749db6bcc1303866af6007be3ce24b9a85f19afeef70a",
+      "bytes": 13650491,
+      "modIds": [
+        "supplementaries"
+      ],
+      "projectId": 412082,
+      "fileId": 7113231,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7113/231/supplementaries-1.20-3.1.41.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "suppsquared-1.20-1.1.28.jar",
+      "sha256": "c7970f6a68139e39628471f243f88d0e2ff99c5c819af17e4a5b8452b9bc7f05",
+      "bytes": 923074,
+      "modIds": [
+        "suppsquared"
+      ],
+      "projectId": 838411,
+      "fileId": 7302713,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7302/713/suppsquared-1.20-1.1.28.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "tacz-forge-1.20.1-1.2.0-hotfix.jar",
+      "sha256": "6b26506e73cfbc8ad56c39d4da09b9463dfa7e23b8b13389b80354e526548f5d",
+      "bytes": 68740249,
+      "modIds": [
+        "tacz"
+      ],
+      "projectId": 1028108,
+      "fileId": 9623132,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/SzzJttH8/versions/4yAbMXbz/tacz-forge-1.20.1-1.2.0-hotfix.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "takesapillage-1.0.3-1.20.1.jar",
+      "sha256": "b8ebc7ea467637dc918ffa9c8eaa273f8723e6e81be93cf5f69618f8072baa11",
+      "bytes": 3758273,
+      "modIds": [
+        "takesapillage"
+      ],
+      "projectId": 635843,
+      "fileId": 4981343,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4981/343/takesapillage-1.0.3-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "tectonic-3.0.17-forge-1.20.1.jar",
+      "sha256": "c6de479b27cf090510de3f029918afc9fe17226981bd703e0002f7a25f4d8969",
+      "bytes": 322575,
+      "modIds": [
+        "tectonic"
+      ],
+      "projectId": 686836,
+      "fileId": 7197834,
+      "delivery": "download",
+      "downloadUrl": "https://cdn.modrinth.com/data/lWDHr9jE/versions/KLmvRxwh/tectonic-3.0.17-forge-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "TerraBlender-forge-1.20.1-3.0.1.10.jar",
+      "sha256": "c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1",
+      "bytes": 107532,
+      "modIds": [
+        "terrablender"
+      ],
+      "projectId": 563928,
+      "fileId": 6290448,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6290/448/TerraBlender-forge-1.20.1-3.0.1.10.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "the-orcs-1.0-FORGE-1.20.x.jar",
+      "sha256": "b205ff5bf08e13df7f539be5007be8ae156f996d01126b00e39e75c9c925eff9",
+      "bytes": 636999,
+      "modIds": [
+        "theorcs"
+      ],
+      "projectId": 976768,
+      "fileId": 5120051,
+      "delivery": "manual",
+      "officialPage": "https://www.curseforge.com/minecraft/mc-mods/the-orcs/files/5120051",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "TinySkeletons-v8.0.1-1.20.1-Forge.jar",
+      "sha256": "f413540eecf4b64df111abe74ec61cdd780315cf90d27b705bdba47388c27a28",
+      "bytes": 95935,
+      "modIds": [
+        "tinyskeletons"
+      ],
+      "projectId": 548647,
+      "fileId": 4708826,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4708/826/TinySkeletons-v8.0.1-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Tips-Forge-1.20.1-12.1.8.jar",
+      "sha256": "61a03c28d9bd7a3679c65661fe36c4780c113824f19b1e6196a5a4d37a7469e2",
+      "bytes": 130094,
+      "modIds": [
+        "tipsmod"
+      ],
+      "projectId": 306549,
+      "fileId": 5547510,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5547/510/Tips-Forge-1.20.1-12.1.8.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "tombstone-1.20.1-9.0.9.jar",
+      "sha256": "a335131063ae7231c21d902d77f1e43c018807b6a02c733daa4b9a479a32906e",
+      "bytes": 2335020,
+      "modIds": [
+        "tombstone"
+      ],
+      "projectId": 243707,
+      "fileId": 6956885,
+      "delivery": "manual",
+      "officialPage": "https://www.curseforge.com/minecraft/mc-mods/corail-tombstone/files/6956885",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "torchmaster-20.1.9.jar",
+      "sha256": "7c8984a2dc11c29147d0677958e9146a18578068bc00fbfcb1cddbaa60557682",
+      "bytes": 119348,
+      "modIds": [
+        "torchmaster"
+      ],
+      "projectId": 254268,
+      "fileId": 5849456,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5849/456/torchmaster-20.1.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "TradingPost-v8.0.2-1.20.1-Forge.jar",
+      "sha256": "6d91dd57bd388f6f99b6aed60f1590727c11955496e029d79fa7a07a94d33649",
+      "bytes": 123478,
+      "modIds": [
+        "tradingpost"
+      ],
+      "projectId": 539057,
+      "fileId": 5057539,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5057/539/TradingPost-v8.0.2-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Tumbleweed-forge-1.20.1-0.5.5.jar",
+      "sha256": "db37a99504d7d506d01504cde1502b5eb93ab835d9455cdb665603ba3fbd5da4",
+      "bytes": 128369,
+      "modIds": [
+        "tumbleweed"
+      ],
+      "projectId": 245028,
+      "fileId": 4891607,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4891/607/Tumbleweed-forge-1.20.1-0.5.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "twilightforest-1.20.1-4.3.2508-universal.jar",
+      "sha256": "0bdc89263616d1b35c32ef82c5e9c14cbd20368e2fe8b468c72a28320be7a778",
+      "bytes": 23332091,
+      "modIds": [
+        "twilightforest"
+      ],
+      "projectId": 227639,
+      "fileId": 5468648,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5468/648/twilightforest-1.20.1-4.3.2508-universal.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "UniversalBoneMeal-v8.0.1-1.20.1-Forge.jar",
+      "sha256": "3c42921f34283f5e137f6c98d3f691de3a942bb0adac3dbcb5b9311d73a86b20",
+      "bytes": 85511,
+      "modIds": [
+        "universalbonemeal"
+      ],
+      "projectId": 594013,
+      "fileId": 4699171,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4699/171/UniversalBoneMeal-v8.0.1-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "VanillaBackport-forge-1.20.1-1.2.2.jar",
+      "sha256": "d009a371a86a2d0cd48a64739035213ab24e35ad67e0fa0b7b46550b930bffb5",
+      "bytes": 65155299,
+      "modIds": [
+        "vanillabackport"
+      ],
+      "projectId": 417430,
+      "fileId": 9318528,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/9318/528/VanillaBackport-forge-1.20.1-1.2.2.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "VisualWorkbench-v8.0.1-1.20.1-Forge.jar",
+      "sha256": "915f226fa14ce274879487dd14f38af5c57e1a9ada85099501134c4c8a03897a",
+      "bytes": 82557,
+      "modIds": [
+        "visualworkbench"
+      ],
+      "projectId": 500273,
+      "fileId": 6798189,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6798/189/VisualWorkbench-v8.0.1-1.20.1-Forge.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "voicechat-forge-1.20.1-2.6.9.jar",
+      "sha256": "5adedddbe548e96e407d65979bc4357cd53b7c774603065f4420a1d5f315eb95",
+      "bytes": 4892050,
+      "modIds": [
+        "voicechat",
+        "voicechat_api"
+      ],
+      "projectId": 416089,
+      "fileId": 7343746,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/7343/746/voicechat-forge-1.20.1-2.6.9.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "waystones-forge-1.20.1-14.1.17.jar",
+      "sha256": "079aa58d6e95bee3caff622e10dcb6504efef43b803c7c21e2551201bd1ca78c",
+      "bytes": 518286,
+      "modIds": [
+        "waystones"
+      ],
+      "projectId": 245755,
+      "fileId": 6856603,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6856/603/waystones-forge-1.20.1-14.1.17.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "WitherSkeletonTweaks-1.20.1-9.1.0.jar",
+      "sha256": "40b492f768ec92b1c91fbe29df7bc53b7b5ef31b1c34acc6d07f5f5ba2315f2d",
+      "bytes": 29280,
+      "modIds": [
+        "wstweaks"
+      ],
+      "projectId": 255902,
+      "fileId": 5086320,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5086/320/WitherSkeletonTweaks-1.20.1-9.1.0.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "xercapaint-1.20.1-1.0.1.jar",
+      "sha256": "e675fa7c25b3a097db67b7729d7c9e0ff8d29377d9f08b91d336fe291abd8bc0",
+      "bytes": 400817,
+      "modIds": [
+        "xercapaint"
+      ],
+      "projectId": 350727,
+      "fileId": 5591990,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5591/990/xercapaint-1.20.1-1.0.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "xptome-1.20.1-2.2.1.jar",
+      "sha256": "5928265b95ddf073834560c6cc3a0ca997c8d2eec134a1d7fd4f1451e92a79d9",
+      "bytes": 22972,
+      "modIds": [
+        "xpbook"
+      ],
+      "projectId": 344787,
+      "fileId": 5465675,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5465/675/xptome-1.20.1-2.2.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsApi-1.20-Forge-4.0.6.jar",
+      "sha256": "101c30d01d0cf9d86190f578eb1e43bd06b64092e95662a00ef52946f472c7b1",
+      "bytes": 370524,
+      "modIds": [
+        "yungsapi"
+      ],
+      "projectId": 421850,
+      "fileId": 5769971,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5769/971/YungsApi-1.20-Forge-4.0.6.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterDesertTemples-1.20-Forge-3.0.3.jar",
+      "sha256": "5a74294725232c665b908af6e25224d111550cf69d74613e415b9f48ff150d16",
+      "bytes": 918012,
+      "modIds": [
+        "betterdeserttemples"
+      ],
+      "projectId": 631016,
+      "fileId": 4769439,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4769/439/YungsBetterDesertTemples-1.20-Forge-3.0.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+      "sha256": "93c24e4075c51da0866f3fc92322bdb60e590ac2cd78dce275460839c54c36f5",
+      "bytes": 792381,
+      "modIds": [
+        "betterdungeons"
+      ],
+      "projectId": 510089,
+      "fileId": 5271360,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5271/360/YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterEndIsland-1.20-Forge-2.0.6.jar",
+      "sha256": "05c2f43a67116f0bbca32d903b55ce1655b9319ed6554080de02bd1d0c232a83",
+      "bytes": 387111,
+      "modIds": [
+        "betterendisland"
+      ],
+      "projectId": 901344,
+      "fileId": 5193815,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5193/815/YungsBetterEndIsland-1.20-Forge-2.0.6.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterJungleTemples-1.20-Forge-2.0.5.jar",
+      "sha256": "728c0a807742356887edf7d4f736b3870b7c84007ec9c495c27da1dc0b61078d",
+      "bytes": 806652,
+      "modIds": [
+        "betterjungletemples"
+      ],
+      "projectId": 897669,
+      "fileId": 5331760,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5331/760/YungsBetterJungleTemples-1.20-Forge-2.0.5.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+      "sha256": "6632e7bcc58325098e85bcb755483de7cb3af92a5ea548f3b5c0162cbf0dc1dc",
+      "bytes": 492998,
+      "modIds": [
+        "bettermineshafts"
+      ],
+      "projectId": 389665,
+      "fileId": 4769063,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4769/63/YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar",
+      "sha256": "12cffc99dccca69d294ba5bc39c331367794b339061572a6f3773620303a2f51",
+      "bytes": 619255,
+      "modIds": [
+        "betterfortresses"
+      ],
+      "projectId": 817651,
+      "fileId": 5193465,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/5193/465/YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar",
+      "sha256": "bea2640c4afeb5231362a756d886ca4f246c7951175c91348272b3ce5d483bae",
+      "bytes": 1033262,
+      "modIds": [
+        "betteroceanmonuments"
+      ],
+      "projectId": 689238,
+      "fileId": 4883003,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4883/3/YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterStrongholds-1.20-Forge-4.0.3.jar",
+      "sha256": "054b0a1be86510ed6bd05de66a29200f13f5603c0c9eb7e62074ddc3d19cb0e4",
+      "bytes": 473564,
+      "modIds": [
+        "betterstrongholds"
+      ],
+      "projectId": 465575,
+      "fileId": 4769083,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4769/83/YungsBetterStrongholds-1.20-Forge-4.0.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+      "sha256": "24b3bdc844755e8a39571b5000d8dd829543f7b150d154016ccd926e47d06a71",
+      "bytes": 179190,
+      "modIds": [
+        "betterwitchhuts"
+      ],
+      "projectId": 631401,
+      "fileId": 4769489,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4769/489/YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsBridges-1.20-Forge-4.0.3.jar",
+      "sha256": "728e49e81a088291c75835130f59357fe772d77c1f2de91c63872579d5485f6c",
+      "bytes": 136236,
+      "modIds": [
+        "yungsbridges"
+      ],
+      "projectId": 536660,
+      "fileId": 4769518,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4769/518/YungsBridges-1.20-Forge-4.0.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YungsExtras-1.20-Forge-4.0.3.jar",
+      "sha256": "3def0d66debef6185df82f6b777ec382a59dc66da47c8f081e69cc059da1d98d",
+      "bytes": 200341,
+      "modIds": [
+        "yungsextras"
+      ],
+      "projectId": 480006,
+      "fileId": 4769514,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/4769/514/YungsExtras-1.20-Forge-4.0.3.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "zombie_variants-forge-1.0.3-1.20.1.jar",
+      "sha256": "60bbb9c896afaa48aa46d009cd196c72e0ab203908f54a7b88ec025280c992e1",
+      "bytes": 585595,
+      "modIds": [
+        "zombie_variants"
+      ],
+      "projectId": 1299553,
+      "fileId": 6826474,
+      "delivery": "download",
+      "downloadUrl": "https://edge.forgecdn.net/files/6826/474/zombie_variants-forge-1.0.3-1.20.1.jar",
+      "sideEvidence": "reviewed-install-targets, publisher side verified"
+    }
+  ],
+  "excludedClientArtifacts": [
+    {
+      "filename": "AdvancementPlaques-1.20.1-forge-1.6.9.jar",
+      "kind": "mod",
+      "sha256": "537f84f1153369d61878965846a8ead7c5eae3a6ad917b04c02521ad76182ad2",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "AmbientEnvironment-forge-1.20.1-11.0.0.1.jar",
+      "kind": "mod",
+      "sha256": "4889e05ade9095a40886db99e33abbbc50ccd931ae5052db6180da896c68d75d",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "AmbientSounds_FORGE_v6.3.1_mc1.20.1.jar",
+      "kind": "mod",
+      "sha256": "5aec1a8974bb924e1ae9e487b1d7c9eff4a8b1ca31f6b59c405e03e3d4067e23",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "athena-forge-1.20.1-3.1.2.jar",
+      "kind": "mod",
+      "sha256": "64eec9cffb8847a459536096ac396b135ffb07c7d9d13c6a47d9cd7b251276ab",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BetterAdvancements-Forge-1.20.1-0.4.2.10.jar",
+      "kind": "mod",
+      "sha256": "3ff02700a0897682a221374a1547e9e739d7b195989f9400d3a1d3b59d8a2a20",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BetterAnimationsCollection-v8.0.1-1.20.1-Forge.jar",
+      "kind": "mod",
+      "sha256": "135f30e16ca17eda6521d1427530046aa3bb489966c3f6fffba7a7d23c7f4c64",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BetterF3-7.0.2-Forge-1.20.1.jar",
+      "kind": "mod",
+      "sha256": "e46ced73bdf78a59573a7188cfbe7256353f21a67eef752dc39b5e5816fc61c0",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "betterfpsdist-1.20.1-6.0.jar",
+      "kind": "mod",
+      "sha256": "0fa8855bcdc67962f109a096381107f58917faa64c61dd99b32ae0e738aae4f7",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "BetterThirdPerson-Forge-1.20-1.9.0.jar",
+      "kind": "mod",
+      "sha256": "e8b575996cc5ff40e010161cca8923b8367ce210999da7f00487d4ce0de63755",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "catalogue-forge-1.20.1-1.8.0.jar",
+      "kind": "mod",
+      "sha256": "58445fc445546ab0db677edb9bf45bb87b99370e6483ee9080d816a9109cb210",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "chat_heads-0.14.2-forge-1.20.jar",
+      "kind": "mod",
+      "sha256": "722e5a63c3277a925c69e80bd4cba6d612ca346bdac8e8538d2dc4cefcd374aa",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "cherishedworlds-forge-6.1.7+1.20.1.jar",
+      "kind": "mod",
+      "sha256": "d9717f9a57562784b704764c2b040f14db68f12ef3fa17f66e4a02346f37dddd",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "clickadv-1.20.1-3.8.jar",
+      "kind": "mod",
+      "sha256": "5d27f4b56c450a5e2cb5e2277551507c369469653adfe84ef7b19b2b7d3ee582",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "clientcrafting-1.20.1-1.8.jar",
+      "kind": "mod",
+      "sha256": "b0954f3e1d6dabf71bd88ad870f13b0e1bd6f0ee9d7ceb047823378a8a0e0a4c",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Complementary Shaders - Reimagined",
+      "kind": "shaderpack",
+      "sha256": null,
+      "reason": "shader pack: client rendering only"
+    },
+    {
+      "filename": "Controlling-forge-1.20.1-12.0.2.jar",
+      "kind": "mod",
+      "sha256": "516308a93824119f6a1ebc75425aa21ee8f8de0c331942793a054ba6d9c24944",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "defaultoptions-forge-1.20.1-18.0.4.jar",
+      "kind": "mod",
+      "sha256": "88b89d7734a4f5d99e9464fc368428a72e5052c3570865a954cf74ef98a2581b",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "embeddium-0.3.31+mc1.20.1.jar",
+      "kind": "mod",
+      "sha256": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "entity_model_features_1.20.1-forge-3.0.7.jar",
+      "kind": "mod",
+      "sha256": "fef4f682c6143efbb228e91a3023a663e717e27928e345727363832f249afeee",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "entity_texture_features_1.20.1-forge-7.0.6.jar",
+      "kind": "mod",
+      "sha256": "93c5809268b8a7752e6ccca49a611e61368365dfe5647ec31ee263d2d95cf532",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "entityculling-forge-1.9.4-mc1.20.1.jar",
+      "kind": "mod",
+      "sha256": "0a95e730ccc81ba60e65af6b76dacf96f9e00fd391c50e9695d5fd5ace275ab7",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "EquipmentCompare-1.20.1-forge-1.3.7.jar",
+      "kind": "mod",
+      "sha256": "21805771b6fe1a05abf7c6c87689a60e97b167179ba31a5c4c2b47fb0a3b7632",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "EuphoriaPatcher-1.7.8-r5.6.1-forge.jar",
+      "kind": "mod",
+      "sha256": "4cf57a650fb1a323f6fa840c72bb6f464778116068e83d6d695faf21baa85969",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "fallingleaves-1.20.1-2.1.2.jar",
+      "kind": "mod",
+      "sha256": "6202d8241f01e21278fd5de644fd2e992824069f2cf0fc9dc6a74ab2218015b6",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "fast-ip-ping-v1.0.8-mc1.20.4-forge.jar",
+      "kind": "mod",
+      "sha256": "0ff05c1074b54e02454d7af09d4e9d0ebdaf5b960104715c097e7378d7f21c4b",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "fusion-1.2.11a-forge-mc1.20.1.jar",
+      "kind": "mod",
+      "sha256": "992b954322943e3ce9eeb16b327f8f1500a7840c62ad03fd279d4a7daa41c4c2",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "gpumemleakfix-1.20.1-1.8.jar",
+      "kind": "mod",
+      "sha256": "a7019442f1b07b1a4a875fe404d04d162905cc7fd42e0b3c843aefc7b39efc46",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Highlighter-1.20.1-forge-1.1.9.jar",
+      "kind": "mod",
+      "sha256": "8389c409257541c06789cd2287725d3df173168d9a0ebb9ff44c9b319e8b8026",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ImmediatelyFast-Forge-1.5.3+1.20.4.jar",
+      "kind": "mod",
+      "sha256": "52c617d4d289f919ac574315688192046b52e9b6d080b983e05fe767970e4ce3",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ImmersiveUI-FORGE-0.3.0.jar",
+      "kind": "mod",
+      "sha256": "7295ae6681b178ed633e951b1f4478d15b2ed7b13836038caf7d3c9427fff1ff",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "inventoryhud.forge.1.20.1-3.4.26.jar",
+      "kind": "mod",
+      "sha256": "01d9a2d1e26fffff78eb47f3e4837189e7567dde849810b1bf6d278520c1e971",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "justzoom_forge_2.1.1_MC_1.20.1.jar",
+      "kind": "mod",
+      "sha256": "778c75c388a8dffed5bfad25ab9a420dfd6c4ec3bdc1699ec6c2bab2336b5040",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "loadingbackgrounds-2.0.0-forge-1.20.X.jar",
+      "kind": "mod",
+      "sha256": "a979cd0e8e31df6084511672d6b8251d0cb24fc9778f05e67b12e3c44a780ea2",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "kind": "mod",
+      "sha256": "6c27d16aa715ac6613a55fc463739e2c7b78279e4e4c4cede299e4a2d4a70f08",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "MyServerIsCompatible-1.20-1.0.jar",
+      "kind": "mod",
+      "sha256": "74bd64fe43eefa4a81006184b7558ceff20f6579597c0c35baeb44e70cfaaf51",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "notenoughanimations-forge-1.11.1-mc1.20.1.jar",
+      "kind": "mod",
+      "sha256": "2cab06df5ef2a945bf65dd7e64b6a0dcb74e89acb4e8ac5dc9b7abee354e2e00",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "oculus-mc1.20.1-1.8.0.jar",
+      "kind": "mod",
+      "sha256": "0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "Searchables-forge-1.20.1-1.0.3.jar",
+      "kind": "mod",
+      "sha256": "c1a76e93886210574d3f298c0461241fb711e52ac22c7a04d3236840f29e6576",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "kind": "mod",
+      "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+      "reason": "reviewed-install-targets, publisher side unverified"
+    },
+    {
+      "filename": "sodiumextras-forge-1.0.7-1.20.1.jar",
+      "kind": "mod",
+      "sha256": "ce9a13c5f07e350f9c0b86af9e096aedb91cbc72996e59646da61ec724f1e4df",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "sodiumoptionsapi-forge-1.0.10-1.20.1.jar",
+      "kind": "mod",
+      "sha256": "37ec0b6248f04e856e6e5ba2066c4ded9981ce128282a9b45cdb10b67b9c8415",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "ToastControl-1.20.1-8.0.3.jar",
+      "kind": "mod",
+      "sha256": "e9923900cabbc12ffde7cc36113936f24b773bb33b22c19e4109cca52fc55ad6",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "visuality-forge-2.0.2.jar",
+      "kind": "mod",
+      "sha256": "336a9f11f9d55f2d600c56ec1a8dcba93b80534fc749b143096e129c9c9c985d",
+      "reason": "reviewed-install-targets, publisher side verified"
+    },
+    {
+      "filename": "YeetusExperimentus-Forge-2.3.1-build.6+mc1.20.1.jar",
+      "kind": "mod",
+      "sha256": "6dacf5ea0cec5d6d53e7d002d4a06ac4fa5f7ec665f3932bb6566136e6a7f8ed",
+      "reason": "reviewed-install-targets, publisher side verified"
+    }
+  ],
+  "overrides": [
+    {
+      "path": "config/christmas_festivity_common.toml",
+      "sha256": "2411edb43c97355a61a2fef16f310b4d911f2e5917dc5d32ae5a8ab31469e33b"
+    },
+    {
+      "path": "config/coldsweat/item.toml",
+      "sha256": "9e46c2620ecd84a5f44580c620d3ea5793659e71a5e7138a6eef0ae6dae98e02"
+    },
+    {
+      "path": "config/coldsweat/main.toml",
+      "sha256": "f2c956035c6c1ff06ecb8106eecb1389c9b6c537a73903b2caf64c31561117e4"
+    },
+    {
+      "path": "config/coldsweat/world.toml",
+      "sha256": "a4cae1dce87ca3df654b90354bff52f6f33ec219bca344e47064b5462918a879"
+    },
+    {
+      "path": "config/dynamictrees-common.toml",
+      "sha256": "8e8b67d47dc65b26f6994e4a9d8f3d58402dbd627b2b45645a2d13141b024567"
+    },
+    {
+      "path": "config/ftbquests/quests/chapter_groups.snbt",
+      "sha256": "d6f78449aec678aa875dda14db9a6b9c825015af43561e3b06bae9b00256697c"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/a_home.snbt",
+      "sha256": "94310272e5eeee42b9d3016d000d538eef4b8103b494291c53df2b33b6cd1e03"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/a_land.snbt",
+      "sha256": "cc51fd89ad1895fd4f92a9c99d428ce2904eea2a8e9477a60213e9b0e7908085"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/a_welcome.snbt",
+      "sha256": "a73de007b12c78cfb5cf82d8cce48e93d575f136c38042f5541ab4977582f8fc"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/b_survival.snbt",
+      "sha256": "8f386720e51593e02c1f0b5e1692c82728fff6ad4ae94a6acf4faa64ada166ca"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_bakery.snbt",
+      "sha256": "591ba24142a73bae105c219edbecf0546b139bbaf3bd1198e95533eb10da8ab8"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_guard.snbt",
+      "sha256": "078b624f658b85b5b728fe3f437f0bc6ae8ff37132287da4c0c55114a719a81a"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_hearth.snbt",
+      "sha256": "f53dcc39806a6b0f58ea80a228a836c01e05c07d8dc3e16c5743a6d7b623d9a8"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_industry.snbt",
+      "sha256": "00d7ecdf878d102031a956f3322bda10257873b2ccc4d8eef05bd01b5cb3017f"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_mountains.snbt",
+      "sha256": "33e49d0aba7f01bf06daabd498c8b5e2286a174728577376da6932455840aa3f"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_neighbours.snbt",
+      "sha256": "54cd43037c6f85d7e827c5981c1725d308caa90633025fc6eda0aa04674f263e"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_observatory.snbt",
+      "sha256": "ca4272b7dd5257f0ee92fb3a9b3236a2219714d18b5371fd3026e9c8e8b6842a"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_our_winter.snbt",
+      "sha256": "8fb797a1c42659e80cbb8c1faad5f906fe1fc2d87a3d322b51bf5b62b7852c9e"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_railway.snbt",
+      "sha256": "385de1865356dc921462a5450e8a30dff9542196c46d443ed2d4caf2a515c3e1"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_settlement.snbt",
+      "sha256": "af5d419e45df8e4b8e897e36704f635aa5271d05eb66c04514cecce848328a2e"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_shards.snbt",
+      "sha256": "52ff84baa45ce0d81ebf2e7361ba3f82224f621ce0b7e017883427e03b77b720"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/c_town.snbt",
+      "sha256": "bada81fa916f0ed0bb99bcedd02adc34b8a3a8cb34f6e0c56f246cd3297ac320"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/d_christmas_spirit.snbt",
+      "sha256": "e5a4fe88a77470cd3e626a444a3a391091a4b008a335622ee0224c175b1ea0ff"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
+      "sha256": "e9be48f714327ba9d1340ff2cb6c3e507a395f83e2d31ca383ae7cd76bce8782"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/f_craft_architecture.snbt",
+      "sha256": "cd7797e6935b31fdb68c4e362f5336884551dbc643b41b01ef5a51664adc1421"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/g_craft_engineering.snbt",
+      "sha256": "007fe82d8487bc68df852537241260ce76895ebc10a87c26846d76a311532811"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/h_craft_sorcery.snbt",
+      "sha256": "3fe4740085956df0bb2767a3825aacc112192898fc3e5a403cdccd47b5adf035"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/i_craft_steel.snbt",
+      "sha256": "88a2d3cd2fdba5a7ec929a74b988e08560dd909ba459f1b152e11331e3a4e519"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/j_craft_powder.snbt",
+      "sha256": "11c1d025f2f409d7527c1767d7187c4913a273da79ee029ea846748f1bc2ab1a"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
+      "sha256": "9f7f8f1ca07616df13efebb420a2efc334ce638ad179a0c7934c34a8aa9cfc8f"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/l_expeditions.snbt",
+      "sha256": "9a4fde9f757f0b4f1a5e87154c85edd0ab58cebc53507bc448e571b92064f86a"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
+      "sha256": "82a9a264ec6c9e9d912805ce18757bd48846005590b7541db21bb7481be1b19d"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/p_storage_logistics.snbt",
+      "sha256": "fd71e090c60df9b6b3669966ec3d82b496e76bbdf54270c6a9cab232c30ff62c"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/q_wildlife.snbt",
+      "sha256": "7f95630418249acc65a31bc8aaad641fc72a2d7a37c722296582555e886f7e83"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/r_twilight.snbt",
+      "sha256": "4745bcc9fcfcbb09c328ec87500e56c81eb0b7e28f56108a15398d532db2de35"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/s_skies.snbt",
+      "sha256": "5c1771e57fcde09f2cc4e79daf4aa5948d264bdd8dcef70fe8177477df280e58"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/t_hunts.snbt",
+      "sha256": "276a590426796813cf5ec6ec17978e197a5b97d9815173de21e55df875ba5f85"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/u_collections.snbt",
+      "sha256": "c55059ca8e0952b8084b3995dd09d0cd1458a1dd7c0015b5b8c7f9fa9c4b6bc1"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_fortress.snbt",
+      "sha256": "a4bb3ae47f858122eef0acdac5af990ef18a79f371791eae1b19a33c0c63aad1"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_longest_night.snbt",
+      "sha256": "3722b6d9f5bd3b3dfa836d34e6bfcbbb9bf2ba6db23166bb5d13357ad31883ff"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_preparations.snbt",
+      "sha256": "823a9732ffcfcc12d96901fc36b69f9a8c746c44e2c92d84b06b350899f6967e"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/v_storm.snbt",
+      "sha256": "57f9af5bc901be071d1374ddba1bc924d735a67c010867df0343cb4825882ec3"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_christmas_reborn.snbt",
+      "sha256": "c1de57071265b0c10ac9f6f1e17c58d4c7bb80705cd3d6beeb24f83fabe22eb7"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_festival.snbt",
+      "sha256": "d74d7193efbf2858ff7e27ba232ad2ad3c695c8af8b2cbb0c103e57ff611012d"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_gifts.snbt",
+      "sha256": "a9952ac2a93b36324b03ec61d44f23111490a81eacb1392d4a856a9729cfd982"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/w_star.snbt",
+      "sha256": "de9dea8a8255b9c3691f0f9474331082cbe7fe587ea96e318068f5cb0ca4aa0a"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/x_traditions.snbt",
+      "sha256": "d6fba0e36c5af8d3f28487df36bd8c98e1a6c5e806a9fd5da9555bc1f2f64441"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/y_beyond_the_star.snbt",
+      "sha256": "e1ea16846ae2c2da841b271ee73fb6ae2b32cbea234074635a3ebc56af85e141"
+    },
+    {
+      "path": "config/ftbquests/quests/data.snbt",
+      "sha256": "fdaea59b1258f34b0f16624292c9f0beb6bbb8f463465b2955980e74aa70740e"
+    },
+    {
+      "path": "config/lightmanscurrency-common.txt",
+      "sha256": "7170080e74ae71ff0b55936ad54d815791bd2f61a167735ba2c6a38a870ec6b8"
+    },
+    {
+      "path": "config/lightmanscurrency-server.txt",
+      "sha256": "7ba0b0aa8537d8ccc8a474cf288e1ba81aa6ed714ad1e40ed1b6b5fad3b0506d"
+    },
+    {
+      "path": "config/lightmanscurrency/SeasonalEvents.json",
+      "sha256": "8cc4e22e686bb0dff9f03c309d599b72b3d53fdb5bd47052fc5a143505039e3b"
+    },
+    {
+      "path": "config/mca.json",
+      "sha256": "45612c5f6aff4e24c8aeeb64b4deb032e37e54ff6e4cc2c11407c2319585578f"
+    },
+    {
+      "path": "config/sereneseasons/fertility.toml",
+      "sha256": "2128523811113140c889154503a11dbc8f6e46c5bead3061f534b328a44611d2"
+    },
+    {
+      "path": "config/sereneseasons/seasons.toml",
+      "sha256": "65d9812f79fc769011f4dd6d963df2b140cbdeca08c0cf6634172f9017b8437b"
+    },
+    {
+      "path": "config/simplyswords/loot.toml",
+      "sha256": "1a2ef888d97df32e92c52db84102e62ef21af60658b0dfa9ff2aba35568753a3"
+    },
+    {
+      "path": "config/snowrealmagic-common.yaml",
+      "sha256": "28c8d2f606d930b85f052685408e49cfd7389dff095c5602530835f202f656bf"
+    },
+    {
+      "path": "config/snowy-common.toml",
+      "sha256": "fca66566e186f1f7b463b8ce8e40ae31e4904a28b2cbd341cea9c79d69f6ec7e"
+    },
+    {
+      "path": "config/snowyspirit-common.toml",
+      "sha256": "950608236db7e6ea779a3efceac2b1c3ec3d3a26599a45e4a7ecbe7148e01346"
+    },
+    {
+      "path": "config/tacz-common.toml",
+      "sha256": "a6a7516c61f715b5f09b05a78902c5e6fe441d7beaa61f609d56f3103a8b666e"
+    },
+    {
+      "path": "config/takesapillage-common.toml",
+      "sha256": "858cbf525463b07e00deb10812afd0c8f34feddcbc190209913617a263fbda71"
+    },
+    {
+      "path": "config/winterbound/advent.json",
+      "sha256": "7df6fef10fc572b1e1939356eb056c77d9874536e1623ff6f134f7cc70fc1141"
+    },
+    {
+      "path": "config/winterbound/deepening-winter.json",
+      "sha256": "4c8014c56496730a1108f7e1772757435f596af686d6b263b3100d3156217566"
+    },
+    {
+      "path": "config/winterbound/pack.json",
+      "sha256": "f32345b1dc47b41b82a7f0311ee59b0d749d07103cd90059b93802c8ec83da34"
+    },
+    {
+      "path": "defaultconfigs/irons_spellbooks-server.toml",
+      "sha256": "0027c9b7f115137b67c74f8dc2299410f3c33bbb94734b2cac9b3e205ac5c152"
+    },
+    {
+      "path": "defaultconfigs/tacz-server.toml",
+      "sha256": "52326357bcc1bc97e05cfe0cda4b9771b57c1f8ed2293f62a4ebecc52ab2f9ce"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/bushes.json",
+      "sha256": "f05e8cc2997f93c4d764d7bdeaaf4e94ae926a2b4b04448d294c7a866aa0b2f8"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/dead_trees.json",
+      "sha256": "8445b369919f78fc137fa970dc761d1d753751f0dc23b64056f548e4dfd8fd55"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/dungeon-spawners.json",
+      "sha256": "60528288bbefe797c241ef0448f6027bd5fd7c5f2b627fedd533c678667e3387"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/end_buildings.json",
+      "sha256": "4eac72fe9f4ea7b5750409d735a837748ad338cb0d214a291c4c7cfb8f31d530"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/end_crystals.json",
+      "sha256": "52b1787994a7ab44548aa07d00f779a73ddf4b91b511bfdd484ab65bfc743f5f"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/flotsam.json",
+      "sha256": "01dc123ed737c923789cf64e1c8f70d4857dbb9e9717189328036db54ddde39a"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/fossils.json",
+      "sha256": "4966757371729b744bdb9fd7477ebbf8fbea433da0864722017c279f8285944c"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/nether_buildings.json",
+      "sha256": "bc14c6caad9095df4fcb3c681eb625d85fe68c7dd59900126911b19bd8cbe1a7"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/obsidian_structures.json",
+      "sha256": "9264a15bcd0f8ba27f4d92b3f731a5c10e9e0cbf97008f200a8ed710e7a87227"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/pillars.json",
+      "sha256": "e207b27aded446fef513e7cb4a84925f5129c77e6f028248170c61cad2b2cfb4"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/portals.json",
+      "sha256": "35feb2942eec9b98ed292f901efa8b69de92de51a8967863b1b36d699b752503"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/pyramids.json",
+      "sha256": "61b72f2a3b1e44b235149b40cbebb925709e09b59344a00a193fd0a6e0c50639"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/rocks.json",
+      "sha256": "acf3ea24bbaebf1b2febf04f3896d0fbc4231cc7ab04628f5e345bcdb3c0f019"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/ruins.json",
+      "sha256": "e5cbde0d117612c32a04c9865fc34c4d43a38b017af8c9007954faaef402f829"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/silverfish_cluster.json",
+      "sha256": "f4541982ecc43e4dddf50cfb455799def154567e85ca5163c736fecfe52619a1"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/skulls.json",
+      "sha256": "97d6f80fefb5e9d91172cd78949f504b84868620e54febf4d60c3ffb6960b48a"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/snow_piles.json",
+      "sha256": "1436f91c3742a2e5dea69885b5750ee27f00f1883a9b3378822f8cb8205ac16d"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/spawn_altars.json",
+      "sha256": "37dc24f8f4dfed962b2da7ca2c92ee0f5617b153e60b4d7dd8d96ac040b87ba5"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/spider_nests.json",
+      "sha256": "a2636d0e107c91daa63abd9371d1e2cd6a77102b4e0001444b6198149b46f696"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/temples.json",
+      "sha256": "949a82b5a9bd285ca81490873c2ec81ba066a1788574cf3f6d5ebc92c3a53b3f"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/tombs.json",
+      "sha256": "f4688107f1ecd56ca7f39685b403dba42d0285458f8eae97a0701b4f1eb6eea2"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/totems.json",
+      "sha256": "8cf869389f9660a0a6dd298fed83606fef404cbf391c79a253bb48b76b6e2722"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/towers.json",
+      "sha256": "1055dc860bf9a9b9069f841d965f136728b14780eb448cec816e2dbd4d3d1cd3"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/trees.json",
+      "sha256": "5fc9e02f315165f31e24ec437061c99a6ab543f8848d19a5611626af1ea5c17a"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/underground_bases.json",
+      "sha256": "64dce72edb666de79b634125d7ebc54550df110b43c9dd78181f12aba28d0d90"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/underground_structures.json",
+      "sha256": "9638d8ce52eec59c43446ea8e8b480629e3e88b19fa97c68ee01b29abb85f124"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/villager_structures.json",
+      "sha256": "6d5423b223629fc3a2bce59423b17081195025f9b2eefdc3ce0a0f3aca29f067"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/wall_ruins.json",
+      "sha256": "a8ff5cf833237df7da27b013776ed3f67a982f1eda54f4475793ce4a813808fa"
+    },
+    {
+      "path": "kubejs/data/additionalstructures/worldgen/structure_set/wells.json",
+      "sha256": "44b9eca8e997997a2961b46dc39eab19e843dea6f9f81ebe512328e8618302f4"
+    },
+    {
+      "path": "kubejs/data/alexsdelight/recipes/barbecue_on_a_stick.json",
+      "sha256": "e5b628964049279006a82dd8e9c10df93f2f13b7054be159656bc1677f984651"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/black_chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/ruby_chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create_confectionery/recipes/white_chocolate_recipe_6.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/blue_nether_gold_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/blue_nether_quartz_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/brimstone_nether_gold_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/brimstone_nether_quartz_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/crushing/compat/biomeswevegone/cryptic_redstone_ore.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/compat/biomeswevegone/white_sage.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/compat/biomeswevegone/winter_cyclamen.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/lolipop_flower.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/orchid.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/purple_rose.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/milling/compat/biomeswevegone/torch_ginger.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/create/recipes/pressing/compat/biomeswevegone/lush_grass_path.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/farmers_delight_christmas_neo/recipes/hot_cocoa_with_marshmallow_recipe.json",
+      "sha256": "4b8de83989c5d4414134758937e50694936b0a2a636b5605eca989a42ad8492e"
+    },
+    {
+      "path": "kubejs/data/festive_delight/recipes/spring_rolls_craft.json",
+      "sha256": "207b6079572118ed4dfcd458ce7b7ae97095312467b92300959a39dcd0340f58"
+    },
+    {
+      "path": "kubejs/data/miners_delight/recipes/insect_wrap.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/miners_delight/recipes/vegan_steak_and_potatoes.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/miners_delight/recipes/vegan_wrap.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/category.json",
+      "sha256": "122aeec0a06c05a214e38100ac1aa1943dd63880583ca4cddd475250417308a6"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/definitions.json",
+      "sha256": "590541662f23c209a72b7232440480f5fdbd65bb04e87137eb2ffefc580c17cb"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/builder/skills.json",
+      "sha256": "de44f39fd9aefade2b61438f9a1ef2010b7086e9e9945b7a038ace7f5069410a"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/category.json",
+      "sha256": "c2cf2d2e7bf69434f9fbf63ac2bed8004e82efba551a1296cc0e872ef3c855eb"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/definitions.json",
+      "sha256": "e7dfdc98f323c41f1f2d8feea3485bce99163523ef8402af6a4c00867f6c9e2b"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/engineer/skills.json",
+      "sha256": "296b64d340d856690045455571315365dc8b7f0ef7c8d52fc518ca7252d34092"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/category.json",
+      "sha256": "1e610e1aec595a0f092694c57cabff0fd86017bab8bf85c676088cf7c070ca2c"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/definitions.json",
+      "sha256": "388b38f8284a32d6008f92c41707a0647ecf5347c6cf9ca45dfd1c63cf1c8914"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/experience.json",
+      "sha256": "1fb7f7bd196a029a9e583a29d3ac8f54a8b72f7cad30d9f1ba62e9fbfc59da17"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/explorer/skills.json",
+      "sha256": "6c635bcb3999be4f8aaa32965f1e9818af88bad9db64dc091d09a39fb459b57b"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/category.json",
+      "sha256": "55a28fb100812693a2228d1d063769b1096438bfb29fdb7d73a8b8acfec01cf8"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/connections.json",
+      "sha256": "5230de08e4d539f04731a6befc55a0f1e64276b36c35522566f0a7e6793b6903"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/definitions.json",
+      "sha256": "882899d51550b191d162c91fdcf8736e15860e86184296684c4a0d4235880424"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/farmer/skills.json",
+      "sha256": "fd71416ec8b004905464790116ff9d6a66a1ca6397b832f50c2adf68f9d9be67"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/category.json",
+      "sha256": "d15cb66931f5ebd4664b2da4f3e9fb41c97e85f275453c0496e8180518765459"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/definitions.json",
+      "sha256": "1b487965c3826ffa3da164349e697b6ad798de832bc5486ba0fc5c94344e8c01"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/gunsmith/skills.json",
+      "sha256": "f2f5b82a161ee55d5e367e3f853b94036183684a17a7d7480511c55803731ca2"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/category.json",
+      "sha256": "1dca19ae1f63ec4c1f1e6032524e890f474e2b08f971cf8a8c7f06a5cb93c161"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/definitions.json",
+      "sha256": "ce13cc691f6c5f206ebc23e714429edb202aecf57b3c354bec867000cf21a7d4"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/magician/skills.json",
+      "sha256": "7a09ba5f23e840d2c866109ad65ca46744d17f944662fcb4ab2e56105e60ce5b"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/category.json",
+      "sha256": "0827e6fdc745d7fadc1f6d12876501787c777962759bb12254d9329ab75696da"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/connections.json",
+      "sha256": "e7a4c79e226fd66b43db12c79277d286ced2bb6631cd8bffee523cd5739c849d"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/definitions.json",
+      "sha256": "391d7cff0d06f2e321954668913cd529921e09ef77d50bd59874331d4266cf46"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/experience.json",
+      "sha256": "191ab8e3c02cae867c0b6162dbf384caa836f31451e3383d013502e85ec0dba3"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/categories/warrior/skills.json",
+      "sha256": "c5c8f033a3189deb133c743adc06283d31d961dc209d40ab156a55903d2611fe"
+    },
+    {
+      "path": "kubejs/data/puffish_skills/puffish_skills/config.json",
+      "sha256": "430ff13ed4fc49ac7407bc110b7b4a78f65602a09c856f54f277b47b35a3ce66"
+    },
+    {
+      "path": "kubejs/data/winterbound/forge/biome_modifier/sheep_in_cold_biomes.json",
+      "sha256": "fe4791c1d6f3b74024477eccd01189c02fb6322d5b6aefb6d5d7adf39b7749db"
+    },
+    {
+      "path": "kubejs/server_scripts/05_compat_recipes.js",
+      "sha256": "712b9a0e625bfeb7e694bdab2f2f1b28c08e4b954ab4b51d625b5113745a01d0"
+    },
+    {
+      "path": "kubejs/server_scripts/07_pack_version.js",
+      "sha256": "13ef111401d041f151891350660fd668dde18288a01cf298477c9ff785c75fcd"
+    },
+    {
+      "path": "kubejs/server_scripts/10_winter_world.js",
+      "sha256": "120c51d1ccac0eface1afbd557abfaa714fc01177ac20d3197cab341d18f7f6d"
+    },
+    {
+      "path": "kubejs/server_scripts/12_deepening_winter.js",
+      "sha256": "a10d1ce33d7a4be142d34ed6ee823792322cd9ec8e87bc7f401e1186d9c5ec86"
+    },
+    {
+      "path": "kubejs/server_scripts/20_alpha5_integration.js",
+      "sha256": "a569a10cd31881645ac7bc48cf937fb019d1c8bc2825f591ecf4df41b04d833d"
+    },
+    {
+      "path": "kubejs/server_scripts/25_campaign_definitions.js",
+      "sha256": "438e3b310931bb22508c24b68d5af1ae94a5d3c05749119d923a4ff1118b9c4c"
+    },
+    {
+      "path": "kubejs/server_scripts/26_contribution_values.js",
+      "sha256": "885bf75dda77ca9fa48a56396038883e9d35d8cab92a03a0f0b8fc408ce34be6"
+    },
+    {
+      "path": "kubejs/server_scripts/30_progression_ledger.js",
+      "sha256": "84efb81cc3d7b4adfcb5ac9aa82768c34adbcf167e2303be1d5185b391213135"
+    },
+    {
+      "path": "kubejs/server_scripts/32_commission.js",
+      "sha256": "977e8c6991d22dd4c7d2a526e00142d56057d70950cfbcb2e025743a87d34ce8"
+    },
+    {
+      "path": "kubejs/server_scripts/35_quest_tasks.js",
+      "sha256": "440894fa335cbd35472759e6089f141307bb84cb1f02fc0914cfe5c3ed0db5fc"
+    },
+    {
+      "path": "kubejs/server_scripts/40_skills.js",
+      "sha256": "27a6b93d401e211614ce6dec6b8e1daffb965d8ca8f3ce01b4cb59ec7a2f4726"
+    },
+    {
+      "path": "kubejs/server_scripts/45_toy_workshop.js",
+      "sha256": "78272589d25e847dab17c42847eb4149ec18bb5ddb741dbb460c3ad2a7fd3eec"
+    },
+    {
+      "path": "kubejs/server_scripts/50_curation.js",
+      "sha256": "dc98ca754546bd5dc4e270d47532f8f752ea6ddfa782822667e75ab63aa96f29"
+    },
+    {
+      "path": "kubejs/server_scripts/55_echoes.js",
+      "sha256": "575f654d935469952bb4173aa1644748777783b8502c9b00c77441787375429b"
+    },
+    {
+      "path": "kubejs/server_scripts/60_longest_night_definitions.js",
+      "sha256": "14d937ac18d7720c52646dbf255ed907a0a81255864a19820e2baeef27214ce4"
+    },
+    {
+      "path": "kubejs/server_scripts/61_longest_night.js",
+      "sha256": "15b0520407ed3dd8d71d4fb84438ba4256a56f16fada4bc94b326a5be879f3f4"
+    },
+    {
+      "path": "kubejs/server_scripts/70_christmas_reborn.js",
+      "sha256": "73bac788c33e21d9d569f5cec01b53677ed17fa2471a78cd84962a3d5d5ec59d"
+    },
+    {
+      "path": "kubejs/server_scripts/72_holidays.js",
+      "sha256": "b71f23d7399232fd0f88ed4cf59c1df269f163073f07c4dca561c149f53563de"
+    },
+    {
+      "path": "kubejs/server_scripts/74_reborn_tasks.js",
+      "sha256": "e934ee1274ea794d635aa18ba157b79658ce00537a99b2bc362d5c43b2c103ff"
+    },
+    {
+      "path": "kubejs/startup_scripts/10_community_blocks.js",
+      "sha256": "e021d57f87ab715d4c5b6d7ddd415214d6ce89f0d65649d0f03b7319df91701d"
+    },
+    {
+      "path": "kubejs/startup_scripts/20_toy_workshop.js",
+      "sha256": "79eb5f24875dee1b62fcf0f63c7ca5e1cef417efef61ed4dda692c492d97719e"
+    },
+    {
+      "path": "kubejs/startup_scripts/30_echoes.js",
+      "sha256": "24751f980dcdb0137aebadf2f8841c96eaed56783db247ad2eb0ea346f4526e4"
+    },
+    {
+      "path": "kubejs/startup_scripts/35_dimension_rules.js",
+      "sha256": "66d184d4f12a745787a3b7c7e1b405bff453eaed827eb0f59fa0d32147b57f23"
+    },
+    {
+      "path": "kubejs/startup_scripts/40_skill_events.js",
+      "sha256": "906a6b375b2ffd1c7d18ab4bbf8e65070bb9f776a9550eb759208805962f2d84"
+    },
+    {
+      "path": "kubejs/startup_scripts/45_boss_damage.js",
+      "sha256": "ae600a7dac856c9a1d5550a20ac8d6af9a3864cf5120abef3bc4278d856fe81e"
+    },
+    {
+      "path": "kubejs/startup_scripts/50_longest_night.js",
+      "sha256": "5cd1e90e94a61a0861f8a248960db0b9fe02475bfc8f524b4fcf7461d18fa12c"
+    },
+    {
+      "path": "kubejs/startup_scripts/60_christmas_reborn.js",
+      "sha256": "f6f820c6b01fbb23d18d28a6fdc6f6838905361175768737c5f8ed5222c50e96"
+    }
+  ],
+  "dependencyNotes": [
+    "DiagonalFences-v8.1.5-1.20.1-Forge.jar: diagonalblocks provided by a nested library",
+    "DiagonalWalls-v8.0.4-1.20.1-Forge.jar: diagonalblocks provided by a nested library",
+    "DiagonalWindows-v8.1.5-1.20.1-Forge.jar: diagonalblocks provided by a nested library",
+    "PuzzlesLib-v8.1.33-1.20.1-Forge.jar: puzzlesaccessapi provided by a nested library",
+    "artifacts-forge-9.5.16.jar: expandability provided by a nested library",
+    "create-1.20.1-6.0.8.jar: ponder provided by a nested library"
+  ]
+}

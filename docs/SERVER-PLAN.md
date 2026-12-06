@@ -1,38 +1,57 @@
-# Server and multiplayer beta plan (Batch G)
+# Server and multiplayer beta plan (Batch G, started 2026-12-06)
 
-**This is a plan only.** Nothing in it has been run. Batch G starts only after two things: the client checkpoint (the Blocking items in [RELEASE-READINESS.md](RELEASE-READINESS.md)) has passed, and the owner has approved it explicitly (ADR-017). No domain or IP address is assumed. Wherever this plan says `<host>`, the owner supplies the value.
+The owner authorized Batch G on 2026-12-06: dedicated-server preparation and private multiplayer Beta testing with
+five to ten friends on a self-hosted Proxmox server, distributed through CurseForge (ADR-066). No address, domain,
+container ID or credential is assumed anywhere; the owner creates the container and its network access.
 
-## 1. Server pack
+## 1. Server package (built)
 
-1. Regenerate `server/experimental-manifest.json` from the final inventory with `node server/Build-Experimental.mjs`. The current file still lists the JARs that removal batch m10-final-01 takes out.
-2. Leave out every JAR whose reviewed install side is client-only (`docs/inventory/server-sides.json`). The 75 JARs with an unresolved side are each booted once on a headless server. Each one is then marked server or client.
-3. `server/install-experimental.py` downloads only files the manifest allows and checks every SHA-256. No JAR is ever committed.
+- `node server/Build-Server.mjs --release` builds `dist/WinterBound-<version>-server.zip` from the exact candidate
+  lock (`mods.lock.json`) and the server-targeted overrides. The bundle holds a download plan with SHA-256 for every
+  mod, the Forge installer pin, the authored overrides, `install.py`, `wbctl`, systemd units and documentation, and
+  **no third-party JAR**. The committed `server/server-manifest.json` shows the selection for review; `--check` fails
+  when it is stale.
+- The builder refuses: a lock out of step with the inventory or overrides, a shader or resource pack on the server,
+  a server mod whose required (non-client) dependency is not met on the server, a download host outside the reviewed
+  list, developer probes or fixtures, unsafe paths, a missing pack version marker, and (with `--release`) a dirty tree.
+- Selection for 0.10.0-beta.1: **246 server JARs** (242 downloaded, 4 manual), **44 client-only artifacts excluded**
+  (43 JARs and the shader pack), **181 server overrides**. The twelve sides reviewed in Batch G are recorded in
+  `docs/inventory/server-sides.json` and stay provisional until a dedicated boot and a client join confirm them
+  ([LOCK-ISSUES.md](LOCK-ISSUES.md)).
+- Four server-required mods have CurseForge's distribution flag off. The installer accepts them only from a local
+  folder the owner fills from the official CurseForge pages, checks their hashes in preflight and refuses extra JARs.
+- `server/install.py` (`preflight`, `stage`, `verify`) installs one complete release into a staging directory and moves
+  it into `releases/<version>` only after verification. `server/wbctl` installs, activates (upgrades), rolls back,
+  backs up and restores. Operator guide: [server/README.md](../server/README.md).
 
-## 2. Host: Ubuntu LXC behind Nginx Proxy Manager
+## 2. Host: Ubuntu LXC (proposed defaults, not benchmarks)
 
-| Item | Plan |
+| Item | Proposal |
 |---|---|
-| Container | Ubuntu 24.04 LXC, 4 vCPU, 10 GB RAM (8 GB heap), 40 GB disk |
-| Java | Temurin 17 |
-| Service | `server/winterbound.service.example` under systemd, running as a dedicated `winterbound` user with no login shell. Graceful stop through `stop`. |
-| Network | The Minecraft port (25565/TCP) is forwarded directly. Minecraft traffic is not HTTP, so it does not go through Nginx Proxy Manager. NPM serves only the wiki container (see [wiki/README.md](../wiki/README.md)). |
-| Backups | A nightly world archive, with `save-off`, then `save-all flush`, the archive, then `save-on`. Keep 7 archives. Test a restore once before the beta. |
-| Pre-generation | Chunky, if a 1.20.1 Forge build is confirmed ([RESEARCH.md](RESEARCH.md)). Pre-generate a 3,000-block radius before players join. |
+| Container | Ubuntu 24.04 unprivileged LXC, 6 vCPU, 16 GB RAM, 80–100 GB disk (owner's host capacity permitting) |
+| Java | OpenJDK 17 (`openjdk-17-jre-headless`) |
+| Heap | `-Xms4G -Xmx10G`, G1 (in `data/overlay/user_jvm_args.txt`) |
+| Service | `winterbound.service` (native systemd, user `winterbound`, no login shell), console FIFO `winterbound.socket`, graceful stop through `stop` |
+| Layout | `/srv/winterbound/{releases,staging,data,backups,current}` plus `bin`, `cache`, `bundles`, `manual`, `state` |
+| Network | Minecraft TCP **25567**; Simple Voice Chat UDP **24454**. Not HTTP, so never through Nginx Proxy Manager. |
+| World | `online-mode=true`, whitelist on and enforced, 10 players, Normal; campaign profile `standard` (5–7 active) or `large` (8–10) |
+| Events | The Longest Night needs host site approval and a host start (already enforced in scripts) |
+| Backups | Nightly 05:00 online backup (save-off / flush / archive / save-on), retention 7 nightly, 4 weekly, 5 pre-upgrade, 10 manual; off-container copy to a bind mount or rsync target; restore test before relying on it |
 
-## 3. Beta acceptance
+## 3. Acceptance order
 
-The full list is in [MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md). In order:
+1. Clean boot of the exact selection in a disposable world; inspect the real logs (server README §3).
+2. Two-player checklist and siege safety: [BETA1-TWO-PLAYER.md](testing/BETA1-TWO-PLAYER.md).
+3. Backup restore test (`wbctl restore-test --boot`).
+4. Natural group play: [BETA-GROUP-PLAYTEST.md](testing/BETA-GROUP-PLAYTEST.md), with spark measurements.
+5. The rest of [MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md) as play reaches each feature.
 
-1. Two clients join and leave. The ledger and quest progress stay personal.
-2. Two players offer to the last points of a project at the same moment. The milestone is granted exactly once.
-3. Two players use the Commission: simultaneous previews and confirms, and a collection interrupted by a disconnect.
-4. A Longest Night with 2 to 4 players: Herald scaling, participant credit, and a bystander outside the arena who takes no damage.
-5. Secret Santa, a snowball round, and the festival ceremony with witnesses.
-6. A soak test with 5 to 10 players for 2 hours. Record TPS and MSPT with spark, and memory, every 10 minutes.
+A first successful boot is not production readiness.
 
-## 4. Decisions waiting on the owner
+## 4. Open decisions for the owner
 
-- Approval to start Batch G.
-- The host's sizing and its address.
-- Whether Krypton stays: it is on the investigate list for network conflicts.
-- A whitelist or an open server for the beta.
+- Container sizing on the actual host; the LAN address and external forwarding.
+- Off-container backup destination (Proxmox bind mount or another machine).
+- Whether Krypton stays (it was on the investigate list for network conflicts); decide from the first sessions' logs.
+- Friendly-fire policy for parties (record in the two-player test).
+- CurseForge project creation and uploads ([CURSEFORGE.md](CURSEFORGE.md)).

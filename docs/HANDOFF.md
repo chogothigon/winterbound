@@ -1,4 +1,11 @@
-# WinterBound handoff — 2026-12-04 (0.10.0-dev, client release candidate rc4)
+# WinterBound handoff — 2026-12-06 (Batch G, 0.10.0-beta.1)
+
+State: Batch G started (ADR-066). The repository and development instance is the CurseForge profile folder `WinterBoundOG` (renamed from `WinterBound`); a fresh `WinterBound` profile beside it is an rc4 import that the owner created, not the repo. Beta.1 = rc4 content + server package + version marker. Release record with hashes: [releases/0.10.0-beta.1.md](releases/0.10.0-beta.1.md). The server bundle installer was exercised on Windows only (`.winterbound/server-test/beta1/`, gitignored, with a 922 MB download cache); no server has booted this selection yet.
+
+First thing next session: if the owner reports the Linux boot, read `data/logs/latest.log` and `data/logs/kubejs/server.log` for ERROR lines and the `[WinterBound] pack version ...; isDedicatedServer=..., isDedicated=...` line. If `isDedicated=error`, replace `server.isDedicated()` with `server.isDedicatedServer()` in the six host checks (12_deepening_winter, 30_progression_ledger, 32_commission, 61_longest_night, 70_christmas_reborn, 72_holidays) for beta.2. Then mark the 12 side reviews' `serverBootEvidence` and record `docs/testing/beta1-server-01.json`.
+
+Building a beta: bump `pack.json` and `config/winterbound/pack.json`, `node tools/Update-Overrides.mjs`, `node tools/Build-ReleaseLock.mjs`, `node server/Build-Server.mjs` (updates the committed manifest), commit, then `node tools/Build-ClientExport.mjs` and `node server/Build-Server.mjs --release` from the clean commit, and write the release record.
+
 
 State: rc4 built (`dist/WinterBound-0.10.0-dev-rc4.zip`, SHA-256 `2e4d496c2c7258425d4fb22517672b618295e8357b457181d9a4c7518e681821`, [rc4-01](testing/rc4-01.json)), static only. It contains the rc3 playtest fixes, the 13-group questbook with 34 chapter links (ADR-065), and siege explosions that spare containers, the ward, stations and anything outside the arena. Lock issues are sorted in [LOCK-ISSUES.md](LOCK-ISSUES.md); the lock is unapproved. The owner tests gameplay personally: [RC4-OWNER-PLAYTEST.md](testing/RC4-OWNER-PLAYTEST.md) in a copied rc3 world (profile `WinterBound (8)`, world `New World (1)`), then [RC4-LAB.md](testing/RC4-LAB.md) (L1 in the rc4 profile; L2-L4 in the development instance with the local `/wbdev` fixtures). When results arrive, read the rc4 profile's `logs/kubejs/server.log` for runtime ERROR lines and record `owner-playtest-04.json`.
 

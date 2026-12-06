@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0-beta.1 (2026-12-06, private Beta, Batch G)
+
+First private multiplayer Beta candidate (ADR-066). Gameplay content is unchanged from rc4. Release record:
+[docs/releases/0.10.0-beta.1.md](docs/releases/0.10.0-beta.1.md).
+
+- **Version marker**: `config/winterbound/pack.json`; on a dedicated server each player is told the server's pack version at login (`kubejs/server_scripts/07_pack_version.js`), and the MOTD names it.
+- **Install sides**: the 12 JARs updated since their last review are recorded for their exact bytes (11 both sides, SimplyTooltips client only); the lock has 246 server artifacts, 6 open issues. Provisional until the dedicated boot and a client join.
+- **Server package**: `server/Build-Server.mjs` builds `dist/WinterBound-<version>-server.zip` from the lock (no third-party JARs; dependency closure checked; developer probes, shaders and client settings excluded; source commit and lock hash recorded) plus a client/server artifact comparison list. Replaces the alpha.4 experimental builder.
+- **Installer and host tools**: `server/install.py` (`preflight`, `stage`, `verify`; content-addressed download cache; restricted JARs from a local folder with exact hashes) and `server/wbctl` (bootstrap, preflight, install, accept-eula, activate, rollback, backup, restore, restore-test). systemd service, console socket and nightly backup timer. Operator guide `server/README.md`.
+- **Distribution**: `docs/CURSEFORGE.md` (direct ZIP now; Unlisted CurseForge project later, uploaded by the owner), `tools/Compare-CurseForgeExport.mjs`, draft project description.
+- **Testing guides**: `docs/testing/BETA1-TWO-PLAYER.md` (two-player and siege safety), `docs/testing/BETA-GROUP-PLAYTEST.md`.
+- **Wiki**: *Joining the private Beta*, a player changelog, updated known issues.
+- Client export builder now shares `tools/lib/zip.mjs` with the server builder (rc4 still rebuilds byte-identically).
+
 ## 0.10.0-dev rc4 (2026-12-04)
 
 Export `dist/WinterBound-0.10.0-dev-rc4.zip`, SHA-256 `2e4d496c2c7258425d4fb22517672b618295e8357b457181d9a4c7518e681821` ([rc4-01](docs/testing/rc4-01.json)). **Static-validated**; not yet played. It includes the rc3 owner playtest fixes below.

@@ -1,6 +1,6 @@
 # Deferred multiplayer and dedicated-server acceptance list
 
-Status: **deferred** under ADR-017. None of these checks have run, so none is passed or failed. Run them all in the stabilization phase on a Java 17 dedicated server with at least two real clients. Updated 2026-12-01.
+Status: **Batch G active** (ADR-066, 2026-12-06). None of these checks has run on the owner's server yet, so none is passed or failed. Order of work: [SERVER-PLAN.md](SERVER-PLAN.md) §3; the first owner-run session is [BETA1-TWO-PLAYER.md](testing/BETA1-TWO-PLAYER.md). Earlier sections keep their original "deferred" wording.
 
 ## Platform
 

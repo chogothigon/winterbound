@@ -20,4 +20,5 @@ Every questbook page and the mod list are generated from the pack's own source f
 ## Known issues
 
 - The thermometer's temperature display may show the wrong value. It is a known, low-priority issue in this test version and has not been diagnosed yet.
-- Multiplayer behaviour, including party quest sharing, has not yet been tested on a dedicated server.
+- 0.10.0-beta.1 is the first dedicated-server version. Multiplayer behaviour, including party quest sharing, simultaneous Commission offers and the Longest Night with several players, is being tested in this beta; report anything odd ([how](guide/beta.md#reporting-a-bug)).
+- Siege explosions in the Longest Night are designed to spare chests, machines, the Star Ward and everything outside the arena; this is not yet verified on the server, so hosts run the first siege in a test world.

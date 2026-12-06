@@ -1,6 +1,6 @@
 # Mods in the pack
 
-WinterBound 0.10.0-dev runs Minecraft 1.20.1 on Forge 47.4.6 with 289 mods. The list is generated from the pack's mod audit. Versions are exact.
+WinterBound 0.10.0-beta.1 runs Minecraft 1.20.1 on Forge 47.4.6 with 289 mods. The list is generated from the pack's mod audit. Versions are exact.
 
 | Mod | Version | What it is for | Installed on |
 |---|---|---|---|

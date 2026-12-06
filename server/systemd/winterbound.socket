@@ -1,0 +1,13 @@
+# Console input for the WinterBound server: write a command line to /run/winterbound/console
+# (wbctl console <command>). Only root and the winterbound group can write to it.
+[Unit]
+Description=WinterBound server console
+PartOf=winterbound.service
+
+[Socket]
+ListenFIFO=/run/winterbound/console
+SocketUser=winterbound
+SocketGroup=winterbound
+SocketMode=0660
+DirectoryMode=0750
+RemoveOnStop=true

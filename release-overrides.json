@@ -2394,6 +2394,26 @@
       ],
       "authoredOrLicensed": true,
       "rightsEvidence": "Original WinterBound client script: lists the craftable ski, sled and snowboard variants in JEI."
+    },
+    {
+      "path": "kubejs/server_scripts/07_pack_version.js",
+      "sha256": "13ef111401d041f151891350660fd668dde18288a01cf298477c9ff785c75fcd",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
+      "path": "config/winterbound/pack.json",
+      "sha256": "f32345b1dc47b41b82a7f0311ee59b0d749d07103cd90059b93802c8ec83da34",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "authoredOrLicensed": true,
+      "rightsEvidence": "Original WinterBound authored content"
     }
   ],
   "note": "Original framework smoke content plus scoped inherited recipe repairs; not a complete playable release export."

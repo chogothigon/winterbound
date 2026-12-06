@@ -1,0 +1,530 @@
+#!/usr/bin/env bash
+# wbctl — WinterBound @PACK_VERSION@ server control for a native Ubuntu (Proxmox LXC) host.
+#
+# Layout (WB_ROOT, default /srv/winterbound):
+#   releases/<version>   one complete, verified server release each (install.py stage); never edited by hand
+#   staging/             in-progress installs and restore tests; safe to delete when nothing is running there
+#   data/                everything that must survive upgrades: world/, server.properties, whitelist, ops, bans,
+#                        usercache, eula.txt, logs/, journeymap/, local/, and overlay/ (host files copied over a release)
+#   backups/             archives with .sha256 files; nightly-, weekly-, pre-upgrade-, manual-
+#   current -> releases/<version>   the active release (the service runs here)
+#   state/last-upgrade.env           the rollback pair: previous release + the world backup taken before the switch
+#
+# Commands (run as root):
+#   bootstrap                  create the service user, directories, tools, systemd units and config (idempotent)
+#   preflight <bundle.zip|dir> [--manual DIR]  check Java, the bundle and the manual JARs; changes nothing else
+#   install <bundle.zip|dir> [--manual DIR]    unpack a bundle and stage a verified release (live server untouched)
+#   accept-eula                record your acceptance of the Minecraft EULA in data/eula.txt (asks first)
+#   activate <version>         stop, back up, switch to an installed release, start and wait for "Done"
+#   rollback                   return to the previous release AND the world backup taken before the last activate
+#   backup [--kind K] [--offline]   consistent world backup (online: save-off/save-all flush; offline: stopped)
+#   restore <archive> [--yes]  replace data/ with an archive (old data moved aside, never deleted); server stays stopped
+#   restore-test <archive> [--boot]  extract an archive into staging and check it; --boot also starts a throwaway
+#                              server on port 25599 (no players) with the current release (needs the service stopped)
+#   verify [version]           re-check a release's mods, overrides and launcher files (default: current)
+#   status | start | stop | restart | console <command...> | log
+#   prune                      apply backup retention
+set -Eeuo pipefail
+
+CONF=${WB_CONF:-/etc/winterbound/winterbound.conf}
+# shellcheck disable=SC1090
+[ -r "$CONF" ] && . "$CONF"
+ROOT=${WB_ROOT:-/srv/winterbound}
+SERVICE=${WB_SERVICE:-winterbound}
+RUN_USER=${WB_USER:-winterbound}
+JAVA=${WB_JAVA:-/usr/lib/jvm/java-17-openjdk-amd64/bin/java}
+CONSOLE=${WB_CONSOLE:-/run/winterbound/console}
+KEEP_NIGHTLY=${WB_KEEP_NIGHTLY:-7}
+KEEP_WEEKLY=${WB_KEEP_WEEKLY:-4}
+KEEP_UPGRADE=${WB_KEEP_UPGRADE:-5}
+KEEP_MANUAL=${WB_KEEP_MANUAL:-10}
+OFFSITE_DIR=${WB_OFFSITE_DIR:-}
+OFFSITE_RSYNC=${WB_OFFSITE_RSYNC:-}
+START_TIMEOUT=${WB_START_TIMEOUT:-900}
+TEST_PORT=${WB_TEST_PORT:-25599}
+
+DATA="$ROOT/data"
+# Release paths that are links into data/ (keep in step with STATE_PATHS in install.py).
+STATE_FILES=(server.properties whitelist.json ops.json banned-ips.json banned-players.json usercache.json eula.txt)
+STATE_DIRS=(world logs crash-reports journeymap local)
+BACKUP_ITEMS=(world server.properties whitelist.json ops.json banned-ips.json banned-players.json usercache.json eula.txt journeymap local overlay)
+
+say() { printf '%s\n' "$*"; }
+die() { printf 'wbctl: %s\n' "$*" >&2; exit 1; }
+need_root() { [ "$(id -u)" -eq 0 ] || die "run as root (sudo)"; }
+as_user() { runuser -u "$RUN_USER" -- "$@"; }
+stamp() { date -u +%Y%m%dT%H%M%SZ; }
+is_active() { systemctl is-active --quiet "$SERVICE"; }
+current_version() { [ -L "$ROOT/current" ] && basename "$(readlink -f "$ROOT/current")" || true; }
+
+lock() {
+  mkdir -p "$ROOT/state"
+  exec 9>"$ROOT/state/wbctl.lock"
+  flock -n 9 || die "another wbctl operation is running"
+}
+
+console() {
+  [ -p "$CONSOLE" ] || die "server console $CONSOLE is not available (is the service running?)"
+  printf '%s\n' "$*" > "$CONSOLE"
+}
+
+# Wait until a line matching $2 appears in data/logs/latest.log after line $1 (timeout $3 seconds).
+wait_log() {
+  local from=$1 pattern=$2 limit=${3:-120} t=0
+  while [ "$t" -lt "$limit" ]; do
+    if tail -n +"$((from + 1))" "$DATA/logs/latest.log" 2>/dev/null | grep -q -- "$pattern"; then return 0; fi
+    sleep 1; t=$((t + 1))
+  done
+  return 1
+}
+log_lines() { [ -f "$DATA/logs/latest.log" ] && wc -l < "$DATA/logs/latest.log" || echo 0; }
+
+stop_server() {
+  if is_active; then
+    say "Stopping $SERVICE (the server saves every dimension first)..."
+    systemctl stop "$SERVICE"
+  fi
+  is_active && die "$SERVICE did not stop"
+  return 0
+}
+
+start_server() {
+  local since; since=$(date +%s)
+  say "Starting $SERVICE and waiting for 'Done' (up to ${START_TIMEOUT}s)..."
+  systemctl start "$SERVICE"
+  local t=0
+  while [ "$t" -lt "$START_TIMEOUT" ]; do
+    if journalctl -u "$SERVICE" --since "@$since" -o cat --no-pager 2>/dev/null | grep -q 'Done ('; then
+      say "Server started: $(journalctl -u "$SERVICE" --since "@$since" -o cat --no-pager | grep -m1 'Done (')"
+      return 0
+    fi
+    if ! systemctl is-active --quiet "$SERVICE" && ! systemctl is-activating --quiet "$SERVICE"; then
+      journalctl -u "$SERVICE" --since "@$since" -o cat --no-pager | tail -n 40 >&2
+      return 1
+    fi
+    sleep 5; t=$((t + 5))
+  done
+  say "Timed out waiting for 'Done'; check: journalctl -u $SERVICE -e" >&2
+  return 1
+}
+
+ensure_data() {
+  install -d -o "$RUN_USER" -g "$RUN_USER" -m 0750 "$DATA" "$DATA/overlay"
+  for d in "${STATE_DIRS[@]}"; do install -d -o "$RUN_USER" -g "$RUN_USER" -m 0750 "$DATA/$d"; done
+  for f in whitelist.json ops.json banned-ips.json banned-players.json usercache.json; do
+    [ -e "$DATA/$f" ] || { printf '[]\n' > "$DATA/$f"; chown "$RUN_USER:$RUN_USER" "$DATA/$f"; }
+  done
+}
+
+# Point a release's mutable paths at data/; seed data/ from the release on first use. Never deletes anything:
+# a real file or directory the release created is moved to <release>/.wb-replaced/ when data/ already has one.
+link_state() {
+  local rel=$1 p
+  ensure_data
+  if [ ! -e "$DATA/server.properties" ]; then
+    install -o "$RUN_USER" -g "$RUN_USER" -m 0640 "$rel/winterbound-defaults/server.properties" "$DATA/server.properties"
+    say "Seeded data/server.properties from the release defaults (port 25567, whitelist on, 10 players). Review it."
+  fi
+  if [ ! -e "$DATA/overlay/user_jvm_args.txt" ]; then
+    install -o "$RUN_USER" -g "$RUN_USER" -m 0640 "$rel/user_jvm_args.txt" "$DATA/overlay/user_jvm_args.txt"
+    say "Seeded data/overlay/user_jvm_args.txt (heap -Xms4G -Xmx10G). Edit it there; it survives upgrades."
+  fi
+  for p in "${STATE_FILES[@]}" "${STATE_DIRS[@]}"; do
+    if [ -L "$rel/$p" ]; then rm -f "$rel/$p"
+    elif [ -e "$rel/$p" ]; then
+      if [ ! -e "$DATA/$p" ] || { [ -d "$DATA/$p" ] && [ -z "$(ls -A "$DATA/$p")" ]; }; then
+        if [ -d "$DATA/$p" ]; then rmdir "$DATA/$p"; fi
+        mv "$rel/$p" "$DATA/$p"
+      else
+        mkdir -p "$rel/.wb-replaced"; mv "$rel/$p" "$rel/.wb-replaced/$p.$(stamp)"
+      fi
+    fi
+    ln -s "$DATA/$p" "$rel/$p"
+  done
+  chown -h "$RUN_USER:$RUN_USER" "$rel"/{server.properties,whitelist.json,ops.json,banned-ips.json,banned-players.json,usercache.json,eula.txt,world,logs,crash-reports,journeymap,local} 2>/dev/null || true
+}
+
+# Copy host-owned files from data/overlay over a release (e.g. user_jvm_args.txt, config/voicechat/...).
+apply_overlay() {
+  local rel=$1 f relpath
+  [ -d "$DATA/overlay" ] || return 0
+  while IFS= read -r -d '' f; do
+    relpath=${f#"$DATA/overlay/"}
+    case "$relpath" in mods/*|libraries/*|world/*|*..*) die "overlay may not contain $relpath";; esac
+    install -D -o "$RUN_USER" -g "$RUN_USER" -m 0640 "$f" "$rel/$relpath"
+    say "  overlay: $relpath"
+  done < <(find "$DATA/overlay" -type f -print0 | sort -z)
+}
+
+verify_release() {
+  local rel=$1
+  [ -d "$rel" ] || die "no release at $rel"
+  as_user python3 "$ROOT/bin/install.py" verify "$rel" --overlay "$DATA/overlay"
+}
+
+# Report Forge per-world server configs that the new release's defaults would have set differently. Forge copies
+# defaultconfigs/ into world/serverconfig/ only when a world is created, so existing worlds keep their files.
+serverconfig_report() {
+  local new=$1 f name
+  [ -d "$DATA/world/serverconfig" ] && [ -d "$new/defaultconfigs" ] || return 0
+  for f in "$new"/defaultconfigs/*.toml; do
+    [ -e "$f" ] || continue
+    name=$(basename "$f")
+    if [ ! -e "$DATA/world/serverconfig/$name" ]; then
+      say "  serverconfig: $name is new in this release; Forge creates it from defaults on next start"
+    elif ! cmp -s "$f" "$DATA/world/serverconfig/$name"; then
+      say "  serverconfig: world/serverconfig/$name differs from the release default (kept as is; see the release notes for any migration)"
+    fi
+  done
+}
+
+backup() {
+  local kind=manual offline=0
+  while [ $# -gt 0 ]; do case $1 in --kind) kind=$2; shift 2;; --offline) offline=1; shift;; *) die "backup: unknown option $1";; esac; done
+  case $kind in nightly|weekly|pre-upgrade|manual|pre-restore) ;; *) die "backup kind must be nightly, weekly, pre-upgrade, manual or pre-restore";; esac
+  if [ "$kind" = nightly ] && [ "$(date +%u)" = 7 ]; then kind=weekly; fi
+  [ -d "$DATA/world" ] || { say "No world yet; nothing to back up."; return 0; }
+  install -d -m 0750 "$ROOT/backups"
+  local ver; ver=$(current_version); ver=${ver:-none}
+  local name="$kind-$(stamp)-$ver" mode=offline online=0
+  local tmp="$ROOT/backups/.$name.tar.gz.part" out="$ROOT/backups/$name.tar.gz"
+  if [ "$offline" = 0 ] && is_active; then
+    mode=online; online=1
+    local n; n=$(log_lines)
+    console "save-off"
+    console "save-all flush"
+    wait_log "$n" "Saved the game" 300 || { console "save-on"; die "the server did not confirm 'Saved the game'; backup aborted"; }
+  elif [ "$offline" = 1 ]; then
+    stop_server
+  fi
+  local items=() i
+  for i in "${BACKUP_ITEMS[@]}"; do [ -e "$DATA/$i" ] && items+=("$i"); done
+  printf '{"kind":"%s","mode":"%s","release":"%s","created":"%s","host":"%s"}\n' "$kind" "$mode" "$ver" "$(date -u +%FT%TZ)" "$(hostname)" > "$DATA/BACKUP-INFO.json"
+  items+=("BACKUP-INFO.json")
+  if ! tar -C "$DATA" -czf "$tmp" "${items[@]}"; then
+    rm -f "$tmp" "$DATA/BACKUP-INFO.json"
+    if [ "$online" = 1 ]; then console "save-on"; fi
+    die "tar failed; no backup written (saving re-enabled)"
+  fi
+  rm -f "$DATA/BACKUP-INFO.json"
+  if [ "$online" = 1 ]; then console "save-on"; fi
+  mv "$tmp" "$out"
+  (cd "$ROOT/backups" && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256")
+  say "Backup ($mode): $out ($(du -h "$out" | cut -f1))"
+  offsite "$out"
+  prune
+  BACKUP_RESULT=$out
+}
+
+offsite() {
+  local f=$1 base; base=$(basename "$f")
+  if [ -n "$OFFSITE_DIR" ]; then
+    if [ -d "$OFFSITE_DIR" ]; then
+      cp "$f" "$f.sha256" "$OFFSITE_DIR/" && (cd "$OFFSITE_DIR" && sha256sum -c --quiet "$base.sha256") \
+        && say "Off-container copy verified in $OFFSITE_DIR" || say "WARNING: off-container copy to $OFFSITE_DIR failed" >&2
+    else say "WARNING: WB_OFFSITE_DIR=$OFFSITE_DIR is not mounted; no off-container copy" >&2; fi
+  fi
+  if [ -n "$OFFSITE_RSYNC" ]; then
+    rsync -a "$f" "$f.sha256" "$OFFSITE_RSYNC/" && say "Off-host copy sent to $OFFSITE_RSYNC" || say "WARNING: rsync to $OFFSITE_RSYNC failed" >&2
+  fi
+  if [ -z "$OFFSITE_DIR$OFFSITE_RSYNC" ]; then say "WARNING: no off-container copy configured (WB_OFFSITE_DIR / WB_OFFSITE_RSYNC)" >&2; fi
+}
+
+prune() {
+  local kind keep f
+  for kind in nightly weekly pre-upgrade manual; do
+    case $kind in nightly) keep=$KEEP_NIGHTLY;; weekly) keep=$KEEP_WEEKLY;; pre-upgrade) keep=$KEEP_UPGRADE;; manual) keep=$KEEP_MANUAL;; esac
+    # The rollback pair's backup is never pruned.
+    ls -1t "$ROOT/backups/$kind-"*.tar.gz 2>/dev/null | tail -n +"$((keep + 1))" | while read -r f; do
+      if [ -f "$ROOT/state/last-upgrade.env" ] && grep -qF "$f" "$ROOT/state/last-upgrade.env"; then continue; fi
+      rm -f "$f" "$f.sha256"; say "Pruned $(basename "$f")"
+    done || true
+  done
+}
+
+check_archive() {
+  local a=$1
+  [ -f "$a" ] || die "no archive $a"
+  [ -f "$a.sha256" ] || die "no checksum file $a.sha256"
+  (cd "$(dirname "$a")" && sha256sum -c --quiet "$(basename "$a").sha256") || die "checksum mismatch for $a"
+}
+
+extract_archive() {
+  local a=$1 dest=$2
+  install -d -o "$RUN_USER" -g "$RUN_USER" -m 0750 "$dest"
+  tar -C "$dest" -xzf "$a"
+  chown -R "$RUN_USER:$RUN_USER" "$dest"
+  [ -f "$dest/world/level.dat" ] || die "archive has no world/level.dat"
+}
+
+cmd_bootstrap() {
+  need_root
+  local here; here=$(cd "$(dirname "$0")" && pwd)
+  [ -f "$here/install.py" ] || die "run bootstrap from an unpacked bundle (install.py not found next to wbctl)"
+  command -v python3 >/dev/null || die "python3 is missing (apt install python3)"
+  command -v runuser >/dev/null && command -v flock >/dev/null || die "util-linux tools missing"
+  id "$RUN_USER" >/dev/null 2>&1 || useradd --system --home-dir "$ROOT" --no-create-home --shell /usr/sbin/nologin "$RUN_USER"
+  install -d -o "$RUN_USER" -g "$RUN_USER" -m 0750 "$ROOT" "$ROOT/releases" "$ROOT/staging" "$ROOT/cache" "$ROOT/bundles" "$ROOT/manual"
+  install -d -o root -g root -m 0750 "$ROOT/backups" "$ROOT/state"
+  install -d -o root -g root -m 0755 "$ROOT/bin" /etc/winterbound
+  install -m 0755 "$here/wbctl" "$ROOT/bin/wbctl"
+  install -m 0755 "$here/install.py" "$ROOT/bin/install.py"
+  ln -sf "$ROOT/bin/wbctl" /usr/local/sbin/wbctl
+  [ -e /etc/winterbound/winterbound.conf ] || install -m 0644 "$here/defaults/winterbound.conf" /etc/winterbound/winterbound.conf
+  local u changed=0
+  for u in winterbound.service winterbound.socket winterbound-backup.service winterbound-backup.timer; do
+    if ! cmp -s "$here/systemd/$u" "/etc/systemd/system/$u"; then
+      [ -e "/etc/systemd/system/$u" ] && cp "/etc/systemd/system/$u" "/etc/systemd/system/$u.bak-$(stamp)"
+      install -m 0644 "$here/systemd/$u" "/etc/systemd/system/$u"; changed=1
+    fi
+  done
+  [ "$changed" = 1 ] && systemctl daemon-reload
+  ensure_data
+  say "Bootstrap complete: tools in $ROOT/bin, units in /etc/systemd/system, settings in /etc/winterbound/winterbound.conf."
+  say "Java: $("$JAVA" -version 2>&1 | head -n1 || echo "not found at $JAVA")"
+}
+
+# Unpack a bundle ZIP into bundles/ (or accept an unpacked bundle directory); prints the directory.
+unpack_bundle() {
+  local src=$1 dir=$1
+  if [ -f "$src" ]; then
+    local name; name=$(basename "$src" .zip)
+    dir="$ROOT/bundles/$name"
+    if [ -e "$dir" ]; then
+      python3 -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); sys.exit(0 if z.read(sys.argv[3]+"/server-manifest.json")==open(sys.argv[2],"rb").read() else 1)'         "$src" "$dir/server-manifest.json" "$name" || die "$dir exists with a different manifest; move it aside first"
+    else
+      install -d -o "$RUN_USER" -g "$RUN_USER" "$ROOT/bundles/.unpack-$name"
+      python3 -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$src" "$ROOT/bundles/.unpack-$name"
+      mv "$ROOT/bundles/.unpack-$name/$name" "$dir" && rmdir "$ROOT/bundles/.unpack-$name"
+    fi
+    chmod 0755 "$dir/install.py" "$dir/wbctl"
+  fi
+  [ -f "$dir/install.py" ] && [ -f "$dir/server-manifest.json" ] || die "$dir is not a WinterBound server bundle"
+  chown -R "$RUN_USER:$RUN_USER" "$dir"
+  printf '%s
+' "$dir"
+}
+
+bundle_args() {
+  BUNDLE_SRC=${1:-}; MANUAL_DIR="$ROOT/manual"; shift || true
+  while [ $# -gt 0 ]; do case $1 in --manual) MANUAL_DIR=$2; shift 2;; *) die "unknown option $1";; esac; done
+  [ -n "$BUNDLE_SRC" ] || die "usage: wbctl install|preflight <bundle.zip|bundle dir> [--manual DIR]"
+  [ -d "$MANUAL_DIR" ] && chown -R "$RUN_USER:$RUN_USER" "$MANUAL_DIR"
+  return 0
+}
+
+cmd_preflight() {
+  need_root; bundle_args "$@"
+  local dir; dir=$(unpack_bundle "$BUNDLE_SRC")
+  cd "$ROOT" && as_user python3 "$dir/install.py" preflight --root "$ROOT" --manual "$MANUAL_DIR" --java "$JAVA"
+}
+
+cmd_install() {
+  need_root; lock; bundle_args "$@"
+  local dir; dir=$(unpack_bundle "$BUNDLE_SRC")
+  if ! cmp -s "$dir/wbctl" "$ROOT/bin/wbctl" || ! cmp -s "$dir/install.py" "$ROOT/bin/install.py"; then
+    say "This bundle has newer tools. Run first:  $dir/wbctl bootstrap   (then repeat this install)"; exit 1
+  fi
+  (cd "$ROOT" && as_user python3 "$dir/install.py" stage --root "$ROOT" --manual "$MANUAL_DIR" --java "$JAVA")
+}
+
+cmd_accept_eula() {
+  need_root
+  say "The Minecraft End User License Agreement: https://aka.ms/MinecraftEULA"
+  if [ "${1:-}" != "--i-have-read-and-accept-the-eula" ]; then
+    read -r -p "Type 'I accept' to accept it for this server: " answer
+    [ "$answer" = "I accept" ] || die "not accepted; nothing changed"
+  fi
+  ensure_data
+  printf '#Accepted by the server owner with wbctl on %s\neula=true\n' "$(date -u +%FT%TZ)" > "$DATA/eula.txt"
+  chown "$RUN_USER:$RUN_USER" "$DATA/eula.txt"
+  say "Recorded in $DATA/eula.txt"
+}
+
+cmd_activate() {
+  need_root; lock
+  local ver=${1:-}; [ -n "$ver" ] || die "usage: wbctl activate <version>"
+  local new="$ROOT/releases/$ver" old; old=$(current_version)
+  [ -d "$new" ] || die "release $ver is not installed (wbctl install first)"
+  grep -q '^eula=true' "$DATA/eula.txt" 2>/dev/null || die "the Minecraft EULA has not been accepted: run wbctl accept-eula"
+  say "Preflight: verifying release $ver"
+  verify_release "$new" || die "release $ver failed verification; nothing changed"
+  [ "$old" = "$ver" ] && say "Release $ver is already current; re-linking and restarting."
+  stop_server
+  local bk=""
+  if [ -d "$DATA/world" ] && [ -n "$(ls -A "$DATA/world" 2>/dev/null)" ]; then
+    backup --kind pre-upgrade --offline; bk=$BACKUP_RESULT
+  fi
+  link_state "$new"
+  apply_overlay "$new"
+  serverconfig_report "$new"
+  verify_release "$new" || die "release $ver failed verification after linking; current is unchanged ($old)"
+  if [ -n "$old" ] && [ "$old" != "$ver" ]; then
+    printf 'FROM_RELEASE=%s\nTO_RELEASE=%s\nBACKUP=%s\nTIME=%s\n' "$old" "$ver" "$bk" "$(date -u +%FT%TZ)" > "$ROOT/state/last-upgrade.env"
+  fi
+  ln -sfn "releases/$ver" "$ROOT/.current.new" && mv -T "$ROOT/.current.new" "$ROOT/current"
+  say "current -> releases/$ver"
+  systemctl enable "$SERVICE" >/dev/null 2>&1 || true
+  if start_server; then
+    say "Activated $ver. Join with a client on the same pack version before opening the server to players."
+  else
+    say "The server did not reach 'Done'. Inspect the log; to return to $old with its world backup: wbctl rollback" >&2
+    exit 1
+  fi
+}
+
+cmd_rollback() {
+  need_root; lock
+  [ -f "$ROOT/state/last-upgrade.env" ] || die "no rollback pair recorded"
+  # shellcheck disable=SC1091
+  . "$ROOT/state/last-upgrade.env"
+  [ -d "$ROOT/releases/$FROM_RELEASE" ] || die "previous release $FROM_RELEASE is missing"
+  [ -n "$BACKUP" ] || die "the last activation had no world backup; restore one by hand with wbctl restore"
+  check_archive "$BACKUP"
+  say "Rolling back $TO_RELEASE -> $FROM_RELEASE with the world backup from before the upgrade:"
+  say "  $BACKUP"
+  say "Progress made since then is NOT kept in the restored world (the current data is moved aside, not deleted)."
+  [ "${1:-}" = "--yes" ] || { read -r -p "Type 'roll back' to continue: " a; [ "$a" = "roll back" ] || die "cancelled"; }
+  stop_server
+  restore_data "$BACKUP"
+  link_state "$ROOT/releases/$FROM_RELEASE"
+  apply_overlay "$ROOT/releases/$FROM_RELEASE"
+  verify_release "$ROOT/releases/$FROM_RELEASE" || die "previous release failed verification"
+  ln -sfn "releases/$FROM_RELEASE" "$ROOT/.current.new" && mv -T "$ROOT/.current.new" "$ROOT/current"
+  mv "$ROOT/state/last-upgrade.env" "$ROOT/state/rolled-back-$(stamp).env"
+  start_server || die "the previous release did not start; see journalctl -u $SERVICE"
+}
+
+restore_data() {
+  local a=$1 ts; ts=$(stamp)
+  local tmp="$ROOT/staging/restore-$ts"
+  extract_archive "$a" "$tmp"
+  rm -f "$tmp/BACKUP-INFO.json"
+  if [ -d "$DATA" ]; then mv "$DATA" "$ROOT/data.before-restore-$ts"; say "Previous data kept at $ROOT/data.before-restore-$ts"; fi
+  mv "$tmp" "$DATA"
+  # Logs and crash reports are not in backups; carry the old ones over so nothing is lost.
+  local d
+  for d in logs crash-reports; do
+    [ -d "$ROOT/data.before-restore-$ts/$d" ] && [ ! -e "$DATA/$d" ] && cp -a "$ROOT/data.before-restore-$ts/$d" "$DATA/$d"
+  done
+  ensure_data
+}
+
+cmd_restore() {
+  need_root; lock
+  local a=${1:-}; [ -n "$a" ] || die "usage: wbctl restore <archive> [--yes]"
+  check_archive "$a"
+  local info; info=$(tar -xzOf "$a" BACKUP-INFO.json 2>/dev/null || echo '{}')
+  say "Archive: $a"; say "  $info"
+  local cur; cur=$(current_version)
+  case $info in *"\"release\":\"$cur\""*) ;; *) say "WARNING: this backup was made with a different release than the current one ($cur). A world saved by a newer release may not load in an older one. Activate the matching release afterwards if needed." >&2;; esac
+  [ "${2:-}" = "--yes" ] || { read -r -p "Type 'restore' to replace the live data (moved aside, not deleted): " x; [ "$x" = restore ] || die "cancelled"; }
+  stop_server
+  backup --kind pre-restore --offline || true
+  restore_data "$a"
+  [ -n "$cur" ] && link_state "$ROOT/releases/$cur"
+  say "Restored. The server is stopped; start it with: wbctl start"
+}
+
+cmd_restore_test() {
+  need_root; lock
+  local a=${1:-} boot=0; [ -n "$a" ] || die "usage: wbctl restore-test <archive> [--boot]"
+  [ "${2:-}" = "--boot" ] && boot=1
+  check_archive "$a"
+  local t="$ROOT/staging/restore-test-$(stamp)"
+  extract_archive "$a" "$t/data"
+  say "Archive extracted to $t/data"
+  say "  $(cat "$t/data/BACKUP-INFO.json" 2>/dev/null || echo 'no BACKUP-INFO.json')"
+  say "  level.dat: ok; dimensions: $(find "$t/data/world" -maxdepth 3 -name region -type d | wc -l); size $(du -sh "$t/data/world" | cut -f1)"
+  for d in ftbquests ftbteams ftbchunks serverconfig; do
+    [ -e "$t/data/world/$d" ] && say "  world/$d present" || say "  world/$d not present (normal if the feature was never used)"
+  done
+  [ -f "$t/data/whitelist.json" ] && say "  whitelist entries: $(grep -c '"uuid"' "$t/data/whitelist.json" || true)"
+  if [ "$boot" = 1 ]; then
+    is_active && die "--boot needs the live service stopped (memory and the same release files)"
+    local rel; rel=$(readlink -f "$ROOT/current"); [ -d "$rel" ] || die "no current release"
+    say "Copying the current release into $t/run (state paths excluded)..."
+    install -d -o "$RUN_USER" -g "$RUN_USER" "$t/run"
+    local e
+    for e in "$rel"/* "$rel"/.[!.]*; do
+      [ -e "$e" ] || continue
+      case $(basename "$e") in world|server.properties|whitelist.json|ops.json|banned-ips.json|banned-players.json|usercache.json|eula.txt|logs|crash-reports|journeymap|local|.wb-replaced) continue;; esac
+      cp -a "$e" "$t/run/"
+    done
+    for e in world whitelist.json ops.json banned-ips.json banned-players.json usercache.json journeymap local; do [ -e "$t/data/$e" ] && cp -a "$t/data/$e" "$t/run/"; done
+    sed -e "s/^server-port=.*/server-port=$TEST_PORT/" -e 's/^white-list=.*/white-list=true/' -e 's/^enforce-whitelist=.*/enforce-whitelist=true/' "$t/data/server.properties" > "$t/run/server.properties"
+    printf '[]\n' > "$t/run/whitelist.json"; printf 'eula=true\n' > "$t/run/eula.txt"
+    [ -f "$DATA/overlay/user_jvm_args.txt" ] && cp "$DATA/overlay/user_jvm_args.txt" "$t/run/user_jvm_args.txt"
+    chown -R "$RUN_USER:$RUN_USER" "$t/run"
+    say "Booting the restored world on port $TEST_PORT with an empty whitelist..."
+    local fifo="$t/console"; mkfifo "$fifo"; chown "$RUN_USER" "$fifo"
+    ( cd "$t/run" && exec runuser -u "$RUN_USER" -- "$JAVA" @user_jvm_args.txt @"$(ls libraries/net/minecraftforge/forge/*/unix_args.txt)" nogui < "$fifo" > "$t/console.log" 2>&1 ) &
+    local pid=$! k=0
+    exec 8>"$fifo"
+    while [ "$k" -lt "$START_TIMEOUT" ] && kill -0 "$pid" 2>/dev/null; do
+      grep -q 'Done (' "$t/console.log" && break; sleep 5; k=$((k + 5))
+    done
+    if grep -q 'Done (' "$t/console.log"; then
+      say "Restored world booted: $(grep -m1 'Done (' "$t/console.log")"
+      printf 'stop\n' >&8; wait "$pid" || true; exec 8>&-
+      say "Stopped cleanly. Console log: $t/console.log. Delete $t when you are satisfied."
+    else
+      exec 8>&-; kill "$pid" 2>/dev/null || true
+      die "restored world did not reach 'Done'; see $t/console.log"
+    fi
+  else
+    say "Archive is readable and complete. Add --boot (with the service stopped) to start it once as a throwaway server."
+  fi
+}
+
+cmd_run() {
+  # systemd ExecStart: run the current release in the foreground with the pinned Java 17.
+  cd "$ROOT/current"
+  "$JAVA" -version 2>&1 | grep -q 'version "17' || die "$JAVA is not Java 17 (set WB_JAVA in $CONF)"
+  local args; args=$(ls libraries/net/minecraftforge/forge/*/unix_args.txt | head -n1)
+  exec "$JAVA" @user_jvm_args.txt @"$args" nogui
+}
+
+cmd_stop_hook() {
+  # systemd ExecStop: ask the server to save and stop, then wait for the process to exit.
+  local pid=${1:-}
+  [ -p "$CONSOLE" ] && printf 'stop\n' > "$CONSOLE" || true
+  [ -n "$pid" ] || exit 0
+  while kill -0 "$pid" 2>/dev/null; do sleep 1; done
+}
+
+cmd_status() {
+  say "current release: $(current_version)"
+  say "installed: $(ls -1 "$ROOT/releases" 2>/dev/null | tr '\n' ' ')"
+  systemctl --no-pager status "$SERVICE" | head -n 5 || true
+  [ -f "$ROOT/state/last-upgrade.env" ] && { say "rollback pair:"; sed 's/^/  /' "$ROOT/state/last-upgrade.env"; }
+  say "latest backups:"; ls -1t "$ROOT/backups/"*.tar.gz 2>/dev/null | head -n 5 | sed 's/^/  /' || true
+}
+
+main() {
+  local c=${1:-help}; shift || true
+  case $c in
+    bootstrap) cmd_bootstrap "$@";;
+    preflight) cmd_preflight "$@";;
+    install) cmd_install "$@";;
+    accept-eula) cmd_accept_eula "$@";;
+    activate) cmd_activate "$@";;
+    rollback) cmd_rollback "$@";;
+    backup) need_root; lock; backup "$@";;
+    restore) cmd_restore "$@";;
+    restore-test) cmd_restore_test "$@";;
+    verify) local v=${1:-$(current_version)}; verify_release "$ROOT/releases/$v";;
+    prune) need_root; prune;;
+    status) cmd_status;;
+    start) need_root; start_server;;
+    stop) need_root; stop_server;;
+    restart) need_root; stop_server; start_server;;
+    console) need_root; console "$@";;
+    log) journalctl -u "$SERVICE" -f;;
+    run) cmd_run;;
+    _stop-hook) cmd_stop_hook "$@";;
+    help|-h|--help) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0";;
+    *) die "unknown command $c (wbctl help)";;
+  esac
+}
+main "$@"

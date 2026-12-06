@@ -1,0 +1,11 @@
+# Nightly WinterBound world backup (online: save-off, save-all flush, archive, save-on), retention and the
+# off-container copy configured in /etc/winterbound/winterbound.conf.
+[Unit]
+Description=WinterBound nightly backup
+After=winterbound.service
+
+[Service]
+Type=oneshot
+ExecStart=/srv/winterbound/bin/wbctl backup --kind nightly
+Nice=10
+IOSchedulingClass=idle

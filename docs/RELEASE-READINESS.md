@@ -62,7 +62,7 @@ Everything listed in [MULTIPLAYER-ACCEPTANCE.md](MULTIPLAYER-ACCEPTANCE.md):
 - Secret Santa and snowball rounds with real players;
 - a soak test with 5 to 10 players.
 
-The [server plan](SERVER-PLAN.md) is only a plan; nothing has been deployed. `server/experimental-manifest.json` still lists the JARs from before m10-final-01. It is regenerated in Batch G.
+Batch G started 2026-12-06 ([server plan](SERVER-PLAN.md)): the lock-driven `server/server-manifest.json` and the Beta.1 server bundle replace the alpha.4 experimental manifest. Nothing has been deployed to the owner's host yet.
 
 ## Already passed (kept for reference)
 

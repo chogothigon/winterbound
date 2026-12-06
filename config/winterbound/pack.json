@@ -1,0 +1,5 @@
+{
+  "name": "WinterBound",
+  "version": "0.10.0-beta.1",
+  "note": "Pack version marker. The server announces it to every player at login, so friends can match their CurseForge profile to the server. Written by the release process; keep it equal to pack.json version."
+}

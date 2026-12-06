@@ -1,5 +1,13 @@
 # Lockfile and packaging strategy
 
+**Current (0.10.0-beta.1, 2026-12-06).** One source commit and one lock give both outputs: `node tools/Build-ClientExport.mjs`
+(CurseForge client ZIP) and `node server/Build-Server.mjs --release` (private server bundle, no third-party JARs, see
+[server/README.md](../server/README.md)). Both share the deterministic ZIP writer `tools/lib/zip.mjs`. The builder writes
+`dist/WinterBound-<version>-artifacts.tsv`, one line per lock artifact and override with its client and server
+targets, for comparing the pair. `node tools/Compare-CurseForgeExport.mjs <zip>` compares any modpack ZIP (including the
+CurseForge app's own export) with the lock. Release records live in `docs/releases/`. The paragraphs below are the
+historical alpha.4 description; the experimental builder and manifest they name were removed in Batch G.
+
 Alpha.4 has **301 candidate client-distribution JARs**, an explicit 256-JAR experimental dedicated selection and **67 authored overrides**. Run `node server/Build-Experimental.mjs` for a source-only download/staging bundle; follow [Ubuntu instructions](../server/README.md). The Python installer resolves pinned HTTPS artifacts and verifies SHA-256; no third-party JARs, worlds or personal settings are bundled. `--stage-local` additionally copies verified installed bytes into the ignored isolated test runtime, refusing stale JARs until deliberately quarantined.
 
 The [experimental manifest](../server/experimental-manifest.json) is not an approved release lock. [Side review](inventory/server-sides.json) records dedicated selections and nullable remote-client necessity; 60 included publisher-side labels remain unverified despite collective successful headless boot. This explicit experimental exception does not waive final release evidence. Linux/two clients, full client export, all inherited settings, native dependencies and rights still need acceptance. [Nested bytes](inventory/nested-libraries.json) preserve 127 embedded copies, not 127 additional distributable top-level mods.

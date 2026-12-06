@@ -63,7 +63,11 @@ Previous: 0.8.0-dev — The Christmas Edition. Backlog: [RELEASE-READINESS.md](R
 
 Open: complete early melee/magic encounters, representative intermediate/advanced fights, Blue Skies magic rules, Confectionery, slicer, two-station train and counted travel, powered AE2 autocrafting, Ars spells/Starbuncle, Iron's wheel, toy assembly, lens routes, counted gifts/rituals and cross-discipline recipes. Prove a known native recipe in a powered mixer before wrapping paper. Optional machinery does not block independent work.
 
-## Next phases
+## Batch G: private multiplayer Beta (active since 2026-12-06)
+
+Exit criteria for leaving Beta.1: clean Linux dedicated boot of the exact selection with real log review; two-player checklist and siege safety test ([BETA1-TWO-PLAYER.md](testing/BETA1-TWO-PLAYER.md)); a tested restore; the 12 provisional install sides confirmed; owner approval of the lock. Then natural group play with spark measurements ([BETA-GROUP-PLAYTEST.md](testing/BETA-GROUP-PLAYTEST.md)), fixes bundled into 0.10.0-beta.2, and the Unlisted CurseForge project ([CURSEFORGE.md](CURSEFORGE.md)). No new content milestone during Batch G.
+
+## Next phases (historical list; item 3 is now Batch G)
 
 1. Finish Act V acceptance and its runtime-tested checkpoint; update docs and push verified source batches.
 2. Christmas Reborn: Santa's Workshop, festival, Northern Star, optional festive activities; progress toward roughly 350 meaningful quests and presentation polish. [Proposal](../design/CHRISTMAS-REBORN-DESIGN.md) is not accepted implementation.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "client-candidate",
   "note": "Exact client release-candidate lock. Not approved: owner approval, the dedicated-server and multiplayer phase (ADR-017, Batch G) and the ChristmasPack rights decision are outstanding. pack.json releaseLock stays null until approval.",
-  "packVersion": "0.10.0-dev",
+  "packVersion": "0.10.0-beta.1",
   "platform": {
     "minecraft": "1.20.1",
     "forge": "47.4.6",
@@ -10,18 +10,6 @@
   },
   "inventorySha256": "e68bde1046f7067846717c87bcbdc50a4bac9e6839bfd78dc30dbae67bf9e782",
   "openIssues": [
-    "ars_nouveau-1.20.1-4.12.7-all.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "bettercombat-forge-1.9.0+1.20.1.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "epic-knights-1.20.1-forge-10.15.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "fzzy_config-0.7.7+1.20.1+forge.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "irons_lib-1.20.1-2.4.0.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "irons_spellbooks-1.20.1-3.16.4.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "lightmanscurrency-1.20.1-2.3.0.6.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "player-animation-lib-forge-1.0.2-rc1+1.20.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "puffish_skills-0.19.2-1.20-forge.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "simplyswords-forge-neoforge-1.70.2-1.20.1.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "SimplyTooltips-forge-0.1.5-1.20.1.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
-    "tacz-forge-1.20.1-1.2.0-hotfix.jar: install side not reviewed for these exact bytes (client target only until reviewed)",
     "christmasmusicdiscs-1.20.1-v1.3.jar: CurseForge third-party distribution flag off; installs through the CurseForge app only (confirm in the fresh import)",
     "entityculling-forge-1.9.4-mc1.20.1.jar: CurseForge third-party distribution flag off; installs through the CurseForge app only (confirm in the fresh import)",
     "farmers_delight_christmas_edition-V1.0.2-forge-1.20.1.jar: CurseForge third-party distribution flag off; installs through the CurseForge app only (confirm in the fresh import)",
@@ -952,10 +940,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/ars-nouveau"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Registers blocks, items, entities and ships 1,097 recipe/loot data files; mods.toml declares no client-only marker",
+        "Lock dependants: none required on server besides its own content; requires patchouli, curios, geckolib (all server-targeted)"
       ],
       "dependencies": [
         {
@@ -1648,10 +1639,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Attack handling and weapon attributes run on the server; client renders animations",
+        "Requires playeranimator and cloth_config on both sides (mods.toml side=BOTH)"
       ],
       "dependencies": [
         {
@@ -5157,10 +5151,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/epic-knights-armor-and-weapons"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Registers armour and weapons (mod id magistuarmory) and ships 435 data files; quests and recipes use its items",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -6745,10 +6742,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Configuration library with server-to-client config sync; required (side=BOTH) by Simply Swords",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -7689,10 +7689,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/irons-lib"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Library required (side=BOTH) by Iron's Spells; registers data",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -7738,10 +7741,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Registers spells, items, entities; spell casting is server-authoritative; requires playeranimator and irons_lib (side=BOTH)",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -8742,10 +8748,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/lightmans-currency"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Coins, traders and banks with world data; declares displayTest=MATCH_VERSION, so client and server must carry the same version",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -11818,10 +11827,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/playeranimator"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Required (side=BOTH) by Better Combat and Iron's Spells, both server-targeted",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -11981,10 +11993,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/puffish-skills"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Skill trees, experience sources and perks are granted and stored on the server; WinterBound authors its own trees in datapack form",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -12573,10 +12588,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/simply-swords"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Registers weapons and ships 395 data files; requires fzzy_config (BOTH) and simplytooltips only on the CLIENT side",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -12646,7 +12664,9 @@
         "client"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Tooltip rendering only; no registries or data files; its only dependant (Simply Swords) declares it side=CLIENT, so a dedicated server does not require it",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -14379,10 +14399,13 @@
         "url": "https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero"
       },
       "targets": [
-        "client"
+        "client",
+        "server"
       ],
       "sideEvidence": [
-        "not reviewed for these bytes"
+        "reviewed-install-targets, publisher side unverified",
+        "Guns, ammunition and hit handling are server-authoritative; quests use its items; shouldersurfing dependency is CLIENT-only",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only."
       ],
       "dependencies": [
         {
@@ -17036,6 +17059,15 @@
       "rightsEvidence": "Original WinterBound authored content"
     },
     {
+      "path": "config/winterbound/pack.json",
+      "sha256": "f32345b1dc47b41b82a7f0311ee59b0d749d07103cd90059b93802c8ec83da34",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "rightsEvidence": "Original WinterBound authored content"
+    },
+    {
       "path": "defaultconfigs/irons_spellbooks-server.toml",
       "sha256": "0027c9b7f115137b67c74f8dc2299410f3c33bbb94734b2cac9b3e205ac5c152",
       "targets": [
@@ -18229,6 +18261,15 @@
         "server"
       ],
       "rightsEvidence": "Original-WinterBound-compat-recipe"
+    },
+    {
+      "path": "kubejs/server_scripts/07_pack_version.js",
+      "sha256": "13ef111401d041f151891350660fd668dde18288a01cf298477c9ff785c75fcd",
+      "targets": [
+        "client",
+        "server"
+      ],
+      "rightsEvidence": "Original WinterBound authored content"
     },
     {
       "path": "kubejs/server_scripts/10_winter_world.js",

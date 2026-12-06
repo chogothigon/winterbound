@@ -256,6 +256,23 @@
       "serverBootEvidence": "docs/testing/server-01.json"
     },
     {
+      "filename": "ars_nouveau-1.20.1-4.12.7-all.jar",
+      "sha256": "1f1debc282a0c379c1141f2840ea294eede6f6b544c589663f40bbe17b59a1af",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Registers blocks, items, entities and ships 1,097 recipe/loot data files; mods.toml declares no client-only marker",
+        "Lock dependants: none required on server besides its own content; requires patchouli, curios, geckolib (all server-targeted)",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
+    },
+    {
       "filename": "artifacts-forge-9.5.16.jar",
       "sha256": "b39b1aa5882b81f4a53710f841232e25c2eecb577bbde2f399c34bba5fee6e04",
       "clientDistribution": true,
@@ -444,6 +461,23 @@
         "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
       ],
       "serverBootEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "filename": "bettercombat-forge-1.9.0+1.20.1.jar",
+      "sha256": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Attack handling and weapon attributes run on the server; client renders animations",
+        "Requires playeranimator and cloth_config on both sides (mods.toml side=BOTH)",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
     },
     {
       "filename": "BetterF3-7.0.2-Forge-1.20.1.jar",
@@ -1426,6 +1460,22 @@
       "serverBootEvidence": "docs/testing/server-01.json"
     },
     {
+      "filename": "epic-knights-1.20.1-forge-10.15.jar",
+      "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Registers armour and weapons (mod id magistuarmory) and ships 435 data files; quests and recipes use its items",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
+    },
+    {
       "filename": "epicpowerbracelets-forge-1.20.X-1.1.0.jar",
       "sha256": "db0aff00c3cc8f0aa91d0dd3300784fc47776a59b8cbd520caaea2c5e8ecb98e",
       "clientDistribution": true,
@@ -1796,6 +1846,22 @@
       "serverBootEvidence": null
     },
     {
+      "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+      "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Configuration library with server-to-client config sync; required (side=BOTH) by Simply Swords",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
+    },
+    {
       "filename": "geckolib-forge-1.20.1-4.8.2.jar",
       "sha256": "a2e4bcc986ce360f4e85d545a86b04c8c9350543ebd17069b6a44c0a8939ffdc",
       "clientDistribution": true,
@@ -2059,6 +2125,38 @@
         "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
       ],
       "serverBootEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "filename": "irons_lib-1.20.1-2.4.0.jar",
+      "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Library required (side=BOTH) by Iron's Spells; registers data",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
+    },
+    {
+      "filename": "irons_spellbooks-1.20.1-3.16.4.jar",
+      "sha256": "fcb035bb4041d4d9b0288da31ee770535c51aa6fa1f79476428e50a116dba20c",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Registers spells, items, entities; spell casting is server-authoritative; requires playeranimator and irons_lib (side=BOTH)",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
     },
     {
       "filename": "item-filters-forge-2001.1.0-build.59.jar",
@@ -2390,6 +2488,22 @@
         "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
       ],
       "serverBootEvidence": null
+    },
+    {
+      "filename": "lightmanscurrency-1.20.1-2.3.0.6.jar",
+      "sha256": "cf232aedaa4ac553a9e5f2bd8571a10306bfcd39aff7e689d13cb1a0de636d1e",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Coins, traders and banks with world data; declares displayTest=MATCH_VERSION, so client and server must carry the same version",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
     },
     {
       "filename": "lionfishapi-2.4-Fix.jar",
@@ -3414,6 +3528,22 @@
       "serverBootEvidence": "docs/testing/server-01.json"
     },
     {
+      "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Required (side=BOTH) by Better Combat and Iron's Spells, both server-targeted",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
+    },
+    {
       "filename": "polymorph-forge-0.49.10+1.20.1.jar",
       "sha256": "cbe63a0a1cb6ae8dbc0e29bb96d149a137cd4e714b295fa49d230994091d157f",
       "clientDistribution": true,
@@ -3444,6 +3574,22 @@
         "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
       ],
       "serverBootEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "filename": "puffish_skills-0.19.2-1.20-forge.jar",
+      "sha256": "b5df0b2d3561486076bdfa9318cf143d05b3eab0ccb93a009b396eee1312ca8d",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Skill trees, experience sources and perks are granted and stored on the server; WinterBound authors its own trees in datapack form",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
     },
     {
       "filename": "PuzzlesLib-v8.1.33-1.20.1-Forge.jar",
@@ -3597,6 +3743,38 @@
         "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
       ],
       "serverBootEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Registers weapons and ships 395 data files; requires fzzy_config (BOTH) and simplytooltips only on the CLIENT side",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
+    },
+    {
+      "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+      "clientDistribution": true,
+      "dedicatedServer": false,
+      "remoteClientRequired": false,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Tooltip rendering only; no registries or data files; its only dependant (Simply Swords) declares it side=CLIENT, so a dedicated server does not require it",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
     },
     {
       "filename": "sit-1.20.1-1.3.5.jar",
@@ -4061,6 +4239,22 @@
         "Included in isolated Java 17 / Forge 47.4.6 bootstrap testing; selection does not certify individual gameplay or remote-client necessity."
       ],
       "serverBootEvidence": "docs/testing/server-01.json"
+    },
+    {
+      "filename": "tacz-forge-1.20.1-1.2.0-hotfix.jar",
+      "sha256": "6b26506e73cfbc8ad56c39d4da09b9463dfa7e23b8b13389b80354e526548f5d",
+      "clientDistribution": true,
+      "dedicatedServer": true,
+      "remoteClientRequired": true,
+      "status": "reviewed-install-targets",
+      "upstreamSideVerified": false,
+      "evidence": [
+        "Guns, ammunition and hit handling are server-authoritative; quests use its items; shouldersurfing dependency is CLIENT-only",
+        "Batch G review 2026-12-06 of these exact bytes (mods.toml, data contents, dependants in the lock). mods.toml dependency sides are supporting evidence only.",
+        "Provisional until the Beta.1 dedicated-server boot and a real client join confirm it."
+      ],
+      "serverBootEvidence": null,
+      "review": "batch-g-2026-12-06"
     },
     {
       "filename": "takesapillage-1.0.3-1.20.1.jar",

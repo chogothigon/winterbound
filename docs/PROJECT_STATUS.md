@@ -1,6 +1,19 @@
 # WinterBound project status
 
-Updated **2026-12-04**. Phase: **0.10.0-dev, The Northern Chronicle, client release candidate rc4 "Navigation, Refinement and Beta Preparation"** (pack status `northern-chronicle-client-candidate-rc4`). The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md) and the feature audit is [FINAL-AUDIT.md](FINAL-AUDIT.md). **Not ready for release.**
+Updated **2026-12-06**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.1** (pack status `private-beta-1-candidate`), built from the rc4 content. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; not yet deployed or played on a server.**
+
+## Batch G: Beta.1 dedicated server and private distribution (2026-12-06)
+
+Phase and version: **0.10.0-beta.1**, first private Beta candidate. Authorized by the owner on 2026-12-06 (ADR-066). Gameplay content and mod selection unchanged from rc4 (289 JARs, 514 quests, 42 chapters, 13 groups; all stable IDs and questbook navigation preserved). Release record: [docs/releases/0.10.0-beta.1.md](releases/0.10.0-beta.1.md).
+
+- **Install sides (accepted as provisional):** 12 side reviews for exact bytes in `docs/inventory/server-sides.json`; 11 both sides, SimplyTooltips client only. Lock: 290 artifacts, **246 server**, 248 overrides, 6 open issues (distribution flags only); still `client-candidate`, `releaseLock` null until the owner approves it after the server checks.
+- **Server package:** `server/Build-Server.mjs` (lock-driven, dependency closure, exclusions, source commit), `server/install.py`, `server/wbctl`, `server/systemd/*`, `server/README.md`. 246 server mods (242 downloaded, 4 manual), 44 excluded client artifacts, 181 server overrides; no third-party JAR in the bundle. Old alpha.4 experimental builder, installer, manifest and service example removed.
+- **Version identification:** `config/winterbound/pack.json` + `kubejs/server_scripts/07_pack_version.js` (login line on dedicated servers; also logs which of `isDedicatedServer()`/`isDedicated()` Rhino resolves, because six host checks call `isDedicated()` and KubeJS 2001.6.5's server interface has no such method; to be confirmed in the server log).
+- **Distribution:** [CURSEFORGE.md](CURSEFORGE.md), `tools/Compare-CurseForgeExport.mjs`, draft description in `docs/curseforge/description.md`. Nothing published; the owner uploads.
+- **Tests run (agent):** validate (pass), Build-ReleaseLock --check, Build-Server --check, Test-Questbook 44, Test-Progression 40 + 57, Test-LongestNight 31, Test-ChristmasReborn 20, Test-Commission 6, Test-DeepeningWinter 10, Build-Wiki --check, MkDocs strict build; client export builder reproduces rc4 byte-for-byte after the ZIP refactor; `install.py preflight` passes and refuses a stray JAR; **`install.py stage` on Windows installed Forge 47.4.6 and all 246 mods (242 downloaded from the pinned URLs, every SHA-256 verified, 4 manual) and verified the release** (Windows, not the Linux target).
+- **Unrun:** any dedicated-server boot of this selection (awaiting the owner's EULA decision for a local test boot; the Linux boot is the owner's), client join, `wbctl` and the systemd units on Linux (syntax-checked only; no Linux host or symlink support available to the agent), backups and restore, everything in [BETA1-TWO-PLAYER.md](testing/BETA1-TWO-PLAYER.md) and the siege safety test.
+- **Known issues:** thermometer display (deferred); questbook group folding resets (FTB limitation); `isDedicated()` host checks may throw for non-operators on a dedicated server (to verify in the first boot log).
+- **Next:** owner creates the LXC and follows `server/README.md`; first boot in a disposable world; two-player checklist; restore test; CurseForge unlisted project when ready.
 
 ## RC4: navigation, refinement and Beta preparation (2026-12-04)
 

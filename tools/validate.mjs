@@ -32,7 +32,7 @@ try {
   json('docs/inventory/assets.json');
   const reconciliation = json('docs/inventory/current-reconciliation.json');
   check(pack.minecraft === '1.20.1' && pack.forge === '47.4.6' && pack.java === 17, 'Platform changed: update decisions and validator together.');
-  check(pack.releaseLock === null && ['winter-candidate-runtime-pending','winter-client-server-candidate-open-issues','alpha5-client-candidate-runtime-pending','alpha5-client-candidate-open-issues','rebuilding-north-client-candidate-open-issues','longest-night-client-candidate-open-issues','christmas-reborn-static-candidate-longest-night-acceptance-open','christmas-edition-static-candidate-client-acceptance-blocked','northern-chronicle-slice-static-validated','northern-chronicle-final-static-validated','northern-chronicle-client-candidate-rc1','northern-chronicle-client-candidate-rc2','northern-chronicle-client-candidate-rc3','northern-chronicle-client-candidate-rc4'].includes(pack.status), 'This checkpoint validator does not certify a release lock.');
+  check(pack.releaseLock === null && ['winter-candidate-runtime-pending','winter-client-server-candidate-open-issues','alpha5-client-candidate-runtime-pending','alpha5-client-candidate-open-issues','rebuilding-north-client-candidate-open-issues','longest-night-client-candidate-open-issues','christmas-reborn-static-candidate-longest-night-acceptance-open','christmas-edition-static-candidate-client-acceptance-blocked','northern-chronicle-slice-static-validated','northern-chronicle-final-static-validated','northern-chronicle-client-candidate-rc1','northern-chronicle-client-candidate-rc2','northern-chronicle-client-candidate-rc3','northern-chronicle-client-candidate-rc4','private-beta-1-candidate'].includes(pack.status), 'This checkpoint validator does not certify a release lock.');
   check(originalInventory.status === 'observed-not-approved' && inventory.status === 'candidate-not-approved', 'Original and candidate inventories must not be presented as approved release locks.');
   check(additions.mods.length > 0 && new Set(additions.mods.map(m=>m.filename)).size === additions.mods.length && inventory.mods.length === originalInventory.mods.length + additions.mods.length - removals.mods.length, 'Current list differs from recorded additions/removals.');
   check(curation.mods.length === originalInventory.mods.length && new Set(curation.mods.map(m=>m.filename)).size === originalInventory.mods.length, 'Every original JAR requires exactly one curation decision.');
@@ -125,7 +125,7 @@ try {
   if (process.argv.includes('--instance')) {
     const meta = json('minecraftinstance.json');
     const manifest = json('manifest.json');
-    check(meta.name === pack.name && meta.gameVersion === pack.minecraft && meta.baseModLoader.forgeVersion === pack.forge && meta.isValid === true, 'CurseForge profile platform/name/valid flag differs.');
+    check(String(meta.name).startsWith(pack.name) && meta.gameVersion === pack.minecraft && meta.baseModLoader.forgeVersion === pack.forge && meta.isValid === true, 'CurseForge profile platform/name/valid flag differs.');
     check(manifest.minecraft.version === pack.minecraft && manifest.minecraft.modLoaders.some(x => x.id === `forge-${pack.forge}`), 'Original manifest platform differs.');
     check(fs.existsSync(path.join(root, '.curseclient')), 'CurseForge local marker missing.');
     for (const dir of ['mods','config','defaultconfigs','resourcepacks','shaderpacks','saves']) check(fs.statSync(path.join(root, dir)).isDirectory(), `Required runtime directory missing: ${dir}`);

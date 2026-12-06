@@ -1,4 +1,14 @@
-# Candidate lock: open issues and server selection (RC4 review, 2026-12-04)
+# Candidate lock: open issues and server selection (RC4 review, 2026-12-04; Batch G update 2026-12-06)
+
+**Batch G update (2026-12-06).** The twelve unreviewed install sides below are now recorded for their exact bytes in
+`docs/inventory/server-sides.json` (review `batch-g-2026-12-06`): the eleven *both* JARs target the server and
+SimplyTooltips stays client-only (its only dependant, Simply Swords, declares it `side=CLIENT`). The regenerated lock
+has **246 server artifacts** and **6 open issues** (only the distribution flags remain). Every one of the twelve is
+still **provisional**: `serverBootEvidence` stays null until a clean dedicated-server boot and a real client join of
+exactly this selection pass, and nothing is called server-compatible merely because the server did not fail on it
+first. The server bundle is built by `server/Build-Server.mjs` (see [SERVER-PLAN.md](SERVER-PLAN.md)). The older 58
+included JARs without an exact-version publisher side remain covered only by the alpha.4 Windows headless boot and
+need the same Linux boot evidence.
 
 The candidate lock `mods.lock.json` (290 artifacts: 289 JARs and one shader pack) lists 18 open issues. It stays **not approved**: `pack.json` `releaseLock` remains null until the owner approves it. This page sorts the issues by what they block. The sides below are **proposals on paper** from each JAR's `META-INF/mods.toml`, its dependants in the lock and what the mod does. A dependency's side field is not proof of a mod's install side; each proposal is confirmed only by the dedicated-server boot and two-client join in Batch G (ADR-017), which is deferred.
 
@@ -43,4 +53,4 @@ These 6 JARs have CurseForge's third-party distribution flag off. The CurseForge
 - Overrides: the lock's server-targeted entries in `release-overrides.json`. Developer scripts (`90_dev_probe.js`, `91_longest_night_dev.js`, `92_registry_autodump.js`) are not in the overrides and must never be added.
 - Java 17, Forge 47.4.6 server installer; Ubuntu LXC with systemd (see [SERVER-PLAN.md](SERVER-PLAN.md)).
 
-Nothing here has been built or deployed. `server/experimental-manifest.json` predates removal batch m10-final-01 and is regenerated in Batch G.
+Built in Batch G: `server/server-manifest.json` (generated) replaces the alpha.4 `experimental-manifest.json`, which is removed. The four restricted *both* JARs are accepted by the installer only from a local folder with exact hashes.

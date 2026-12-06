@@ -7,7 +7,10 @@ Hardcore players get more depth, not more importance. Christmas is a gameplay pi
 
 The Christmas Chronicles is a starting scaffold, not a design constraint. The user explicitly authorizes reworking or replacing the inherited mod selection, configurations, quests, progression and world design when that improves WinterBound. Retain content for its gameplay value, not because it was inherited. As confirmed 2026-11-30, all current worlds are disposable and none contains important progress. Do not make legacy-save compatibility or repeated full-instance backups a routine development gate.
 
-## Client-first development phase (standing instruction, 2026-11-30)
+## Batch G: dedicated server and private Beta (owner authorization, 2026-12-06)
+The owner authorized Batch G (ADR-066): dedicated-server preparation and private multiplayer Beta testing. This supersedes the deferral below for server work only; do not begin another content milestone. Server packaging is `server/Build-Server.mjs` (lock-driven bundle, no third-party JARs) with `server/install.py` and `server/wbctl`; operator guide `server/README.md`; plan `docs/SERVER-PLAN.md`; distribution `docs/CURSEFORGE.md`; release records `docs/releases/`. Use disposable worlds for acceptance, never claim an unrun check passed, and never publish to CurseForge or touch the owner's Proxmox host unless the owner explicitly asks. The owner performs most interactive gameplay tests.
+
+## Client-first development phase (standing instruction, 2026-11-30; superseded for server work by Batch G)
 Complete the modpack before dedicated-server testing. Until gameplay, progression, quests, community systems and presentation are substantially complete:
 - Defer all dedicated-server runtime testing. Do not deploy to Proxmox, ask the user to establish a staging server, or rebuild experimental server packages for each batch.
 - Test through the local CurseForge client and disposable singleplayer worlds, using commands, fixtures and Computer Use where available.

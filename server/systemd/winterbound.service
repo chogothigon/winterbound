@@ -1,0 +1,34 @@
+# WinterBound @PACK_VERSION@ dedicated server. Installed by `wbctl bootstrap`; runs the release /srv/winterbound/current
+# points to. The console is the FIFO from winterbound.socket (wbctl console / backups use it). `systemctl stop` sends
+# "stop" through it and waits, so every dimension saves before the process exits.
+[Unit]
+Description=WinterBound Minecraft server
+Documentation=https://github.com/chogothigon/winterbound/blob/claude/project-thread-nhqvuo/server/README.md
+Wants=network-online.target
+After=network-online.target winterbound.socket
+Requires=winterbound.socket
+
+[Service]
+Type=simple
+User=winterbound
+Group=winterbound
+WorkingDirectory=/srv/winterbound/current
+ExecStart=/srv/winterbound/bin/wbctl run
+ExecStop=/srv/winterbound/bin/wbctl _stop-hook $MAINPID
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=60
+TimeoutStopSec=300
+SuccessExitStatus=0 143
+Restart=on-failure
+RestartSec=30
+LimitNOFILE=65536
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
