@@ -40,6 +40,7 @@ Status words:
 | I6 | Wiki builds strictly and deploys behind Nginx (see [wiki/README.md](../wiki/README.md)) | Strict build passed; branch defaults fixed; not deployed |
 | I7 | MCA onboarding offers only winter starts | Partial |
 | I8 | Engineering, magic and storage tutorials (mixer, trains, AE2, Ars, Iron's) | Partial |
+| I9 | Star Ward arena rework (ADR-067): site survey, approval, randomized arrivals, beta.1 site migration, timings on the dedicated server | Static (Test-StarWardArena 22, Test-LongestNight 32); owner playtest [STAR-WARD-ARENA-PLAYTEST.md](testing/STAR-WARD-ARENA-PLAYTEST.md) |
 
 ## Optional (nice to have)
 

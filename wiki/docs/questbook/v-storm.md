@@ -20,7 +20,7 @@ The Frost Herald. Corwin was right.
 
 *Away from every home*
 
-The ward makes an arena 48 blocks across in every direction. Pick open ground away from homes, with room for walls, and near enough to walk to.
+The ward makes a round arena. The inner circle (24 blocks on the Standard size) is for your fortress; the ring beyond it, out to 48 blocks, is where the monsters arrive, so it must be open, walkable ground: snow, grass or hills, not a lake, a cliff face or a dense forest. Pick ground away from homes, near enough to walk to.
 
 Talk it over with everyone before you place it. Tick it when you have agreed on the spot.
 
@@ -50,7 +50,9 @@ The settlement will meet it at a place of its own choosing, the Star Ward, never
 
 Craft a Star Ward from amethyst blocks, a Star Lens, gold and the Star Shard keepsake everyone received when the fragments were found.
 
-Place it on open ground well away from homes: the arena is 48 blocks across in every direction, and enemies arrive at up to eight points on its edge. The core tells you what it found when you place it.
+Place it well away from homes. The ward surveys the ground around it for a few seconds and reports: how much of the arrival ring is suitable, how much of it has a walking route to the fortress, and how many directions monsters can come from. More than half the ring must be walkable, from at least four sides.
+
+Arena sizes (click them in the report): Compact builds within 16 and monsters arrive 16-32 blocks out, Standard 24 and 24-48, Grand 32 and 32-64. Size changes the space, not the difficulty.
 
 **To do:**
 
@@ -88,9 +90,9 @@ Reach dawn with at least six support points and no defence points in that night.
 
 *The host confirms it*
 
-The host clicks the link the core shows (or runs /winterbound night site confirm). Confirming is a promise that nobody's home is inside the arena.
+Once the survey says APPROVED, the host clicks the link it shows (or runs /winterbound night site confirm near the ward). Confirming is a promise that nobody's home is inside the arena. If the survey refuses the site, it says why: try another arena size or other ground.
 
-Everything inside is yours to fortify: walls, ditches, towers, before the night or between waves. The one rule is that monsters must always have at least one walkable path to the ward (1 wide, 2 tall). The night will not start without one, a wave waits for one, and a walled-in ward weakens.
+The inner circle is yours to fortify: walls, ditches, towers, before the night or between waves. Building there never undoes the approval. Keep the ring outside it open: monsters arrive anywhere in it, never inside your walls. The one rule is that monsters must always have at least one walkable path to the ward (1 wide, 2 tall). The night will not start without one, a wave waits for one, and a walled-in ward weakens.
 
 From Standard up, monsters break walls they are stuck against, and that damage stays.
 

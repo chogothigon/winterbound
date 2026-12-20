@@ -56,7 +56,7 @@ Rushers run straight for the ward and ignore you unless you stand in their way; 
 
 *Healing for everyone*
 
-Place a Ward Infirmary within 16 blocks of the Star Ward. During the night, use it with medicine: golden carrots, glistering melon, honey, golden apples, healing potions, broth or chicken soup. Each delivery heals everyone at the ward.
+Place a Ward Infirmary inside the fortress, within the build radius of the Star Ward (24 blocks on Standard). During the night, use it with medicine: golden carrots, glistering melon, honey, golden apples, healing potions, broth or chicken soup. Each delivery heals everyone at the ward.
 
 **To do:**
 

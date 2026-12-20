@@ -143,9 +143,9 @@
 		}
 		{
 			description: [
-				"The Longest Night opens once the Observatory, the Winter Guard and all twelve Star Fragments are done. Players raise a Star Ward on open ground, the host confirms the site, and stations go up around it."
+				"The Longest Night opens once the Observatory, the Winter Guard and all twelve Star Fragments are done. Players raise a Star Ward; it surveys the ring around it where monsters will arrive, and once the survey approves the site the host confirms it. The fortress and stations go inside the build radius."
 				""
-				"Right-click the ward's core for its status. Enemies come only from the edge of the arena and vanish when the night ends. Losing is never permanent: you can try again, and a win on any difficulty opens &6Christmas Reborn&r."
+				"Right-click the ward's core for its status. Enemies arrive only in the ring outside the build radius, at random places that change every wave, and vanish when the night ends. Losing is never permanent: you can try again, and a win on any difficulty opens &6Christmas Reborn&r."
 			]
 			icon: "winterbound:star_ward"
 			id: "5A27C4B18E93D007"

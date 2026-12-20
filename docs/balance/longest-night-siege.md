@@ -1,5 +1,9 @@
 # Longest Night siege (0.9.1)
 
+> **0.10.0-beta.2:** the arena, arrival points and path rule below are superseded by the Star Ward arena
+> ([star-ward-arena.md](star-ward-arena.md), ADR-067): a build radius plus an arrival ring, a whole-ring survey and
+> random arrivals. Difficulties, dig tiers and siege behaviour are unchanged.
+
 Owner request after the first 0.9.1 playtest (2026-12-02): a bigger arena to build a fort in, monsters that rush the
 ward or the players and break through, one required walkable path, and difficulty tiers up to "insanely hard".
 Owner answers: radius 48 is fine for now, block damage stays, and players build whenever they like, then start.

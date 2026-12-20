@@ -20,7 +20,7 @@ Losing costs nothing the settlement has built. The ward rests, and you try again
 
 *Hold through wave two*
 
-Start the night and hold through the second wave. Enemies walk in from the edge of the arena, and any that reach the ward strike it. Zombies and strays come first; a fort that funnels them through one gate does a lot of the work.
+Start the night and hold through the second wave. Enemies arrive in the ring outside your fortress, from one or two sides at first, and any that reach the ward strike it. Zombies and strays come first; a fort that funnels them through one gate does a lot of the work.
 
 **To do:**
 

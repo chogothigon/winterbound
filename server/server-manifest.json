@@ -8,7 +8,7 @@
     "repository": "https://github.com/chogothigon/winterbound",
     "commit": "(recorded in the built bundle)",
     "lock": "mods.lock.json",
-    "lockSha256": "291fecd9504ffb09a0b41abd03b2cbcbea19f9533eb9bb7fcf09cef262eb5033",
+    "lockSha256": "546da15c68c4219d037d45a10a7c10e9f81b685f307e3b2acbdf0ee10143134f",
     "lockStatus": "client-candidate"
   },
   "platform": {
@@ -28,7 +28,7 @@
     "downloads": 242,
     "manual": 4,
     "excludedClientArtifacts": 44,
-    "overrides": 181
+    "overrides": 182
   },
   "mods": [
     {
@@ -3614,7 +3614,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/k_field_guide.snbt",
-      "sha256": "9f7f8f1ca07616df13efebb420a2efc334ce638ad179a0c7934c34a8aa9cfc8f"
+      "sha256": "2647ef0bcde547b32907c7dc81eb8bac8cc3a4fbcf41c0d2f65b1e2564fe8cc9"
     },
     {
       "path": "config/ftbquests/quests/chapters/l_expeditions.snbt",
@@ -3650,19 +3650,19 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/v_fortress.snbt",
-      "sha256": "a4bb3ae47f858122eef0acdac5af990ef18a79f371791eae1b19a33c0c63aad1"
+      "sha256": "cb29ad29bf5a62b456fa3f6186171a9cf93e768e79ad6772828b44543437b683"
     },
     {
       "path": "config/ftbquests/quests/chapters/v_longest_night.snbt",
-      "sha256": "3722b6d9f5bd3b3dfa836d34e6bfcbbb9bf2ba6db23166bb5d13357ad31883ff"
+      "sha256": "afc8aaa18a15c66b833ba8fe6c687da9e9f09a5746b43db82fc6f91b93ea4f4c"
     },
     {
       "path": "config/ftbquests/quests/chapters/v_preparations.snbt",
-      "sha256": "823a9732ffcfcc12d96901fc36b69f9a8c746c44e2c92d84b06b350899f6967e"
+      "sha256": "2bc64a4ea4f54d9a17cec329b2b04ed6b085b2355415c6c3a8f5c58448d2fbfb"
     },
     {
       "path": "config/ftbquests/quests/chapters/v_storm.snbt",
-      "sha256": "57f9af5bc901be071d1374ddba1bc924d735a67c010867df0343cb4825882ec3"
+      "sha256": "49d84d8db4983cf2fda95076f511aeba36d7746880abad05a610a0f10b71bf3a"
     },
     {
       "path": "config/ftbquests/quests/chapters/w_christmas_reborn.snbt",
@@ -4170,11 +4170,15 @@
     },
     {
       "path": "kubejs/server_scripts/60_longest_night_definitions.js",
-      "sha256": "14d937ac18d7720c52646dbf255ed907a0a81255864a19820e2baeef27214ce4"
+      "sha256": "bf0d23c8c15af07c038161ef17e1203476c25ad0f69146499d089d04ce0c28de"
+    },
+    {
+      "path": "kubejs/server_scripts/60_star_ward_arena.js",
+      "sha256": "8aa30e6100455892fbf9aaf81f3dbd5567b8447512fa43883fc97744468d5343"
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "15b0520407ed3dd8d71d4fb84438ba4256a56f16fada4bc94b326a5be879f3f4"
+      "sha256": "22cc4360ab6f56cadab092be27de7fbdd8377df6021b6804f9229ee3f10785b1"
     },
     {
       "path": "kubejs/server_scripts/70_christmas_reborn.js",

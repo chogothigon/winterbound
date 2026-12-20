@@ -4,30 +4,58 @@
 //
 // Phases: locked -> available -> preparing -> active <-> between -> completed
 //         active/between -> failed (cooldown) | interrupted (save/quit, nobody present) -> preparing (resume)
-// One attempt at a time, each with a stable attempt ID. Enemies spawn only at the confirmed site's arrival points.
+// One attempt at a time, each with a stable attempt ID. Enemies spawn only on surveyed arrival ground of the
+// confirmed site (60_star_ward_arena.js): anywhere between the arena's inner and outer radius, never inside.
 // 0.9.1 siege: players fortify the arena; a night starts only if monsters can still walk to the ward, and from
 // Standard up a stuck digger breaks the block in its way (permanent, owner decision; never block entities, the ward
 // or its stations). The controller itself only swaps its own Ward Lanterns between lit and snuffed.
+// 0.10.0-beta.2 arena: placing a core proposes a site and starts a tick-budgeted terrain survey; several proposals
+// (one per core) may survey at once. A host confirms an approved proposal; its arena preset is stored with the site.
+// Preparing a night refreshes the spawn cache for the current terrain but never revokes an approved site.
 //
 // Player commands:   /winterbound night [status|prepare <difficulty>|start]
-// Host/operator:     /winterbound night site confirm | abandon
+//                    /winterbound night site [survey|arena <compact|standard|grand>]  (proposer or host)
+// Host/operator:     /winterbound night site confirm | release | debug | show, /winterbound night abandon
 
 const WN_KEY = 'winterbound_night'
 const WN_PHASES = ['locked', 'available', 'preparing', 'active', 'between', 'failed', 'interrupted', 'completed']
 const wnD = () => global.WB_NIGHT
 
 // ---- Pure logic -----------------------------------------------------------------------------------------------
-const wnNew = () => ({ schema: 1, phase: 'locked', attempt: 0, attemptId: null, difficulty: null, site: null, stations: {},
+const wnNew = () => ({ schema: 2, phase: 'locked', attempt: 0, attemptId: null, difficulty: null, site: null, proposals: {}, stations: {},
   wave: 0, checkpoint: 0, integrity: 0, maxIntegrity: 0, queue: [], remaining: 0, repaired: 0, scale: 1,
   breakUntil: 0, cooldownUntil: 0, drainAt: 0, absentSince: 0, participants: {}, actions: {}, shields: {},
   victories: {}, history: [], generation: 0, live: {} })
 
+// Schema 2 (0.10.0-beta.2): sites carry their arena; proposals are kept per core. Schema 1 worlds upgrade in place:
+// a confirmed site stays confirmed (its approval is never revoked) as a Standard arena, which matches the old 24-block
+// station and 48-block arrival radii; its eight arrival points are kept only as legacyArrivals and the site is marked
+// for a resurvey, which runs when the next night is prepared. An unconfirmed schema-1 site becomes a proposal that
+// must be surveyed before confirmation. Attempts, checkpoints, participants and history are untouched.
 const wnMigrate = n => {
   if (n == null) return wnNew()
-  if (typeof n !== 'object' || Array.isArray(n) || n.schema !== 1 || WN_PHASES.indexOf(n.phase) < 0) throw new Error('Unsupported night state; operator review required')
+  if (typeof n !== 'object' || Array.isArray(n) || (n.schema !== 1 && n.schema !== 2) || WN_PHASES.indexOf(n.phase) < 0) throw new Error('Unsupported night state; operator review required')
   let fresh = wnNew()
+  if (n.schema === 1) {
+    n.schema = 2
+    n.proposals = {}
+    if (n.site && typeof n.site === 'object') {
+      let legacy = Array.isArray(n.site.arrivals) ? n.site.arrivals : []
+      n.site.arena = wnPresetOf(wnD(), 'standard')
+      n.site.legacyArrivals = legacy
+      delete n.site.arrivals
+      delete n.site.bounds
+      n.site.survey = { status: 'legacy', needsResurvey: true }
+      if (!n.site.confirmed && !wnBusy(n) && n.phase !== 'interrupted') {
+        n.site.survey = { status: 'pending' }
+        n.proposals[wnPosKey(n.site)] = n.site
+        n.site = null
+      }
+    }
+    wnLog(n, { k: 'migrated', from: 1, to: 2 })
+  }
   Object.keys(fresh).forEach(k => { if (n[k] === undefined) n[k] = fresh[k] })
-  if (!n.stations || !n.participants || !n.live || !Array.isArray(n.history) || !Array.isArray(n.queue)) throw new Error('Malformed night state; operator review required')
+  if (!n.stations || !n.participants || !n.live || !n.proposals || typeof n.proposals !== 'object' || !Array.isArray(n.history) || !Array.isArray(n.queue)) throw new Error('Malformed night state; operator review required')
   return n
 }
 
@@ -36,6 +64,10 @@ const wnBusy = n => ['preparing', 'active', 'between'].indexOf(n.phase) >= 0
 const wnPosKey = p => `${Math.floor(p.x)},${Math.floor(p.y)},${Math.floor(p.z)}`
 const wnDist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 const wnValidPos = p => p && [p.x, p.y, p.z].every(v => typeof v === 'number' && isFinite(v)) && Math.abs(p.x) < 29999900 && Math.abs(p.z) < 29999900 && p.y > -60 && p.y < 310
+const wnPresetOf = (D, name) => global.wbArena ? global.wbArena.preset(D, name) : { preset: 'standard', title: 'Standard', inner: 24, outer: 48 }
+const wnArena = (D, site) => site && site.arena && site.arena.outer > 0 ? site.arena : wnPresetOf(D, D.arena.defaultPreset)
+const wnPartR = (D, n) => wnArena(D, n && n.site).outer + D.participantMargin
+const wnLeashR = (D, n) => wnArena(D, n && n.site).outer + D.leashMargin
 const wnMarker = n => /^night[1-9][0-9]*$/.test(n.attemptId || '') && Number.isInteger(n.generation) && n.generation > 0 ? `wb_night_${n.attemptId}_g${n.generation}` : null
 
 // Prerequisite milestones decide locked/available. Busy, failed, interrupted and completed phases are kept.
@@ -45,35 +77,68 @@ const wnRefresh = (n, met) => {
   return n.phase
 }
 
-// A placed core proposes a site; nothing happens until a host or operator confirms it.
+// A placed core proposes a site; nothing happens until its survey approves it and a host or operator confirms it.
+// Several cores may be proposed at once (one proposal per position, up to arena.survey.maxProposals); each keeps its
+// own arena preset and survey, so simultaneous proposals never overwrite each other.
 const wnProposeSite = (D, n, site) => {
   if (wnBusy(n) || n.phase === 'interrupted') return 'busy'
-  if (n.site && n.site.confirmed && wnPosKey(n.site) !== wnPosKey(site)) return 'exists'
-  if (!wnValidPos(site) || !Array.isArray(site.arrivals) || site.arrivals.some(p => !wnValidPos(p) || wnDist(p, site) > D.arenaRadius + 1 || Math.abs(p.y - site.y) > 6)) return 'invalid'
+  let key = wnPosKey(site || {})
+  if (n.site && n.site.confirmed && wnPosKey(n.site) !== key) return 'exists'
+  if (!wnValidPos(site)) return 'invalid'
   if (D.dimensions.indexOf(site.dim) < 0) return 'dimension'
-  n.site = { dim: site.dim, x: Math.floor(site.x), y: Math.floor(site.y), z: Math.floor(site.z), confirmed: false, arrivals: site.arrivals || [], report: site.report || {}, bounds: { radius: D.leashRadius, minY: site.y - 20, maxY: site.y + 20 } }
-  n.stations = {}
+  if (n.site && n.site.confirmed && wnPosKey(n.site) === key) return 'duplicate'
+  let old = n.proposals[key]
+  if (!old && Object.keys(n.proposals).length >= D.arena.survey.maxProposals) return 'full'
+  let arena = wnPresetOf(D, site.preset || (old && old.arena && old.arena.preset) || D.arena.defaultPreset)
+  n.proposals[key] = { dim: site.dim, x: Math.floor(site.x), y: Math.floor(site.y), z: Math.floor(site.z), confirmed: false, arena: arena,
+    by: site.by ? String(site.by) : (old ? old.by : ''), byName: site.byName ? String(site.byName) : (old ? old.byName : ''), report: site.report || (old ? old.report : {}) || {},
+    survey: { status: 'pending' } }
   return 'proposed'
 }
-const wnConfirmSite = (n, by) => {
-  if (!n.site) return 'none'
-  if (n.site.confirmed) return 'duplicate'
-  if (!n.site.arrivals || n.site.arrivals.length < 2) return 'arrivals'
-  n.site.confirmed = true
-  n.site.confirmedBy = String(by || '')
+// The survey result for a proposal (or a confirmed site's resurvey). Approval needs status 'approved'.
+const wnRecordSurvey = (n, key, summary) => {
+  let target = n.proposals[key] || (n.site && wnPosKey(n.site) === key ? n.site : null)
+  if (!target) return 'gone'
+  target.survey = { status: summary.status, failures: summary.failures, total: summary.total, suitable: summary.suitable, reachable: summary.reachable,
+    validSectors: summary.validSectors, sectorValid: summary.sectorValid, kind: summary.kind, preset: summary.preset }
+  return target === n.site ? 'site' : 'proposal'
+}
+const wnConfirmSite = (n, key, by) => {
+  if (n.site && n.site.confirmed) return wnPosKey(n.site) === key ? 'duplicate' : 'exists'
+  let p = n.proposals[key]
+  if (!p) return 'none'
+  if (!p.survey || p.survey.status === 'pending') return 'pending'
+  if (p.survey.status !== 'approved') return 'survey'
+  delete n.proposals[key]
+  p.confirmed = true
+  p.confirmedBy = String(by || '')
+  n.site = p
+  n.stations = {}
   return 'confirmed'
 }
 const wnRemoveSite = (n, pos) => {
-  if (!n.site || wnPosKey(n.site) !== wnPosKey(pos)) return 'other'
+  let key = wnPosKey(pos)
+  if (n.proposals[key]) { delete n.proposals[key]; return 'removed' }
+  if (!n.site || wnPosKey(n.site) !== key) return 'other'
   if (wnBusy(n) || n.phase === 'interrupted') return 'busy'
   n.site = null
   n.stations = {}
   return 'removed'
 }
+// Change a proposal's arena preset (the survey must run again). A confirmed site keeps its arena; release it first.
+const wnSetArena = (D, n, key, preset) => {
+  if (!D.arena.presets[preset]) return 'preset'
+  if (n.site && wnPosKey(n.site) === key) return 'confirmed'
+  let p = n.proposals[key]
+  if (!p) return 'none'
+  p.arena = wnPresetOf(D, preset)
+  p.survey = { status: 'pending' }
+  return 'changed'
+}
 const wnAddStation = (D, n, type, pos) => {
   if (!n.site || !n.site.confirmed || !D.maxStations[type]) return 'nosite'
   if (!wnValidPos(pos)) return 'far'
-  if (wnDist(n.site, pos) > D.stationRadius || Math.abs(pos.y - n.site.y) > 8) return 'far'
+  if (wnDist(n.site, pos) > wnArena(D, n.site).inner || Math.abs(pos.y - n.site.y) > 8) return 'far'
   let key = wnPosKey(pos)
   if (n.stations[key]) return 'duplicate'
   let count = 0
@@ -162,6 +227,8 @@ const wnBeginWave = (D, n, wave, now) => {
   n.repaired = 0
   n.drainAt = now + D.lanternDrainSeconds * 20
   n.absentSince = 0
+  n.stallSince = 0
+  n.stallRescanned = false
   wnLog(n, { k: 'wave', a: n.attemptId, w: wave, enemies: n.remaining })
 }
 const wnStart = (D, n, now) => {
@@ -274,37 +341,8 @@ const wnRewardsFor = (D, n, uuid) => {
   return out
 }
 
-// Route check (0.9.1): can a walking monster get from any arrival point to the ward? Pure breadth-first search over
-// feet positions; the world binding supplies open(x,y,z) (no collision) and floor(x,y,z) (something to stand on).
-// Moves: four directions, up one block (with head room to jump) or down up to three. Bounded by the arena.
-const wnRouteOpen = (D, site, arrivals, open, floor, limit) => {
-  let R = D.arenaRadius + 2, H = D.pathHeight || 12, goal = D.breachRadius + 1.5, cap = limit || 80000
-  let stand = (x, y, z) => open(x, y, z) && open(x, y + 1, z) && floor(x, y - 1, z)
-  let seen = {}
-  let queue = []
-  ;(arrivals || []).forEach(p => { if (stand(p.x, p.y, p.z)) { seen[`${p.x},${p.y},${p.z}`] = 1; queue.push([p.x, p.y, p.z]) } })
-  let head = 0
-  while (head < queue.length) {
-    if (head > cap) return false
-    let c = queue[head++]
-    if (Math.hypot(c[0] - site.x, c[2] - site.z) <= goal && Math.abs(c[1] - site.y) <= 3) return true
-    for (let d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      let x = c[0] + d[0], z = c[2] + d[1]
-      if (Math.hypot(x - site.x, z - site.z) > R) continue
-      for (let dy of [0, 1, -1, -2, -3]) {
-        let y = c[1] + dy
-        if (Math.abs(y - site.y) > H) continue
-        if (dy === 1 && !open(c[0], c[1] + 2, c[2])) continue
-        if (dy < 0 && !(open(x, c[1], z) && open(x, c[1] + 1, z))) continue // step off the edge first
-        if (!stand(x, y, z)) continue
-        let key = `${x},${y},${z}`
-        if (!seen[key]) { seen[key] = 1; queue.push([x, y, z]) }
-        break
-      }
-    }
-  }
-  return false
-}
+// Route check: since 0.10.0-beta.2 a reverse search from the ward over the fortress area (60_star_ward_arena.js,
+// waNewWardJob); arrival ground outside the inner radius is known to reach the fortress line from the survey.
 
 // Dig tiers (0.9.1). b describes one block: hardness, open (no collision), entity, fluid, id and tool tags.
 // Never breakable at any tier: block entities (chests, machines), fluids, unbreakable blocks and WinterBound blocks.
@@ -349,7 +387,9 @@ const wnValidate = D => {
     if (d.fragmentCap !== undefined && !whole(d.fragmentCap, 0, 25)) errors.push(`${k}: fragmentCap 0-25`)
     if (biggest > ((d.activeCap || 24) > 24 ? 160 : 60)) errors.push(`${k}: a scaled wave exceeds ${(d.activeCap || 24) > 24 ? 160 : 60} enemies`)
   })
-  if (!(D.leashRadius > D.arenaRadius && D.breachRadius < D.stationRadius && D.stationRadius < D.arenaRadius && D.participantRadius > D.arenaRadius && D.minPoints > 0)) errors.push('radii/minPoints inconsistent')
+  if (!(D.leashMargin >= 4 && D.participantMargin >= D.leashMargin && D.breachRadius > 0 && D.minPoints > 0)) errors.push('radii/minPoints inconsistent')
+  if (!global.wbArena) errors.push('arena script missing')
+  else global.wbArena.validate(D).forEach(e => errors.push(e))
   if (D.scaleByPlayers !== undefined && !(Array.isArray(D.scaleByPlayers) && D.scaleByPlayers.length >= 1 && D.scaleByPlayers.length <= 10 && D.scaleByPlayers.every((v, i, a) => v >= 1 && v <= D.maxScale && (i === 0 || v >= a[i - 1])))) errors.push('scaleByPlayers must rise from 1 within maxScale')
   if (!((D.activePerPlayer || 0) >= 0 && (D.activePerPlayer || 0) <= 2 && (D.heraldPerPlayer || 0) >= 0 && (D.heraldPerPlayer || 0) <= 0.5)) errors.push('invalid per-player limits')
   if (!(D.maxScale >= 1 && D.maxScale <= 4 && (D.scalePerPlayer === undefined || D.scalePerPlayer >= 0) && D.actionsPerWave > 0 && D.actionsPerWave <= 12 && D.lanternDrainSeconds >= 2 && D.absentGraceSeconds >= 5)) errors.push('invalid scaling/action/timer limits')
@@ -383,11 +423,11 @@ const wnAt = n => `execute in ${n.site.dim} positioned ${n.site.x + 0.5} ${n.sit
 const wnNearby = (server, n) => {
   let out = []
   if (!n.site) return out
-  server.players.forEach(p => { if (String(p.level.dimension) === n.site.dim && Math.hypot(p.x - n.site.x - 0.5, p.y - n.site.y, p.z - n.site.z - 0.5) <= wnD().participantRadius && wnEligible(server, p)) out.push(p) })
+  server.players.forEach(p => { if (String(p.level.dimension) === n.site.dim && Math.hypot(p.x - n.site.x - 0.5, p.y - n.site.y, p.z - n.site.z - 0.5) <= wnPartR(wnD(), n) && wnEligible(server, p)) out.push(p) })
   return out
 }
 const wnTell = (server, n, msg) => wnNearby(server, n).forEach(p => p.tell(msg))
-const wnActionBar = (server, n, text) => { if (n.site) wnCmd(server, `${wnAt(n)} title @a[distance=..${wnD().participantRadius}] actionbar {"text":"${text.replace(/"/g, "'")}","color":"aqua"}`) }
+const wnActionBar = (server, n, text) => { if (n.site) wnCmd(server, `${wnAt(n)} title @a[distance=..${wnPartR(wnD(), n)}] actionbar {"text":"${text.replace(/"/g, "'")}","color":"aqua"}`) }
 
 const wnBar = (server, n) => {
   wnCmd(server, 'bossbar add winterbound:night "Star Ward"')
@@ -398,7 +438,7 @@ const wnBar = (server, n) => {
   wnCmd(server, `bossbar set winterbound:night color ${n.integrity > n.maxIntegrity * 0.5 ? 'blue' : n.integrity > n.maxIntegrity * 0.25 ? 'yellow' : 'red'}`)
   wnCmd(server, `bossbar set winterbound:night max ${Math.max(1, n.maxIntegrity)}`)
   wnCmd(server, `bossbar set winterbound:night value ${Math.max(0, Math.floor(n.integrity))}`)
-  wnCmd(server, `${wnAt(n)} bossbar set winterbound:night players @a[distance=..${wnD().participantRadius}]`)
+  wnCmd(server, `${wnAt(n)} bossbar set winterbound:night players @a[distance=..${wnPartR(wnD(), n)}]`)
   wnCmd(server, 'bossbar set winterbound:night visible true')
 }
 
@@ -408,7 +448,7 @@ const wnEventEnemies = (server, n, all) => {
   if (!n.site) return out
   let level = wnLevel(server, n)
   if (!level) return out
-  let r = wnD().leashRadius + 16
+  let r = wnLeashR(wnD(), n) + 16
   let entities = all ? level.getEntities() : level.getEntitiesWithin(new WN_AABB(n.site.x-r, n.site.y-40, n.site.z-r, n.site.x+r, n.site.y+40, n.site.z+r))
   // Secondary entities (vexes an event evoker summons) are owned but never counted; only a full clear removes them.
   entities.forEach(e => { if (e.tags.contains('winterbound_night_owned') && (e.tags.contains('wb_night') || (all && e.tags.contains('wb_night_secondary'))) && (all || !e.tags.contains('wb_night_projectile'))) out.push(e) })
@@ -421,21 +461,112 @@ const wnClearEnemies = (server, n) => {
   wnMem().stuck = {}
 }
 
-const wnSpawn = (server, n, kind, index) => {
+// ---- Arrival ground (0.10.0-beta.2) ----------------------------------------------------------------------------
+// The confirmed site's spawn cache: reachable surface positions between the arena radii, by sector (persistent key
+// winterbound_night_arena). Proposal caches live in memory until their site is confirmed.
+const WN_ARENA_KEY = 'winterbound_night_arena'
+const wnArenaApi = () => global.wbArena
+const wnCacheOf = (server, n) => {
+  let m = wnMem()
+  if (!n || !n.site) return null
+  let key = wnPosKey(n.site)
+  if (m.arenaCache && wnArenaApi().cacheValid(m.arenaCache, key, n.site)) return m.arenaCache
+  if (m.arenaLoaded !== key) {
+    m.arenaLoaded = key
+    try {
+      let raw = wnReadParts(server)
+      let c = raw && raw.length ? wnArenaApi().decode(wnD(), JSON.parse(raw)) : null
+      m.arenaCache = c && wnArenaApi().cacheValid(c, key, n.site) ? c : null
+    } catch (e) { console.error('[WinterBound night] unreadable arena cache (a resurvey will rebuild it): ' + e); m.arenaCache = null }
+  }
+  return m.arenaCache
+}
+// NBT strings are limited to 65,535 bytes, and a Grand arena's cache can pass that: the JSON is stored in parts of
+// 30,000 characters (WN_ARENA_KEY holds the part count, WN_ARENA_KEY_<i> the text).
+const WN_PART = 30000
+const wnReadParts = server => {
+  let head = server.persistentData.getString(WN_ARENA_KEY)
+  if (!head || !head.length) return null
+  let h = JSON.parse(head)
+  if (!h || !(h.parts > 0)) return null
+  let out = ''
+  for (let i = 0; i < h.parts; i++) out += server.persistentData.getString(WN_ARENA_KEY + '_' + i)
+  return out
+}
+const wnSaveCache = (server, cache) => {
+  wnMem().arenaCache = cache
+  wnMem().arenaLoaded = cache ? cache.site : null
+  let data = server.persistentData
+  let old = 0
+  try { let h = JSON.parse(data.getString(WN_ARENA_KEY) || '{}'); old = h.parts || 0 } catch (e) { old = 0 }
+  let text = cache ? JSON.stringify(wnArenaApi().encode(cache)) : ''
+  let parts = Math.ceil(text.length / WN_PART)
+  for (let i = 0; i < parts; i++) data.putString(WN_ARENA_KEY + '_' + i, text.substring(i * WN_PART, (i + 1) * WN_PART))
+  for (let i = parts; i < old; i++) data.remove(WN_ARENA_KEY + '_' + i)
+  if (parts) data.putString(WN_ARENA_KEY, JSON.stringify({ schema: 1, parts: parts, site: cache.site }))
+  else data.remove(WN_ARENA_KEY)
+}
+// Start a survey for a proposal or the confirmed site. kind 'approval' judges a proposal; 'siege' refreshes the
+// confirmed site's spawn cache (event preparation) and never changes its approval.
+const wnQueueSurvey = (server, n, target, kind, player, confirmBy) => {
+  let A = wnArenaApi()
+  let key = wnPosKey(target)
+  let job = A.newJob(wnD(), { id: `${kind}-${++A.mem().seq}`, kind: kind, key: key, owner: player ? String(player.uuid) : null, ownerName: player ? String(player.username) : null,
+    site: target, arena: wnArena(wnD(), target), confirmBy: confirmBy || null, now: wnNow(server) })
+  A.queue(job)
+  if (!target.confirmed) target.survey = { status: 'pending', kind: kind }
+  return job
+}
+const wnSurveyRunning = (key, kind) => { let A = wnArenaApi(); return A ? A.findJob(key, kind) : null }
+
+const WN_RANDOM = () => Math.random()
+const wnPlanFor = (n, cache) => {
+  if (!n.wavePlan || n.wavePlan.wave !== n.wave || n.wavePlan.attemptId !== n.attemptId) {
+    n.wavePlan = wnArenaApi().wavePlan(wnD(), cache, n.wave, wnD().difficulties[n.difficulty].waves.length, WN_RANDOM)
+    n.wavePlan.attemptId = n.attemptId
+    wnLog(n, { k: 'directions', a: n.attemptId, w: n.wave, s: n.wavePlan.sectors.map(x => wnArenaApi().sectorName(wnD(), x)).join(' ') })
+  }
+  return n.wavePlan
+}
+// One arrival position, revalidated against the live world; null when none is safe right now.
+const wnPickArrival = (server, n, usePlan) => {
+  let cache = wnCacheOf(server, n)
+  let level = wnLevel(server, n)
+  if (!cache || !level) return null
+  let A = wnArenaApi()
+  let now = wnNow(server)
+  let players = []
+  server.players.forEach(p => { if (String(p.level.dimension) === n.site.dim) players.push(p) })
+  let pick = A.pick(wnD(), cache, usePlan ? wnPlanFor(n, cache) : null, WN_RANDOM, k => A.spawnCheck(wnD(), level, cache, k, players, now))
+  let st = wnMem().spawnStats || (wnMem().spawnStats = { picks: 0, tries: 0, failed: 0, rejects: {} })
+  st.picks++; st.tries += pick.tries
+  Object.keys(pick.rejects).forEach(r => { st.rejects[r] = (st.rejects[r] || 0) + pick.rejects[r] })
+  // Several invalid positions in one chunk: recheck the rest of that chunk now (incremental rescan).
+  Object.keys(cache.bad).forEach(ck => { if (cache.bad[ck] >= wnD().arena.spawn.recheckAfter) A.recheckChunk(wnD(), level, cache, ck) })
+  if (!pick.pos) { st.failed++; return null }
+  cache.crowd[A.patch(pick.pos)] = now
+  let p = A.unpack(pick.pos)
+  return { x: cache.x + p.dx, y: cache.y + p.dy, z: cache.z + p.dz, sector: pick.sector }
+}
+
+const wnSpawn = (server, n, kind) => {
   let D = wnD()
   let def = D.enemies[kind]
-  let level = wnLevel(server, n)
-  let list = n.site.arrivals
-  let p = null
-  for (let i = 0; i < list.length && !p; i++) { let c = list[(index + i) % list.length]; if (wnArrivalSafe(level, c)) p = c } // a fort over one arrival closes only that one
-  if (!p) return false
+  let p = wnPickArrival(server, n, true)
+  if (!p) return 'none'
   let extra = def.nbt ? def.nbt + ',' : ''
   let hp = n.heraldHealth > 0 ? n.heraldHealth : D.difficulties[n.difficulty].heraldHealth
   if (def.finale) extra += `Health:${hp}f,Attributes:[{Name:"generic.max_health",Base:${hp}d},{Name:"generic.follow_range",Base:64d}],`
   let nbt = `{${extra}Tags:["wb_night","winterbound_night_owned","wb_night_${n.attemptId}","${wnMarker(n)}","wb_night_k_${kind}"${def.finale ? ',"wb_night_herald"' : ''}],CanPickUpLoot:0b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`
-  if (wnCmd(server, `execute in ${n.site.dim} run summon ${def.id} ${p.x + 0.5} ${p.y} ${p.z + 0.5} ${nbt}`) < 1) return false
+  if (wnCmd(server, `execute in ${n.site.dim} run summon ${def.id} ${p.x + 0.5} ${p.y} ${p.z + 0.5} ${nbt}`) < 1) return 'failed'
   if (def.finale) wnTell(server, n, Text.aqua('[Longest Night] The Frost Herald strides out of the dark. Hold the ward!'))
-  return true
+  return 'spawned'
+}
+// Return a stray or stuck enemy to arrival ground (any direction). Leaves it in place when no ground is safe.
+const wnReturn = (server, n, e) => {
+  let p = wnPickArrival(server, n, false)
+  if (p) e.teleportTo(p.x + 0.5, p.y, p.z + 0.5)
+  return !!p
 }
 
 const wnSetLanterns = (server, n, lit, limit) => {
@@ -483,8 +614,8 @@ const wnFinish = (server, n, result) => {
   if (n.site) {
     wnCmd(server, `${wnAt(n)} particle minecraft:end_rod ~ ~3 ~ 3 4 3 0.05 400 force`)
     wnCmd(server, `${wnAt(n)} playsound minecraft:ui.toast.challenge_complete master @a[distance=..64] ~ ~ ~ 1 1`)
-    wnCmd(server, `${wnAt(n)} title @a[distance=..${wnD().participantRadius}] title {"text":"Dawn","color":"gold"}`)
-    wnCmd(server, `${wnAt(n)} title @a[distance=..${wnD().participantRadius}] subtitle {"text":"The Star Ward held through the Longest Night","color":"aqua"}`)
+    wnCmd(server, `${wnAt(n)} title @a[distance=..${wnPartR(wnD(), n)}] title {"text":"Dawn","color":"gold"}`)
+    wnCmd(server, `${wnAt(n)} title @a[distance=..${wnPartR(wnD(), n)}] subtitle {"text":"The Star Ward held through the Longest Night","color":"aqua"}`)
   }
   server.players.forEach(p => {
     let rec = n.participants[String(p.uuid)]
@@ -518,50 +649,33 @@ const wnCountRole = (player, role, points) => {
 
 const wnEligible = (server, player) => !!global.wbProductionEligibility && !global.wbProductionEligibility(server, player)
 const wnAtSite = (server, n, player) => n.site && wnNearby(server, n).some(p => String(p.uuid) === String(player.uuid))
-const wnArrivalSafe = (level, p) => {
-  if (!level || !wnValidPos(p) || !level.hasChunk(Math.floor(p.x / 16), Math.floor(p.z / 16))) return false
-  let ground = level.getBlock(p.x, p.y - 1, p.z)
-  let feet = level.getBlock(p.x, p.y, p.z)
-  let standing = feet.blockState.isAir() || String(feet.id) === 'minecraft:snow'
-  return ground.blockState.isCollisionShapeFullBlock(level, ground.pos) && standing && level.getBlock(p.x, p.y + 1, p.z).blockState.isAir() && level.getBlock(p.x, p.y + 2, p.z).blockState.isAir()
-}
-const wnSiteSafe = (server, n) => n.site && n.site.confirmed && wnLevel(server, n) && wnLevel(server, n).hasChunk(Math.floor(n.site.x / 16), Math.floor(n.site.z / 16)) && String(wnLevel(server, n).getBlock(n.site.x, n.site.y, n.site.z).id) === 'winterbound:star_ward' && n.site.arrivals.length >= 2 && n.site.arrivals.some(p => wnArrivalSafe(wnLevel(server, n), p))
+// A night runs only at a loaded, intact core of the confirmed site.
+const wnSiteSafe = (server, n) => !!(n.site && n.site.confirmed && wnLevel(server, n) && wnLevel(server, n).hasChunk(n.site.x >> 4, n.site.z >> 4) && String(wnLevel(server, n).getBlock(n.site.x, n.site.y, n.site.z).id) === 'winterbound:star_ward')
 
 // ---- Siege (0.9.1) ---------------------------------------------------------------------------------------------
 const WN_POS = Java.loadClass('net.minecraft.core.BlockPos')
 const WN_BLOCK_TAGS = Java.loadClass('net.minecraft.tags.BlockTags')
 const WN_FLUID_TAGS = Java.loadClass('net.minecraft.tags.FluidTags')
-// Route check against the world. Unloaded chunks count as open ground (never a false "walled in"); water is
-// swimmable; lava blocks the way. Bounded by the arena and the BFS node cap.
-const wnWorldRoute = (server, n) => {
-  let level = wnLevel(server, n)
-  if (!level || !n.site) return true
-  let memo = {}
-  let kind = (x, y, z) => {
-    let k = x + ',' + y + ',' + z
-    let v = memo[k]
-    if (v !== undefined) return v
-    if (!level.hasChunk(x >> 4, z >> 4)) v = 2
-    else {
-      let pos = new WN_POS(x, y, z)
-      let st = level.getBlockState(pos)
-      let fluid = st.getFluidState()
-      if (fluid.is(WN_FLUID_TAGS.LAVA)) v = 3
-      else if (fluid.is(WN_FLUID_TAGS.WATER)) v = 2
-      else v = st.getCollisionShape(level, pos).isEmpty() ? 0 : 1
-    }
-    memo[k] = v
-    return v
-  }
-  let arrivals = n.site.arrivals.filter(p => wnArrivalSafe(level, p))
-  if (!arrivals.length) return false
-  return wnRouteOpen(wnD(), n.site, arrivals, (x, y, z) => { let v = kind(x, y, z); return v === 0 || v === 2 }, (x, y, z) => { let v = kind(x, y, z); return v === 1 || v === 2 })
-}
+// Ward route (0.10.0-beta.2). During a night a budgeted reverse search from the ward over the fortress area runs
+// every lanternDrainSeconds; the last finished result decides. When a night starts the check runs at once.
 const wnRouteNow = (server, n) => {
   let ok = true
-  try { ok = wnWorldRoute(server, n) } catch (err) { console.error('[WinterBound night] route check failed: ' + err) }
-  wnMem().route = { ok: ok, at: wnNow(server) }
+  try { ok = wnArenaApi().wardRouteNow(server, n.site, wnArena(wnD(), n.site)).open } catch (err) { console.error('[WinterBound night] route check failed: ' + err) }
+  wnMem().route = { ok: ok, at: wnNow(server), site: wnPosKey(n.site) }
   return ok
+}
+const wnRouteQueue = (server, n) => {
+  let A = wnArenaApi()
+  let key = 'ward:' + wnPosKey(n.site)
+  if (A.findJob(key)) return
+  let job = A.newWardJob(wnD(), n.site, wnArena(wnD(), n.site), { id: 'ward-' + (++A.mem().seq), now: wnNow(server) })
+  job.key = key
+  A.queue(job)
+}
+// The latest ward-route answer: true (open), false (walled in) or null (no answer yet).
+const wnRouteKnown = (server, n) => {
+  let r = wnMem().route
+  return r && r.site === wnPosKey(n.site) && wnNow(server) - r.at < (wnD().lanternDrainSeconds + 5) * 20 ? r.ok : null
 }
 const wnBlockInfo = (level, x, y, z) => {
   let pos = new WN_POS(x, y, z)
@@ -613,8 +727,7 @@ const wnSiege = (server, n, D, level, e, center, now) => {
   if (moved > 0.4 || busy) { s.t = 0; return }
   s.t++
   if (s.t >= (D.stuckTeleportSeconds || 30)) {
-    let safe = n.site.arrivals.filter(p => wnArrivalSafe(level, p))
-    if (safe.length) { let p = safe[Math.floor(Math.random() * safe.length)]; e.teleportTo(p.x + 0.5, p.y, p.z + 0.5) }
+    wnReturn(server, n, e)
     s.t = 0
     return
   }
@@ -628,6 +741,27 @@ const wnSiege = (server, n, D, level, e, center, now) => {
     return
   }
   if (def.dig && def.dig !== 'none' && def.digSeconds > 0 && s.t % def.digSeconds === 0) wnDig(level, def.dig, e, goal)
+}
+
+// A wave that cannot place a monster: after stallSeconds rescan the arena once; if the rescan also finds no safe
+// ground, pause the night (interrupted, resumable). Never falls back to spawning inside the fortress.
+const wnStallCheck = (server, n, blocked, now) => {
+  let D = wnD()
+  if (!blocked) { n.stallSince = 0; return }
+  if (!n.stallSince) n.stallSince = now
+  if (now - n.stallSince < D.arena.spawn.stallSeconds * 20) return
+  if (wnSurveyRunning(wnPosKey(n.site), 'siege')) return
+  if (!n.stallRescanned) {
+    n.stallRescanned = true
+    n.stallSince = now
+    wnQueueSurvey(server, n, n.site, 'siege', null)
+    wnTell(server, n, Text.yellow('[Longest Night] No safe arrival ground is free; the ward re-reads the terrain around the fort.'))
+    console.warn(`[WinterBound night] ${n.attemptId} wave ${n.wave}: no safe arrival position for ${D.arena.spawn.stallSeconds} s; rescanning`)
+    return
+  }
+  wnInterrupt(n, 'no safe arrival ground')
+  wnClearEnemies(server, n)
+  wnTell(server, n, Text.red('[Longest Night] Monsters cannot find safe ground to arrive on. The night pauses; clear the arrival ring (between the inner and outer radius), then resume.'))
 }
 
 // One-second controller loop: only does work while a night is running.
@@ -687,30 +821,36 @@ const wnSecond = server => {
         wnActionBar(server, n, `The ward was struck! Integrity ${Math.floor(n.integrity)}/${n.maxIntegrity}`)
         return
       }
-      if (d > D.leashRadius || Math.abs(e.y - n.site.y) > 20) {
-        let p = n.site.arrivals[Math.floor(Math.random() * n.site.arrivals.length)]
-        e.teleportTo(p.x + 0.5, p.y, p.z + 0.5)
+      if (d > wnLeashR(D, n) || e.y - n.site.y > D.arena.survey.up + 8 || n.site.y - e.y > D.arena.survey.down + 8) {
+        wnReturn(server, n, e)
         return
       }
       try { wnSiege(server, n, D, level, e, center, now) } catch (err) { console.error('[WinterBound night] siege error: ' + err) }
     })
     Object.keys(wnMem().stuck).forEach(k => { if (!n.live[k]) delete wnMem().stuck[k] })
     if (n.phase === 'active') {
-      let index = n.queue.length
-      while (n.queue.length && live < (n.maxActive > 0 ? n.maxActive : D.difficulties[n.difficulty].maxActive)) {
-        if (!wnSpawn(server, n, n.queue[0], index++)) { wnInterrupt(n, 'arrival blocked or summon failed'); wnClearEnemies(server, n); break }
-        n.queue.shift(); live++
+      // Arrivals: random surveyed ground, revalidated per monster. A second with no safe ground waits (the queue and
+      // the enemy count stay exact); a long stall rescans the arena once, and only then pauses the night.
+      let placed = 0, blocked = false
+      while (n.queue.length && live < (n.maxActive > 0 ? n.maxActive : D.difficulties[n.difficulty].maxActive) && placed < 8) {
+        let r = wnSpawn(server, n, n.queue[0])
+        if (r === 'failed') { wnInterrupt(n, 'summon failed'); wnClearEnemies(server, n); break }
+        if (r === 'none') { blocked = true; break }
+        n.queue.shift(); live++; placed++
       }
+      if (n.phase === 'active') wnStallCheck(server, n, blocked, now)
       // A despawn, external removal or unloaded enemy never creates a free victory or stalls the event forever.
       if (n.phase === 'active' && n.remaining !== live + n.queue.length) { wnInterrupt(n, 'enemy count changed outside the event'); wnClearEnemies(server, n) }
       if (now >= n.drainAt) {
         let snuffed = wnSnuffedCount(server, n)
         if (snuffed > 0) wnDamage(D, n, snuffed, now, 'darkness took the lanterns')
         // The one rule of the siege: at least one walkable path to the ward. A walled-in ward weakens instead.
-        if (!wnRouteNow(server, n)) {
+        // The check runs in the background; the last finished answer decides.
+        if (wnRouteKnown(server, n) === false) {
           wnDamage(D, n, D.walledDamage || 2, now, 'the ward was walled in')
           wnActionBar(server, n, 'No walkable path to the ward: it weakens until one is open (1 wide, 2 tall)')
         }
+        wnRouteQueue(server, n)
         n.drainAt = now + D.lanternDrainSeconds * 20
       }
     }
@@ -722,13 +862,24 @@ const wnSecond = server => {
     wnSave(server, n)
     return
   }
-  if (n.phase === 'between' && now >= n.breakUntil && !wnRouteNow(server, n)) {
-    n.breakUntil = now + 100
-    wnActionBar(server, n, 'The next wave waits: open a walkable path to the ward (1 wide, 2 tall)')
-    wnBar(server, n)
-    wnSave(server, n)
-    return
+  if (n.phase === 'between' && now >= n.breakUntil) {
+    // Before the next wave: a walkable path to the ward (background check) and fresh arrival ground if much of the
+    // cache has gone (rescan between waves).
+    let route = wnRouteKnown(server, n)
+    let cache = wnCacheOf(server, n)
+    let low = !cache || wnArenaApi().cacheSize(cache) < Math.max(1, cache.initial * D.arena.spawn.resurveyBelow)
+    if (low && !wnSurveyRunning(wnPosKey(n.site), 'siege') && !n.betweenRescan) { n.betweenRescan = true; wnQueueSurvey(server, n, n.site, 'siege', null); wnTell(server, n, Text.gray('[Longest Night] The terrain changed: the ward re-reads the arrival ground before the next wave.')) }
+    if (route !== true || wnSurveyRunning(wnPosKey(n.site), 'siege')) {
+      if (route === null) wnRouteQueue(server, n)
+      n.breakUntil = now + 100
+      wnActionBar(server, n, route === false ? 'The next wave waits: open a walkable path to the ward (1 wide, 2 tall)' : 'The next wave gathers...')
+      wnBar(server, n)
+      wnSave(server, n)
+      return
+    }
+    n.betweenRescan = false
   }
+  if (n.phase === 'between' && n.breakUntil - now <= 100 && n.breakUntil - now > 60) wnRouteQueue(server, n) // answer ready when the respite ends
   let before = n.phase
   let ev = wnTick(D, n, now)
   if (ev === 'cleared') {
@@ -736,7 +887,9 @@ const wnSecond = server => {
     present.forEach(p => wnPlayerRecord(p, n, false))
   } else if (ev === 'wave') {
     let snuffed = wnSetLanterns(server, n, false, D.difficulties[n.difficulty].snuffPerWave)
-    wnTell(server, n, Text.aqua(`[Longest Night] Wave ${n.wave} approaches.${snuffed ? ` The dark snuffed ${snuffed} ward lantern(s): relight them!` : ''}`))
+    let cache = wnCacheOf(server, n)
+    let from = cache ? ' from the ' + wnPlanFor(n, cache).sectors.map(x => wnArenaApi().sectorName(D, x)).join(', ') : ''
+    wnTell(server, n, Text.aqua(`[Longest Night] Wave ${n.wave} approaches${from}.${snuffed ? ` The dark snuffed ${snuffed} ward lantern(s): relight them!` : ''}`))
   } else if (ev === 'completed') {
     present.forEach(p => wnPlayerRecord(p, n, true))
     wnFinish(server, n, 'completed')
@@ -798,7 +951,7 @@ EntityEvents.hurt(event => {
   if (!attacker || !attacker.tags.contains('winterbound_night_owned')) return
   let target = event.entity
   let n = wnLoad(event.server)
-  if (!n || !target.isPlayer() || !n.site || String(target.level.dimension) !== n.site.dim || Math.hypot(target.x - n.site.x, target.y - n.site.y, target.z - n.site.z) > wnD().participantRadius) {
+  if (!n || !target.isPlayer() || !n.site || String(target.level.dimension) !== n.site.dim || Math.hypot(target.x - n.site.x, target.y - n.site.y, target.z - n.site.z) > wnPartR(wnD(), n)) {
     if (!target.tags.contains('winterbound_night_owned')) event.cancel()
   }
 })
@@ -811,7 +964,7 @@ LevelEvents.afterExplosion(event => {
   let site = n && n.site && String(level.dimension) === String(n.site.dim) ? n.site : null
   let keep = []
   event.getAffectedBlocks().forEach(block => {
-    if (wnBlastKeeps(wnBlockInfo(level, block.x, block.y, block.z), site, wnD().arenaRadius, block.x, block.z)) keep.push(block)
+    if (wnBlastKeeps(wnBlockInfo(level, block.x, block.y, block.z), site, wnArena(wnD(), site).outer, block.x, block.z)) keep.push(block)
   })
   keep.forEach(block => event.removeAffectedBlock(block))
   if (keep.length) console.info(`[WinterBound night] explosion at ${Math.floor(event.x)} ${Math.floor(event.y)} ${Math.floor(event.z)} kept ${keep.length} protected block(s)`)
@@ -877,56 +1030,6 @@ global.wbNightDamage = (target, player, amount) => {
   wnSave(player.server, n)
 }
 
-// ---- Site and stations -----------------------------------------------------------------------------------------
-// Arrival points: up to eight on the arena circle with standing room. Report: other block entities near the core.
-const wnSurvey = (level, x, y, z) => {
-  let D = wnD()
-  let arrivals = []
-  let count = D.arrivalDirections || 4
-  for (let i = 0; i < count; i++) {
-    let a = 2 * Math.PI * i / count
-    let ax = x + Math.round(Math.cos(a) * D.arenaRadius)
-    let az = z + Math.round(Math.sin(a) * D.arenaRadius)
-    for (let dy = 10; dy >= -10; dy--) {
-      if (wnArrivalSafe(level, { x: ax, y: y + dy, z: az })) { arrivals.push({ x: ax, y: y + dy, z: az }); break }
-    }
-  }
-  let containers = 0
-  let r = D.stationRadius
-  for (let dx = -r; dx <= r; dx += 1) for (let dz = -r; dz <= r; dz += 1) {
-    if (dx * dx + dz * dz > r * r) continue
-    for (let dy = -4; dy <= 8; dy++) { let b = level.getBlock(x + dx, y + dy, z + dz); if (b.entity && String(b.id).indexOf('winterbound:') !== 0) containers++ }
-  }
-  return { arrivals: arrivals, report: { blockEntities: containers } }
-}
-
-BlockEvents.placed('winterbound:star_ward', event => {
-  let server = event.server
-  let player = event.player
-  let n = wnLoad(server)
-  if (!n || !player) return
-  let b = event.block
-  let survey = wnSurvey(event.level, b.x, b.y, b.z)
-  let r = wnProposeSite(wnD(), n, { dim: String(event.level.dimension), x: b.x, y: b.y, z: b.z, arrivals: survey.arrivals, report: survey.report })
-  wnSave(server, n)
-  if (r === 'busy') player.tell(Text.red('A night is under way at the current Star Ward; this core is not registered.'))
-  else if (r === 'dimension') player.tell(Text.red('The Star Ward can only be raised in the Overworld.'))
-  else if (r === 'exists') player.tell(Text.red('A Star Ward site is already confirmed elsewhere. Break that core first.'))
-  else {
-    player.tell(Text.gold(`[Star Ward] Site proposed. ${survey.arrivals.length}/${wnD().arrivalDirections || 4} enemy arrival points found ${wnD().arenaRadius} blocks out; ${survey.report.blockEntities} other block entit${survey.report.blockEntities === 1 ? 'y' : 'ies'} (chests, machines) within ${wnD().stationRadius} blocks.`))
-    player.tell(Text.gray(`Build your fort anywhere inside the ${wnD().arenaRadius}-block arena, before or during the night. Keep at least one walkable path (1 wide, 2 tall) to the ward. From Standard up, monsters break walls and the damage stays: choose ground away from homes.`))
-    player.tell(Text.yellow('A host or operator confirms the site: ').append(Text.of('[/winterbound night site confirm]').aqua().clickRunCommand('/winterbound night site confirm')))
-  }
-})
-BlockEvents.broken('winterbound:star_ward', event => {
-  let n = wnLoad(event.server)
-  if (!n) return
-  if (n.site && String(event.level.dimension) !== n.site.dim) return
-  let r = wnRemoveSite(n, event.block)
-  if (r === 'busy') { event.player && event.player.tell(Text.red('The Star Ward cannot be moved during the night.')); event.cancel() }
-  if (r === 'removed') { wnSave(event.server, n); event.player && event.player.tell(Text.gray('Star Ward site removed; its stations are unregistered.')) }
-})
-
 const WN_STATION_BLOCKS = { 'winterbound:ward_infirmary': 'infirmary', 'winterbound:ward_workshop': 'workshop', 'winterbound:ward_mess': 'mess', 'winterbound:ward_lantern': 'lantern' }
 Object.keys(WN_STATION_BLOCKS).forEach(id => {
   BlockEvents.placed(id, event => {
@@ -936,7 +1039,7 @@ Object.keys(WN_STATION_BLOCKS).forEach(id => {
     wnSave(event.server, n)
     if (event.player) {
       if (r === 'added') event.player.tell(Text.green(`[Star Ward] ${WN_STATION_BLOCKS[id]} station registered.`))
-      else if (r === 'far') event.player.tell(Text.gray(`[Star Ward] Too far from the Star Ward to count as a station (within ${wnD().stationRadius} blocks).`))
+      else if (r === 'far') event.player.tell(Text.gray(`[Star Ward] Too far from the Star Ward to count as a station (within ${wnArena(wnD(), n.site).inner} blocks, the fortress area).`))
       else if (r === 'full') event.player.tell(Text.gray('[Star Ward] That station type is already at its limit.'))
     }
   })
@@ -974,8 +1077,8 @@ const wnStationUse = (event, type) => {
   stack.shrink(1)
   let note = ''
   if (type === 'infirmary' || type === 'mess') {
-    wnCmd(server, `${wnAt(n)} effect give @a[distance=..${D.participantRadius}] ${def.effect} ${def.seconds} ${def.amplifier}`)
-    if (type === 'mess') wnCmd(server, `${wnAt(n)} effect give @a[distance=..${D.participantRadius}] minecraft:saturation 1 0`)
+    wnCmd(server, `${wnAt(n)} effect give @a[distance=..${wnPartR(D, n)}] ${def.effect} ${def.seconds} ${def.amplifier}`)
+    if (type === 'mess') wnCmd(server, `${wnAt(n)} effect give @a[distance=..${wnPartR(D, n)}] minecraft:saturation 1 0`)
     note = type === 'infirmary' ? 'Everyone at the ward regenerates.' : 'A warm meal: everyone at the ward is fed and steadier.'
   } else if (type === 'workshop') {
     let added = wnRepair(D, n, fine ? def.fineRepair : def.repair)
@@ -1014,7 +1117,217 @@ BlockEvents.rightClicked('winterbound:ward_lantern_snuffed', event => {
   event.cancel()
 })
 
+// ---- Site and stations -----------------------------------------------------------------------------------------
+// Block entities (chests, machines) inside the fortress area, read from loaded chunks' block-entity maps (no block
+// scan). -1 when the count cannot be read.
+const wnBlockEntitiesNear = (level, site, radius) => {
+  let count = 0
+  try {
+    for (let cx = (site.x - radius) >> 4; cx <= (site.x + radius) >> 4; cx++) for (let cz = (site.z - radius) >> 4; cz <= (site.z + radius) >> 4; cz++) {
+      if (!level.hasChunk(cx, cz)) continue
+      level.getChunk(cx, cz).getBlockEntities().keySet().forEach(pos => {
+        let dx = pos.getX() - site.x, dz = pos.getZ() - site.z, dy = pos.getY() - site.y
+        if (dx * dx + dz * dz <= radius * radius && dy >= -4 && dy <= 8 && String(level.getBlock(pos).id).indexOf('winterbound:') !== 0) count++
+      })
+    }
+  } catch (e) { return -1 }
+  return count
+}
+const wnPct = (a, b) => `${Math.floor(100 * a / Math.max(1, b))}%`
+// The survey report, as the owner's spec describes it, plus an explanation for each failure.
+const wnSurveyLines = (D, target, summary) => {
+  let A = wnArenaApi()
+  let arena = wnArena(D, target)
+  let out = []
+  let siege = summary.kind === 'siege' || (target && target.confirmed)
+  out.push(Text.gold(siege ? 'Star Ward Arrival Survey' : 'Star Ward Site Survey'))
+  out.push(Text.gray(`Arena: ${arena.title}`))
+  out.push(Text.gray(`Build radius: ${arena.inner} blocks`))
+  out.push(Text.gray(`Monster arrival radius: ${arena.inner}\u2013${arena.outer} blocks`))
+  out.push(Text.gray(`Suitable terrain: ${wnPct(summary.suitable, summary.total)}`))
+  out.push(Text.gray(`Reachable spawn area: ${wnPct(summary.reachable, summary.total)}`))
+  let dirs = Text.gray(`Valid directions: ${summary.validSectors}/${D.arena.sectors} `)
+  ;(summary.sectorValid || []).forEach((v, s) => { dirs = dirs.append(Text.of(A.sectorName(D, s) + ' ')[v ? 'green' : 'red']()) })
+  out.push(dirs)
+  if (siege) {
+    out.push(summary.reachable > 0 ? Text.green(`Arrival ground: READY (${summary.reachable} positions)`) : Text.red('Arrival ground: NONE'))
+    if (summary.status !== 'approved' && summary.reachable > 0) out.push(Text.yellow('The site stays approved, but arrivals are thinner than at approval; monsters will come from fewer places.'))
+  } else {
+    let st = summary.status === 'approved' ? Text.green('Site status: APPROVED') : summary.status === 'incomplete' ? Text.yellow('Site status: INCOMPLETE') : Text.red('Site status: REJECTED')
+    out.push(st)
+  }
+  ;(summary.failures || []).forEach(f => out.push(Text.yellow(' - ' + (A.failureText[f] || f))))
+  return out
+}
+// The proposal or site a player (or the console) means: the nearest one in their dimension, within its arena's
+// participant range; from the console, the only one.
+const wnTargetNear = (n, player) => {
+  let list = []
+  Object.keys(n.proposals).forEach(k => list.push({ key: k, target: n.proposals[k], site: false }))
+  if (n.site) list.push({ key: wnPosKey(n.site), target: n.site, site: true })
+  if (!player) return list.length === 1 ? list[0] : null
+  let best = null, bestD = 1e9
+  list.forEach(c => {
+    if (String(player.level.dimension) !== c.target.dim) return
+    let d = Math.hypot(player.x - c.target.x - 0.5, player.z - c.target.z - 0.5)
+    if (d <= wnArena(wnD(), c.target).outer + wnD().participantMargin && d < bestD) { best = c; bestD = d }
+  })
+  return best
+}
+const wnOnline = (server, uuid) => { let out = null; if (uuid) server.players.forEach(p => { if (String(p.uuid) === String(uuid)) out = p }); return out }
+const wnTellNear = (server, target, msg) => {
+  let r = wnArena(wnD(), target).outer + wnD().participantMargin
+  server.players.forEach(p => { if (String(p.level.dimension) === target.dim && Math.hypot(p.x - target.x, p.z - target.z) <= r) p.tell(msg) })
+}
+// Register stations already standing in the fortress (a one-off scan when a site is confirmed).
+const wnScanStations = (server, n) => {
+  let level = wnLevel(server, n)
+  if (!level) return
+  let r = wnArena(wnD(), n.site).inner
+  for (let dx = -r; dx <= r; dx++) for (let dz = -r; dz <= r; dz++) {
+    if (dx * dx + dz * dz > r * r) continue
+    if (!level.hasChunk((n.site.x + dx) >> 4, (n.site.z + dz) >> 4)) continue
+    for (let dy = -4; dy <= 8; dy++) {
+      let b = level.getBlock(n.site.x + dx, n.site.y + dy, n.site.z + dz)
+      let type = WN_STATION_BLOCKS[String(b.id)]
+      if (type) wnAddStation(wnD(), n, type, b)
+    }
+  }
+}
+const wnConfirmNow = (server, n, key, by) => {
+  let cache = (wnMem().proposalCaches || {})[key]
+  let r = wnConfirmSite(n, key, by)
+  if (r !== 'confirmed') return r
+  if (cache) { wnSaveCache(server, cache); delete wnMem().proposalCaches[key] } else wnSaveCache(server, null)
+  wnScanStations(server, n)
+  wnLog(n, { k: 'site', key: key, preset: n.site.arena.preset, by: String(by || '') })
+  console.info(`[WinterBound night] site ${key} confirmed by ${by}: ${n.site.arena.preset} arena, ${cache ? wnArenaApi().cacheSize(cache) : 0} arrival positions`)
+  return r
+}
+
+// Survey results arrive here from the arena scheduler (60_star_ward_arena.js).
+global.wbArenaHooks = {
+  done: (server, job) => {
+    if (job.kind === 'ward') {
+      wnMem().route = { ok: job.result ? job.result.open : true, at: wnNow(server), site: String(job.key).replace('ward:', ''), nodes: job.nodes }
+      return
+    }
+    let n = wnLoad(server)
+    if (!n) return
+    let D = wnD()
+    let target = n.proposals[job.key] || (n.site && wnPosKey(n.site) === job.key ? n.site : null)
+    let owner = wnOnline(server, job.owner)
+    if (!target || target.arena.outer !== job.arena.outer || target.arena.inner !== job.arena.inner) return // removed or resized meanwhile
+    if (job.cancelled || !job.result) {
+      target.survey = { status: 'stopped', reason: job.cancelled }
+      wnSave(server, n)
+      if (owner) owner.tell(Text.red(`[Star Ward] The survey stopped (${job.cancelled}). Run /winterbound night site survey to try again.`))
+      return
+    }
+    let summary = job.result.summary
+    let cache = wnArenaApi().cacheFrom(D, job.key, target, summary, job.result.positions, wnNow(server))
+    let isSite = target === n.site
+    if (isSite) {
+      // An approved site is never revoked by a later survey (walls, trenches and the fort itself are expected).
+      target.survey = { status: target.survey && target.survey.status === 'legacy' ? 'approved-legacy' : 'approved', refreshed: summary.status, total: summary.total, suitable: summary.suitable,
+        reachable: summary.reachable, validSectors: summary.validSectors, sectorValid: summary.sectorValid, kind: summary.kind, preset: summary.preset }
+      wnSaveCache(server, cache)
+      n.stallSince = 0
+    } else {
+      wnRecordSurvey(n, job.key, summary)
+      wnMem().proposalCaches = wnMem().proposalCaches || {}
+      wnMem().proposalCaches[job.key] = cache
+    }
+    let lines = wnSurveyLines(D, target, summary)
+    let tellTo = []
+    if (owner) tellTo.push(owner)
+    let host = job.confirmBy ? wnOnline(server, job.confirmBy.uuid) : null
+    if (host && tellTo.indexOf(host) < 0) tellTo.push(host)
+    if (isSite && wnBusy(n)) wnNearby(server, n).forEach(p => { if (tellTo.indexOf(p) < 0) tellTo.push(p) })
+    tellTo.forEach(p => lines.forEach(l => p.tell(l)))
+    if (!isSite && summary.status === 'approved') {
+      if (job.confirmBy) {
+        let r = wnConfirmNow(server, n, job.key, job.confirmBy.name)
+        if (r === 'confirmed') wnTellNear(server, n.site, Text.gold(`[Star Ward] Site confirmed by ${job.confirmBy.name}. Build your fortress within ${n.site.arena.inner} blocks and place the stations there.`))
+      } else tellTo.forEach(p => p.tell(Text.yellow('A host or operator confirms the site: ').append(Text.of('[/winterbound night site confirm]').aqua().clickRunCommand('/winterbound night site confirm'))))
+    } else if (!isSite) {
+      tellTo.forEach(p => p.tell(Text.gray('Try another arena size: ').append(Text.of('[Compact] ').aqua().clickRunCommand('/winterbound night site arena compact')).append(Text.of('[Standard] ').aqua().clickRunCommand('/winterbound night site arena standard')).append(Text.of('[Grand]').aqua().clickRunCommand('/winterbound night site arena grand'))))
+    }
+    wnSave(server, n)
+  }
+}
+// Survey progress for the proposer (action bar) while a survey runs over several ticks.
+ServerEvents.tick(event => {
+  let A = wnArenaApi()
+  let server = event.server
+  if (!A || !A.mem().jobs.length || Number(server.tickCount) % wnD().arena.survey.progressTicks !== 0) return
+  A.mem().jobs.forEach(job => {
+    if (job.kind === 'ward') return
+    let p = wnOnline(server, job.owner)
+    if (!p) return
+    let msg = Text.aqua(`[Star Ward] Surveying the ${job.arena.title} arena: ${Math.floor(100 * A.progress(job))}%`)
+    try { p.displayClientMessage(msg, true) } catch (e) { p.tell(msg) }
+  })
+})
+
+const wnProposeAt = (server, n, level, b, player) => {
+  let D = wnD()
+  let site = { dim: String(level.dimension), x: b.x, y: b.y, z: b.z, by: player ? String(player.uuid) : '', byName: player ? String(player.username) : '' }
+  let r = wnProposeSite(D, n, site)
+  if (r !== 'proposed') return r
+  let key = wnPosKey(site)
+  let p = n.proposals[key]
+  p.report = { blockEntities: wnBlockEntitiesNear(level, p, p.arena.inner) }
+  wnQueueSurvey(server, n, p, 'approval', player)
+  return r
+}
+const wnProposedText = (player, p) => {
+  let a = p.arena
+  player.tell(Text.gold(`[Star Ward] Site proposed: ${a.title} arena. The fortress goes within ${a.inner} blocks of the ward; monsters will arrive ${a.inner}-${a.outer} blocks out, never inside.`))
+  player.tell(Text.gray(`Surveying the arrival ring now (a few seconds). Stay nearby so the whole ring stays loaded. ${p.report && p.report.blockEntities > 0 ? p.report.blockEntities + ' block entit' + (p.report.blockEntities === 1 ? 'y' : 'ies') + ' (chests, machines) stand inside the build radius. ' : ''}From Standard difficulty up, monsters break walls and the damage stays: choose ground away from homes.`))
+  player.tell(Text.gray('Arena size: ').append(Text.of('[Compact 16/32] ').aqua().clickRunCommand('/winterbound night site arena compact')).append(Text.of('[Standard 24/48] ').aqua().clickRunCommand('/winterbound night site arena standard')).append(Text.of('[Grand 32/64]').aqua().clickRunCommand('/winterbound night site arena grand')))
+}
+BlockEvents.placed('winterbound:star_ward', event => {
+  let server = event.server
+  let player = event.player
+  let n = wnLoad(server)
+  if (!n || !player) return
+  let r = wnProposeAt(server, n, event.level, event.block, player)
+  wnSave(server, n)
+  if (r === 'busy') player.tell(Text.red('A night is under way at the current Star Ward; this core is not registered.'))
+  else if (r === 'dimension') player.tell(Text.red('The Star Ward can only be raised in the Overworld.'))
+  else if (r === 'exists') player.tell(Text.red('A Star Ward site is already confirmed elsewhere. A host can release it with /winterbound night site release.'))
+  else if (r === 'full') player.tell(Text.red('Too many Star Ward proposals are waiting. Break an unused core first.'))
+  else if (r === 'proposed') wnProposedText(player, n.proposals[wnPosKey(event.block)])
+})
+BlockEvents.broken('winterbound:star_ward', event => {
+  let n = wnLoad(event.server)
+  if (!n) return
+  let key = wnPosKey(event.block)
+  let target = n.proposals[key] || (n.site && wnPosKey(n.site) === key ? n.site : null)
+  if (!target || String(event.level.dimension) !== target.dim) return
+  let wasSite = target === n.site
+  let r = wnRemoveSite(n, event.block)
+  if (r === 'busy') { event.player && event.player.tell(Text.red('The Star Ward cannot be moved during the night.')); event.cancel(); return }
+  if (r === 'removed') {
+    wnArenaApi().cancel(key, 'core removed')
+    if (wnMem().proposalCaches) delete wnMem().proposalCaches[key]
+    if (wasSite) wnSaveCache(event.server, null)
+    wnSave(event.server, n)
+    event.player && event.player.tell(Text.gray(wasSite ? 'Star Ward site removed; its stations are unregistered.' : 'Star Ward proposal withdrawn.'))
+  }
+})
+
 // The core: status and clickable choices.
+const wnSurveyState = (server, key, target) => {
+  let job = wnSurveyRunning(key)
+  if (job) return `surveying ${Math.floor(100 * wnArenaApi().progress(job))}%`
+  let s = target.survey || {}
+  if (s.status === 'legacy') return 'from an older version: arrival ground is surveyed when the next night is prepared'
+  if (s.status === 'pending' || !s.status) return 'not surveyed yet'
+  if (s.status === 'stopped') return 'survey stopped (' + s.reason + ')'
+  return `${String(s.status).replace('approved-legacy', 'approved').toUpperCase()}, suitable ${wnPct(s.suitable, s.total)}, reachable ${wnPct(s.reachable, s.total)}, directions ${s.validSectors}/${wnD().arena.sectors}`
+}
 const wnStatus = (server, player) => {
   let n = wnLoad(server)
   let ledger = wnApi().load(server)
@@ -1027,11 +1340,18 @@ const wnStatus = (server, player) => {
     D.prerequisites.forEach(m => player.tell((wnApi().reached(ledger, m) ? Text.green('  [x] ') : Text.gray('  [ ] ')).append(Text.of(m.replace(/_/g, ' ')))))
     return
   }
-  if (!n.site) { player.tell(Text.gray('  Raise a Star Ward on open Overworld ground, then have a host or operator confirm the site.')); return }
+  Object.keys(n.proposals).forEach(k => {
+    let p = n.proposals[k]
+    player.tell(Text.gray(`  Proposed site ${p.x} ${p.y} ${p.z} (${p.arena.title} ${p.arena.inner}/${p.arena.outer}${p.byName ? ', by ' + p.byName : ''}): ${wnSurveyState(server, k, p)}`))
+  })
+  if (!n.site) { player.tell(Text.gray('  Raise a Star Ward on open Overworld ground. Its survey must approve the arrival ring, then a host or operator confirms the site.')); return }
   let counts = { infirmary: 0, workshop: 0, mess: 0, lantern: 0 }
   Object.keys(n.stations).forEach(k => { counts[n.stations[k].type]++ })
-  player.tell(Text.gray(`  Site ${n.site.x} ${n.site.y} ${n.site.z}${n.site.confirmed ? '' : ' (awaiting confirmation)'}; stations: infirmary ${counts.infirmary}, workshop ${counts.workshop}, mess ${counts.mess}, lanterns ${counts.lantern}`))
-  if (n.phase === 'active' || n.phase === 'between') player.tell(Text.aqua(`  Wave ${n.wave}/${D.difficulties[n.difficulty].waves.length}, ward ${Math.floor(n.integrity)}/${n.maxIntegrity}, ${n.remaining} enemies left`))
+  let a = wnArena(D, n.site)
+  let cache = wnCacheOf(server, n)
+  player.tell(Text.gray(`  Site ${n.site.x} ${n.site.y} ${n.site.z}: ${a.title} arena, build within ${a.inner} blocks, arrivals ${a.inner}-${a.outer} blocks out; stations: infirmary ${counts.infirmary}, workshop ${counts.workshop}, mess ${counts.mess}, lanterns ${counts.lantern}`))
+  player.tell(Text.gray(`  Arrival ground: ${cache ? wnArenaApi().cacheSize(cache) + ' surveyed positions' : 'not surveyed yet'}; ${wnSurveyState(server, wnPosKey(n.site), n.site)}`))
+  if (n.phase === 'active' || n.phase === 'between') player.tell(Text.aqua(`  Wave ${n.wave}/${D.difficulties[n.difficulty].waves.length}, ward ${Math.floor(n.integrity)}/${n.maxIntegrity}, ${n.remaining} enemies left${n.wavePlan && n.wavePlan.wave === n.wave ? ', from ' + n.wavePlan.sectors.map(x => wnArenaApi().sectorName(D, x)).join(' ') : ''}`))
   if (n.phase === 'failed') { let wait = Math.max(0, Math.ceil((n.cooldownUntil - wnNow(server)) / 20)); player.tell(Text.gray(wait > 0 ? `  The ward can be raised again in ${wait} s.` : '  The ward can be raised again.')) }
   if (n.phase === 'interrupted') player.tell(Text.yellow('  Interrupted: resume from wave ' + (n.checkpoint + 1) + ' ').append(Text.of('[Resume]').aqua().clickRunCommand('/winterbound night prepare ' + n.difficulty)))
   if (n.site.confirmed && ['available', 'failed', 'completed'].indexOf(n.phase) >= 0) {
@@ -1047,18 +1367,69 @@ const wnStatus = (server, player) => {
 BlockEvents.rightClicked('winterbound:star_ward', event => {
   if (event.hand != 'MAIN_HAND') return
   let n = wnLoad(event.server)
-  if (n && !n.site) {
-    let b = event.block
-    let survey = wnSurvey(event.level, b.x, b.y, b.z)
-    wnProposeSite(wnD(), n, { dim: String(event.level.dimension), x: b.x, y: b.y, z: b.z, arrivals: survey.arrivals, report: survey.report })
+  let key = wnPosKey(event.block)
+  if (n && !n.proposals[key] && !(n.site && wnPosKey(n.site) === key)) {
+    let r = wnProposeAt(event.server, n, event.level, event.block, event.player)
     wnSave(event.server, n)
-    event.player.tell(Text.yellow('Site proposed. A host or operator must approve this isolated site with /winterbound night site confirm.'))
+    if (r === 'proposed') wnProposedText(event.player, n.proposals[key])
   }
   wnStatus(event.server, event.player)
   event.cancel()
 })
 
+// Administrator diagnostics: survey timings, counts, rejection reasons and sectors; spawn statistics of this run.
+const wnDebug = (server, n, source) => {
+  let A = wnArenaApi()
+  let D = wnD()
+  let say = t => source.sendSuccess(Text.gray(t), false)
+  let st = A.mem().stats
+  say(`[Arena debug] scheduler: ${A.mem().jobs.length} running/queued, ${st.ticks} busy ticks, ${st.ms.toFixed(1)} ms total, max ${st.maxMs.toFixed(2)} ms/tick (budget ${D.arena.survey.budgetMs} ms), clock ${A.mem().clock === 'date' ? 'Date.now (1 ms)' : 'nanoTime'}`)
+  A.mem().jobs.forEach(j => say(`  job ${j.id} ${j.kind} ${j.key}: ${j.phase}, ${Math.floor(100 * A.progress(j))}%, ${j.reads} reads, ${j.nodes} nodes, ${j.ms.toFixed(1)} ms in ${j.ticks} ticks`))
+  let targets = []
+  Object.keys(n.proposals).forEach(k => targets.push([k, n.proposals[k]]))
+  if (n.site) targets.push([wnPosKey(n.site), n.site])
+  targets.forEach(t => {
+    let f = A.mem().finished[t[0]]
+    say(`${t[1] === n.site ? 'Site' : 'Proposal'} ${t[0]} ${t[1].arena.preset} ${t[1].arena.inner}/${t[1].arena.outer}: ${wnSurveyState(server, t[0], t[1])}`)
+    if (!f) { say('  no survey finished since the last restart'); return }
+    say(`  last ${f.kind}: ${f.cancelled ? 'stopped: ' + f.cancelled : 'done'}; ${f.ms.toFixed(1)} ms (columns ${f.columnsMs.toFixed(1)}, route ${f.routeMs.toFixed(1)}) over ${f.ticks} ticks, max ${f.maxTickMs.toFixed(2)} ms/tick, ${f.reads} block reads, ${f.nodes} route nodes`)
+    let s = f.summary
+    if (!s) return
+    say(`  columns ${s.total}: suitable ${s.suitable}, reachable ${s.reachable}, unreachable ${s.unreachable}; rejected: ${A.reasons.map(r => r + ' ' + s.reasons[r]).join(', ')}${s.capped ? ' (route search capped)' : ''}`)
+    say('  sectors: ' + s.sectors.map((x, i) => `${A.sectorName(D, i)} ${x.reachable}/${x.total}${s.sectorValid[i] ? '' : '!'}`).join('  '))
+  })
+  let cache = wnCacheOf(server, n)
+  if (cache) say(`Spawn cache: ${A.cacheSize(cache)}/${cache.initial} positions (${cache.invalid} invalidated), by sector ${cache.sectors.map((l, i) => A.sectorName(D, i) + ' ' + l.length).join(' ')}`)
+  let sp = wnMem().spawnStats
+  if (sp) say(`Spawns since restart: ${sp.picks} picks, ${sp.tries} positions tried, ${sp.failed} with no safe ground; skipped: ${Object.keys(sp.rejects).map(r => r + ' ' + sp.rejects[r]).join(', ') || 'none'}`)
+  let route = wnMem().route
+  if (route && route.at) say(`Ward route: ${route.ok ? 'open' : 'WALLED IN'} ${Math.floor((wnNow(server) - route.at) / 20)} s ago${route.nodes ? ' (' + route.nodes + ' nodes)' : ''}`)
+}
+// Show the arena: rings at both radii and a sample of arrival positions (particles, visible to players nearby).
+const wnShow = (server, n, target) => {
+  let A = wnArenaApi()
+  let a = wnArena(wnD(), target)
+  let at = `execute in ${target.dim} run particle`
+  for (let i = 0; i < 64; i++) {
+    let ang = 2 * Math.PI * i / 64
+    ;[[a.inner, 'minecraft:flame'], [a.outer, 'minecraft:soul_fire_flame']].forEach(r => wnCmd(server, `${at} ${r[1]} ${target.x + 0.5 + Math.cos(ang) * r[0]} ${target.y + 1.5} ${target.z + 0.5 + Math.sin(ang) * r[0]} 0 0.6 0 0 6 force`))
+  }
+  let cache = target === n.site ? wnCacheOf(server, n) : (wnMem().proposalCaches || {})[wnPosKey(target)]
+  if (!cache) return 0
+  let shown = 0
+  cache.sectors.forEach(list => {
+    for (let i = 0; i < 12 && list.length; i++) {
+      let p = A.unpack(list[Math.floor(Math.random() * list.length)])
+      wnCmd(server, `${at} minecraft:end_rod ${cache.x + p.dx + 0.5} ${cache.y + p.dy + 0.5} ${cache.z + p.dz + 0.5} 0 0.4 0 0 4 force`)
+      shown++
+    }
+  })
+  return shown
+}
+
 const wnCanHost = (source) => source.hasPermission(2) || (!source.server.isDedicated() && !!source.player && source.server.isSingleplayerOwner(source.player.gameProfile))
+const wnCanEditTarget = (source, t) => wnCanHost(source) || (!!source.player && !!t && !t.site && String(t.target.by) === String(source.player.uuid))
+const WN_SITE_HINT = 'Stand near the Star Ward you mean.'
 ServerEvents.commandRegistry(event => {
   let { commands: Commands } = event
   let Strings = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
@@ -1073,13 +1444,15 @@ ServerEvents.commandRegistry(event => {
       let ledger = wnApi().load(server)
       if (!n || !ledger) return 0
       wnRefresh(n, wnPrereqs(server, ledger))
-      if (wnValidate(wnD()).length || !wnAtSite(server, n, player) || !wnSiteSafe(server, n)) { player.tell(Text.red('Use Survival at the confirmed, loaded Star Ward; keep all arrivals clear and definitions valid.')); return 0 }
+      if (wnValidate(wnD()).length || !wnAtSite(server, n, player) || !wnSiteSafe(server, n)) { player.tell(Text.red('Use Survival at the confirmed, loaded Star Ward, with valid definitions.')); return 0 }
       if (!wnPrereqs(server, ledger)) { player.tell(Text.red('Complete the Observatory, Winter Guard and twelve Star Fragments first.')); return 0 }
       if (wnD().startNeedsHost && !wnCanHost(ctx.source)) { player.tell(Text.red('A host or operator prepares this event.')); return 0 }
       let diff = String(Strings.getString(ctx, 'difficulty')).toLowerCase()
       let r = wnPrepare(wnD(), n, diff, wnNearby(server, n).length, wnApi().extraFragments(ledger), wnNow(server))
+      // Event preparation re-reads the arrival ground for the terrain as it is now (fortress included).
+      if (r === 'prepared' || r === 'resumed') wnQueueSurvey(server, n, n.site, 'siege', player)
       wnSave(server, n)
-      let msg = { prepared: `The ${diff} night is being prepared (${n.maxIntegrity} ward integrity). Stock the stations, then begin.`, resumed: `Resuming the ${n.difficulty} night from wave ${n.checkpoint + 1}.`,
+      let msg = { prepared: `The ${diff} night is being prepared (${n.maxIntegrity} ward integrity). The ward reads the arrival ground; stock the stations, then begin.`, resumed: `Resuming the ${n.difficulty} night from wave ${n.checkpoint + 1}. The ward re-reads the arrival ground first.`,
         nosite: 'No confirmed Star Ward site.', locked: 'The Observatory, the Winter Guard and the Star Fragments must all be complete first.', busy: 'A night is already under way.',
         cooldown: 'The ward is still recovering. Try again shortly.', difficulty: 'Choose ' + Object.keys(wnD().difficulties).join(', ') + '.' }[r] || r
       player.tell((r === 'prepared' || r === 'resumed' ? Text.gold : Text.red)('[Longest Night] ' + msg))
@@ -1091,55 +1464,122 @@ ServerEvents.commandRegistry(event => {
       let player = ctx.source.player
       let n = wnLoad(server)
       if (!n || !player) return 0
-      if (wnValidate(wnD()).length || !wnAtSite(server, n, player) || !wnSiteSafe(server, n)) { player.tell(Text.red('Use Survival at the confirmed, loaded Star Ward; keep all arrivals clear and definitions valid.')); return 0 }
+      if (wnValidate(wnD()).length || !wnAtSite(server, n, player) || !wnSiteSafe(server, n)) { player.tell(Text.red('Use Survival at the confirmed, loaded Star Ward, with valid definitions.')); return 0 }
       let ledger = wnApi().load(server)
       if (!ledger || !wnPrereqs(server, ledger)) { player.tell(Text.red('Act IV prerequisites are required.')); return 0 }
       if (wnD().startNeedsHost && !wnCanHost(ctx.source)) { player.tell(Text.red('A host or operator begins the night on this server.')); return 0 }
-      if (n.phase === 'preparing' && !wnRouteNow(server, n)) { player.tell(Text.red('[Longest Night] No walkable path reaches the ward from the arena edge. Open a gap at least 1 wide and 2 tall, then begin.')); return 0 }
+      if (n.phase === 'preparing') {
+        let job = wnSurveyRunning(wnPosKey(n.site), 'siege')
+        if (job) { player.tell(Text.yellow(`[Longest Night] The ward is still reading the arrival ground (${Math.floor(100 * wnArenaApi().progress(job))}%). Begin in a moment.`)); return 0 }
+        let cache = wnCacheOf(server, n)
+        if (!cache || wnArenaApi().cacheSize(cache) === 0) {
+          player.tell(Text.red(`[Longest Night] No safe arrival ground between ${wnArena(wnD(), n.site).inner} and ${wnArena(wnD(), n.site).outer} blocks. Clear some of the ring outside the fort, then `).append(Text.of('[survey again]').aqua().clickRunCommand('/winterbound night site survey')))
+          return 0
+        }
+        if (!wnRouteNow(server, n)) { player.tell(Text.red('[Longest Night] No walkable path reaches the ward from outside the fortress. Open a gap at least 1 wide and 2 tall, then begin.')); return 0 }
+      }
       let r = wnStart(wnD(), n, wnNow(server))
       if (r !== 'started') { player.tell(Text.red('[Longest Night] ' + (r === 'running' ? 'The night is already under way.' : 'Prepare the night first.'))); return 0 }
       let snuffed = wnSetLanterns(server, n, false, wnD().difficulties[n.difficulty].snuffPerWave)
+      let plan = wnPlanFor(n, wnCacheOf(server, n))
       wnSave(server, n)
       wnBar(server, n)
-      wnTell(server, n, Text.aqua(`[Longest Night] Night falls. Wave ${n.wave} comes from the dark.${snuffed ? ` ${snuffed} ward lantern(s) went out.` : ''}`))
-      console.info(`[WinterBound night] ${n.attemptId} started on ${n.difficulty} at wave ${n.wave} by ${player.username}`)
+      wnTell(server, n, Text.aqua(`[Longest Night] Night falls. Wave ${n.wave} comes from the dark (${plan.sectors.map(x => wnArenaApi().sectorName(wnD(), x)).join(', ')}).${snuffed ? ` ${snuffed} ward lantern(s) went out.` : ''}`))
+      console.info(`[WinterBound night] ${n.attemptId} started on ${n.difficulty} at wave ${n.wave} by ${player.username}; ${wnArenaApi().cacheSize(wnCacheOf(server, n))} arrival positions`)
       return 1
     }))
     .then(Commands.literal('site')
+      .executes(ctx => {
+        let n = wnLoad(ctx.source.server)
+        let t = n && wnTargetNear(n, ctx.source.player)
+        if (!t) { ctx.source.sendFailure(Text.red('No Star Ward site or proposal here. ' + WN_SITE_HINT)); return 0 }
+        let f = wnArenaApi().mem().finished[t.key]
+        if (f && f.summary) wnSurveyLines(wnD(), t.target, f.summary).forEach(l => ctx.source.sendSuccess(l, false))
+        else ctx.source.sendSuccess(Text.gray(`[Star Ward] ${wnSurveyState(ctx.source.server, t.key, t.target)}`), false)
+        return 1
+      })
+      .then(Commands.literal('survey').executes(ctx => {
+        let server = ctx.source.server
+        let n = wnLoad(server)
+        let t = n && wnTargetNear(n, ctx.source.player)
+        if (!t) { ctx.source.sendFailure(Text.red('No Star Ward site or proposal here. ' + WN_SITE_HINT)); return 0 }
+        if (!wnCanEditTarget(ctx.source, t)) { ctx.source.sendFailure(Text.red('Only the player who proposed this site, the host or an operator can survey it.')); return 0 }
+        if (t.site && ['active', 'between'].indexOf(n.phase) >= 0) { ctx.source.sendFailure(Text.red('The ward re-reads its ground by itself during the night.')); return 0 }
+        wnQueueSurvey(server, n, t.target, t.site ? 'siege' : 'approval', ctx.source.player)
+        wnSave(server, n)
+        ctx.source.sendSuccess(Text.gold(`[Star Ward] Surveying the ${t.target.arena.title} arena again.`), false)
+        return 1
+      }))
+      .then(Commands.literal('arena').then(Commands.argument('preset', Strings.word()).executes(ctx => {
+        let server = ctx.source.server
+        let n = wnLoad(server)
+        let t = n && wnTargetNear(n, ctx.source.player)
+        let preset = String(Strings.getString(ctx, 'preset')).toLowerCase()
+        if (!t) { ctx.source.sendFailure(Text.red('No Star Ward proposal here. ' + WN_SITE_HINT)); return 0 }
+        if (!wnCanEditTarget(ctx.source, t)) { ctx.source.sendFailure(Text.red('Only the player who proposed this site, the host or an operator can change its arena.')); return 0 }
+        let r = wnSetArena(wnD(), n, t.key, preset)
+        if (r === 'preset') { ctx.source.sendFailure(Text.red('Choose ' + Object.keys(wnD().arena.presets).join(', ') + '.')); return 0 }
+        if (r === 'confirmed') { ctx.source.sendFailure(Text.red('A confirmed site keeps its arena. A host can release it (/winterbound night site release); then right-click the ward to propose it again.')); return 0 }
+        if (r !== 'changed') return 0
+        if (wnMem().proposalCaches) delete wnMem().proposalCaches[t.key]
+        wnQueueSurvey(server, n, n.proposals[t.key], 'approval', ctx.source.player)
+        wnSave(server, n)
+        let a = n.proposals[t.key].arena
+        ctx.source.sendSuccess(Text.gold(`[Star Ward] ${a.title} arena: build within ${a.inner} blocks, monsters arrive ${a.inner}-${a.outer} blocks out. Surveying...`), false)
+        return 1
+      })))
       .then(Commands.literal('release').executes(ctx => {
         if (!wnCanHost(ctx.source)) return 0
         let n = wnLoad(ctx.source.server)
         if (!n || wnBusy(n) || n.phase === 'interrupted') { ctx.source.sendFailure(Text.red('Abandon the active or interrupted attempt before releasing its site.')); return 0 }
-        wnClearEnemies(ctx.source.server, n); wnSetLanterns(ctx.source.server, n, true, 99)
-        n.site = null; n.stations = {}; wnSave(ctx.source.server, n)
-        ctx.source.sendSuccess(Text.gray('Site registration released. No terrain or campaign progress changed. Use another Star Ward to propose a new site.'), false)
+        if (n.site) { wnClearEnemies(ctx.source.server, n); wnSetLanterns(ctx.source.server, n, true, 99); wnArenaApi().cancel(wnPosKey(n.site), 'site released') }
+        n.site = null; n.stations = {}; wnSaveCache(ctx.source.server, null); wnSave(ctx.source.server, n)
+        ctx.source.sendSuccess(Text.gray('Site registration released. No terrain or campaign progress changed. Right-click a Star Ward to propose a site.'), false)
+        return 1
+      }))
+      .then(Commands.literal('debug').executes(ctx => {
+        if (!ctx.source.hasPermission(2)) { ctx.source.sendFailure(Text.red('Operators only.')); return 0 }
+        let n = wnLoad(ctx.source.server)
+        if (!n) return 0
+        wnDebug(ctx.source.server, n, ctx.source)
+        return 1
+      }))
+      .then(Commands.literal('show').executes(ctx => {
+        if (!wnCanHost(ctx.source)) { ctx.source.sendFailure(Text.red('Only the host or an operator can show the arena.')); return 0 }
+        let n = wnLoad(ctx.source.server)
+        let t = n && wnTargetNear(n, ctx.source.player)
+        if (!t) { ctx.source.sendFailure(Text.red('No Star Ward site or proposal here. ' + WN_SITE_HINT)); return 0 }
+        let shown = wnShow(ctx.source.server, n, t.target)
+        ctx.source.sendSuccess(Text.gray(`[Star Ward] Flames: build radius. Blue flames: outer radius. White sparks: ${shown} sampled arrival positions.`), false)
         return 1
       }))
       .then(Commands.literal('confirm').executes(ctx => {
-      if (!wnCanHost(ctx.source)) { ctx.source.sendFailure(Text.red('Only the host or an operator confirms the Star Ward site.')); return 0 }
-      let n = wnLoad(ctx.source.server)
-      if (!n) return 0
-      if (n.site && !n.site.confirmed) {
-        let level = wnLevel(ctx.source.server, n)
-        if (!level || String(level.getBlock(n.site.x, n.site.y, n.site.z).id) !== 'winterbound:star_ward') { ctx.source.sendFailure(Text.red('The proposed core is missing.')); return 0 }
-        n.site.arrivals = wnSurvey(level, n.site.x, n.site.y, n.site.z).arrivals.filter(p => wnArrivalSafe(level, p))
-      }
-      let r = wnConfirmSite(n, ctx.source.player ? ctx.source.player.username : 'server')
-      if (r === 'confirmed') {
-        let level = wnLevel(ctx.source.server, n)
-        for (let dx = -wnD().stationRadius; dx <= wnD().stationRadius; dx++) for (let dz = -wnD().stationRadius; dz <= wnD().stationRadius; dz++) {
-          if (dx * dx + dz * dz > wnD().stationRadius * wnD().stationRadius) continue
-          for (let dy = -4; dy <= 8; dy++) {
-            let b = level.getBlock(n.site.x + dx, n.site.y + dy, n.site.z + dz)
-            let type = WN_STATION_BLOCKS[String(b.id)]
-            if (type) wnAddStation(wnD(), n, type, b)
-          }
+        if (!wnCanHost(ctx.source)) { ctx.source.sendFailure(Text.red('Only the host or an operator confirms the Star Ward site.')); return 0 }
+        let server = ctx.source.server
+        let n = wnLoad(server)
+        if (!n) return 0
+        let t = wnTargetNear(n, ctx.source.player)
+        if (t && t.site) { ctx.source.sendFailure(Text.red('Already confirmed.')); return 0 }
+        if (n.site) { ctx.source.sendFailure(Text.red('A site is already confirmed elsewhere; release it first (/winterbound night site release).')); return 0 }
+        if (!t) { ctx.source.sendFailure(Text.red('No proposed site here: place a Star Ward first. ' + WN_SITE_HINT)); return 0 }
+        let level = server.getLevel(t.target.dim)
+        if (!level || !level.hasChunk(t.target.x >> 4, t.target.z >> 4) || String(level.getBlock(t.target.x, t.target.y, t.target.z).id) !== 'winterbound:star_ward') { ctx.source.sendFailure(Text.red('The proposed core is missing or not loaded.')); return 0 }
+        let by = { uuid: ctx.source.player ? String(ctx.source.player.uuid) : null, name: ctx.source.player ? String(ctx.source.player.username) : 'server' }
+        let job = wnSurveyRunning(t.key, 'approval')
+        let cached = (wnMem().proposalCaches || {})[t.key]
+        if (job) { job.confirmBy = by; ctx.source.sendSuccess(Text.gold('[Star Ward] The survey is still running; the site is confirmed as soon as it passes.'), false); return 1 }
+        if (!cached || t.target.survey.status !== 'approved') {
+          if (t.target.survey && ['rejected', 'incomplete'].indexOf(t.target.survey.status) >= 0 && cached) { ctx.source.sendFailure(Text.red('The survey did not approve this site (/winterbound night site for the reasons). Survey again after a change, or try another arena size.')); return 0 }
+          wnQueueSurvey(server, n, t.target, 'approval', ctx.source.player, by)
+          wnSave(server, n)
+          ctx.source.sendSuccess(Text.gold('[Star Ward] Surveying the site; it is confirmed as soon as the survey passes.'), false)
+          return 1
         }
-      }
-      wnSave(ctx.source.server, n)
-      ctx.source.sendSuccess(Text.gold({ confirmed: '[Star Ward] Site confirmed. Place stations within ' + wnD().stationRadius + ' blocks: infirmary, workshop, mess hall and ward lanterns.', duplicate: 'Already confirmed.', none: 'No proposed site: place a Star Ward first.', arrivals: 'Too few arrival points: choose flatter, open ground.' }[r]), false)
-      return r === 'confirmed' ? 1 : 0
-    })))
+        let r = wnConfirmNow(server, n, t.key, by.name)
+        wnSave(server, n)
+        ctx.source.sendSuccess(Text.gold({ confirmed: `[Star Ward] Site confirmed (${n.site ? n.site.arena.title : ''} arena). Build your fortress and place stations within ${n.site ? n.site.arena.inner : ''} blocks: infirmary, workshop, mess hall and ward lanterns.`, duplicate: 'Already confirmed.', exists: 'A site is already confirmed; release it first.', none: 'No proposed site: place a Star Ward first.', pending: 'The site has not been surveyed yet.', survey: 'The survey did not approve this site.' }[r] || r), false)
+        return r === 'confirmed' ? 1 : 0
+      })))
     .then(Commands.literal('abandon').executes(ctx => {
       if (!wnCanHost(ctx.source)) { ctx.source.sendFailure(Text.red('Only the host or an operator can abandon a night.')); return 0 }
       let server = ctx.source.server

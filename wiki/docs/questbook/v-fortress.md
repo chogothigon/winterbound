@@ -8,9 +8,9 @@
 
 *Act V, part two*
 
-Monsters arrive at up to eight points on the edge of the arena and walk to the ward. Everything inside the arena is yours to fortify: walls, ditches, towers.
+Monsters arrive anywhere in the ring between the build radius and the arena's edge (24 to 48 blocks on Standard), never inside it, and walk to the ward. Early waves come from one or two sides, later waves from all around. Everything inside the build radius is yours to fortify: walls, ditches, towers.
 
-Build before the night, or between waves. Nothing outside the arena is ever touched.
+Build before the night, or between waves. Keep the arrival ring itself open ground: walls out there take arrival places away, and if none are left the night pauses. Nothing outside the arena is ever touched.
 
 **To do:**
 

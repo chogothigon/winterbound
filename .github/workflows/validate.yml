@@ -35,6 +35,7 @@ jobs:
           node --check kubejs/startup_scripts/45_boss_damage.js
           node --check kubejs/startup_scripts/50_longest_night.js
           node --check kubejs/server_scripts/60_longest_night_definitions.js
+          node --check kubejs/server_scripts/60_star_ward_arena.js
           node --check kubejs/server_scripts/61_longest_night.js
           node --check kubejs/server_scripts/70_christmas_reborn.js
           node --check kubejs/server_scripts/72_holidays.js
@@ -47,6 +48,7 @@ jobs:
           node tools/Test-Progression.mjs
           node tools/Test-Questbook.mjs
           node tools/Test-LongestNight.mjs
+          node tools/Test-StarWardArena.mjs
           node tools/Test-ChristmasReborn.mjs
           node tools/Test-DeepeningWinter.mjs
           node tools/Build-Questbook.mjs

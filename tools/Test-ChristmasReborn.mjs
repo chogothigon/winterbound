@@ -11,7 +11,7 @@ const context = vm.createContext({
   EntityEvents: { spawned: noop, death: noop, hurt: noop }, BlockEvents: { placed: noop, broken: noop, rightClicked: noop }, LevelEvents: { afterExplosion: noop },
   ItemEvents: { rightClicked: noop }, Item: { exists: () => true, of: () => ({}) }, Text: new Proxy({}, { get: () => x => x })
 });
-for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js', '70_christmas_reborn.js', '72_holidays.js'])
+for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '60_star_ward_arena.js', '61_longest_night.js', '70_christmas_reborn.js', '72_holidays.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wbNewState,wbMigrate,wbIsOpen,wbIsUnlocked,wbAddPoints,wbRecordEventVictory,wbGrantKeyed,wbReached,
   wrNew,wrMigrate,wrProposeSite,wrConfirmSite,wrRemoveSite,wrCelebrationCheck,wrBeginCelebration,wrEndCelebration,wrCeremonyCheck,wrBeginCeremony,wrEndCeremony,wrRecover,wrAbortCelebration,wrAbortCeremony,whAdventValidate,

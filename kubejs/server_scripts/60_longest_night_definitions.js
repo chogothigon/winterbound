@@ -1,24 +1,69 @@
 // WinterBound: The Longest Night event definitions (0.6.0, original; 0.9.0 scaling for 1-10 players and the Herald's escort;
 // 0.9.1 siege: a 48-block arena players fortify, enemies that rush the ward or the defenders and break through walls,
-// and two harder tiers). Data only; runtime in 61_longest_night.js.
+// and two harder tiers; 0.10.0-beta.2 arena: build inside the inner radius, monsters arrive anywhere in the surveyed ring
+// between the radii). Data only; arena survey and spawn cache in 60_star_ward_arena.js, runtime in 61_longest_night.js.
 // Stable IDs: event 'longest_night', milestone 'longest_night_survived', reward keys night:medal,
 // night:victory:<difficulty>, night:trophy. Block damage is permanent by owner decision (2026-12-02): diggers break
 // blocks up to their difficulty's dig tier (never block entities, the ward or its stations), creepers explode against
-// walls, spiders climb them. Story never digs; a stuck enemy there is walked back to an arrival point.
+// walls, spiders climb them. Story never digs; a stuck enemy there is walked back to arrival ground.
 
 global.WB_NIGHT = {
   schema: 1,
   project: 'longest_night',
   prerequisites: ['northern_observatory_built', 'winter_guard_ready', 'star_fragments_found'],
   dimensions: ['minecraft:overworld'],
-  arenaRadius: 48,          // arrival points sit on this circle; everything inside is the players' to fortify
-  arrivalDirections: 8,     // arrival points tried around the circle; at least two must be open to confirm a site
-  stationRadius: 24,        // station blocks must be within this distance of the core to register
-  leashRadius: 64,          // event enemies beyond this are returned to an arrival point
+  // 0.10.0-beta.2 arena (owner spec 2026-12-20): a ring around the ward. Inside the inner radius is the players'
+  // fortress (stations register there); monsters arrive anywhere between the inner and outer radius, never inside.
+  // Sizes are per site (stored with the approved site) and independent of combat difficulty. Survey, reachability
+  // and spawn rules: 60_star_ward_arena.js and docs/balance/star-ward-arena.md.
+  arena: {
+    defaultPreset: 'standard',
+    presets: {
+      compact: { title: 'Compact', inner: 16, outer: 32 },
+      standard: { title: 'Standard', inner: 24, outer: 48 },
+      grand: { title: 'Grand', inner: 32, outer: 64 }
+    },
+    sectors: 8,               // directional sectors around the ward (E, SE, S, SW, W, NW, N, NE)
+    // Site approval (initial survey). Percentages are of every column in the arrival ring, not of the columns that
+    // passed earlier checks. A sector counts when its reachable columns reach both minimums.
+    approval: { minSuitable: 0.5, minReachable: 0.5, minSectors: 4, sectorMinShare: 0.15, sectorMinColumns: 8, steepShare: 0.15 },
+    survey: {
+      up: 20, down: 20,       // vertical window around the ward's height (terrain need not match it)
+      surfaceDepth: 6,        // a column's surface is looked for this many blocks below its highest solid block
+      mobHeight: 1.95,        // the typical ground monster (zombie, husk, stray) needs two clear blocks
+      maxDrop: 3,             // a walking monster drops down at most this far in one move
+      swimWater: true,        // monsters may swim across water on their way (never arrive in it)
+      maxNodes: 300000,       // hard bound on reachability nodes per survey
+      budgetMs: 2,            // survey work per server tick, shared by every running survey
+      maxReadsPerTick: 8000,  // safety bound on block reads per tick when the clock is coarse
+      maxJobs: 4,             // surveys that run at once; more wait in a queue
+      maxProposals: 8,        // unconfirmed sites kept at once (one per placed core)
+      timeoutTicks: 12000,    // a survey still unfinished after 10 minutes is abandoned
+      progressTicks: 40       // progress messages to the proposer every 2 s
+    },
+    // Blocks no monster should arrive on or walk through, beyond lava (always) and collision shapes.
+    hazardTags: ['minecraft:fire', 'minecraft:campfires'],
+    hazardBlocks: ['minecraft:magma_block', 'minecraft:powder_snow', 'minecraft:cactus', 'minecraft:sweet_berry_bush', 'minecraft:wither_rose', 'minecraft:pointed_dripstone'],
+    noFloorTags: ['minecraft:leaves'], // mobs do not path over leaves; tree canopies are never arrival ground
+    spawn: {
+      attempts: 12,           // random positions tried per monster before waiting a second
+      crowdSeconds: 8,        // a 2x2 patch that just received a monster is skipped for this long
+      minPlayerDistance: 6,   // never arrive on top of a player outside the walls
+      // Directions per wave by progress through the night (0 = first wave, 1 = last): early waves come from one or
+      // two sides, later waves from everywhere. primaryShare of arrivals use the wave's directions; the rest any.
+      directions: [[0, 1], [0.2, 2], [0.45, 3], [0.7, 5], [0.9, 8]],
+      primaryShare: 0.85,
+      stallSeconds: 20,       // a wave that cannot place anyone for this long rescans the arena once, then pauses
+      resurveyBelow: 0.5,     // fewer than this share of the surveyed positions left: rescan between waves
+      recheckAfter: 3         // invalid positions found in one chunk before that chunk's cache is rechecked
+    },
+    wardRoute: { maxNodes: 60000 }
+  },
+  legacyArenaRadius: 48,    // 0.9.1 to 0.10.0-beta.1 sites: eight arrival points on this circle (migrated to Standard)
+  leashMargin: 16,          // event enemies beyond outer radius + this are returned to arrival ground
+  participantMargin: 24,    // players within outer radius + this receive station effects and count as present
   breachRadius: 3.5,        // an enemy this close to the core strikes the ward and is removed
-  participantRadius: 72,    // players this close to the core receive station effects and count as present
-  pathHeight: 12,           // the route check searches this many blocks above and below the core
-  stuckTeleportSeconds: 30, // an enemy that cannot move or dig for this long returns to an arrival point
+  stuckTeleportSeconds: 30, // an enemy that cannot move or dig for this long returns to arrival ground
   walledDamage: 2,          // with no walkable path to the ward, it loses this much integrity every lanternDrainSeconds
   // Dig tiers (what a stuck digger may break). soft: wood, dirt, snow, glass, wool, leaves; stone: anything a stone
   // pickaxe mines; iron: anything an iron pickaxe mines; any: everything breakable up to obsidian.

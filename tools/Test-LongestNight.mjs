@@ -13,17 +13,19 @@ const context = vm.createContext({
   ItemEvents: { rightClicked: noop }, Item: { exists: () => true, of: () => ({}) },
   Text: new Proxy({}, { get: () => x => x })
 });
-for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '61_longest_night.js'])
+for (const f of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '60_longest_night_definitions.js', '60_star_ward_arena.js', '61_longest_night.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), context, { filename: f });
 const api = vm.runInContext(`({wnNew,wnMigrate,wnRefresh,wnProposeSite,wnConfirmSite,wnRemoveSite,wnAddStation,wnRemoveStation,wnPrepare,wnStart,wnEnemyGone,wnTick,wnDamage,wnRepair,
-  wnInterrupt,wnAbandon,wnScale,wnMaxActive,wnHeraldHealth,wnHeraldPhase,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment,wnRouteOpen,wnCanBreak,wnBlastKeeps})`, context);
+  wnInterrupt,wnAbandon,wnScale,wnMaxActive,wnHeraldHealth,wnHeraldPhase,wnAward,wnActionAllowed,wnRewardsFor,wnValidate,wnWaveQueue,wnMarker,wnEligible,wnNearby,wnClearEnemies,wbNewState,wbRecordEventVictory,wbGrantKeyed,wbExtraFragments,wbRecordFragment,wnCanBreak,wnBlastKeeps,wnRecordSurvey,wnSetArena,wnPosKey})`, context);
 const D = JSON.parse(JSON.stringify(context.global.WB_NIGHT));
 const C = context.global.WB_CAMPAIGN;
 const clone = x => JSON.parse(JSON.stringify(x));
 const results = [];
 const test = (name, fn) => { fn(); results.push(name); };
-const site = { dim: 'minecraft:overworld', x: 100, y: 64, z: 100, arrivals: [{ x: 120, y: 64, z: 100 }, { x: 80, y: 64, z: 100 }, { x: 100, y: 64, z: 120 }, { x: 100, y: 64, z: 80 }] };
-const ready = () => { const n = api.wnNew(); api.wnRefresh(n, true); api.wnProposeSite(D, n, site); api.wnConfirmSite(n, 'host'); return n; };
+const site = { dim: 'minecraft:overworld', x: 100, y: 64, z: 100 };
+const KEY = '100,64,100';
+const approved = { status: 'approved', failures: [], total: 5400, suitable: 4000, reachable: 3500, validSectors: 8, sectorValid: [true, true, true, true, true, true, true, true], kind: 'approval', preset: 'standard' };
+const ready = () => { const n = api.wnNew(); api.wnRefresh(n, true); api.wnProposeSite(D, n, site); api.wnRecordSurvey(n, KEY, approved); api.wnConfirmSite(n, KEY, 'host'); return n; };
 const clearWave = (n, now) => { while (n.queue.length) n.queue.shift(); const k = n.remaining; for (let i = 0; i < k; i++) api.wnEnemyGone(n, n.attemptId); return api.wnTick(D, n, now); };
 
 test('shipped definitions are valid', () => assert.deepEqual(Array.from(api.wnValidate(D)), []));
@@ -35,11 +37,31 @@ test('locked until all Act IV prerequisites; never starts by itself', () => {
   const n = api.wnNew(); assert.equal(api.wnRefresh(n, false), 'locked'); assert.equal(api.wnRefresh(n, true), 'available'); assert.equal(n.phase, 'available');
   assert.equal(api.wnProposeSite(D, n, site), 'proposed'); assert.equal(api.wnPrepare(D, n, 'story', 1, 0, 0), 'nosite');
 });
-test('sites need the Overworld, arrival points and explicit confirmation', () => {
+test('sites need the Overworld, an approving survey and explicit confirmation', () => {
   const n = api.wnNew(); assert.equal(api.wnProposeSite(D, n, { ...site, dim: 'minecraft:the_nether' }), 'dimension');
-  api.wnProposeSite(D, n, { ...site, arrivals: [site.arrivals[0]] }); assert.equal(api.wnConfirmSite(n, 'op'), 'arrivals');
-  api.wnProposeSite(D, n, site); assert.equal(api.wnConfirmSite(n, 'op'), 'confirmed'); assert.equal(api.wnConfirmSite(n, 'op'), 'duplicate');
+  assert.equal(api.wnProposeSite(D, n, site), 'proposed'); assert.equal(n.proposals[KEY].arena.preset, 'standard'); assert.equal(n.proposals[KEY].arena.inner, 24);
+  assert.equal(api.wnConfirmSite(n, KEY, 'op'), 'pending', 'not surveyed yet');
+  api.wnRecordSurvey(n, KEY, { ...approved, status: 'rejected', failures: ['unsuitable'] }); assert.equal(api.wnConfirmSite(n, KEY, 'op'), 'survey');
+  api.wnRecordSurvey(n, KEY, approved); assert.equal(api.wnConfirmSite(n, KEY, 'op'), 'confirmed'); assert.equal(api.wnConfirmSite(n, KEY, 'op'), 'duplicate');
+  assert.equal(n.site.arena.outer, 48, 'the arena is stored with the approved site'); assert.equal(Object.keys(n.proposals).length, 0);
   assert.equal(api.wnProposeSite(D, n, { ...site, x: 500 }), 'exists');
+});
+test('several proposals survey side by side without overwriting each other; arena presets are per proposal', () => {
+  const n = api.wnNew();
+  assert.equal(api.wnProposeSite(D, n, { ...site, by: 'alice' }), 'proposed');
+  assert.equal(api.wnProposeSite(D, n, { ...site, x: 400, by: 'bob', preset: 'grand' }), 'proposed');
+  assert.deepEqual(Array.from(Object.keys(n.proposals)).sort(), [KEY, '400,64,100']);
+  assert.equal(n.proposals['400,64,100'].arena.outer, 64); assert.equal(n.proposals[KEY].by, 'alice');
+  api.wnRecordSurvey(n, '400,64,100', approved);
+  assert.equal(n.proposals[KEY].survey.status, 'pending', 'one survey result never lands on another proposal');
+  assert.equal(api.wnSetArena(D, n, KEY, 'compact'), 'changed'); assert.equal(n.proposals[KEY].arena.inner, 16); assert.equal(n.proposals[KEY].survey.status, 'pending');
+  assert.equal(api.wnSetArena(D, n, KEY, 'huge'), 'preset');
+  assert.equal(api.wnConfirmSite(n, '400,64,100', 'host'), 'confirmed');
+  assert.equal(api.wnSetArena(D, n, '400,64,100', 'compact'), 'confirmed', 'a confirmed site keeps its arena');
+  assert.equal(api.wnConfirmSite(n, KEY, 'host'), 'exists', 'one confirmed site per world');
+  const full = api.wnNew(); for (let i = 0; i < D.arena.survey.maxProposals; i++) assert.equal(api.wnProposeSite(D, full, { ...site, x: 1000 + 200 * i }), 'proposed');
+  assert.equal(api.wnProposeSite(D, full, { ...site, x: -5000 }), 'full');
+  assert.equal(api.wnRemoveSite(full, { x: 1000, y: 64, z: 100 }), 'removed'); assert.equal(api.wnProposeSite(D, full, { ...site, x: -5000 }), 'proposed');
 });
 test('stations register within radius, per-type limits and no duplicates', () => {
   const n = ready();
@@ -149,13 +171,27 @@ test('extra unique fragments after the goal count toward the bounded ward bonus'
   ids.slice(11, 15).forEach(id => api.wbRecordFragment(C, s, id, 'U', 'u', 0)); assert.equal(s.projects.star_fragments.total, 12); assert.equal(api.wbExtraFragments(C, s), 3);
 });
 test('unknown or malformed saved data fails closed instead of resetting progress', () => {
-  assert.throws(() => api.wnMigrate({ schema: 2, phase: 'completed' }), /review/);
+  assert.throws(() => api.wnMigrate({ schema: 3, phase: 'completed' }), /review/);
   assert.throws(() => api.wnMigrate({ schema: 1, phase: 'unknown' }), /review/);
   const bad = ready(); bad.queue = null; assert.throws(() => api.wnMigrate(bad), /review/);
   assert.equal(api.wnMigrate(null).phase, 'locked');
 });
-test('site positions and arrivals reject NaN, unsafe heights and distant spawn points', () => {
-  for(const bad of [{...site,x:NaN}, {...site,y:500}, {...site,arrivals:[{x:1000,y:64,z:100}]}])
+test('beta.1 saves upgrade: confirmed sites keep approval as Standard arenas and are marked for resurvey; progress untouched', () => {
+  const legacySite = { dim: 'minecraft:overworld', x: 100, y: 64, z: 100, confirmed: true, confirmedBy: 'host', arrivals: [{ x: 148, y: 64, z: 100 }, { x: 52, y: 70, z: 100 }], report: { blockEntities: 2 }, bounds: { radius: 64 } };
+  const old = { schema: 1, phase: 'interrupted', attempt: 3, attemptId: 'night3', difficulty: 'standard', site: legacySite, stations: { '105,64,100': { type: 'infirmary', x: 105, y: 64, z: 100 } },
+    wave: 2, checkpoint: 2, integrity: 80, maxIntegrity: 100, queue: [], remaining: 0, participants: { u1: { points: 9, roles: { defense: 9 } } }, live: {}, history: [], victories: { story: true }, generation: 4 };
+  const n = api.wnMigrate(clone(old));
+  assert.equal(n.schema, 2); assert.equal(n.site.confirmed, true); assert.equal(n.site.arena.preset, 'standard'); assert.equal(n.site.arena.inner, 24); assert.equal(n.site.arena.outer, 48);
+  assert.equal(n.site.survey.needsResurvey, true); assert.equal(n.site.legacyArrivals.length, 2); assert.equal(n.site.arrivals, undefined);
+  assert.equal(n.phase, 'interrupted'); assert.equal(n.checkpoint, 2); assert.equal(n.attemptId, 'night3'); assert.equal(n.participants.u1.points, 9); assert.equal(n.victories.story, true);
+  assert.deepEqual(Array.from(Object.keys(n.stations)), ['105,64,100']); assert.equal(Object.keys(n.proposals).length, 0);
+  assert.equal(n.history.at(-1).k, 'migrated');
+  const unconfirmed = api.wnMigrate({ ...clone(old), phase: 'available', site: { ...clone(legacySite), confirmed: false } });
+  assert.equal(unconfirmed.site, null); assert.equal(unconfirmed.proposals[KEY].survey.status, 'pending', 'an unconfirmed beta.1 site must be surveyed before confirmation');
+  assert.equal(api.wnMigrate(clone(n)).schema, 2, 'migration is idempotent');
+});
+test('site positions reject NaN and unsafe heights', () => {
+  for(const bad of [{...site,x:NaN}, {...site,y:500}])
     assert.equal(api.wnProposeSite(D, api.wnNew(), bad), 'invalid');
 });
 test('checkpoint resume changes generation so old entities can never join the resumed wave', () => {
@@ -196,7 +232,8 @@ test('offline recognition survives a later attempt through stable ledger entitle
 test('siege: five difficulties, digging rises with difficulty, Story never digs, caps hold', () => {
   assert.deepEqual(Object.keys(D.difficulties), ['story', 'standard', 'hard', 'nightmare', 'legendary']);
   assert.deepEqual(Object.keys(D.difficulties).map(k => D.difficulties[k].dig), ['none', 'soft', 'stone', 'iron', 'any']);
-  assert.equal(D.arenaRadius, 48); assert(D.stationRadius < D.arenaRadius && D.participantRadius > D.leashRadius);
+  assert.deepEqual(Object.keys(D.arena.presets).map(k => [D.arena.presets[k].inner, D.arena.presets[k].outer]), [[16, 32], [24, 48], [32, 64]]);
+  assert.equal(D.arena.defaultPreset, 'standard'); assert(D.participantMargin >= D.leashMargin);
   assert(api.wnMaxActive(D, 'legendary', 10) <= 40); assert(api.wnMaxActive(D, 'hard', 10) <= 24);
   assert(D.difficulties.legendary.waves.length > D.difficulties.nightmare.waves.length && D.difficulties.nightmare.waves.length > D.difficulties.hard.waves.length);
   Object.keys(D.enemies).forEach(k => assert(['digger', 'rusher', 'ranged', 'climber', 'sapper'].includes(D.enemies[k].role), k + ' has a role'));
@@ -214,21 +251,8 @@ test('siege: dig tiers break only what each difficulty allows; never block entit
   for (const never of [{ ...planks, entity: true }, { ...cobble, id: 'winterbound:star_ward' }, { id: 'minecraft:bedrock', hardness: -1, pickaxe: true }, { id: 'minecraft:water', hardness: 100, fluid: true }, { id: 'minecraft:air', hardness: 0, open: true }])
     assert.deepEqual(row(never), [false, false, false, false, false], never.id);
 });
-test('siege: the route check finds a walkable gap and refuses a fully walled ward', () => {
-  const s = { x: 0, y: 64, z: 0 }, arr = [{ x: 48, y: 64, z: 0 }];
-  const flat = (walls) => [(x, y, z) => y >= 64 && !walls(x, y, z), (x, y, z) => y < 64 || walls(x, y, z)];
-  const ring = gap => (x, y, z) => { const d = Math.hypot(x, z); return d >= 9.5 && d < 10.5 && y >= 64 && y <= 66 && !(gap && z === 0 && x > 0); };
-  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(() => false)), true, 'open field');
-  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(ring(false))), false, 'closed ring of walls');
-  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(ring(true))), true, 'one gap 1 wide, 2+ tall');
-  const lowGap = (x, y, z) => ring(false)(x, y, z) && !(z === 0 && x > 0 && y === 64); // a 1-high hole is not walkable
-  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(lowGap)), false);
-  const step = (x, y, z) => ring(false)(x, y, z) && !(z === 0 && x > 0 && y >= 65); // a one-block step up through the wall
-  assert.equal(api.wnRouteOpen(D, s, arr, ...flat(step)), true);
-  assert.equal(api.wnRouteOpen(D, s, [], ...flat(() => false)), false, 'no arrivals, no route');
-});
 test('event explosions break ordinary arena blocks but keep containers, the ward, stations, fluids, unbreakables and anything outside the arena', () => {
-  const R = D.arenaRadius, stone = { id: 'minecraft:stone_bricks', hardness: 1.5 };
+  const R = D.arena.presets.standard.outer, stone = { id: 'minecraft:stone_bricks', hardness: 1.5 };
   assert.equal(api.wnBlastKeeps(stone, site, R, site.x + 5, site.z), false, 'a wall inside the arena can be blown open');
   assert.equal(api.wnBlastKeeps({ id: 'minecraft:chest', hardness: 2.5, entity: true }, site, R, site.x + 5, site.z), true);
   assert.equal(api.wnBlastKeeps({ id: 'winterbound:star_ward', hardness: 5 }, site, R, site.x, site.z), true);

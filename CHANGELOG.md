@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.10.0-beta.2 candidate: Star Ward arena (2026-12-20, unreleased, static-validated)
+
+Owner spec of 2026-12-20 after Beta reports of sites with zero arrival points (ADR-067). Not yet played; not
+published. Design and settings: [docs/balance/star-ward-arena.md](docs/balance/star-ward-arena.md). Playtest:
+[docs/testing/STAR-WARD-ARENA-PLAYTEST.md](docs/testing/STAR-WARD-ARENA-PLAYTEST.md).
+
+- **Arena:** the Star Ward now has a build radius for the fortress and stations and an arrival ring beyond it:
+  Compact 16/32, Standard 24/48 (default), Grand 32/64. The size is chosen per site and stored with it.
+- **Site survey:** placing a core surveys every block column of the arrival ring over a few seconds (snow layers,
+  ice, slopes, trees, water, lava and other hazards, headroom, unloaded chunks) and reports suitable terrain,
+  reachable spawn area, valid directions and APPROVED, REJECTED or INCOMPLETE with reasons. One bad spot never rejects
+  a site. A host confirms an approved site.
+- **Routes:** one reverse search from the fortress line finds every arrival position a walking monster can lead to
+  the fortress from (drops of up to 3 blocks, steps of 1, swimming).
+- **Approval and siege separated:** walls, trenches and towers inside the build radius never undo an approval.
+  Preparing a night re-reads the arrival ring for the terrain as it is now; the walkable-path rule, dig tiers,
+  protected blocks and explosion limits are unchanged.
+- **Random arrivals:** monsters arrive at random surveyed places across the ring, checked again right before each
+  arrival, spread out and never next to a player; early waves come from one or two sides, the last from all around.
+  No ground: a rescan, then a pause; never inside the fort.
+- **Several proposals at once:** each placed core is its own proposal with its own survey and size; one confirmed site
+  and one shared night per world (per-team nights are an open owner decision).
+- **Commands:** `/winterbound night site [survey|arena <size>|confirm|show|release|debug]`; `debug` shows survey
+  timings, counts, rejection reasons, sectors and spawn statistics.
+- **Performance:** surveys run on the server thread under a shared 2 ms per tick budget, never every tick and never
+  per spawn; at most four at once; chunks are never loaded for a survey.
+- **Saves:** existing worlds upgrade in place (night state schema 2). Confirmed beta.1 sites stay confirmed as
+  Standard arenas and are surveyed when the next night is prepared; quest progress and the campaign are untouched.
+- **Texts:** Star Ward tooltip; quests in *The Coming Storm*, *A Fortress in the Snow*, *The Final Preparations*, *The Longest
+  Night* and the Field Guide; wiki guide with the survey report, sizes and commands.
+- **Tests:** new `tools/Test-StarWardArena.mjs` (22 scenarios on synthetic terrain); `Test-LongestNight` 32.
+
 ## 0.10.0-beta.1 (2026-12-06, private Beta, Batch G)
 
 First private multiplayer Beta candidate (ADR-066). Gameplay content is unchanged from rc4. Release record:

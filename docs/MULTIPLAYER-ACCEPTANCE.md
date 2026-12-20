@@ -63,6 +63,7 @@ Run exact LC2.3.0.6 plus current authored settings with two real identities: cus
 
 ## Longest Night additions — deferred until server phase (2026-12-01)
 
+- [ ] Star Ward arena (ADR-067): two players propose and survey separate sites at the same time without interfering; the survey budget holds TPS at 20; an operator's `site debug` matches what players see; a restart keeps the confirmed site and its spawn cache; a beta.1 world upgrades without losing its site or quest progress ([STAR-WARD-ARENA-PLAYTEST.md](testing/STAR-WARD-ARENA-PLAYTEST.md) section E).
 - [ ] Two identities attempt prepare/start concurrently; one event/attempt wins. Host-only configuration and operator site approval cannot be bypassed, including through another dimension at the same coordinates.
 - [ ] Claims/build permissions: approve isolated boundaries, station use/breaks, enemy/projectile containment and no damage to unrelated players, NPCs or structures.
 - [ ] Snapshot participant scaling excludes Creative/spectator/fake/developer players. Late arrivals never increase pressure; role changes and reconnects retain participation.
