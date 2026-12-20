@@ -34,7 +34,7 @@ Someone who likes you gives better trades and may help you later. The book canno
 
 *A settlement contract*
 
-The Commission posts small paid jobs: goods the settlement needs, paid in Hearth Coins. Open a Commission desk, choose Settlement contracts and click Deliver next to a job while you carry the goods.
+The Commission posts small paid jobs: goods the settlement needs, paid in Hearth Coins. Open a Commission desk, choose Settlement contracts and click Deliver next to a job while you carry the goods, then Confirm delivery.
 
 Start with the produce contract: 32 carrots. Jobs reopen every three in-game days, and missing one costs nothing.
 

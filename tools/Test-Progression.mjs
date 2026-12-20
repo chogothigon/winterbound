@@ -4,13 +4,16 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const handlers={};
+// Chat components: any colour or style call keeps the text; append concatenates (beta.2 messages are multi-part).
+const text=s=>{const o={s:String(s),toString(){return o.s;}};const p=new Proxy(o,{get:(t,k)=>typeof k==='symbol'?undefined:k==='append'?(x=>{o.s+=(x&&x.s!==undefined?x.s:String(x));return p;}):k in t?t[k]:()=>p});return p;};
+const Text=new Proxy({},{get:()=>x=>text(x)});
 class FakePlayer {}
 const memory=()=>{const values=new Map();return {getString:k=>String(values.get(k)||''),putString:(k,v)=>values.set(k,String(v)),getBoolean:k=>values.get(k)===true,putBoolean:(k,v)=>values.set(k,v),getInt:k=>Number(values.get(k)||0),putInt:(k,v)=>values.set(k,Number(v))};};
 const stack=(id='minecraft:air',count=0,tags=[])=>({id,count,maxStackSize:id==='test:single'?1:64,isEmpty(){return this.count===0;},shrink(n){this.count-=n;},copy(){return stack(this.id,this.count,tags);},hasTag:t=>tags.includes(t)});
 const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('FakePlayer'))return FakePlayer;throw Error(n);}},
  ServerEvents:{tags(){},recipes(){},commandRegistry(){}},BlockEvents:{rightClicked(){}},PlayerEvents:{loggedIn:f=>handlers.login=f},
  FTBQuestsEvents:{customTask(){},completed:f=>handlers.completed=f},Item:{exists:()=>true,of:(id,n=1)=>stack(id,n)},
- Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x,aqua:x=>x,white:x=>x,darkGray:x=>x},console:{info(){},error(){}}});
+ Text,console:{info(){},error(){}}});
 for(const file of ['25_campaign_definitions.js','26_contribution_values.js','30_progression_ledger.js'])vm.runInContext(fs.readFileSync('kubejs/server_scripts/'+file,'utf8'),context,{filename:file});
 const api=vm.runInContext('({wbFragmentList,wbGrantFragmentCommand,wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbBeginCollect:(st,p,u,t)=>wbBeginCollect(wbC(),st,p,u,t),wbFinishCollect,wbResolveCollect,wbSnapDelivery:(st,p)=>wbSnapDelivery(wbC(),st,p),wbDeliveryRemaining:(st,p)=>wbDeliveryRemaining(wbC(),st,p),wbComplete:(st,p)=>wbComplete(wbC(),st,p),wbSeen,wbSameStacks,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
 const results=[];

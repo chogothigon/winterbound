@@ -2,6 +2,16 @@
 
 Updated **2026-12-20**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.1** (pack status `private-beta-1-candidate`), built from the rc4 content, with the **Star Ward arena rework** (0.10.0-beta.2 candidate, static-validated, unreleased) on top. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; not yet deployed or played on a server.**
 
+## Northern Commission playtest fixes, 0.10.0-beta.2 candidate (2026-12-20)
+
+Phase and version: Batch G private Beta, 0.10.0-beta.2 candidate (unreleased, not published). Owner playtest of the candidate on 2026-12-20: right-clicking the Commission desk with stone did not place it and seemed to remove a block; Commission chat was hard to read. Findings, cause and retest: [testing/BETA2-PLAYTEST-FINDINGS.md](testing/BETA2-PLAYTEST-FINDINGS.md). The Star Ward survey failure from the same playtest is handled separately.
+
+- **Cause (static analysis, KubeJS 2001.6.5 and Architectury 9.2.14 bytecode):** the desk click was cancelled only by a server script; the client predicted the placement and shrank its own stack copy, and the server sent no inventory correction. The off hand was never cancelled.
+- **Completed (static):** shared right-click rule on client and server (sneak plus a placeable block places it; anything else is cancelled on both hands and opens the Commission from the main hand only); server inventory resync after cancelled clicks and every delivery or contract; confirmation is the only path that takes items (legacy desk fallback and `/winterbound contribute` retired, contracts get preview and confirm); readability pass over every Commission message. No project, reward, delivery, ledger or quest ID changed.
+- **Files:** `kubejs/client_scripts/53_commission_desk.js` (new), `kubejs/server_scripts/30_progression_ledger.js`, `32_commission.js`, `questbook/chapters/c_neighbours.json`, `e_craft_hearth.json`, `o_craft_market.json` (SNBT and wiki rebuilt), `tools/Test-Commission.mjs`, `tools/Test-Progression.mjs`, `release-overrides.json`, `mods.lock.json` and `server/server-manifest.json` (both were also stale from the Shards commit).
+- **Tests run (agent, 2026-12-20, cloud checkout, Node 22):** Test-Commission 14 (8 new), Test-Progression 42, Test-Questbook 44, Test-LongestNight 32, Test-ChristmasReborn 20, Test-StarWardArena 22, Test-DeepeningWinter 10; validate, Build-Wiki, Build-ReleaseLock and Build-Server checks clean (with a temporary static scan of four test-instance JARs, not committed).
+- **Not run:** no game launch; client prediction, the KubeJS client event, Rhino `instanceof BlockItem` and the inventory packet are owner checks C1-C13.
+
 ## Shards of the Fallen Star rework, 0.10.0-beta.2 candidate (2026-12-20)
 
 Phase and version: Batch G private Beta, 0.10.0-beta.2 candidate (unreleased). Owner feedback 2026-12-20: too few quests in the chapter and half the Star Fragment deeds could not be worked out.

@@ -40,7 +40,7 @@
       "subtitle": "Settlement contracts",
       "icon": "minecraft:bread",
       "description": [
-        "Open a Commission desk and choose &6Settlement contracts&r to see what the settlement is buying. Carry the exact goods and click &aDeliver&r. For example, &fdaily_bread&r takes 16 bread for 2 coins.",
+        "Open a Commission desk and choose &6Settlement contracts&r to see what the settlement is buying. Carry the exact goods, click &bDeliver&r, check what it takes and pays, then click &aConfirm delivery&r. For example, &fdaily_bread&r takes 16 bread for 2 coins.",
         "",
         "Short contracts reopen every three in-game days (about an hour of play). Missing one costs nothing. If your inventory is full, your pay waits for you: make space and click &aClaim my rewards&r at the desk."
       ],

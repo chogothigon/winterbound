@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.10.0-beta.2 candidate: Northern Commission playtest fixes (2026-12-20, unreleased, static-validated)
+
+Owner playtest of the beta.2 candidate, 2026-12-20. Not yet replayed; not published. Findings and retest:
+[docs/testing/BETA2-PLAYTEST-FINDINGS.md](docs/testing/BETA2-PLAYTEST-FINDINGS.md).
+
+- **Stone "vanishing" at the desk:** the desk right-click was cancelled only on the server, so the client predicted a
+  placement and shrank its own copy of the stack (nothing was really taken). A new client script
+  (`kubejs/client_scripts/53_commission_desk.js`) applies the same rule as the server, both hands are cancelled, and
+  the server resends the inventory after a cancelled click and after every delivery.
+- **Sneak to place:** sneaking with a placeable block now places it against the desk. Sneaking with anything else
+  still shows the project list.
+- **Confirmation only:** items leave only through [Confirm delivery] after a fresh preview. The desk's one-click
+  fallback and `/winterbound contribute` no longer take anything; contracts now preview what they take and pay and
+  need `/winterbound contract <id> confirm`. Projects, rewards, deliveries and the ledger format are unchanged.
+- **Readability:** Commission menu, project pages, previews, contracts, collection and refusals rewritten: gold
+  headings, white text, gray labels, no dark gray, short lines, one colour per kind of action (green confirm, aqua
+  open or back, gold collect, red cancel), and every refusal says what to do and that nothing was taken.
+- Quest text for contracts mentions the confirm step. Test-Commission gains 8 scenarios (14).
+
 ## 0.10.0-beta.2 candidate: Shards of the Fallen Star rework (2026-12-20, unreleased, static-validated)
 
 Owner feedback of 2026-12-20: the chapter had only a few quests, and half of the Star Fragment deeds could not be worked

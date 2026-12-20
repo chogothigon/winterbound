@@ -191,7 +191,7 @@ Bake 32 bread in one go. A wheat field the size of a small garden plot keeps up 
 
 *Expert*
 
-The settlement buys bread in batches of 16. Bake a batch (see Bread for the Village), carry it to a Commission desk, choose Settlement contracts and click Deliver next to the bread contract.
+The settlement buys bread in batches of 16. Bake a batch (see Bread for the Village), carry it to a Commission desk, choose Settlement contracts and click Deliver next to the bread contract, then Confirm delivery.
 
 The bakery takes a delivery every three in-game days, about an hour of play. Missing one costs nothing. The quest finishes on your first delivery.
 

@@ -20,7 +20,7 @@ Copper is 1, iron 10, gold 100, emerald 1,000 and diamond 10,000. Nothing you ne
 
 *Settlement contracts*
 
-Open a Commission desk and choose Settlement contracts to see what the settlement is buying. Carry the exact goods and click Deliver. For example, daily\_bread takes 16 bread for 2 coins.
+Open a Commission desk and choose Settlement contracts to see what the settlement is buying. Carry the exact goods, click Deliver, check what it takes and pays, then click Confirm delivery. For example, daily\_bread takes 16 bread for 2 coins.
 
 Short contracts reopen every three in-game days (about an hour of play). Missing one costs nothing. If your inventory is full, your pay waits for you: make space and click Claim my rewards at the desk.
 

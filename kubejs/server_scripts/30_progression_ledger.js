@@ -681,6 +681,15 @@ const wbEligible = (server, player) => {
   return null
 }
 
+// Chat style shared with 32_commission.js (beta.2 readability pass): a refusal is one yellow sentence that says what to
+// do next, then "Nothing was taken." in gray; a success is green; values are white. Never dark gray, which is hard to
+// read on the chat background. Links: green = confirm or claim, aqua = open or go back, gold = collect, red = cancel.
+const WB_NOTHING_TAKEN = ' Nothing was taken.'
+const wbRefuse = (player, reason) => player.tell(Text.yellow(String(reason)).append(Text.gray(WB_NOTHING_TAKEN)))
+const wbItemName = id => { try { return String(Item.of(id).hoverName.string) } catch (e) { return String(id) } }
+const wbLink = (label, cmd, color, hover) => { let t = Text.of(label).clickRunCommand(cmd); t = color === 'green' ? t.green() : color === 'gold' ? t.gold() : color === 'red' ? t.red() : t.aqua(); return hover ? t.hover(Text.of(hover)) : t }
+global.wbChat = { refuse: (player, reason) => wbRefuse(player, reason), link: (label, cmd, color, hover) => wbLink(label, cmd, color, hover), nothingTaken: WB_NOTHING_TAKEN }
+
 const wbStatusLine = (C, state, pid) => {
   const def = C.projects[pid]
   const p = wbProject(state, pid)
@@ -711,28 +720,29 @@ const wbSameStacks = player => {
 const wbContribute = (server, player, explicit, bulk) => {
   const C = wbC()
   const refusal = wbEligible(server, player)
-  if (refusal) { player.tell(refusal); return false }
+  if (refusal) { wbRefuse(player, refusal); return false }
   const stack = player.mainHandItem
-  if (!stack || stack.isEmpty()) { player.tell('Hold something to contribute.'); return false }
+  if (!stack || stack.isEmpty()) { wbRefuse(player, 'Hold the items you want to give.'); return false }
   const state = wbLoad(server)
   if (!state) return false
   const window = wbWindow(server)
   const uuid = String(player.uuid)
   const selected = explicit || String(player.persistentData.getString('winterbound_offer_target'))
-  if (selected && C.projectOrder.indexOf(selected) < 0) { player.tell('Unknown project. Use /winterbound project for stable project names.'); return false }
+  if (selected && C.projectOrder.indexOf(selected) < 0) { wbRefuse(player, 'Unknown project.'); return false }
   const slots = bulk ? wbSameStacks(player) : null
   const count = slots ? slots.reduce((t, e) => t + e.n, 0) : stack.count
   const offer = wbOfferPlan(C, state, uuid, tag => stack.hasTag(tag), count, window, selected, String(stack.id))
   const target = offer.target
   if (!target) {
-    offer.choices.forEach(x => player.tell(`${C.projects[x.pid].title} (${x.pid}), ${x.route}: ${x.reason}.`))
-    player.tell(offer.ambiguous ? 'Choose the intended project: /winterbound select <project_id>, then offer again. Nothing was taken.' : 'No eligible route for this offer. Nothing was taken; inspect /winterbound project or choose another project.')
+    offer.choices.forEach(x => player.tell(Text.white(`${C.projects[x.pid].title}: `).append(Text.gray(x.reason))))
+    wbRefuse(player, offer.ambiguous ? 'Choose the intended project in the Commission menu.' : 'No open project can use this right now.')
     return false
   }
   const plan = target.plan
   const def = C.projects[target.pid]
-  offer.choices.filter(x => x.reason !== 'accepts your items').forEach(x => player.tell(`${C.projects[x.pid].title}: ${x.reason}; offering to ${def.title}.`))
-  if (plan.used <= 0) { player.tell(`${def.title} has all the ${target.route} help it can use right now. Nothing was taken.`); return false }
+  offer.choices.filter(x => x.reason !== 'accepts your items').forEach(x => player.tell(Text.gray(`${C.projects[x.pid].title} ${x.reason}; giving to ${def.title} instead.`)))
+  if (plan.used <= 0) { wbRefuse(player, `${def.title} has all the ${target.route} help it can use right now.`); return false }
+  const givenName = wbItemName(String(stack.id))
   const credited = wbApply(C, state, uuid, target.pid, target.route, plan, window)
   if (slots) {
     let left = plan.used
@@ -740,35 +750,89 @@ const wbContribute = (server, player, explicit, bulk) => {
   } else stack.shrink(plan.used)
   wbSave(server, state)
   console.info(`[WinterBound ledger] ${player.username} gave ${plan.used} via ${target.route} to ${target.pid} for ${credited} points`)
-  player.tell(Text.green(`Thank you! +${credited} points (${target.route}, ${plan.value} each). ${wbStatusLine(C, state, target.pid)}`))
+  try { player.inventoryMenu.sendAllDataToRemote() } catch (e) { /* the normal end-of-tick sync still runs */ }
+  player.tell(Text.green(`Thank you! You gave ${plan.used} ${givenName}: +${credited} points.`))
+  player.tell(Text.gray('  ' + wbStatusLine(C, state, target.pid)))
   if (wbComplete(C, state, target.pid)) server.players.forEach(p => wbDeliver(server, p, wbLoad(server)))
   return true
 }
 
+// Why a contract cannot be filled right now, or null. Shared by the preview and the confirmation.
+const wbContractProblem = (server, player, cid, state) => {
+  const C = wbC()
+  const def = C.contracts[cid]
+  if (!def) return 'Unknown contract. Open the Commission and choose [Settlement contracts].'
+  if (wbCountItem(player, def.item) < def.count) return `This contract needs ${def.count} ${wbItemName(def.item)}; you carry ${wbCountItem(player, def.item)}.`
+  if (def.requires && !wbReached(state, def.requires)) return 'This contract opens after a later settlement project.'
+  const why = wbContractRefusal(C, state, String(player.uuid), cid, Math.floor(wbWindow(server) / (def.windowDays || 1)), wbWindow(server))
+  return why === 'short' ? `You have filled ${C.contractDailyLimit} short contracts recently; more open soon.`
+    : why === 'pay' ? `You have earned this week's contract pay (${C.contractCoinCap.coins} Hearth Coins per ${C.contractCoinCap.windowDays} game days).`
+    : why ? `You have already filled this contract. It opens again within ${def.windowDays || 1} game day(s).` : null
+}
+
+// Takes the contract goods and records the reward. Only called by wbContractConfirm (and the unit tests).
 const wbFulfillContract = (server, player, cid) => {
   const refusal = wbEligible(server, player)
-  if (refusal) { player.tell(refusal); return false }
+  if (refusal) { wbRefuse(player, refusal); return false }
   const def = wbC().contracts[cid]
-  if (!def) { player.tell('Unknown contract. Use /winterbound contracts.'); return false }
-  if (wbCountItem(player, def.item) < def.count) { player.tell(`${cid} needs ${def.count} ${def.item}. Nothing was taken.`); return false }
+  if (!def) { wbRefuse(player, 'Unknown contract.'); return false }
   const state = wbLoad(server)
   if (!state) return false
-  if (def.requires && !wbReached(state, def.requires)) { player.tell(`${cid} opens when the settlement reaches ${def.requires}. Nothing was taken.`); return false }
+  const problem = wbContractProblem(server, player, cid, state)
+  if (problem) { wbRefuse(player, problem); return false }
   const window = Math.floor(wbWindow(server) / (def.windowDays || 1))
   const today = wbWindow(server)
-  const why = wbContractRefusal(wbC(), state, String(player.uuid), cid, window, today)
-  if (why || !wbContract(wbC(), state, String(player.uuid), cid, window, today)) {
-    let C = wbC()
-    player.tell(why === 'short' ? `You have filled ${C.contractDailyLimit} short contracts this hour of game time; more open soon. Nothing was taken.`
-      : why === 'pay' ? `You have earned this week's contract pay (${C.contractCoinCap.coins} Hearth Coins per ${C.contractCoinCap.windowDays} game days). Nothing was taken.`
-      : 'That contract is already complete for this game-time window. Nothing was taken.')
-    return false
-  }
-  if (wbRemoveItem(player, def.item, def.count) !== def.count) { player.tell('Inventory changed; contract was not recorded and any partial removal was restored.'); return false }
+  if (!wbContract(wbC(), state, String(player.uuid), cid, window, today)) { wbRefuse(player, 'You have already filled this contract for now.'); return false }
+  if (wbRemoveItem(player, def.item, def.count) !== def.count) { player.tell(Text.yellow('Your inventory changed, so the contract was not recorded. Anything removed was put back.')); return false }
   wbSave(server, state)
+  try { player.inventoryMenu.sendAllDataToRemote() } catch (e) { /* the normal end-of-tick sync still runs */ }
   wbDeliver(server, player, state)
-  player.tell(Text.green('Contract filled. Its reward is delivered or queued until inventory space is available. Missed windows carry no penalty.'))
+  player.tell(Text.green(`Contract filled: you gave ${def.count} ${wbItemName(def.item)}.`))
+  player.tell(Text.gray('  Your pay is in your inventory, or waiting under [Claim my rewards] if it was full.'))
   return true
+}
+
+// beta.2: contracts take goods only after an explicit confirmation of what they take and pay (owner playtest 2026-12-20).
+const WB_CONTRACT_PREVIEW_TICKS = 1200
+const wbContractPreviews = () => global.wbContractPreviewMem || (global.wbContractPreviewMem = {})
+const wbContractPreview = (server, player, cid) => {
+  const C = wbC()
+  const def = C.contracts[cid]
+  const uuid = String(player.uuid)
+  delete wbContractPreviews()[uuid]
+  if (!def) { wbRefuse(player, 'Unknown contract.'); return 0 }
+  const state = wbLoad(server)
+  if (!state) return 0
+  player.tell(Text.gold('» Contract: ').append(Text.white(`${def.count} ${wbItemName(def.item)}`).bold()))
+  player.tell(Text.gray('  Takes: ').append(Text.white(`${def.count} ${wbItemName(def.item)}`)).append(Text.gray(` (you carry ${wbCountItem(player, def.item)})`)))
+  player.tell(Text.gray('  Pays: ').append(Text.white(`${def.reward.count} ${wbItemName(def.reward.item)}`)))
+  player.tell(Text.gray(`  Once every ${def.windowDays || 1} game day(s).`))
+  const problem = wbContractProblem(server, player, cid, state)
+  if (problem) {
+    wbRefuse(player, problem)
+    player.tell(wbLink('[Back to contracts]', '/winterbound commission contracts', 'aqua'))
+    return 0
+  }
+  wbContractPreviews()[uuid] = { cid: cid, at: Number(server.tickCount) }
+  player.tell(wbLink('[Confirm delivery]', `/winterbound contract ${cid} confirm`, 'green', 'Takes exactly the goods above').append(Text.of('   ')).append(wbLink('[Cancel]', '/winterbound commission contracts', 'red')))
+  return 1
+}
+const wbContractConfirm = (server, player, cid) => {
+  const uuid = String(player.uuid)
+  const prev = wbContractPreviews()[uuid]
+  delete wbContractPreviews()[uuid]
+  if (!prev || prev.cid !== String(cid) || Number(server.tickCount) - prev.at > WB_CONTRACT_PREVIEW_TICKS) {
+    wbRefuse(player, 'Open the contract again and press [Confirm delivery] within a minute.')
+    return 0
+  }
+  return wbFulfillContract(server, player, String(cid)) ? 1 : 0
+}
+
+// The retired one-step offer command: explains the desk instead of taking anything.
+const wbContributeMoved = player => {
+  if (!player) return 0
+  wbRefuse(player, 'Give to projects at a Northern Commission desk: hold the items, right-click the desk, then press [Confirm delivery].')
+  return 0
 }
 
 PlayerEvents.loggedIn(event => {
@@ -778,17 +842,62 @@ PlayerEvents.loggedIn(event => {
   if (n > 0) event.player.tell(Text.gold(`[WinterBound] The community left you ${n} reward(s) while you were away.`))
 })
 
+// ---- Northern Commission desk: right-click (beta.2 owner playtest, 2026-12-20) -----------------------------------
+// The client predicts block placement before the server answers. Cancelling only on the server used to let the
+// client place a ghost block and shrink its own copy of the stack, so the desk "ate" a block until the inventory
+// resynced. Now the same rule runs on both sides (client copy: kubejs/client_scripts/53_commission_desk.js):
+// - sneaking with a placeable block in the main hand: nothing is cancelled, the block is placed against the desk;
+// - otherwise both hands are cancelled (no item is used on the desk); only the main hand opens the Commission;
+// - after a cancel the server resends the player's inventory, so an older or mismatched client never shows a phantom loss.
+// Opening the desk never takes anything: items are only taken by [Confirm delivery] after a fresh preview (32_commission.js).
+let wbBlockItemClass = null
+const wbIsPlaceableBlock = stack => {
+  try {
+    if (!stack || stack.isEmpty()) return false
+    if (!wbBlockItemClass) wbBlockItemClass = Java.loadClass('net.minecraft.world.item.BlockItem')
+    return stack.item instanceof wbBlockItemClass
+  } catch (e) { return false }
+}
+// 'place': let vanilla place the held block; 'open': main hand, open the Commission; 'block': other hand, do nothing.
+const wbDeskAction = (hand, sneaking, mainHand) => {
+  if (sneaking && wbIsPlaceableBlock(mainHand)) return 'place'
+  return String(hand) == 'MAIN_HAND' ? 'open' : 'block'
+}
+const wbResyncInventory = player => {
+  try { player.inventoryMenu.sendAllDataToRemote() } catch (e) { try { player.sendInventoryUpdate() } catch (e2) { /* nothing more to try */ } }
+  try { if (player.containerMenu && player.containerMenu !== player.inventoryMenu) player.containerMenu.sendAllDataToRemote() } catch (e) { /* no open container */ }
+}
+global.wbDeskAction = wbDeskAction
+
 BlockEvents.rightClicked('winterbound:hearth_offering', event => {
-  if (event.hand != 'MAIN_HAND') return
   const player = event.player
-  const server = event.server
-  // 0.10: the block is the Northern Commission; its menu lives in 32_commission.js. Sneaking still lists every project.
-  if (!player.isShiftKeyDown() && global.wbCommissionOpen) { try { global.wbCommissionOpen(event) } catch (e) { console.error('[WinterBound commission] ' + e) } event.cancel(); return }
-  if (player.isShiftKeyDown()) {
-    let state = wbLoad(server)
-    if (state) wbC().projectOrder.forEach(pid => player.tell(Text.gold(wbStatusLine(wbC(), state, pid))))
-  } else wbContribute(server, player)
+  const action = wbDeskAction(event.hand, player.isShiftKeyDown(), player.mainHandItem)
+  if (action === 'place') return
   event.cancel()
+  if (action !== 'open') return
+  const server = event.server
+  if (!player.mainHandItem.isEmpty()) wbResyncInventory(player)
+  if (player.isShiftKeyDown()) {
+    // Sneaking with an empty hand or a non-block item: the compact status list.
+    let state = wbLoad(server)
+    if (!state) return
+    let C = wbC()
+    player.tell(Text.gold('» ').append(Text.gold('Settlement projects').bold()))
+    C.projectOrder.forEach(pid => {
+      let goal = wbGoal(C, state, pid)
+      let done = wbComplete(C, state, pid)
+      let open = wbIsOpen(C, state, pid)
+      let figures = `  ${Math.min(wbProject(state, pid).total, goal)} / ${goal}`
+      player.tell(done ? Text.green(C.projects[pid].title + '  finished') : open ? Text.white(C.projects[pid].title).append(Text.gray(figures)) : Text.gray(C.projects[pid].title + '  (not open yet)'))
+    })
+    player.tell(Text.gray('Right-click without sneaking to open the Commission.'))
+    return
+  }
+  if (!global.wbCommissionOpen) { player.tell(Text.red('The Commission menu did not load. Nothing was taken; tell the host to check the KubeJS server log.')); return }
+  try { global.wbCommissionOpen(event) } catch (e) {
+    console.error('[WinterBound commission] ' + e)
+    player.tell(Text.red('The Commission hit an error. Nothing was taken; the host can see the details in the log.'))
+  }
 })
 
 // Questbook mirrors: FTB Quests custom tasks copy each project's total into every viewer's quest progress.
@@ -1093,10 +1202,10 @@ ServerEvents.commandRegistry(event => {
       wbC().projectOrder.forEach(pid => ctx.source.sendSuccess(Text.gold(`[WinterBound] ${wbStatusLine(wbC(), state, pid)}`), false))
       return 1
     }))
-    .then(Commands.literal('contribute').executes(ctx => {
-      const player = ctx.source.player
-      return player && wbContribute(ctx.source.server, player) ? 1 : 0
-    }).then(Commands.argument('project', Strings.word()).executes(ctx => ctx.source.player && wbContribute(ctx.source.server, ctx.source.player, Strings.getString(ctx, 'project')) ? 1 : 0)))
+    // beta.2: contributions are only taken at a Commission desk after a preview and [Confirm delivery]. The old
+    // one-step command (and the desk fallback that called it) took items with no confirmation, so it now only explains.
+    .then(Commands.literal('contribute').executes(ctx => wbContributeMoved(ctx.source.player))
+      .then(Commands.argument('project', Strings.word()).executes(ctx => wbContributeMoved(ctx.source.player))))
     .then(Commands.literal('select').then(Commands.argument('project', Strings.word()).executes(ctx => {
       const player = ctx.source.player
       if (!player) return 0
@@ -1147,8 +1256,10 @@ ServerEvents.commandRegistry(event => {
       if (C.contractCoinCap) ctx.source.sendSuccess(Text.of(`At most ${C.contractDailyLimit} different short contracts per short window, and ${C.contractCoinCap.coins} Hearth Coins of contract pay per ${C.contractCoinCap.windowDays} game days.`), false)
       return 1
     }))
-    .then(Commands.literal('contract').executes(ctx => ctx.source.player && wbFulfillContract(ctx.source.server, ctx.source.player, 'daily_bread') ? 1 : 0)
-      .then(Commands.argument('contract', Strings.word()).executes(ctx => ctx.source.player && wbFulfillContract(ctx.source.server, ctx.source.player, Strings.getString(ctx, 'contract')) ? 1 : 0)))
+    // beta.2: [Deliver] shows what a contract takes and pays; only `contract <id> confirm` within a minute takes it.
+    .then(Commands.literal('contract').executes(ctx => ctx.source.player ? wbContractPreview(ctx.source.server, ctx.source.player, 'daily_bread') : 0)
+      .then(Commands.argument('contract', Strings.word()).executes(ctx => ctx.source.player ? wbContractPreview(ctx.source.server, ctx.source.player, Strings.getString(ctx, 'contract')) : 0)
+        .then(Commands.literal('confirm').executes(ctx => ctx.source.player ? wbContractConfirm(ctx.source.server, ctx.source.player, Strings.getString(ctx, 'contract')) : 0))))
     .then(Commands.literal('claim').executes(ctx => {
       const player = ctx.source.player
       if (!player) return 0

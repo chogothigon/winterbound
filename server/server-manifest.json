@@ -8,7 +8,7 @@
     "repository": "https://github.com/chogothigon/winterbound",
     "commit": "(recorded in the built bundle)",
     "lock": "mods.lock.json",
-    "lockSha256": "6ae531fef899d502ddd1194a2d04dc6a392699e69d9383a37a24b4a794a50ccb",
+    "lockSha256": "a33a0958525035b853a78875e4cb7bc925a2d128b4ea58390d2b447e030001bd",
     "lockStatus": "client-candidate"
   },
   "platform": {
@@ -3558,7 +3558,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_neighbours.snbt",
-      "sha256": "54cd43037c6f85d7e827c5981c1725d308caa90633025fc6eda0aa04674f263e"
+      "sha256": "e5831ca2543b4956847f2ed575b8c0bae96312b2a5aa97c4bac8ded37b678b3e"
     },
     {
       "path": "config/ftbquests/quests/chapters/c_observatory.snbt",
@@ -3590,7 +3590,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/e_craft_hearth.snbt",
-      "sha256": "e9be48f714327ba9d1340ff2cb6c3e507a395f83e2d31ca383ae7cd76bce8782"
+      "sha256": "607e3b09b0c22e8aa5e426e68804a6e2830ca603e226fd3b28a946cd34afad94"
     },
     {
       "path": "config/ftbquests/quests/chapters/f_craft_architecture.snbt",
@@ -3622,7 +3622,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/o_craft_market.snbt",
-      "sha256": "82a9a264ec6c9e9d912805ce18757bd48846005590b7541db21bb7481be1b19d"
+      "sha256": "ce37f75020529addf2a29e3f0a579d1f942ba5a248f7cc27bf03aed29d14ea30"
     },
     {
       "path": "config/ftbquests/quests/chapters/p_storage_logistics.snbt",
@@ -4142,11 +4142,11 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "07b62e836e7d61098a5109cbec355607b11f01aca98aa875c523b4571c154cf8"
+      "sha256": "3fa81da0c024264a90ce43684c1111600f8480ed89d45b58b2d32e0f68ea5bcd"
     },
     {
       "path": "kubejs/server_scripts/32_commission.js",
-      "sha256": "977e8c6991d22dd4c7d2a526e00142d56057d70950cfbcb2e025743a87d34ce8"
+      "sha256": "9ddd3aaf34ad3ecd13e9592960e0f2dee2b6f05377a72adcd025fb7e4002ebd5"
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",

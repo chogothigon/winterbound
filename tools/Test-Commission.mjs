@@ -8,8 +8,11 @@ import assert from 'node:assert/strict';
 
 const SINGLE = new Set(['minecraft:shield', 'minecraft:crossbow', 'cold_sweat:filled_waterskin', 'farmersdelight:skillet', 'farmersdelight:cooking_pot', 'minecraft:spyglass']);
 const SIXTEEN = new Set(['minecraft:egg', 'minecraft:honey_bottle', 'christmasfestivity:christmas_pudding', 'snowyspirit:eggnog']);
+// Items that are blocks (BlockItem), for the desk right-click rule.
+class BlockItem {}
+const BLOCKS = new Set(['minecraft:stone', 'minecraft:stone_bricks', 'minecraft:cobblestone', 'minecraft:oak_planks']);
 const stack = (id = 'minecraft:air', count = 0, tags = [], nbt = null) => ({
-  id, count, nbt, tags, maxStackSize: SINGLE.has(id) ? 1 : SIXTEEN.has(id) ? 16 : 64, hoverName: { string: id },
+  id, count, nbt, tags, item: BLOCKS.has(id) ? new BlockItem() : { id }, maxStackSize: SINGLE.has(id) ? 1 : SIXTEEN.has(id) ? 16 : 64, hoverName: { string: id },
   isEmpty() { return this.count <= 0 || this.id === 'minecraft:air'; }, shrink(n) { this.count -= n; },
   copy() { return stack(this.id, this.count, this.tags, this.nbt); }, hasTag(t) { return this.tags.includes(t); }
 });
@@ -32,15 +35,22 @@ class InvWrapper {
     return EMPTY();
   }
 }
+const handlers = { server: null, client: null };
 const context = vm.createContext({
   global: {}, console: { info() {}, error() {} }, Text, Ingredient: { of: () => { throw Error('no tags'); } },
-  Java: { loadClass: n => n.endsWith('FakePlayer') ? FakePlayer : n.endsWith('InvWrapper') ? InvWrapper : n.endsWith('BlockPos') ? BlockPos : (() => { throw Error(n); })() },
-  ServerEvents: { tags() {}, recipes() {}, commandRegistry() {} }, BlockEvents: { rightClicked() {} }, PlayerEvents: { loggedIn() {}, loggedOut() {} },
+  Java: { loadClass: n => n.endsWith('FakePlayer') ? FakePlayer : n.endsWith('InvWrapper') ? InvWrapper : n.endsWith('BlockPos') ? BlockPos : n.endsWith('.BlockItem') ? BlockItem : (() => { throw Error(n); })() },
+  ServerEvents: { tags() {}, recipes() {}, commandRegistry() {} }, BlockEvents: { rightClicked(id, fn) { if (id === 'winterbound:hearth_offering') handlers.server = fn; } }, PlayerEvents: { loggedIn() {}, loggedOut() {} },
   FTBQuestsEvents: { customTask() {}, completed() {} }, Item: { exists: () => true, of: (id, n = 1) => stack(id, n) }
 });
 for (const file of ['25_campaign_definitions.js', '26_contribution_values.js', '30_progression_ledger.js', '32_commission.js'])
   vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + file, 'utf8'), context, { filename: file });
 const desk = vm.runInContext('({ collect: wbcCollect, preview: wbcPreviewCmd, confirm: wbcConfirm, recover: wbcRecover })', context);
+const ledger = vm.runInContext('({ contributeMoved: wbContributeMoved, contractPreview: wbContractPreview, contractConfirm: wbContractConfirm })', context);
+// The client script runs in its own context, as KubeJS client scripts do.
+vm.runInContext(fs.readFileSync('kubejs/client_scripts/53_commission_desk.js', 'utf8'), vm.createContext({
+  Java: { loadClass: n => { if (n.endsWith('.BlockItem')) return BlockItem; throw Error(n); } },
+  BlockEvents: { rightClicked(id, fn) { if (id === 'winterbound:hearth_offering') handlers.client = fn; } }
+}), { filename: '53_commission_desk.js' });
 const api = context.global.wbLedgerApi;
 
 const memory = () => { const v = new Map(); return { getString: k => String(v.get(k) || ''), putString: (k, x) => v.set(k, String(x)), getBoolean: k => v.get(k) === true, putBoolean: (k, x) => v.set(k, x) }; };
@@ -58,8 +68,11 @@ const player = (w, host) => {
   const slots = Array.from({ length: 41 }, () => EMPTY());
   const p = { uuid: 'p' + (++ids), username: 'tester' + ids, server: w.server, level: w.level, x: 1.5, y: 64, z: 0.5, persistentData: memory(), messages: [],
     isPlayer: () => true, isCreative: () => false, isSpectator: () => false, hasPermissions: () => !!host, gameProfile: {},
+    sneaking: false, isShiftKeyDown() { return this.sneaking; }, resyncs: 0,
     tell(m) { this.messages.push(String(m)); }, give() { throw new Error('the desk must never hand supplies to the player'); },
-    inventory: { selected: 0, getItem: i => slots[i], setItem: (i, s) => { slots[i] = s; } }, slots };
+    inventory: { selected: 0, getItem: i => slots[i], setItem: (i, s) => { slots[i] = s; }, getContainerSize: () => 41 }, slots };
+  p.inventoryMenu = { sendAllDataToRemote() { p.resyncs++; } };
+  p.containerMenu = p.inventoryMenu;
   Object.defineProperty(p, 'mainHandItem', { get: () => slots[p.inventory.selected] });
   w.server.players.push(p);
   context.global.wbCommissionMem = context.global.wbCommissionMem || { preview: {}, desk: {} };
@@ -176,7 +189,7 @@ test('bulk offer: preview then confirm takes every identical stack from the main
   desk.preview(w.server, p, 'last_hearth', false);
   assert(p.messages.some(m => m.includes('[Preview all identical stacks]')), 'the opt-in link appears when more stacks are held');
   desk.preview(w.server, p, 'last_hearth', true);
-  assert(p.messages.some(m => m.includes('Give 192 of your 192') && m.includes('3 stack(s)')));
+  assert(p.messages.some(m => m.includes('Give: 192') && m.includes('of 192 in 3 stack(s)')));
   p.slots[30].count = 63;
   desk.confirm(w.server, p, 'last_hearth', true);
   assert(p.messages.some(m => m.includes('Something changed')), 'a changed inventory makes the preview stale');
@@ -187,6 +200,116 @@ test('bulk offer: preview then confirm takes every identical stack from the main
   assert.equal(api.load(w.server).projects.last_hearth.total, 191 * 2);
   assert.deepEqual([p.slots[0].count, p.slots[9].count, p.slots[30].count], [0, 0, 0]);
   assert.deepEqual([p.slots[10].count, p.slots[36].count, p.slots[40].count], [64, 64, 64], 'variant, armour and off hand untouched');
+});
+
+// ---- Desk right-click (beta.2 owner playtest: stone vanished when right-clicking the desk) -------------------------
+// A right-click on the desk at (0,64,0) for one hand. Returns whether the event was cancelled, as each side sees it.
+const click = (w, p, hand, side = 'server') => {
+  let cancelled = false;
+  const ev = { player: p, hand, server: w.server, level: w.level, block: { x: 0, y: 64, z: 0 }, cancel() { cancelled = true; } };
+  handlers[side](ev);
+  return cancelled;
+};
+const totalOf = (p, id) => p.slots.reduce((t, s) => t + (s.id === id ? s.count : 0), 0);
+
+test('sneaking with a placeable block passes the click through on both sides: nothing opens, nothing is taken', () => {
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  p.slots[0] = stack('minecraft:stone', 64); p.sneaking = true;
+  for (const side of ['server', 'client']) for (const hand of ['MAIN_HAND', 'OFF_HAND']) assert.equal(click(w, p, hand, side), false, `${side} ${hand} must not cancel`);
+  assert.equal(p.messages.length, 0); assert.equal(totalOf(p, 'minecraft:stone'), 64); assert.equal(p.resyncs, 0);
+});
+
+test('right-clicking the desk with stone (not sneaking) is cancelled on both sides, opens the Commission once, takes nothing and resyncs the inventory', () => {
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  p.slots[0] = stack('minecraft:stone', 64); p.slots[40] = stack('minecraft:torch', 8);
+  assert.equal(click(w, p, 'MAIN_HAND', 'client'), true, 'the client must not predict a placement');
+  assert.equal(click(w, p, 'MAIN_HAND'), true);
+  const opened = p.messages.length;
+  assert(opened > 0 && p.messages.some(m => m.includes('Northern Commission')), 'the menu opens');
+  assert.equal(click(w, p, 'OFF_HAND'), true, 'the off hand is cancelled too (no torch placed on the desk)');
+  assert.equal(p.messages.length, opened, 'the off hand opens nothing');
+  assert.equal(totalOf(p, 'minecraft:stone'), 64); assert.equal(totalOf(p, 'minecraft:torch'), 8);
+  assert(p.resyncs >= 1, 'the server resends the inventory after cancelling');
+});
+
+test('an accepted item only previews on right-click; items leave only through [Confirm delivery]', () => {
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  p.slots[0] = stack('minecraft:stone_bricks', 64, ['winterbound:contrib/building']);
+  click(w, p, 'MAIN_HAND'); click(w, p, 'MAIN_HAND');
+  assert(p.messages.some(m => m.includes('Delivery preview')), 'a preview card is shown');
+  assert(p.messages.some(m => m.includes('[Confirm delivery]')) && p.messages.some(m => m.includes('Nothing is taken until you press Confirm')));
+  assert.equal(totalOf(p, 'minecraft:stone_bricks'), 64, 'clicking the desk repeatedly takes nothing');
+  assert.equal((api.load(w.server).projects.last_hearth || { total: 0 }).total, 0);
+  w.server.tickCount += 20;
+  desk.confirm(w.server, p, 'last_hearth', false);
+  assert.equal(totalOf(p, 'minecraft:stone_bricks'), 0); assert.equal(api.load(w.server).projects.last_hearth.total, 128);
+  desk.confirm(w.server, p, 'last_hearth', false);
+  assert(p.messages.some(m => m.includes('Preview the delivery first')), 'a second confirm needs a new preview');
+});
+
+test('sneaking with a non-block item or an empty hand shows the status list and takes nothing', () => {
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  p.sneaking = true; p.slots[0] = stack('minecraft:bread', 16, ['winterbound:contrib/bakery']);
+  assert.equal(click(w, p, 'MAIN_HAND', 'client'), true); assert.equal(click(w, p, 'MAIN_HAND'), true);
+  assert(p.messages.some(m => m.includes('Light the Last Hearth  0 / ')) && p.messages.some(m => m.includes('without sneaking'))); assert.equal(totalOf(p, 'minecraft:bread'), 16);
+});
+
+test('if the Commission menu failed to load, the desk says so and takes nothing (no legacy one-click offer)', () => {
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  const open = context.global.wbCommissionOpen; delete context.global.wbCommissionOpen;
+  try {
+    p.slots[0] = stack('minecraft:stone_bricks', 64, ['winterbound:contrib/building']);
+    assert.equal(click(w, p, 'MAIN_HAND'), true);
+    assert(p.messages.some(m => m.includes('did not load') && m.includes('Nothing was taken')));
+    assert.equal(totalOf(p, 'minecraft:stone_bricks'), 64); assert.equal((api.load(w.server).projects.last_hearth || { total: 0 }).total, 0);
+  } finally { context.global.wbCommissionOpen = open; }
+});
+
+test('the retired /winterbound contribute command takes nothing and points to the desk', () => {
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  p.slots[0] = stack('minecraft:stone_bricks', 64, ['winterbound:contrib/building']);
+  assert.equal(ledger.contributeMoved(p), 0);
+  assert.equal(totalOf(p, 'minecraft:stone_bricks'), 64); assert(p.messages.some(m => m.includes('Confirm delivery')));
+});
+
+test('contracts: [Deliver] previews; only a fresh confirm takes the goods, once', () => {
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  p.slots[0] = stack('minecraft:bread', 40);
+  assert.equal(ledger.contractConfirm(w.server, p, 'daily_bread'), 0, 'confirm without a preview');
+  assert.equal(totalOf(p, 'minecraft:bread'), 40);
+  assert.equal(ledger.contractPreview(w.server, p, 'daily_bread'), 1);
+  assert(p.messages.some(m => m.includes('Takes: 16')) && p.messages.some(m => m.includes('[Confirm delivery]')));
+  assert.equal(totalOf(p, 'minecraft:bread'), 40, 'the preview takes nothing');
+  ledger.contractPreview(w.server, p, 'daily_bread');
+  w.server.tickCount += 1300;
+  assert.equal(ledger.contractConfirm(w.server, p, 'daily_bread'), 0, 'a preview older than a minute is stale');
+  assert.equal(totalOf(p, 'minecraft:bread'), 40);
+  ledger.contractPreview(w.server, p, 'daily_bread'); w.server.tickCount += 20;
+  assert.equal(ledger.contractConfirm(w.server, p, 'daily_bread'), 1);
+  assert.equal(totalOf(p, 'minecraft:bread'), 24);
+  assert.equal(ledger.contractConfirm(w.server, p, 'daily_bread'), 0, 'a second click of the same confirm link');
+  assert.equal(totalOf(p, 'minecraft:bread'), 24);
+  p.slots[0] = stack('minecraft:bread', 4); w.server.tickCount += 20;
+  assert.equal(ledger.contractPreview(w.server, p, 'daily_produce'), 0, 'not enough goods: no confirm link');
+  assert(p.messages.some(m => m.includes('you carry 0')));
+});
+
+test('readability: no Commission or ledger chat uses dark gray, and the menu tells players how to place blocks', () => {
+  for (const f of ['32_commission.js']) assert(!/Text\.darkGray/.test(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8')), f);
+  const ledgerSrc = fs.readFileSync('kubejs/server_scripts/30_progression_ledger.js', 'utf8');
+  const deskPart = ledgerSrc.slice(ledgerSrc.indexOf('const wbRefuse'), ledgerSrc.indexOf('// Questbook mirrors'));
+  assert(!/Text\.darkGray/.test(deskPart));
+  const w = world([]), p = player(w, false);
+  api.save(w.server, api.load(w.server));
+  click(w, p, 'MAIN_HAND');
+  assert(p.messages.some(m => m.includes('sneak and right-click')));
 });
 
 console.log(`PASS: ${results.length} Commission desk scenarios. Forge item handlers, KubeJS bindings and multiplayer remain separate (owner client test).`);

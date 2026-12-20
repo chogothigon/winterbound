@@ -60,7 +60,7 @@
 				"5A27C4B200120001"
 			]
 			description: [
-				"The Commission posts small paid jobs: goods the settlement needs, paid in Hearth Coins. Open a Commission desk, choose &6Settlement contracts&r and click &aDeliver&r next to a job while you carry the goods."
+				"The Commission posts small paid jobs: goods the settlement needs, paid in Hearth Coins. Open a Commission desk, choose &6Settlement contracts&r and click &bDeliver&r next to a job while you carry the goods, then &aConfirm delivery&r."
 				"Start with the produce contract: 32 carrots. Jobs reopen every three in-game days, and missing one costs nothing."
 			]
 			icon: "minecraft:carrot"
