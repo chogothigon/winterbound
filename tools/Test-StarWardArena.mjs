@@ -343,4 +343,13 @@ test('static: the server scripts make no overloaded state.is(...) tag calls', ()
     assert.deepEqual(hits, [], f);
   }
 });
+test('static: no script uses Math.PI, Math.E or other Math constants (undefined in KubeJS Rhino; owner playtest 2)', () => {
+  for (const dir of ['kubejs/server_scripts', 'kubejs/client_scripts', 'kubejs/startup_scripts']) {
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter(n => n.endsWith('.js'))) {
+      const hits = fs.readFileSync(dir + '/' + f, 'utf8').split('\n').map(l => l.replace(/\/\/.*$/, '')).filter(l => /Math\.(PI|E|LN2|LN10|LOG2E|LOG10E|SQRT2|SQRT1_2)\b/.test(l));
+      assert.deepEqual(hits, [], dir + '/' + f);
+    }
+  }
+});
 console.log(`PASS: ${results.length} Star Ward arena scenarios (synthetic terrain). In-game classification, chunk loading and timing remain owner playtests.`);

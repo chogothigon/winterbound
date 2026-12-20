@@ -51,6 +51,9 @@ published. Design and settings: [docs/balance/star-ward-arena.md](docs/balance/s
   `FluidState.is(TagKey)`. Tags are now compared by registry id (survey and siege dig checks), one unreadable block
   no longer stops a survey, and a stopped survey explains itself in plain words. Snowy ground and frozen lakes are
   covered by new binding tests. Findings: [STAR-WARD-ARENA-PLAYTEST.md](docs/testing/STAR-WARD-ARENA-PLAYTEST.md).
+- **Fix after owner playtest 2:** surveys stopped near 80 % because KubeJS's Rhino has no `Math.PI`, so every
+  column's direction was NaN. A literal constant replaces it (arena, `site show`, Christmas Reborn ceremony ring); a new
+  source check forbids `Math` constants, and `tools/Test-RhinoArena.mjs` runs the arena logic in the pack's own Rhino.
 - **Arena:** the Star Ward now has a build radius for the fortress and stations and an arrival ring beyond it:
   Compact 16/32, Standard 24/48 (default), Grand 32/64. The size is chosen per site and stored with it.
 - **Site survey:** placing a core surveys every block column of the arrival ring over a few seconds (snow layers,
@@ -75,7 +78,7 @@ published. Design and settings: [docs/balance/star-ward-arena.md](docs/balance/s
   Standard arenas and are surveyed when the next night is prepared; quest progress and the campaign are untouched.
 - **Texts:** Star Ward tooltip; quests in *The Coming Storm*, *A Fortress in the Snow*, *The Final Preparations*, *The Longest
   Night* and the Field Guide; wiki guide with the survey report, sizes and commands.
-- **Tests:** new `tools/Test-StarWardArena.mjs` (27 scenarios: synthetic terrain plus world-binding regressions); `Test-LongestNight` 32.
+- **Tests:** new `tools/Test-StarWardArena.mjs` (28 scenarios: synthetic terrain plus world-binding regressions); `Test-LongestNight` 32.
 
 ## 0.10.0-beta.1 (2026-12-06, private Beta, Batch G)
 

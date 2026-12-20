@@ -1413,7 +1413,7 @@ const wnShow = (server, n, target) => {
   let a = wnArena(wnD(), target)
   let at = `execute in ${target.dim} run particle`
   for (let i = 0; i < 64; i++) {
-    let ang = 2 * Math.PI * i / 64
+    let ang = 2 * 3.141592653589793 * i / 64 // no Math.PI in KubeJS Rhino
     ;[[a.inner, 'minecraft:flame'], [a.outer, 'minecraft:soul_fire_flame']].forEach(r => wnCmd(server, `${at} ${r[1]} ${target.x + 0.5 + Math.cos(ang) * r[0]} ${target.y + 1.5} ${target.z + 0.5 + Math.sin(ang) * r[0]} 0 0.6 0 0 6 force`))
   }
   let cache = target === n.site ? wnCacheOf(server, n) : (wnMem().proposalCaches || {})[wnPosKey(target)]

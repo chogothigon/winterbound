@@ -52,7 +52,29 @@ called it unguarded.
   the plain message), a normal scheduled survey within the read bound, and a source check that no `.is(` call
   remains.
 
-### Retest after the fix
+## Owner playtest 2 (2026-12-20, same instance, fix 9b7965a): survey stopped near 80 %
+
+**Finding.** The terrain pass now finished (5,420 columns, 37,888 reads, 5,138 route nodes, 490-580 ms over 190-215
+ticks), then both surveys stopped with `TypeError: Cannot read property "total" from undefined` while totalling the
+result. Reproduced outside the game by running the script in the pack's own Rhino JAR
+(`rhino-forge-2001.2.3-build.10.jar`): **KubeJS's Rhino has no `Math.PI` (nor `Math.E`)**, so the direction (sector) of
+every column was `NaN` and the per-direction tally failed. Node has `Math.PI`, which is why the Node tests passed.
+The same constant was used by `/winterbound night site show` (ring markers) and the Christmas Reborn ceremony ring
+(`70_christmas_reborn.js`, pre-existing).
+
+**Fix (static-validated, also run in the real Rhino).** A literal pi constant replaces `Math.PI` in all three scripts.
+New checks: `tools/Test-StarWardArena.mjs` fails if any KubeJS script uses a `Math` constant, and
+`tools/Test-RhinoArena.mjs` runs the arena logic inside the pack's Rhino (all three sizes approved 8/8 on hills, cache
+save and reload, wave directions, spawn picks, ward route open and closed). It needs the Rhino JAR from `mods/` plus
+Gson and Commons Lang 3 on `WB_RHINO_CLASSPATH`, and is skipped in CI. Checked in that Rhino as well: `Math.abs`,
+`atan2`, `ceil`, `cos`, `floor`, `hypot`, `max`, `min`, `random`, `round`, `sin`, `Number.isInteger`, `toFixed`,
+template strings, `>>` on negatives. Rhino writes whole numbers as `1.0` in `JSON.stringify`; the saved spawn cache
+reads back correctly.
+
+**Timing note.** The worst tick was 13.5 ms on the first survey after loading (classes and tag sets loading), 7.3 ms on
+the second; the average was about 2.5 ms per tick. Watch R6.
+
+### Retest after the fixes
 
 | # | Do | Expected | Result |
 |---|---|---|---|

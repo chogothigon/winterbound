@@ -32,10 +32,12 @@ const waPreset = (D, name) => {
 const waArenaOf = (D, site) => site && site.arena && site.arena.outer > 0 ? site.arena : waPreset(D, D.arena.defaultPreset)
 const waSectorName = (D, s) => D.arena.sectors === 8 ? WA_SECTOR_NAMES[s] : String(s + 1)
 // Sector of a horizontal offset; sector 0 is centred on east (+x), counting clockwise as seen from above (+z is south).
+// KubeJS's Rhino build has no Math.PI or Math.E (both undefined; owner playtest 2, 2026-12-20): use this constant.
+const WA_PI = 3.141592653589793
 const waSector = (dx, dz, sectors) => {
-  let w = 2 * Math.PI / sectors
+  let w = 2 * WA_PI / sectors
   let a = Math.atan2(dz, dx)
-  if (a < 0) a += 2 * Math.PI
+  if (a < 0) a += 2 * WA_PI
   return Math.floor((a + w / 2) / w) % sectors
 }
 // Relative position key (offsets from the ward, |dx|,|dz|,|dy| < 256).

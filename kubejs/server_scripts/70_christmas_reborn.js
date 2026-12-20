@@ -203,7 +203,7 @@ const wrCeremonyStep = (server, site, t, fragments) => {
   if (t < 600 && t % 20 === 0) {
     let i = Math.floor(t / 20)
     if (i < ring) {
-      let a = (Math.PI * 2 * i) / ring
+      let a = (3.141592653589793 * 2 * i) / ring // no Math.PI in KubeJS Rhino
       c(`particle minecraft:end_rod ~${(Math.cos(a) * 6).toFixed(2)} ~1 ~${(Math.sin(a) * 6).toFixed(2)} 0.1 0.4 0.1 0.01 12`)
       c(`playsound minecraft:block.amethyst_block.chime master @a[distance=..48] ~ ~ ~ 1 ${(0.8 + i * 0.03).toFixed(2)}`)
     }
