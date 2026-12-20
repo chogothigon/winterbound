@@ -12,6 +12,58 @@ Fast setup in a creative test world: give yourself `winterbound:star_ward` (`/gi
 run nights mark the Act IV prerequisites the usual way for labs ([RC4-LAB.md](RC4-LAB.md)), then switch to Survival
 at the ward. Surveys and site confirmation work in Creative; nights need Survival participants.
 
+## Owner playtest 1 (2026-12-20, instance "WinterBound (2)", export 7c93b01): survey failed
+
+**Finding.** Every approval survey stopped about 2 s after the core was placed (Standard and Compact, three runs),
+before any terrain was judged. `logs/kubejs/server.log` and `logs/latest.log` show the cause:
+`InternalError: The choice of Java method net.minecraft.world.level.material.FluidState.m_205070_ matching JavaScript
+argument types (net.minecraft.tags.TagKey) is ambiguous; candidate methods are: is(TagKey), is(Fluid)` at
+`60_star_ward_arena.js#452`, the first fluid check of the block reader. KubeJS type wrappers let Rhino convert a
+`TagKey` to a `Fluid`, so `FluidState.is(FluidTags.LAVA)` cannot be resolved. The scheduler caught the error and ended
+the survey, and the raw Java message was shown in chat. The approval thresholds were never reached, so they are
+unchanged. Timings before the fault: 5,420 columns, 11,408 reads in 71-121 ms over 35-50 ticks; worst tick 8.7 ms on
+the first survey (class loading), 2.4 ms afterwards.
+
+**Same risk elsewhere.** `BlockState.is(TagKey)` has the same overload shape. The reader used it for hazard and leaf
+tags (silently treated as "not tagged" because each call was wrapped in try/catch, so leaves would have counted as
+floor), and the siege dig code (`wnBlockInfo` in `61_longest_night.js`: tool tags, leaves, wool, needs-iron/diamond)
+called it unguarded.
+
+**Fix (static-validated).**
+- No overloaded `is(...)` calls remain. Tag membership is read once per tag from the registry
+  (`Registry.getTagOrEmpty(TagKey)`, then `Registry.getKey`) into sets of ids, and blocks and fluids are compared by
+  registry id. The siege dig checks use the same sets.
+- Other calls the reader makes were reviewed for overloads of the same arity: `Level.hasChunk(int, int)`,
+  `Level.getHeight(Heightmap.Types, int, int)`, `Level.getBlockState(BlockPos)`, `BlockState.getFluidState()`,
+  `FluidState.isEmpty()` / `getType()`, `BlockState.isAir()`, `BlockState.getCollisionShape(BlockGetter, BlockPos)`
+  (the 3-argument form differs by arity), `VoxelShape.isEmpty()` / `bounds().maxY`, `TagKey.create`. None has a
+  same-arity overload; the retest below confirms this in the game.
+- One unreadable block no longer stops a survey: it counts as "no floor", is logged once, and the survey goes on.
+  More than 64 unreadable blocks stop it as a script fault.
+- A stopped survey now tells the player what happened in plain words (internal error and where the log is, ran out
+  of time, dimension not loaded); the technical reason stays in the log and in `/winterbound night site debug`.
+- Snow and ice (unchanged rules, now covered by tests through the real reader): 1 snow layer is open air, 2-5 layers
+  are walked in (one extra block of headroom), 6-8 layers, snow blocks, ice, packed and blue ice are solid floor; a
+  frozen lake (ice over water) is ordinary arrival ground; powder snow and lava are hazards; open water is not arrival
+  ground (swimming is off by default).
+- Regression tests in `tools/Test-StarWardArena.mjs` load the script against mocked Minecraft classes whose block and
+  fluid states have no `is()` method and drive the real reader, tag sets and scheduler: block classification, snowy
+  plains with drifts and a large frozen lake (approved), one broken block (approved), all blocks broken (stopped with
+  the plain message), a normal scheduled survey within the read bound, and a source check that no `.is(` call
+  remains.
+
+### Retest after the fix
+
+| # | Do | Expected | Result |
+|---|---|---|---|
+| R1 | Copy the new scripts (or import the new export); load the world; read `logs/kubejs/server.log` | Both arena scripts load, 0 errors | |
+| R2 | Place a Star Ward on ordinary snowy ground | Report within a few seconds: Suitable and Reachable well above 50 %, 8/8 or nearly 8/8 directions, APPROVED; no `ambiguous` or `unreadable` line in the log | |
+| R3 | Place one next to or on a frozen lake | Ice counts as suitable; APPROVED unless open water covers most of the ring | |
+| R4 | Place one in spruce forest | Ground under the trees counts; `site show` puts no sparks on the canopy | |
+| R5 | Place one by a lava pool or campfire | Those spots are excluded; a site is not rejected for one small hazard | |
+| R6 | `/winterbound night site debug` | Timings with no `unreadable blocks`; worst ms/tick near 2-3 ms after the first survey | |
+| R7 | Confirm, prepare and start a Story night; build a small wall inside the build radius | Monsters arrive from 1-2 directions first, then more; diggers break through the wall per the dig tier, with no script error in the log | |
+
 ## A. Load and survey (singleplayer)
 
 | # | Do | Expected | Result |

@@ -8,7 +8,7 @@
     "repository": "https://github.com/chogothigon/winterbound",
     "commit": "(recorded in the built bundle)",
     "lock": "mods.lock.json",
-    "lockSha256": "546da15c68c4219d037d45a10a7c10e9f81b685f307e3b2acbdf0ee10143134f",
+    "lockSha256": "6ae531fef899d502ddd1194a2d04dc6a392699e69d9383a37a24b4a794a50ccb",
     "lockStatus": "client-candidate"
   },
   "platform": {
@@ -3578,7 +3578,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_shards.snbt",
-      "sha256": "52ff84baa45ce0d81ebf2e7361ba3f82224f621ce0b7e017883427e03b77b720"
+      "sha256": "36106432ea75a3a710a17aeb3550ae546321a50a8496b0d65d8b6e77c36bd74e"
     },
     {
       "path": "config/ftbquests/quests/chapters/c_town.snbt",
@@ -4134,7 +4134,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "438e3b310931bb22508c24b68d5af1ae94a5d3c05749119d923a4ff1118b9c4c"
+      "sha256": "b07c67dc7e70e20ac7840a4074ef0c837bd4fc9463bc2df612e82999cd932620"
     },
     {
       "path": "kubejs/server_scripts/26_contribution_values.js",
@@ -4142,7 +4142,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "84efb81cc3d7b4adfcb5ac9aa82768c34adbcf167e2303be1d5185b391213135"
+      "sha256": "07b62e836e7d61098a5109cbec355607b11f01aca98aa875c523b4571c154cf8"
     },
     {
       "path": "kubejs/server_scripts/32_commission.js",
@@ -4150,7 +4150,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "440894fa335cbd35472759e6089f141307bb84cb1f02fc0914cfe5c3ed0db5fc"
+      "sha256": "580169fba89e79d0e87987fc8d1db734f6ab2ed8bb1cc869ae56b9b6a3dfec85"
     },
     {
       "path": "kubejs/server_scripts/40_skills.js",
@@ -4174,11 +4174,11 @@
     },
     {
       "path": "kubejs/server_scripts/60_star_ward_arena.js",
-      "sha256": "8aa30e6100455892fbf9aaf81f3dbd5567b8447512fa43883fc97744468d5343"
+      "sha256": "5c9910ef4f64b84590f60b879480540f8f437ef22cf7b74295f7eef8f127b29c"
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "22cc4360ab6f56cadab092be27de7fbdd8377df6021b6804f9229ee3f10785b1"
+      "sha256": "bacf64a7002e7559e8df8ff7ae6caeb624269fa64bfd30001e867557612b7b39"
     },
     {
       "path": "kubejs/server_scripts/70_christmas_reborn.js",

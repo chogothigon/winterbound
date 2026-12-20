@@ -400,11 +400,11 @@ const waValidate = D => {
 global.wbArenaMem = { jobs: [], seq: 0, finished: {}, clock: null, stats: { ticks: 0, ms: 0, maxMs: 0 } }
 const waMem = () => global.wbArenaMem || (global.wbArenaMem = { jobs: [], seq: 0, finished: {}, clock: null, stats: { ticks: 0, ms: 0, maxMs: 0 } })
 const WA_BLOCKPOS = Java.loadClass('net.minecraft.core.BlockPos')
-const WA_FLUIDS = Java.loadClass('net.minecraft.tags.FluidTags')
 let waHeightType = null
 try { waHeightType = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES } catch (e) { waHeightType = null }
 let waRegistry = null
-try { waRegistry = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').BLOCK } catch (e) { waRegistry = null }
+let waFluidRegistry = null
+try { let BR = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries'); waRegistry = BR.BLOCK; waFluidRegistry = BR.FLUID } catch (e) { waRegistry = null }
 // Clock in milliseconds: Minecraft's nanosecond clock when Rhino can reach it, otherwise Date.now().
 const waClock = () => {
   let m = waMem()
@@ -414,54 +414,88 @@ const waClock = () => {
   }
   return m.clock === 'date' ? Date.now() : Number(m.clock.getNanos()) / 1e6
 }
-// Block tags from their ids; a tag that cannot be built is skipped (never a script error).
-let waTagKeys = null
-const waTags = list => {
-  let out = []
+// Tag membership as sets of registry ids, read from the registry's bound tags (Registry.getTagOrEmpty).
+// beta.2 playtest: FluidState.is(TagKey) and BlockState.is(TagKey) are overloaded, and KubeJS type wrappers make
+// Rhino's choice between is(TagKey) and is(Fluid)/is(Block) ambiguous ("The choice of Java method ... is ambiguous"),
+// which stopped every survey on its first fluid check. No overloaded is() call is used here; ids are compared instead.
+// An empty set is not memoised (tags may not be bound yet), so it is read again next time.
+const waTagSets = {}
+const waTagSet = (kind, tag) => {
+  let key = kind + '|' + tag
+  let memo = waTagSets[key]
+  if (memo) return memo
+  let set = {}
+  let count = 0
   try {
     let TagKey = Java.loadClass('net.minecraft.tags.TagKey')
     let Registries = Java.loadClass('net.minecraft.core.registries.Registries')
     let RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
-    list.forEach(t => { try { out.push(TagKey.create(Registries.BLOCK, new RL(t))) } catch (e) { console.warn('[WinterBound arena] unknown block tag ' + t) } })
-  } catch (e) { console.warn('[WinterBound arena] block tags unavailable: ' + e) }
-  return out
+    let reg = kind === 'fluid' ? waFluidRegistry : waRegistry
+    let it = reg.getTagOrEmpty(TagKey.create(kind === 'fluid' ? Registries.FLUID : Registries.BLOCK, new RL(tag))).iterator()
+    while (it.hasNext()) { let h = it.next(); set[String(reg.getKey(h.value()))] = true; count++ }
+  } catch (e) { console.warn('[WinterBound arena] tag ' + kind + ' ' + tag + ' unavailable: ' + e) }
+  if (count > 0) waTagSets[key] = set
+  return set
 }
-// Per block type (by description id): hazard and no-floor flags, resolved once from tags and the hazard list.
+const waInTag = (kind, tag, id) => !!waTagSet(kind, tag)[id]
+const waFluidId = fluid => { try { return String(waFluidRegistry.getKey(fluid.getType())) } catch (e) { return 'unknown' } }
+// Per block type (by registry id): hazard and no-floor flags, resolved once from tags and the hazard list.
 const waTypeMemo = {}
 const waBlockType = (D, st) => {
   let block = st.getBlock()
-  let did = String(block.getDescriptionId())
-  let t = waTypeMemo[did]
-  if (t) return t
-  let A = D.arena
-  if (!waTagKeys) waTagKeys = { hazard: waTags(A.hazardTags), nofloor: waTags(A.noFloorTags) }
   let id = ''
   try { id = waRegistry ? String(waRegistry.getKey(block)) : '' } catch (e) { id = '' }
-  let tagged = keys => keys.some(k => { try { return !!st.is(k) } catch (e) { return false } })
-  t = { hazard: A.hazardBlocks.indexOf(id) >= 0 || tagged(waTagKeys.hazard), nofloor: tagged(waTagKeys.nofloor), id: id }
-  waTypeMemo[did] = t
+  if (!id) id = String(block.getDescriptionId())
+  let t = waTypeMemo[id]
+  if (t) return t
+  let A = D.arena
+  let tagged = tags => tags.some(tag => waInTag('block', tag, id))
+  t = { hazard: A.hazardBlocks.indexOf(id) >= 0 || tagged(A.hazardTags), nofloor: tagged(A.noFloorTags), id: id }
+  waTypeMemo[id] = t
   return t
 }
-const waReader = (D, level) => ({
+// Classify one cell. Snow layers: collision height (layers - 1) / 8, so 1 layer is open, 2-4 partial (a mob walks
+// over them), 5-8 a full floor; snow blocks, ice, packed and blue ice are solid floor; powder snow is a hazard.
+// A frozen lake is ice (solid) over water, so its top is ordinary arrival ground.
+const waClassify = (D, level, x, y, z) => {
+  let pos = new WA_BLOCKPOS(x, y, z)
+  let st = level.getBlockState(pos)
+  let fluid = st.getFluidState()
+  let fid = fluid.isEmpty() ? '' : waFluidId(fluid)
+  if (fid && waInTag('fluid', 'minecraft:lava', fid)) return WA_HAZARD
+  if (st.isAir()) return WA_OPEN
+  let type = waBlockType(D, st)
+  if (type.hazard) return WA_HAZARD
+  let shape = st.getCollisionShape(level, pos)
+  if (shape.isEmpty()) return !fid ? WA_OPEN : waInTag('fluid', 'minecraft:water', fid) ? WA_WATER : WA_HAZARD
+  if (type.nofloor) return WA_NOFLOOR
+  let top = 1
+  try { top = Number(shape.bounds().maxY) } catch (e) { top = 1 }
+  if (top > 1.01) return WA_NOFLOOR
+  return top <= 0.5 ? WA_PARTIAL : WA_SOLID
+}
+// One unreadable block never stops a survey: it counts as no floor, is tallied on the job (stats) and logged once.
+// The scheduler stops a survey only when many cells fail, which means a script fault rather than odd terrain.
+const waReader = (D, level, stats) => ({
   loaded: (cx, cz) => !!level.hasChunk(cx, cz),
   top: waHeightType ? (x, z) => Number(level.getHeight(waHeightType, x, z)) : null,
   cell: (x, y, z) => {
-    let pos = new WA_BLOCKPOS(x, y, z)
-    let st = level.getBlockState(pos)
-    let fluid = st.getFluidState()
-    if (!fluid.isEmpty() && fluid.is(WA_FLUIDS.LAVA)) return WA_HAZARD
-    if (st.isAir()) return WA_OPEN
-    let type = waBlockType(D, st)
-    if (type.hazard) return WA_HAZARD
-    let shape = st.getCollisionShape(level, pos)
-    if (shape.isEmpty()) return fluid.isEmpty() ? WA_OPEN : fluid.is(WA_FLUIDS.WATER) ? WA_WATER : WA_HAZARD
-    if (type.nofloor) return WA_NOFLOOR
-    let top = 1
-    try { top = Number(shape.bounds().maxY) } catch (e) { top = 1 }
-    if (top > 1.01) return WA_NOFLOOR
-    return top <= 0.5 ? WA_PARTIAL : WA_SOLID
+    try { return waClassify(D, level, x, y, z) } catch (e) {
+      if (stats) { stats.cellErrors = (stats.cellErrors || 0) + 1; if (!stats.cellError) { stats.cellError = String(e); console.error('[WinterBound arena] block at ' + x + ' ' + y + ' ' + z + ' unreadable: ' + e) } }
+      return WA_NOFLOOR
+    }
   }
 })
+// Player-facing text for a stopped survey (the technical reason stays in the log and the debug command).
+const waStopText = reason => {
+  let r = String(reason || '')
+  if (r.indexOf('error') === 0) return 'an internal script error stopped it (not a problem with your site). Please report it with logs/latest.log; search for [WinterBound arena]'
+  if (r === 'timeout') return 'it ran out of time, usually because the server was very busy. Try again'
+  if (r === 'dimension unavailable') return 'its dimension is not loaded'
+  if (r === 'removed' || r === 'cancelled') return 'it was cancelled'
+  return r
+}
+const WA_MAX_CELL_ERRORS = 64
 
 // Queue a job. A new job with the same key (one site) replaces the older one, so a re-survey never runs twice.
 const waQueue = (job) => {
@@ -496,8 +530,9 @@ const waTick = server => {
       let before = job.reads
       let j0 = waClock()
       try {
-        if (job.kind === 'ward') waStepWard(D, job, waReader(D, level), 64)
-        else waStep(D, job, waReader(D, level), 64)
+        if (job.kind === 'ward') waStepWard(D, job, waReader(D, level, job), 64)
+        else waStep(D, job, waReader(D, level, job), 64)
+        if (job.cellErrors > WA_MAX_CELL_ERRORS) { job.cancelled = 'error: ' + job.cellErrors + ' unreadable blocks (' + job.cellError + ')'; console.error('[WinterBound arena] survey ' + job.id + ' stopped: ' + job.cancelled) }
       } catch (err) { job.cancelled = 'error: ' + err; console.error('[WinterBound arena] survey ' + job.id + ' failed: ' + err) }
       let dt = waClock() - j0
       job.ms += dt
@@ -516,8 +551,8 @@ const waTick = server => {
   finished.forEach(j => {
     j.finishedTick = tick
     m.finished[j.key || j.id] = { id: j.id, kind: j.kind, key: j.key, ms: j.ms, columnsMs: j.columnsMs, routeMs: j.routeMs, ticks: j.ticks, maxTickMs: j.maxTickMs, reads: j.reads, nodes: j.nodes,
-      cancelled: j.cancelled, summary: j.result && j.result.summary ? j.result.summary : null, open: j.result ? j.result.open : null, at: tick }
-    if (j.kind !== 'ward') console.info(`[WinterBound arena] ${j.kind} survey ${j.id} ${j.cancelled ? 'stopped (' + j.cancelled + ')' : 'finished'}: ${j.cols.length} columns, ${j.reads} reads, ${j.nodes} nodes, ${j.ms.toFixed(1)} ms over ${j.ticks} ticks (max ${j.maxTickMs.toFixed(2)} ms/tick)` +
+      cancelled: j.cancelled, cellErrors: j.cellErrors || 0, summary: j.result && j.result.summary ? j.result.summary : null, open: j.result ? j.result.open : null, at: tick }
+    if (j.kind !== 'ward') console.info(`[WinterBound arena] ${j.kind} survey ${j.id} ${j.cancelled ? 'stopped (' + j.cancelled + ')' : 'finished'}: ${j.cols.length} columns, ${j.reads} reads, ${j.nodes} nodes, ${j.ms.toFixed(1)} ms over ${j.ticks} ticks (max ${j.maxTickMs.toFixed(2)} ms/tick)${j.cellErrors ? ', ' + j.cellErrors + ' unreadable blocks' : ''}` +
       (j.result && j.result.summary ? `, status ${j.result.summary.status}, suitable ${j.result.summary.suitable}, reachable ${j.result.summary.reachable}, sectors ${j.result.summary.validSectors}/${D.arena.sectors}` : ''))
     try { if (global.wbArenaHooks && global.wbArenaHooks.done) global.wbArenaHooks.done(server, j) } catch (err) { console.error('[WinterBound arena] survey hook failed: ' + err) }
   })
@@ -533,7 +568,7 @@ const waWardRouteNow = (server, site, arena) => {
   let level = server.getLevel(site.dim)
   if (!level) return { open: true, nodes: 0 }
   let job = waNewWardJob(D, site, arena, { id: 'ward-now', now: 0 })
-  let reader = waReader(D, level)
+  let reader = waReader(D, level, job)
   let guard = 0
   while (!waStepWard(D, job, reader, 100000) && guard++ < 1000) { /* bounded */ }
   return job.result || { open: true, nodes: job.nodes }
@@ -574,6 +609,6 @@ global.wbArena = {
   step: waStep, stepWard: waStepWard, progress: waProgress, evaluate: waEvaluate, cacheFrom: waCacheFrom, cacheSize: waCacheSize, cacheValid: waCacheValid,
   encode: waCacheEncode, decode: waCacheDecode, wavePlan: waWavePlan, pick: waPickSpawn, unpack: waUnpack, key: waKey, patch: waPatch, validate: waValidate,
   failureText: WA_FAILURE_TEXT, reasons: WA_REASONS, mem: waMem, queue: waQueue, findJob: waFindJob, cancel: waCancel, tick: waTick, wardRouteNow: waWardRouteNow,
-  spawnCheck: waSpawnCheck, recheckChunk: waRecheckChunk, reader: waReader,
+  spawnCheck: waSpawnCheck, recheckChunk: waRecheckChunk, reader: waReader, classify: waClassify, inTag: waInTag, tagSet: waTagSet, stopText: waStopText,
   kinds: { OPEN: WA_OPEN, SOLID: WA_SOLID, PARTIAL: WA_PARTIAL, WATER: WA_WATER, HAZARD: WA_HAZARD, NOFLOOR: WA_NOFLOOR, UNLOADED: WA_UNLOADED }
 }

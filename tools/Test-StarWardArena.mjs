@@ -231,4 +231,116 @@ test('survey cost estimate for the dedicated server (reads per arena, logic only
   rows.forEach(r => assert(r.reads < r.cols * 14, `${r.p}: ${r.reads} reads for ${r.cols} columns`));
   console.log('  survey cost (Node, synthetic hills): ' + rows.map(r => `${r.p} ${r.cols} columns, ${r.reads} reads, ${r.nodes} nodes, ${r.ms} ms`).join('; '));
 });
+
+// ---- World binding (beta.2 playtest regression) ----------------------------------------------------------------
+// The owner's first beta.2 survey stopped on every run: Rhino called FluidState.is(TagKey) ambiguous (is(TagKey) vs
+// is(Fluid)). These scenarios load the script against mocked Minecraft classes whose block and fluid states have NO
+// is() method, so any overloaded tag call fails the test, and drive the real reader, tag sets and scheduler.
+const mc = (() => {
+  const reg = items => ({
+    getKey: o => o.id,
+    getTagOrEmpty: tk => { const list = items().filter(o => (o.tags || []).includes(tk.id)).map(o => ({ value: () => o })); let i = 0; return { iterator: () => ({ hasNext: () => i < list.length, next: () => list[i++] }) }; }
+  });
+  const fluids = { empty: { id: 'minecraft:empty' }, water: { id: 'minecraft:water', tags: ['minecraft:water'] }, lava: { id: 'minecraft:lava', tags: ['minecraft:lava'] } };
+  const shape = maxY => ({ isEmpty: () => maxY === null, bounds: () => ({ maxY }) });
+  const B = {};
+  const block = (id, maxY, extra = {}) => { B[id] = { id, maxY, fluid: extra.fluid || 'empty', tags: extra.tags || [], getDescriptionId: () => 'block.' + id }; };
+  block('minecraft:air', null); block('minecraft:grass_block', 1); block('minecraft:dirt', 1); block('minecraft:snow_block', 1); block('minecraft:ice', 1);
+  block('minecraft:packed_ice', 1); block('minecraft:water', null, { fluid: 'water' }); block('minecraft:lava', null, { fluid: 'lava' });
+  block('minecraft:powder_snow', null); block('minecraft:spruce_leaves', 1, { tags: ['minecraft:leaves'] });
+  block('minecraft:campfire', 0.4375, { tags: ['minecraft:campfires'] }); block('minecraft:oak_fence', 1.5);
+  for (let n = 1; n <= 8; n++) block('minecraft:snow#' + n, n === 1 ? null : (n - 1) / 8);
+  const state = id => {
+    const b = B[id]; if (!b) throw Error('no mock block ' + id);
+    const f = fluids[b.fluid];
+    return { getBlock: () => b, isAir: () => id === 'minecraft:air', getCollisionShape: () => shape(b.maxY),
+      getFluidState: () => ({ isEmpty: () => b.fluid === 'empty', getType: () => f }) };
+  };
+  const classes = {
+    'net.minecraft.core.BlockPos': class { constructor(x, y, z) { this.x = x; this.y = y; this.z = z; } },
+    'net.minecraft.world.level.levelgen.Heightmap$Types': { MOTION_BLOCKING_NO_LEAVES: 'mbnl' },
+    'net.minecraft.core.registries.BuiltInRegistries': { BLOCK: reg(() => Object.values(B)), FLUID: reg(() => Object.values(fluids)) },
+    'net.minecraft.core.registries.Registries': { BLOCK: 'block', FLUID: 'fluid' },
+    'net.minecraft.tags.TagKey': { create: (r, rl) => ({ r, id: rl.s }) },
+    'net.minecraft.resources.ResourceLocation': class { constructor(s) { this.s = s; } },
+    'net.minecraft.Util': { getNanos: () => Number(process.hrtime.bigint()) }
+  };
+  const errors = [];
+  const ctx = vm.createContext({
+    global: {}, console: { info: noop, warn: noop, error: m => errors.push(String(m)) }, process,
+    Java: { loadClass: n => { if (!(n in classes)) throw Error('unmocked class ' + n); return classes[n]; } },
+    ServerEvents: { tags: noop, recipes: noop, tick: noop }, Text: new Proxy({}, { get: () => x => x })
+  });
+  for (const f of ['60_longest_night_definitions.js', '60_star_ward_arena.js']) vm.runInContext(fs.readFileSync('kubejs/server_scripts/' + f, 'utf8'), ctx, { filename: f });
+  // A level from a column function: blocks(x, z) -> list of block ids from y = 60 upward; above that, air.
+  const level = (blocks, opts = {}) => ({
+    hasChunk: () => true,
+    getHeight: (t, x, z) => { const col = blocks(x, z); let top = 60; col.forEach((id, i) => { if (id !== 'minecraft:air' && id !== 'minecraft:spruce_leaves' && !(B[id] && B[id].maxY === null && B[id].fluid === 'empty')) top = 61 + i; }); return top; },
+    getBlockState: pos => { if (opts.broken && opts.broken(pos.x, pos.y, pos.z)) throw Error('broken block entity'); const col = blocks(pos.x, pos.z); const i = pos.y - 60; return state(i < 0 ? 'minecraft:dirt' : i < col.length ? col[i] : 'minecraft:air'); }
+  });
+  return { A: ctx.global.wbArena, D: ctx.global.WB_NIGHT, level, errors };
+})();
+const bindSurvey = (lvl, preset = 'standard') => {
+  const job = mc.A.newJob(mc.D, { id: 'b', kind: 'approval', key: 'b', site: SITE, arena: mc.A.preset(mc.D, preset) });
+  let guard = 0;
+  while (!mc.A.step(mc.D, job, mc.A.reader(mc.D, lvl, job), 5000)) assert(guard++ < 1e5);
+  return job;
+};
+test('binding: block and fluid classes are read without any overloaded is(TagKey) call (beta.2 playtest fault)', () => {
+  const K2 = mc.A.kinds;
+  const one = id => mc.level(() => [id]);
+  const at = id => mc.A.classify(mc.D, one(id), 0, 60, 0);
+  assert.equal(at('minecraft:grass_block'), K2.SOLID); assert.equal(at('minecraft:ice'), K2.SOLID); assert.equal(at('minecraft:packed_ice'), K2.SOLID); assert.equal(at('minecraft:snow_block'), K2.SOLID);
+  assert.equal(at('minecraft:water'), K2.WATER); assert.equal(at('minecraft:lava'), K2.HAZARD); assert.equal(at('minecraft:powder_snow'), K2.HAZARD);
+  assert.equal(at('minecraft:campfire'), K2.HAZARD, 'campfires come from the block tag'); assert.equal(at('minecraft:spruce_leaves'), K2.NOFLOOR, 'leaves come from the block tag');
+  assert.equal(at('minecraft:oak_fence'), K2.NOFLOOR); assert.equal(at('minecraft:air'), K2.OPEN);
+  assert.equal(at('minecraft:snow#1'), K2.OPEN); assert.equal(at('minecraft:snow#3'), K2.PARTIAL); assert.equal(at('minecraft:snow#5'), K2.PARTIAL); assert.equal(at('minecraft:snow#6'), K2.SOLID); assert.equal(at('minecraft:snow#8'), K2.SOLID);
+  assert.equal(mc.A.inTag('block', 'minecraft:leaves', 'minecraft:spruce_leaves'), true); assert.equal(mc.A.inTag('fluid', 'minecraft:water', 'minecraft:lava'), false);
+  assert.deepEqual(mc.errors, []);
+});
+test('binding: snowy plains with drifts and a large frozen lake are approved', () => {
+  const lake = (x, z) => Math.hypot(x - SITE.x - 36, z - SITE.z) < 14; // ice over three blocks of water, east side of the ring
+  const drift = (x, z) => 'minecraft:snow#' + (1 + (((x * 7 + z * 13) % 4) + 4) % 4); // 1-4 layers
+  const lvl = mc.level((x, z) => lake(x, z) ? ['minecraft:water', 'minecraft:water', 'minecraft:water', 'minecraft:ice', drift(x, z)] : ['minecraft:dirt', 'minecraft:dirt', 'minecraft:dirt', 'minecraft:grass_block', drift(x, z)]);
+  const job = bindSurvey(lvl);
+  const s = job.result.summary;
+  assert.equal(s.status, 'approved', JSON.stringify(s)); assert(s.suitable / s.total > 0.95 && s.reachable / s.total > 0.95, `${s.suitable}/${s.reachable}/${s.total}`);
+  assert.equal(job.cellErrors || 0, 0); assert.deepEqual(mc.errors, []);
+  const open = mc.level((x, z) => lake(x, z) ? ['minecraft:water', 'minecraft:water', 'minecraft:water', 'minecraft:water'] : ['minecraft:dirt', 'minecraft:dirt', 'minecraft:dirt', 'minecraft:grass_block']);
+  const o = bindSurvey(open).result.summary;
+  assert(o.suitable < s.suitable, 'an unfrozen lake is not arrival ground (swimming is off by default)');
+});
+test('binding: one unreadable block never stops a survey; many stop it with a clear message', () => {
+  const flat = () => ['minecraft:dirt', 'minecraft:dirt', 'minecraft:dirt', 'minecraft:grass_block'];
+  const job = bindSurvey(mc.level(flat, { broken: (x, y, z) => x === SITE.x + 30 && z === SITE.z && y === 63 }));
+  assert.equal(job.result.summary.status, 'approved'); assert.equal(job.cellErrors, 1); assert.equal(mc.errors.length, 1); mc.errors.length = 0;
+  // The scheduler path: a server mock with every block broken.
+  mc.A.mem().jobs = [];
+  const server = { tickCount: 0, getLevel: () => mc.level(flat, { broken: () => true }) };
+  const j2 = mc.A.newJob(mc.D, { id: 'bad', kind: 'approval', key: 'bad', site: SITE, arena: mc.A.preset(mc.D, 'compact') });
+  mc.A.queue(j2);
+  for (let t = 0; t < 400 && mc.A.mem().jobs.length; t++) { server.tickCount = t; mc.A.tick(server); }
+  assert.equal(mc.A.mem().jobs.length, 0); assert.match(String(j2.cancelled), /^error: \d+ unreadable blocks/);
+  assert.match(mc.A.stopText(j2.cancelled), /internal script error .*not a problem with your site/);
+  assert.match(mc.A.stopText('timeout'), /ran out of time/);
+  mc.errors.length = 0;
+});
+test('binding: the scheduler runs a normal survey to approval within the read bound per tick', () => {
+  const flat = () => ['minecraft:dirt', 'minecraft:dirt', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:snow#2'];
+  const server = { tickCount: 0, getLevel: () => mc.level(flat) };
+  const j = mc.A.newJob(mc.D, { id: 'ok', kind: 'approval', key: 'ok', site: SITE, arena: mc.A.preset(mc.D, 'standard') });
+  mc.A.queue(j);
+  let ticks = 0; let last = 0; let maxReads = 0;
+  while (mc.A.mem().jobs.length && ticks < 2000) { server.tickCount = ticks++; mc.A.tick(server); maxReads = Math.max(maxReads, j.reads - last); last = j.reads; }
+  assert(!j.cancelled, String(j.cancelled));
+  assert.equal(j.result.summary.status, 'approved'); assert(maxReads <= mc.D.arena.survey.maxReadsPerTick + 64, 'reads per tick stay bounded');
+  assert.deepEqual(mc.errors, []);
+});
+test('static: the server scripts make no overloaded state.is(...) tag calls', () => {
+  for (const f of ['60_star_ward_arena.js', '61_longest_night.js']) {
+    const code = fs.readFileSync('kubejs/server_scripts/' + f, 'utf8').split('\n').filter(l => !l.trim().startsWith('//'));
+    const hits = code.filter(l => /\.is\(/.test(l));
+    assert.deepEqual(hits, [], f);
+  }
+});
 console.log(`PASS: ${results.length} Star Ward arena scenarios (synthetic terrain). In-game classification, chunk loading and timing remain owner playtests.`);

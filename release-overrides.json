@@ -1605,7 +1605,7 @@
     },
     {
       "path": "kubejs/server_scripts/61_longest_night.js",
-      "sha256": "22cc4360ab6f56cadab092be27de7fbdd8377df6021b6804f9229ee3f10785b1",
+      "sha256": "bacf64a7002e7559e8df8ff7ae6caeb624269fa64bfd30001e867557612b7b39",
       "targets": [
         "client",
         "server"
@@ -2417,7 +2417,7 @@
     },
     {
       "path": "kubejs/server_scripts/60_star_ward_arena.js",
-      "sha256": "8aa30e6100455892fbf9aaf81f3dbd5567b8447512fa43883fc97744468d5343",
+      "sha256": "5c9910ef4f64b84590f60b879480540f8f437ef22cf7b74295f7eef8f127b29c",
       "targets": [
         "client",
         "server"

@@ -654,8 +654,6 @@ const wnSiteSafe = (server, n) => !!(n.site && n.site.confirmed && wnLevel(serve
 
 // ---- Siege (0.9.1) ---------------------------------------------------------------------------------------------
 const WN_POS = Java.loadClass('net.minecraft.core.BlockPos')
-const WN_BLOCK_TAGS = Java.loadClass('net.minecraft.tags.BlockTags')
-const WN_FLUID_TAGS = Java.loadClass('net.minecraft.tags.FluidTags')
 // Ward route (0.10.0-beta.2). During a night a budgeted reverse search from the ward over the fortress area runs
 // every lanternDrainSeconds; the last finished result decides. When a night starts the check runs at once.
 const wnRouteNow = (server, n) => {
@@ -677,14 +675,18 @@ const wnRouteKnown = (server, n) => {
   let r = wnMem().route
   return r && r.site === wnPosKey(n.site) && wnNow(server) - r.at < (wnD().lanternDrainSeconds + 5) * 20 ? r.ok : null
 }
+// Tag checks compare registry ids (global.wbArena.inTag): BlockState.is(TagKey) is an overloaded call that Rhino can
+// find ambiguous under KubeJS type wrappers (beta.2 playtest, the same fault that stopped the arena survey).
 const wnBlockInfo = (level, x, y, z) => {
   let pos = new WN_POS(x, y, z)
   let st = level.getBlockState(pos)
+  let id = String(level.getBlock(x, y, z).id)
+  let tag = t => wnArenaApi().inTag('block', t, id)
   return {
-    pos: pos, id: String(level.getBlock(x, y, z).id), open: st.getCollisionShape(level, pos).isEmpty(), entity: st.hasBlockEntity(),
+    pos: pos, id: id, open: st.getCollisionShape(level, pos).isEmpty(), entity: st.hasBlockEntity(),
     fluid: !st.getFluidState().isEmpty(), hardness: Number(st.getDestroySpeed(level, pos)),
-    axe: st.is(WN_BLOCK_TAGS.MINEABLE_WITH_AXE), shovel: st.is(WN_BLOCK_TAGS.MINEABLE_WITH_SHOVEL), pickaxe: st.is(WN_BLOCK_TAGS.MINEABLE_WITH_PICKAXE),
-    leaves: st.is(WN_BLOCK_TAGS.LEAVES), wool: st.is(WN_BLOCK_TAGS.WOOL), needsIron: st.is(WN_BLOCK_TAGS.NEEDS_IRON_TOOL), needsDiamond: st.is(WN_BLOCK_TAGS.NEEDS_DIAMOND_TOOL)
+    axe: tag('minecraft:mineable/axe'), shovel: tag('minecraft:mineable/shovel'), pickaxe: tag('minecraft:mineable/pickaxe'),
+    leaves: tag('minecraft:leaves'), wool: tag('minecraft:wool'), needsIron: tag('minecraft:needs_iron_tool'), needsDiamond: tag('minecraft:needs_diamond_tool')
   }
 }
 const wnRole = (D, e) => { for (let k in D.enemies) if (e.tags.contains('wb_night_k_' + k)) return D.enemies[k].role || 'digger'; return 'digger' }
@@ -1221,7 +1223,7 @@ global.wbArenaHooks = {
     if (job.cancelled || !job.result) {
       target.survey = { status: 'stopped', reason: job.cancelled }
       wnSave(server, n)
-      if (owner) owner.tell(Text.red(`[Star Ward] The survey stopped (${job.cancelled}). Run /winterbound night site survey to try again.`))
+      if (owner) owner.tell(Text.red(`[Star Ward] The survey stopped: ${wnArenaApi().stopText(job.cancelled)}. Run /winterbound night site survey to try again.`))
       return
     }
     let summary = job.result.summary
@@ -1325,7 +1327,7 @@ const wnSurveyState = (server, key, target) => {
   let s = target.survey || {}
   if (s.status === 'legacy') return 'from an older version: arrival ground is surveyed when the next night is prepared'
   if (s.status === 'pending' || !s.status) return 'not surveyed yet'
-  if (s.status === 'stopped') return 'survey stopped (' + s.reason + ')'
+  if (s.status === 'stopped') return 'survey stopped: ' + wnArenaApi().stopText(s.reason)
   return `${String(s.status).replace('approved-legacy', 'approved').toUpperCase()}, suitable ${wnPct(s.suitable, s.total)}, reachable ${wnPct(s.reachable, s.total)}, directions ${s.validSectors}/${wnD().arena.sectors}`
 }
 const wnStatus = (server, player) => {
