@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.10.0-beta.2 candidate: Shards of the Fallen Star rework (2026-12-20, unreleased, static-validated)
+
+Owner feedback of 2026-12-20: the chapter had only a few quests, and half of the Star Fragment deeds could not be worked
+out, even with `/winterbound fragments`. Not yet played; not published. Playtest:
+[docs/testing/SHARDS-PLAYTEST.md](docs/testing/SHARDS-PLAYTEST.md).
+
+- **One circle per shard:** the chapter now shows all 31 fragment sources as circles in six rows (community and
+  research, crafts and kindness, exploring the North, Twilight Forest, Skylands, legendary hunts), peaceful deeds
+  first. Each circle says what to do, the steps before it, whether it is a fight, and has a gold link that opens the
+  quest that actually recovers the shard. A circle fills for everyone once anyone recovers that shard (echoes too), and
+  has no prerequisites, so progress shows from the first day. The seven existing quests keep their IDs and rewards
+  and were re-laid out; the introduction now explains the rows. Source: `questbook/specs/101-shards-rework.mjs`.
+- **`/winterbound fragments`:** grouped like the chapter, with a count of deeds left and how many need no fighting;
+  each missing deed gets a one-line how-to and the chapter and quest that recover it. `/winterbound fragments missing`
+  lists only what is left.
+- **Operator commands (permission 2):** `/winterbound fragments grant <source|all> [player]` records a shard through
+  the normal path (echo before the Observatory, keepsake for the named finder, milestones, chapter circles). Source
+  names may omit `frag_`. It does not complete the deed's own quest; `/ftbquests change_progress` still does that.
+- **Data and checks:** every fragment source now carries `how` and `where` text (`25_campaign_definitions.js`); the
+  validator requires exactly one tracker per source and that `where` matches the real chapter and quest title. New
+  world-wide task `winterbound_shard_<source>` in `35_quest_tasks.js`. Test-Progression gains two scenarios (42).
+
 ## 0.10.0-beta.2 candidate: Star Ward arena (2026-12-20, unreleased, static-validated)
 
 Owner spec of 2026-12-20 after Beta reports of sites with zero arrival points (ADR-067). Not yet played; not

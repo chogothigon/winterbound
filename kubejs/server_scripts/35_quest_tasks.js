@@ -16,6 +16,7 @@
 //                               personal: counted versions of the gift, own-ritual, shield and firearm evidence
 //   winterbound_contributed_<project>  personal: the ledger records an offering by you to that project
 //   winterbound_fragment_finder personal: the ledger names you as the finder of a Star Fragment
+//   winterbound_shard_<source>  world: that Star Fragment source (frag_<source>) has been recovered by anyone (0.10)
 //   winterbound_shield_block    personal: hostile attacks you blocked with a shield (counts to 5)
 //   winterbound_contract_<id>   personal: the world ledger records at least one delivery of that contract by you
 //   winterbound_commission_opened  personal: you opened a Northern Commission desk (0.10)
@@ -268,6 +269,18 @@ try {
         }
         have = Math.min(need, have)
         if (Number(data.getProgress()) < have) data.setProgress(have)
+      })
+    } else if (/winterbound_shard_[a-z0-9_]+/.test(tags)) {
+      // World-wide: the shard has been recovered (or heard as an echo) by anyone on the server.
+      let fid = 'frag_' + /winterbound_shard_([a-z0-9_]+)/.exec(tags)[1]
+      event.setMaxProgress(1)
+      event.setCheckTimer(40)
+      event.setCheck((data, player) => {
+        if (Number(data.getProgress()) >= 1) return
+        let raw = player.server.persistentData.getString('winterbound_campaign')
+        if (!raw || !raw.length) return
+        let frags = JSON.parse(raw).fragments || {}
+        if (frags[fid]) data.setProgress(1)
       })
     } else if (tags.indexOf('winterbound_fragment_finder') >= 0) {
       event.setMaxProgress(1)

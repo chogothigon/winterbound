@@ -703,7 +703,7 @@
     },
     {
       "path": "kubejs/server_scripts/30_progression_ledger.js",
-      "sha256": "84efb81cc3d7b4adfcb5ac9aa82768c34adbcf167e2303be1d5185b391213135",
+      "sha256": "07b62e836e7d61098a5109cbec355607b11f01aca98aa875c523b4571c154cf8",
       "targets": [
         "client",
         "server"
@@ -713,7 +713,7 @@
     },
     {
       "path": "kubejs/server_scripts/25_campaign_definitions.js",
-      "sha256": "438e3b310931bb22508c24b68d5af1ae94a5d3c05749119d923a4ff1118b9c4c",
+      "sha256": "b07c67dc7e70e20ac7840a4074ef0c837bd4fc9463bc2df612e82999cd932620",
       "targets": [
         "client",
         "server"
@@ -843,7 +843,7 @@
     },
     {
       "path": "kubejs/server_scripts/35_quest_tasks.js",
-      "sha256": "440894fa335cbd35472759e6089f141307bb84cb1f02fc0914cfe5c3ed0db5fc",
+      "sha256": "580169fba89e79d0e87987fc8d1db734f6ab2ed8bb1cc869ae56b9b6a3dfec85",
       "targets": [
         "client",
         "server"
@@ -2279,7 +2279,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/c_shards.snbt",
-      "sha256": "52ff84baa45ce0d81ebf2e7361ba3f82224f621ce0b7e017883427e03b77b720",
+      "sha256": "36106432ea75a3a710a17aeb3550ae546321a50a8496b0d65d8b6e77c36bd74e",
       "targets": [
         "client",
         "server"

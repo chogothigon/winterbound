@@ -10,9 +10,9 @@ const stack=(id='minecraft:air',count=0,tags=[])=>({id,count,maxStackSize:id==='
 const context=vm.createContext({global:{},Java:{loadClass:n=>{if(n.endsWith('FakePlayer'))return FakePlayer;throw Error(n);}},
  ServerEvents:{tags(){},recipes(){},commandRegistry(){}},BlockEvents:{rightClicked(){}},PlayerEvents:{loggedIn:f=>handlers.login=f},
  FTBQuestsEvents:{customTask(){},completed:f=>handlers.completed=f},Item:{exists:()=>true,of:(id,n=1)=>stack(id,n)},
- Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x,aqua:x=>x},console:{info(){},error(){}}});
+ Text:{yellow:x=>x,green:x=>x,gold:x=>x,of:x=>x,gray:x=>x,aqua:x=>x,white:x=>x,darkGray:x=>x},console:{info(){},error(){}}});
 for(const file of ['25_campaign_definitions.js','26_contribution_values.js','30_progression_ledger.js'])vm.runInContext(fs.readFileSync('kubejs/server_scripts/'+file,'utf8'),context,{filename:file});
-const api=vm.runInContext('({wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbBeginCollect:(st,p,u,t)=>wbBeginCollect(wbC(),st,p,u,t),wbFinishCollect,wbResolveCollect,wbSnapDelivery:(st,p)=>wbSnapDelivery(wbC(),st,p),wbDeliveryRemaining:(st,p)=>wbDeliveryRemaining(wbC(),st,p),wbComplete:(st,p)=>wbComplete(wbC(),st,p),wbSeen,wbSameStacks,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
+const api=vm.runInContext('({wbFragmentList,wbGrantFragmentCommand,wbSetProfile,wbIsOpen,wbGoalOf:(st,pid)=>wbGoal(wbC(),st,pid),wbNewState,wbMigrate,wbSelfTest,wbSave,wbLoad,wbOfferPlan,wbContribute,wbDeliver,wbFulfillContract,wbContract,wbReconcile,wbPlayerEligibility,wbAccomplish,wbGiftEligible:(st,u,p)=>wbGiftEligible(wbC(),st,u,p),wbGrantGifts:(st,u)=>wbGrantGifts(wbC(),st,u),wbDeliveryItems:(st,p)=>wbDeliveryItems(wbC(),st,p),wbDeliveryState:(st,p)=>wbDeliveryState(wbC(),st,p),wbCollectRefusal:(st,u,p,h)=>wbCollectRefusal(wbC(),st,u,p,h),wbBeginCollect:(st,p,u,t)=>wbBeginCollect(wbC(),st,p,u,t),wbFinishCollect,wbResolveCollect,wbSnapDelivery:(st,p)=>wbSnapDelivery(wbC(),st,p),wbDeliveryRemaining:(st,p)=>wbDeliveryRemaining(wbC(),st,p),wbComplete:(st,p)=>wbComplete(wbC(),st,p),wbSeen,wbSameStacks,wbAddPoints:(st,u,p,n)=>wbAddPoints(wbC(),st,u,p,n,0,{k:"test"}),C:wbC()})',context);
 const results=[];
 function test(name,fn){fn();results.push(name);}
 const world=()=>({tickCount:20,day:0,persistentData:memory(),scoreboard:{getObjective:()=>null},overworld(){return {time:this.day*24000};},players:[]});
@@ -330,5 +330,24 @@ test('gift rewards keep their name through delivery and wait in a full inventory
  api.wbDeliver(s,p,api.wbLoad(s));let L=api.wbLoad(s);assert.equal(L.ent[p.uuid]['gift:last_hearth:keepsake'].s,'pending');
  for(let i=0;i<4;i++)p.slots[i]=stack();api.wbDeliver(s,p,api.wbLoad(s));L=api.wbLoad(s);
  assert.equal(L.ent[p.uuid]['gift:last_hearth:keepsake'].s,'delivered');assert.match(L.ent[p.uuid]['gift:last_hearth:keepsake'].reward.nbt,/Ember of the Last Hearth/);
+});
+// 0.10 Shards of the Fallen Star: the chat list explains every missing deed; operators can record shards.
+const source=(server,op)=>({server,player:null,out:[],fails:[],hasPermission:()=>op,sendSuccess(m){this.out.push(String(m));},sendFailure(m){this.fails.push(String(m));}});
+test('fragment list explains each missing deed and hides operator help from players',()=>{
+ const s=world();api.wbSave(s,api.wbNewState());const src=source(s,false);assert.equal(api.wbFragmentList(src,false),1);
+ const C=vm.runInContext('wbC()',context);const n=Object.keys(C.fragmentSources).length;
+ assert.equal(src.out.filter(l=>l.includes('[ ]')).length,n);assert.equal(src.out.filter(l=>l.includes('Quest: ')).length,n);
+ assert.ok(src.out.some(l=>l.includes('Legendary hunts')));assert.ok(!src.out.some(l=>l.includes('Operators')));
+ const op=source(s,true);api.wbFragmentList(op,false);assert.ok(op.out.some(l=>l.includes('fragments grant')));
+});
+test('operator fragment grant records once, credits the named finder and refuses unknown sources',()=>{
+ const s=world(),p=player(s);api.wbSave(s,unlocked());const src=source(s,true);
+ assert.equal(api.wbGrantFragmentCommand(src,'nope',p),0);assert.equal(src.fails.length,1);
+ assert.equal(api.wbGrantFragmentCommand(src,'tf_quest_ram',p),1);let L=api.wbLoad(s);assert.equal(L.fragments.frag_tf_quest_ram.u,p.uuid);assert.equal(L.fragments.frag_tf_quest_ram.s,'waiting');
+ assert.equal(api.wbGrantFragmentCommand(src,'frag_tf_quest_ram',p),0);
+ assert.equal(api.wbGrantFragmentCommand(src,'all',null),1);L=api.wbLoad(s);
+ const C=vm.runInContext('wbC()',context);assert.equal(Object.keys(L.fragments).length,Object.keys(C.fragmentSources).length);
+ assert.equal(L.fragments.frag_community_guard.u,null);
+ const missing=source(s,false);api.wbFragmentList(missing,true);assert.equal(missing.out.filter(l=>l.includes('[ ]')).length,0);
 });
 console.log(`PASS: ${results.length} progression scenarios plus 57 embedded ledger assertions. Integrated-client and multiplayer API acceptance remain separate.`);

@@ -20,6 +20,7 @@ export function loadQuestInputs(root){
   if((m=/^winterbound_project_gift_([a-z_]+)$/.exec(tag)))return !!campaign.projects?.[m[1]]?.gift;
   if((m=/^winterbound_project_supplies_([a-z_]+)$/.exec(tag)))return !!campaign.projects?.[m[1]]?.delivery;
   if(tag==='winterbound_commission_opened')return true;
+  if((m=/^winterbound_shard_([a-z0-9_]+)$/.exec(tag)))return !!campaign.fragmentSources?.['frag_'+m[1]];
   if((m=/^winterbound_contract_([a-z_]+)$/.exec(tag)))return !!campaign.contracts?.[m[1]];
   return false;
  }};

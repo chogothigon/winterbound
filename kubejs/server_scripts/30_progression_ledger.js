@@ -1020,9 +1020,72 @@ const wbSelfTest = () => {
   return results
 }
 
+// ---- /winterbound fragments (0.10 rework) ------------------------------------------------------------------
+const WB_FRAGMENT_GROUPS = [
+  ['The community and research', ['community', 'research']], ['Crafts and kindness', ['engineering', 'festive']],
+  ['Exploring the North', ['overworld']], ['The Twilight Forest', ['twilight']], ['The Skylands', ['skies']]
+]
+const wbFragmentList = (src, missingOnly) => {
+  const state = wbLoad(src.server)
+  if (!state) return 0
+  const C = wbC()
+  const pid = wbFragmentProject(C)
+  const fgoal = pid ? wbGoal(C, state, pid) : 12
+  const total = pid ? Math.min(wbProject(state, pid).total, fgoal) : 0
+  const ids = Object.keys(C.fragmentSources)
+  const found = ids.filter(fid => !!state.fragments[fid]).length
+  const calm = ids.filter(fid => !state.fragments[fid] && !C.fragmentSources[fid].combat).length
+  src.sendSuccess(Text.gold(`[WinterBound] Star Fragments: ${total}/${pid ? fgoal : '?'} recovered, ${found} of ${ids.length} deeds done, ${ids.length - found} left (${calm} need no fighting).`), false)
+  if (pid && !wbIsUnlocked(C, state, pid)) src.sendSuccess(Text.aqua('  The Observatory must be established first. Deeds done now are kept as echoes and count once it opens.'), false)
+  src.sendSuccess(Text.gray('  Full directions: the Shards of the Fallen Star chapter of the questbook. Only missing deeds: /winterbound fragments missing'), false)
+  // Legendary hunts: overworld combat deeds are listed with the hunts, as in the chapter.
+  const groups = WB_FRAGMENT_GROUPS.map(g => [g[0], ids.filter(fid => g[1].indexOf(C.fragmentSources[fid].category) >= 0 && !(C.fragmentSources[fid].category === 'overworld' && C.fragmentSources[fid].combat && /^frag_(hunt|ow_frostmaw)/.test(fid)))])
+  groups.push(['Legendary hunts', ids.filter(fid => /^frag_(hunt|ow_frostmaw)/.test(fid))])
+  groups.forEach(g => {
+    let rows = g[1].filter(fid => !missingOnly || !state.fragments[fid])
+    if (!rows.length) return
+    src.sendSuccess(Text.white(g[0]), false)
+    rows.forEach(fid => {
+      let d = C.fragmentSources[fid]
+      let rec = state.fragments[fid]
+      let who = rec ? (rec.n ? ` (${rec.n})` : ' (the community)') : ''
+      if (!rec) {
+        src.sendSuccess(Text.yellow(`  [ ] ${d.label}${d.combat ? ' (a fight)' : ' (no fighting)'}`), false)
+        src.sendSuccess(Text.gray(`      ${d.how || ''} Quest: ${d.where || d.quest || d.milestone}.`), false)
+      } else if (rec.s === 'applied') src.sendSuccess(Text.green(`  [*] ${d.label}${who}`), false)
+      else src.sendSuccess(Text.aqua(total >= fgoal ? `  [+] ${d.label}${who}, extra: strengthens the Star Ward` : `  [~] ${d.label}${who}, echo waiting for the Observatory`), false)
+    })
+  })
+  if (src.hasPermission(2)) src.sendSuccess(Text.darkGray(`  Operators: /winterbound fragments grant <source|all> [player]. Sources: ${ids.join(', ')}`), false)
+  return 1
+}
+// Operator tool (permission 2): records a shard as if its deed had been done, through the normal ledger path, so
+// echoes, keepsakes, milestones and the chapter's circles behave as in play. It does not complete the deed's quest.
+const wbGrantFragmentCommand = (src, source, player) => {
+  const C = wbC()
+  const ids = Object.keys(C.fragmentSources)
+  let wanted = source === 'all' ? ids : [C.fragmentSources[source] ? source : 'frag_' + source]
+  if (!C.fragmentSources[wanted[0]]) { src.sendFailure(Text.of(`Unknown fragment source ${source}. Choose all or one of: ${ids.join(', ')}`)); return 0 }
+  const state = wbLoad(src.server)
+  if (!state) return 0
+  const win = wbWindow(src.server)
+  let done = []
+  wanted.forEach(fid => {
+    let milestone = !!C.fragmentSources[fid].milestone
+    let r = wbRecordFragment(C, state, fid, player && !milestone ? String(player.uuid) : null, player && !milestone ? String(player.username) : '', win)
+    if (r !== 'duplicate') done.push(`${fid}=${r}`)
+  })
+  wbSave(src.server, state)
+  console.info(`[WinterBound ledger] operator fragment grant by ${src.player ? src.player.username : "console"}: ${done.join(', ') || 'nothing new'}`)
+  src.sendSuccess(Text.gold(done.length ? `[WinterBound] Recorded ${done.length} Star Fragment(s): ${done.join(', ')}` : '[WinterBound] Those Star Fragments were already recorded.'), true)
+  if (player) { let n = wbDeliver(src.server, player, wbLoad(src.server)); if (n > 0) player.tell(Text.gold(`[WinterBound] ${n} reward(s) delivered to your inventory.`)) }
+  return done.length ? 1 : 0
+}
+
 ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
   const Strings = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
+  const EntityArg = Java.loadClass('net.minecraft.commands.arguments.EntityArgument')
   event.register(Commands.literal('winterbound')
     .then(Commands.literal('project').executes(ctx => {
       const state = wbLoad(ctx.source.server)
@@ -1071,23 +1134,13 @@ ServerEvents.commandRegistry(event => {
       })
       return 1
     })))
-    .then(Commands.literal('fragments').executes(ctx => {
-      const state = wbLoad(ctx.source.server)
-      if (!state) return 0
-      const C = wbC()
-      const pid = wbFragmentProject(C)
-      const fgoal = pid ? wbGoal(C, state, pid) : 12
-      const total = pid ? Math.min(wbProject(state, pid).total, fgoal) : 0
-      ctx.source.sendSuccess(Text.gold(`[WinterBound] Star Fragments recovered: ${total}/${pid ? fgoal : '?'}${pid && !wbIsUnlocked(C, state, pid) ? ' (the Observatory must be established first; echoes found so far are kept)' : ''}`), false)
-      Object.keys(C.fragmentSources).forEach(fid => {
-        const d = C.fragmentSources[fid]
-        const rec = state.fragments[fid]
-        const who = rec ? (rec.n ? ` (${rec.n})` : ' (the community)') : ''
-        const mark = !rec ? Text.gray(`  [ ] ${d.label} - ${d.category}${d.combat ? ', combat' : ''}`) : rec.s === 'applied' ? Text.green(`  [*] ${d.label}${who}`) : (total >= fgoal ? Text.aqua(`  [+] ${d.label}${who}, extra: strengthens the Star Ward`) : Text.aqua(`  [~] ${d.label}${who}, echo waiting`))
-        ctx.source.sendSuccess(mark, false)
-      })
-      return 1
-    }))
+    // 0.10: the list explains every missing deed (what to do, and the quest that recovers it), grouped like the
+    // Shards of the Fallen Star chapter. Operators can record a shard directly for testing or recovery.
+    .then(Commands.literal('fragments').executes(ctx => wbFragmentList(ctx.source, false))
+      .then(Commands.literal('missing').executes(ctx => wbFragmentList(ctx.source, true)))
+      .then(Commands.literal('grant').requires(s => s.hasPermission(2))
+        .then(Commands.argument('source', Strings.word()).executes(ctx => wbGrantFragmentCommand(ctx.source, Strings.getString(ctx, 'source'), ctx.source.player))
+          .then(Commands.argument('player', EntityArg.player()).executes(ctx => wbGrantFragmentCommand(ctx.source, Strings.getString(ctx, 'source'), EntityArg.getPlayer(ctx, 'player')))))))
     .then(Commands.literal('contracts').executes(ctx => {
       Object.keys(wbC().contracts).forEach(id => { const d = wbC().contracts[id]; ctx.source.sendSuccess(Text.of(`${id}: ${d.count} ${d.item}; reward ${d.reward.count} ${d.reward.item}; ${d.perWindow} per ${d.windowDays || 1} game day(s).${d.requires ? ' Opens after ' + d.requires + '.' : ''}`), false) })
       const C = wbC()

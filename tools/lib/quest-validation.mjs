@@ -156,6 +156,18 @@ export function validateQuestbook({ids,history,groups,chapters,campaign,registri
   if(f.milestone&&!milestones.has(f.milestone))err(`${id}: unknown milestone ${f.milestone}`);
   if(!['twilight','skies','overworld','research','engineering','festive','community'].includes(f.category)||typeof f.combat!=='boolean'||!f.label)err(`${id}: category, combat flag and label required`);
  }
+ // Shards of the Fallen Star (0.10): every source has exactly one world-wide tracker, and its `where` names the chapter
+ // and quest that recover it, so the chat list and the book cannot drift from the quests.
+ {const trackers=new Map();for(const [id,q] of allQuests)for(const t of q.tasks||[])for(const tag of t.tags||[]){const m=/^winterbound_shard_([a-z0-9_]+)$/.exec(tag);if(m){const fid='frag_'+m[1];if(trackers.has(fid))err(`${fid}: more than one shard tracker (${trackers.get(fid)}, ${id})`);trackers.set(fid,id);}}
+  const chapterOf=new Map();for(const ch of chapters)for(const q of ch.quests||[])chapterOf.set(q.id,ch.title);
+  const strip=s=>String(s||'').replace(/&[0-9a-fk-or]/gi,'').trim();
+  const milestoneQuest=mid=>{const pid=milestones.get(mid);const task=projects[pid]?.questTask;return taskOwners.get(task)?.quest.id;};
+  for(const [fid,f] of Object.entries(campaign.fragmentSources||{})){
+   if(!trackers.has(fid))err(`${fid}: no shard tracker in the questbook`);
+   if(!f.how||!f.where)err(`${fid}: how and where text required`);
+   const qid=f.quest||milestoneQuest(f.milestone),q=allQuests.get(qid);
+   if(q&&f.where&&f.where!==`${strip(chapterOf.get(qid))} > ${strip(q.title)}`)err(`${fid}: where says "${f.where}" but the quest is "${strip(chapterOf.get(qid))} > ${strip(q.title)}"`);
+  }}
  // A source is only noncombat if neither it nor any prerequisite (transitively) needs a boss or kill task.
  const combatQuest=q=>(q.tasks||[]).some(t=>t.type==='kill'||(t.type==='custom'&&(t.tags||[]).some(x=>x.startsWith('winterbound_boss_'))));
  const gated=(id,seen=new Set())=>{if(seen.has(id))return false;seen.add(id);const q=allQuests.get(id);if(!q)return false;if(combatQuest(q))return true;return (q.deps||[]).some(d=>gated(d,seen));};

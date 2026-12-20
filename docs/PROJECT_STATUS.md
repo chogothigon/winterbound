@@ -2,6 +2,15 @@
 
 Updated **2026-12-20**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.1** (pack status `private-beta-1-candidate`), built from the rc4 content, with the **Star Ward arena rework** (0.10.0-beta.2 candidate, static-validated, unreleased) on top. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; not yet deployed or played on a server.**
 
+## Shards of the Fallen Star rework, 0.10.0-beta.2 candidate (2026-12-20)
+
+Phase and version: Batch G private Beta, 0.10.0-beta.2 candidate (unreleased). Owner feedback 2026-12-20: too few quests in the chapter and half the Star Fragment deeds could not be worked out.
+
+- **Completed (static):** `c_shards` now has 38 quests: one world-wide tracker circle per fragment source (31), each with directions, prerequisites, a fight/no-fight subtitle and a link to the recovering quest; existing quests re-laid out with IDs kept. `/winterbound fragments` grouped with how-to lines and a `missing` filter; operator `/winterbound fragments grant <source|all> [player]`.
+- **Files:** `questbook/specs/101-shards-rework.mjs`, `questbook/chapters/c_shards.json`, `kubejs/server_scripts/25_campaign_definitions.js` (`how`/`where`), `30_progression_ledger.js`, `35_quest_tasks.js`, `tools/lib/quest-inputs.mjs`, `tools/lib/quest-validation.mjs`, `tools/Test-Progression.mjs`, `wiki/docs/questbook/c-shards.md`.
+- **Tests run (agent, 2026-12-20, cloud checkout, Node 22):** Test-Progression 42, Test-Questbook 44, Test-LongestNight 32, Test-ChristmasReborn 20, Test-StarWardArena 22, Test-Commission 6, validate and Build-Wiki --check clean, all with the same temporary four-item registry stand-in as the arena batch (not committed).
+- **Not run:** no game launch. KubeJS loading of the new code (Rhino), the circles ticking in FTB Quests, the quest links and the chat output are owner checks in [testing/SHARDS-PLAYTEST.md](testing/SHARDS-PLAYTEST.md).
+
 ## Star Ward arena rework, 0.10.0-beta.2 candidate (2026-12-20)
 
 Phase and version: Batch G private Beta, **0.10.0-beta.2 candidate (unreleased)**; `pack.json` still says beta.1 because nothing has been built for release. Owner spec of 2026-12-20 after Beta reports of Star Ward sites with zero arrival points on suitable terrain. Accepted decision: [ADR-067](DECISIONS.md). Design, settings and debugging: [balance/star-ward-arena.md](balance/star-ward-arena.md). Mod selection unchanged (289 JARs); no quest, task or reward ID changed.

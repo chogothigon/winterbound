@@ -13,8 +13,10 @@
 				"5A27C4B200190008"
 			]
 			description: [
-				"Corwin's notes say the shards answer to remarkable deeds, not to digging. A long train journey, a master chef's table, a survey of the whole sky, a guardian beaten in another world: each brings one home."
-				"More than half of the deeds need no fighting. Twelve shards are needed for a group of five to seven."
+				"Corwin's notes say the shards answer to remarkable deeds, not to digging. Every circle on the right is one shard, and the deed that brings it home."
+				"Rows, top to bottom: the community and research, crafts and kindness, exploring the North, the Twilight Forest, the Skylands and legendary hunts. Peaceful deeds come first in each row, and more than half need no fighting."
+				"Open a circle to see exactly what to do and where. Its gold link opens the quest that recovers the shard. A circle fills for everyone the first time anyone on the server finishes that deed."
+				"A group needs twelve (ten alone, fourteen for a large group). Deeds done before the Observatory is established are kept as echoes and count once it opens. &f/winterbound fragments&r shows the same list in chat."
 			]
 			icon: "winterbound:star_shard"
 			id: "5A27C4B2001A0001"
@@ -53,8 +55,8 @@
 				}
 			]
 			title: "Into the Twilight"
-			x: 3.0d
-			y: -2.5d
+			x: 2.5d
+			y: -2.0d
 		}
 		{
 			dependencies: [
@@ -78,16 +80,16 @@
 				}
 			]
 			title: "Into the Skylands"
-			x: 3.0d
-			y: 2.5d
+			x: 2.5d
+			y: 2.0d
 		}
 		{
 			dependencies: [
 				"5A27C4B2001A0001"
 			]
 			description: [
-				"Most shards come back from peaceful deeds: surveying the sky, a long train ride, a master chef's table, gifts for the whole village, shepherding."
-				"The shard list (&f/winterbound fragments&r, or ask the host) shows which deeds are done and which remain. Pick one that suits you."
+				"The first two rows and the first circles of every other row need no sword: the sky survey, rituals, a long train ride, a master chef's table, a shepherd's herd, gifts, far landscapes, strange caves, the Questing Ram and the Skyland roads."
+				"Pick one that suits you and open its circle for directions."
 			]
 			icon: "winterbound:star_chart"
 			id: "5A27C4B2001A0004"
@@ -101,7 +103,7 @@
 				}
 			]
 			title: "A Shard Without a Sword"
-			x: 3.0d
+			x: 2.5d
 			y: 0.0d
 		}
 		{
@@ -147,8 +149,8 @@
 				}
 			]
 			title: "&6Corwin's Last Entry"
-			x: 9.0d
-			y: 0.0d
+			x: 4.75d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -177,14 +179,15 @@
 			]
 			title: "&6Recover the Star Fragments"
 			x: 0.0d
-			y: -4.5d
+			y: -3.5d
 		}
 		{
 			dependencies: [
 				"5A27C4B2001A0004"
 			]
 			description: [
-				"Be the first on the server to complete one of the fragment deeds. Your name is recorded beside the shard, and you receive a Star Shard Keepsake. If friends have found the easy ones, &f/winterbound fragments&r lists plenty more."
+				"Be the first on the server to complete one of the shard deeds. Your name is recorded beside the shard, and you receive a Star Shard Keepsake."
+				"If friends have found the easy ones, the circles that are still empty show plenty more."
 			]
 			icon: "winterbound:star_shard"
 			id: "5A27C4B18E933011"
@@ -202,12 +205,880 @@
 				}
 			]
 			title: "A Shard of Light"
-			x: 6.0d
-			y: -2.5d
+			x: 4.75d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Finish the community project Establish the Northern Observatory. Offerings from everyone count."
+				""
+				"&7Before it:&r The Observatory project opens after the Northern Railway."
+				""
+				"{\"text\":\"» Open Establish the Northern Observatory (The Silent Observatory)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E933009\"}}"
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B2001A0006"
+			optional: true
+			shape: "circle"
+			subtitle: "Community project, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1005"
+					tags: [
+						"winterbound_shard_community_observatory"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Observatory's first sighting"
+			x: 7.5d
+			y: -3.75d
+		}
+		{
+			description: [
+				"Finish the community project Prepare the Winter Guard. Offerings from everyone count."
+				""
+				"&7Before it:&r The Winter Guard project opens once the Observatory is established."
+				""
+				"{\"text\":\"» Open Prepare the Winter Guard (Preparing the Winter Guard)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93300A\"}}"
+			]
+			icon: "minecraft:shield"
+			id: "5A27C4B2001A0007"
+			optional: true
+			shape: "circle"
+			subtitle: "Community project, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1006"
+					tags: [
+						"winterbound_shard_community_guard"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Winter Guard stands ready"
+			x: 9.0d
+			y: -3.75d
+		}
+		{
+			description: [
+				"Survey the night sky with Star Charts from five different areas of the world (each about 512 by 512 blocks), outdoors at night."
+				""
+				"&7Before it:&r Corwin's Journal, A Lens Ground by Hand, then Charting the Winter Sky."
+				""
+				"{\"text\":\"» Open The Survey Network (The Silent Observatory)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93300E\"}}"
+			]
+			icon: "minecraft:spyglass"
+			id: "5A27C4B2001A0008"
+			optional: true
+			shape: "circle"
+			subtitle: "Research, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1007"
+					tags: [
+						"winterbound_shard_research_survey"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The survey network"
+			x: 10.5d
+			y: -3.75d
+		}
+		{
+			description: [
+				"Light five Ars Nouveau rituals on ritual braziers you placed yourself."
+				""
+				"&7Before it:&r The Magic chapter up to Keeper of Your Own Brazier."
+				""
+				"{\"text\":\"» Open Keeper of the Rituals (Magic)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E934013\"}}"
+			]
+			icon: "ars_nouveau:ritual_brazier"
+			id: "5A27C4B2001A0009"
+			optional: true
+			shape: "circle"
+			subtitle: "Research, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1008"
+					tags: [
+						"winterbound_shard_research_rituals"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Five rituals kept"
+			x: 12.0d
+			y: -3.75d
+		}
+		{
+			description: [
+				"Ride a Create train at least 600 blocks in one trip, without getting off."
+				""
+				"&7Before it:&r The Engineering chapter up to All Aboard."
+				""
+				"{\"text\":\"» Open The Long Haul Express (Engineering)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E938017\"}}"
+			]
+			icon: "create:controls"
+			id: "5A27C4B2001A000A"
+			optional: true
+			shape: "circle"
+			subtitle: "Engineering, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1009"
+					tags: [
+						"winterbound_shard_engineering_express"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The long haul express"
+			x: 7.5d
+			y: -2.25d
+		}
+		{
+			description: [
+				"Cook and eat every Farmer's Delight meal (the Master Chef advancement). Your advancements screen lists what's left."
+				""
+				"&7Before it:&r A Delivery for the Bakery and Cooked from Scratch."
+				""
+				"{\"text\":\"» Open Master Chef (Farming and Cooking)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E937012\"}}"
+			]
+			icon: "farmersdelight:roast_chicken_block"
+			id: "5A27C4B2001A000B"
+			optional: true
+			shape: "circle"
+			subtitle: "Home and village, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A100A"
+					tags: [
+						"winterbound_shard_hearth_master_chef"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "A master chef's table"
+			x: 9.0d
+			y: -2.25d
+		}
+		{
+			description: [
+				"Breed 25 animals. It counts over time, from any animals you breed."
+				""
+				"&7Before it:&r A Loyal Friend, Two by Two and Honey Without Stings."
+				""
+				"{\"text\":\"» Open Shepherd of the North (Animals and Companions)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B20002000B\"}}"
+			]
+			icon: "minecraft:white_wool"
+			id: "5A27C4B2001A000C"
+			optional: true
+			shape: "circle"
+			subtitle: "Home and village, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A100B"
+					tags: [
+						"winterbound_shard_wildlife_shepherd"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Shepherd of the North"
+			x: 10.5d
+			y: -2.25d
+		}
+		{
+			description: [
+				"Give ten wrapped gifts to friends or villagers."
+				""
+				"&7Before it:&r Paper and Ribbon, Wrapped with Care, Gift Giver and Gifts for the Night Watch."
+				""
+				"{\"text\":\"» Open Gifts for the Whole Village (Christmas Spirit)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E939014\"}}"
+			]
+			icon: "winterbound:wrapped_gift"
+			id: "5A27C4B2001A000D"
+			optional: true
+			shape: "circle"
+			subtitle: "Home and village, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A100C"
+					tags: [
+						"winterbound_shard_festive_gifts"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Gifts for the whole village"
+			x: 12.0d
+			y: -2.25d
+		}
+		{
+			description: [
+				"Visit six far landscapes: ice spikes, frozen peaks, mushroom fields, badlands, a jungle and a cherry grove. A Nature's Compass finds them."
+				""
+				"&7Before it:&r Waystones of the North, then Finding the Way."
+				""
+				"{\"text\":\"» Open Cartographer of the North (Exploring the North)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93E008\"}}"
+			]
+			icon: "minecraft:filled_map"
+			id: "5A27C4B2001A000E"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A100D"
+					tags: [
+						"winterbound_shard_ow_cartographer"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Six far landscapes"
+			x: 7.5d
+			y: -0.75d
+		}
+		{
+			description: [
+				"Find the gingerbread town in Alex's Caves' Candy Cavity, deep underground. A cave map from a cartographer villager helps."
+				""
+				"&7Before it:&r Cartographer of the North."
+				""
+				"{\"text\":\"» Open The Gingerbread Town (Exploring the North)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93E00B\"}}"
+			]
+			icon: "alexscaves:gingerbread_crumbs"
+			id: "5A27C4B2001A000F"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A100E"
+					tags: [
+						"winterbound_shard_ow_gingerbread"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The gingerbread town"
+			x: 9.0d
+			y: -0.75d
+		}
+		{
+			description: [
+				"Stand in three Alex's Caves biomes: the primordial caves, the magnetic caves and the forlorn hollows."
+				""
+				"&7Before it:&r The Gingerbread Town."
+				""
+				"{\"text\":\"» Open Delver of Strange Caves (Exploring the North)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93E00C\"}}"
+			]
+			icon: "alexscaves:cave_map"
+			id: "5A27C4B2001A0010"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A100F"
+					tags: [
+						"winterbound_shard_ow_strange_caves"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Three hidden worlds"
+			x: 10.5d
+			y: -0.75d
+		}
+		{
+			description: [
+				"Reach the deep dark under the mountains. Sneak, and don't wake the warden: no fight needed."
+				""
+				"&7Before it:&r Delver of Strange Caves."
+				""
+				"{\"text\":\"» Open Silence Below (Exploring the North)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93E00D\"}}"
+			]
+			icon: "minecraft:sculk_sensor"
+			id: "5A27C4B2001A0011"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1010"
+					tags: [
+						"winterbound_shard_ow_deep_dark"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Silence below"
+			x: 12.0d
+			y: -0.75d
+		}
+		{
+			description: [
+				"In the Nether, find the keep that kept a patch of powder snow, and step into the snow."
+				""
+				"&7Before it:&r Into the Nether, the Fortress, then Remnants of a Bastion."
+				""
+				"{\"text\":\"» Open Snow in the Nether (Exploring the North)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93E011\"}}"
+			]
+			icon: "minecraft:powder_snow_bucket"
+			id: "5A27C4B2001A0012"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1011"
+					tags: [
+						"winterbound_shard_nether_keep"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Snow in the Nether"
+			x: 13.5d
+			y: -0.75d
+		}
+		{
+			description: [
+				"Once someone has beaten the Ender Dragon, pearl through an End gateway to the outer islands and find an End city."
+				""
+				"&7Before it:&r Remnants of a Bastion, then The End. Someone on the server must have beaten the dragon."
+				""
+				"{\"text\":\"» Open The Outer Islands (Exploring the North)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93E013\"}}"
+			]
+			icon: "minecraft:purpur_block"
+			id: "5A27C4B2001A0013"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1012"
+					tags: [
+						"winterbound_shard_end_city"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The outer islands"
+			x: 15.0d
+			y: -0.75d
+		}
+		{
+			description: [
+				"Feed the Questing Ram one block of every colour of wool. It waits in a quiet grove in the Twilight Forest."
+				""
+				"&7Before it:&r Into the Twilight, then Rules of the Twilight."
+				""
+				"{\"text\":\"» Open The Questing Ram (The Twilight Forest)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200060002\"}}"
+			]
+			icon: "twilightforest:quest_ram_trophy"
+			id: "5A27C4B2001A0014"
+			optional: true
+			shape: "circle"
+			subtitle: "Twilight Forest, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1013"
+					tags: [
+						"winterbound_shard_tf_quest_ram"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Questing Ram's gift"
+			x: 7.5d
+			y: 0.75d
+		}
+		{
+			description: [
+				"Walk through the five open Twilight Forest regions: forest, firefly forest, mushroom forest, oak savannah and spooky forest."
+				""
+				"&7Before it:&r Into the Twilight, then Rules of the Twilight."
+				""
+				"{\"text\":\"» Open Twilight Cartographer (The Twilight Forest)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200060003\"}}"
+			]
+			icon: "minecraft:filled_map"
+			id: "5A27C4B2001A0015"
+			optional: true
+			shape: "circle"
+			subtitle: "Twilight Forest, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1014"
+					tags: [
+						"winterbound_shard_tf_cartographer"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "A map of the Twilight"
+			x: 9.0d
+			y: 0.75d
+		}
+		{
+			description: [
+				"Help defeat the Naga in its stone courtyard, the first boss of the Twilight Forest."
+				""
+				"&7Before it:&r Into the Twilight (Exploring the North)."
+				""
+				"{\"text\":\"» Open The Naga (Exploring the North)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93E002\"}}"
+			]
+			icon: "minecraft:scute"
+			id: "5A27C4B2001A0016"
+			optional: true
+			shape: "circle"
+			subtitle: "Twilight Forest, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1015"
+					tags: [
+						"winterbound_shard_tf_naga"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Naga's courtyard"
+			x: 10.5d
+			y: 0.75d
+		}
+		{
+			description: [
+				"Help defeat the Hydra in the fire swamp, which opens after the Lich and the Minoshroom."
+				""
+				"&7Before it:&r The Naga, the Lich Tower, the Swamp Labyrinth and the Minoshroom."
+				""
+				"{\"text\":\"» Open The Hydra of the Fire Swamp (The Twilight Forest)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200060009\"}}"
+			]
+			icon: "twilightforest:hydra_trophy"
+			id: "5A27C4B2001A0017"
+			optional: true
+			shape: "circle"
+			subtitle: "Twilight Forest, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1016"
+					tags: [
+						"winterbound_shard_tf_hydra"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Hydra's lair"
+			x: 12.0d
+			y: 0.75d
+		}
+		{
+			description: [
+				"Help defeat the Ur-Ghast at the top of the Dark Tower, after the Knight Phantoms and the ghast trap."
+				""
+				"&7Before it:&r The Naga and the Lich, then a trophy on the pedestal, the Knight Phantoms and the Ghast Trap."
+				""
+				"{\"text\":\"» Open The Ur-Ghast (The Twilight Forest)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B20006000E\"}}"
+			]
+			icon: "twilightforest:ur_ghast_trophy"
+			id: "5A27C4B2001A0018"
+			optional: true
+			shape: "circle"
+			subtitle: "Twilight Forest, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1017"
+					tags: [
+						"winterbound_shard_tf_ur_ghast"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The crying tower"
+			x: 13.5d
+			y: 0.75d
+		}
+		{
+			description: [
+				"Help defeat the Snow Queen in the Aurora Palace, beyond the glacier that opens after the Alpha Yeti."
+				""
+				"&7Before it:&r The Naga, the Lich Tower, the Yeti's Lair and the Glacier."
+				""
+				"{\"text\":\"» Open The Snow Queen (The Twilight Forest)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200060011\"}}"
+			]
+			icon: "twilightforest:snow_queen_trophy"
+			id: "5A27C4B2001A0019"
+			optional: true
+			shape: "circle"
+			subtitle: "Twilight Forest, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1018"
+					tags: [
+						"winterbound_shard_tf_snow_queen"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Aurora Palace"
+			x: 15.0d
+			y: 0.75d
+		}
+		{
+			description: [
+				"Set foot in both Everbright and Everdawn. The Gatekeeper's House shows how to build both portals and sells the Zeal Lighter."
+				""
+				"&7Before it:&r The Gatekeeper's House, then Forever Bright and Forever Dawn."
+				""
+				"{\"text\":\"» Open Two Skies (The Skylands)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200070004\"}}"
+			]
+			icon: "blue_skies:astrolabe"
+			id: "5A27C4B2001A001A"
+			optional: true
+			shape: "circle"
+			subtitle: "Skylands, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1019"
+					tags: [
+						"winterbound_shard_bs_two_skies"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "Two skies seen"
+			x: 7.5d
+			y: 2.25d
+		}
+		{
+			description: [
+				"After seeing both skies, walk six Skyland biomes: brisk meadow, frostbitten forest, slushlands, crystal dunes, sunset maple forest and shaded woodlands."
+				""
+				"&7Before it:&r Two Skies."
+				""
+				"{\"text\":\"» Open Skyland Wanderer (The Skylands)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B20007000F\"}}"
+			]
+			icon: "blue_skies:moonstone_lantern"
+			id: "5A27C4B2001A001B"
+			optional: true
+			shape: "circle"
+			subtitle: "Skylands, no fighting"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A101A"
+					tags: [
+						"winterbound_shard_bs_wanderer"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The skyland roads"
+			x: 9.0d
+			y: 2.25d
+		}
+		{
+			description: [
+				"Turn something into gold on an Alchemy Table with an Alchemy Scroll. The quest opens after the Alchemist boss."
+				""
+				"&7Before it:&r Two Skies, a Wizard's Tower and the Alchemist."
+				""
+				"{\"text\":\"» Open Alchemy (The Skylands)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B20007000E\"}}"
+			]
+			icon: "blue_skies:alchemy_table"
+			id: "5A27C4B2001A001C"
+			optional: true
+			shape: "circle"
+			subtitle: "Skylands, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A101B"
+					tags: [
+						"winterbound_shard_bs_alchemy"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The alchemist's gold"
+			x: 10.5d
+			y: 2.25d
+		}
+		{
+			description: [
+				"Help defeat the Summoner in Everbright's blinding dungeon (a Wizard's Tower)."
+				""
+				"&7Before it:&r Two Skies, then a Wizard's Tower."
+				""
+				"{\"text\":\"» Open The Summoner (The Skylands)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200070008\"}}"
+			]
+			icon: "blue_skies:summoning_tome"
+			id: "5A27C4B2001A001D"
+			optional: true
+			shape: "circle"
+			subtitle: "Skylands, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A101C"
+					tags: [
+						"winterbound_shard_bs_summoner"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Summoner's tower"
+			x: 12.0d
+			y: 2.25d
+		}
+		{
+			description: [
+				"Help defeat the Alchemist in Everdawn's blinding dungeon (a Wizard's Tower)."
+				""
+				"&7Before it:&r Two Skies, then a Wizard's Tower."
+				""
+				"{\"text\":\"» Open The Alchemist (The Skylands)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200070009\"}}"
+			]
+			icon: "blue_skies:alchemy_scroll"
+			id: "5A27C4B2001A001E"
+			optional: true
+			shape: "circle"
+			subtitle: "Skylands, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A101D"
+					tags: [
+						"winterbound_shard_bs_alchemist"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Alchemist's tower"
+			x: 13.5d
+			y: 2.25d
+		}
+		{
+			description: [
+				"Help defeat the Starlit Crusher in Everbright's nature dungeon, which opens after the Summoner."
+				""
+				"&7Before it:&r The Summoner, then Heart of Nature."
+				""
+				"{\"text\":\"» Open The Starlit Crusher (The Skylands)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B20007000B\"}}"
+			]
+			icon: "blue_skies:starlit_axe"
+			id: "5A27C4B2001A001F"
+			optional: true
+			shape: "circle"
+			subtitle: "Skylands, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A101E"
+					tags: [
+						"winterbound_shard_bs_crusher"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The heart of nature"
+			x: 15.0d
+			y: 2.25d
+		}
+		{
+			description: [
+				"Help defeat the Arachnarch in Everdawn's poison dungeon, which opens after the Alchemist."
+				""
+				"&7Before it:&r The Alchemist, then the Spider's Lair."
+				""
+				"{\"text\":\"» Open The Arachnarch (The Skylands)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B20007000D\"}}"
+			]
+			icon: "blue_skies:venom_sac"
+			id: "5A27C4B2001A0020"
+			optional: true
+			shape: "circle"
+			subtitle: "Skylands, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A101F"
+					tags: [
+						"winterbound_shard_bs_arachnarch"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The spider's lair"
+			x: 16.5d
+			y: 2.25d
+		}
+		{
+			description: [
+				"Help kill the Frostmaw, the ice beast that sleeps beside an ice crystal in the snowy wilds."
+				""
+				"&7Before it:&r The Arms and Armour chapter up to the Ferrous Wroughtnaut."
+				""
+				"{\"text\":\"» Open The Frostmaw (Arms and Armour)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B18E93500C\"}}"
+			]
+			icon: "minecraft:blue_ice"
+			id: "5A27C4B2001A0021"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1020"
+					tags: [
+						"winterbound_shard_ow_frostmaw"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Frostmaw's cave"
+			x: 7.5d
+			y: 3.75d
+		}
+		{
+			description: [
+				"Help defeat the Wither. Summon it far from home with three wither skeleton skulls on soul sand."
+				""
+				"&7Before it:&r Nothing: open it in Legendary Hunts whenever you are ready."
+				""
+				"{\"text\":\"» Open The Wither (Legendary Hunts)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200080005\"}}"
+			]
+			icon: "minecraft:wither_skeleton_skull"
+			id: "5A27C4B2001A0022"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1021"
+					tags: [
+						"winterbound_shard_hunt_wither"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The Wither's end"
+			x: 9.0d
+			y: 3.75d
+		}
+		{
+			description: [
+				"Help defeat the Netherite Monstrosity in the Soul Blacksmith, a forge in the Nether."
+				""
+				"&7Before it:&r Nothing: open it in Legendary Hunts whenever you are ready."
+				""
+				"{\"text\":\"» Open The Netherite Monstrosity (Legendary Hunts)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200080006\"}}"
+			]
+			icon: "cataclysm:monstrous_horn"
+			id: "5A27C4B2001A0023"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1022"
+					tags: [
+						"winterbound_shard_hunt_monstrosity"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The soul blacksmith"
+			x: 10.5d
+			y: 3.75d
+		}
+		{
+			description: [
+				"Help defeat the Ender Dragon in the End. Break the end crystals on the pillars first."
+				""
+				"&7Before it:&r Nothing: open it in Legendary Hunts whenever you are ready."
+				""
+				"{\"text\":\"» Open The Ender Dragon (Legendary Hunts)\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"5A27C4B200080007\"}}"
+			]
+			icon: "minecraft:dragon_head"
+			id: "5A27C4B2001A0024"
+			optional: true
+			shape: "circle"
+			subtitle: "Far afield, a fight"
+			tasks: [
+				{
+					icon: "winterbound:star_shard"
+					id: "5A27C4B2001A1023"
+					tags: [
+						"winterbound_shard_hunt_dragon"
+					]
+					title: "Recovered by anyone on the server"
+					type: "custom"
+				}
+			]
+			title: "The dragon's island"
+			x: 12.0d
+			y: 3.75d
 		}
 	]
 	subtitle: [
-		"Act IV, part three. Twelve shards, found by deeds of every kind."
+		"Act IV, part three. Thirty-one deeds, each bringing back one shard of the Northern Star."
 	]
 	title: "&6Shards of the Fallen Star"
 }
