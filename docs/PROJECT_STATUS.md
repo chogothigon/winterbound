@@ -1,10 +1,21 @@
 # WinterBound project status
 
-Updated **2026-12-20**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.1** (pack status `private-beta-1-candidate`), built from the rc4 content, with the **Star Ward arena rework** (0.10.0-beta.2 candidate, static-validated, unreleased) on top. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; not yet deployed or played on a server.**
+Updated **2026-12-24**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.2** (pack status `private-beta-2-candidate`), built for the owner's CurseForge upload. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; the agent has no record of a dedicated-server boot.**
+
+## 0.10.0-beta.2 release build (2026-12-24)
+
+Phase and version: Batch G private Beta, **0.10.0-beta.2**. The owner asked for the next Beta file to upload to CurseForge. Release record with hashes: [releases/0.10.0-beta.2.md](releases/0.10.0-beta.2.md). Uploading is the owner's step; the agent published nothing.
+
+- **Completed:** version, lock, server manifest, wiki and changelog moved to beta.2; client export built from the Star Ward, Shards and Commission work below. Mod selection unchanged (289 JARs plus one shader pack), 545 quests in 42 chapters, no new gameplay decision.
+- **Changed:** `kubejs/server_scripts/07_pack_version.js` announces the version on a dedicated server through `isDedicated()`, the spelling Rhino resolves. The six host checks already use it, so the beta.1 known issue about them is closed for the client; a server boot still has to confirm it.
+- **Seen in game (owner's log):** all scripts load with 0 errors and a Standard Star Ward survey ends APPROVED ([details](testing/STAR-WARD-ARENA-PLAYTEST.md)).
+- **Unrun:** a Longest Night with the new arrivals, Commission retest C2-C13, the Shards chapter, a fresh import of the final ZIP, any dedicated-server or two-player check.
+- **Open:** lock approval (`releaseLock` null, 6 distribution-flag issues that do not affect the client export), ChristmasPack rights (it is not in the export), thermometer display.
+- **Next:** owner uploads or imports the ZIP, then plays a Story night in a disposable world.
 
 ## Northern Commission playtest fixes, 0.10.0-beta.2 candidate (2026-12-20)
 
-Phase and version: Batch G private Beta, 0.10.0-beta.2 candidate (unreleased, not published). Owner playtest of the candidate on 2026-12-20: right-clicking the Commission desk with stone did not place it and seemed to remove a block; Commission chat was hard to read. Findings, cause and retest: [testing/BETA2-PLAYTEST-FINDINGS.md](testing/BETA2-PLAYTEST-FINDINGS.md). The Star Ward survey failure from the same playtest is handled separately.
+Phase and version: Batch G private Beta, 0.10.0-beta.2 (candidate at the time). Owner playtest of the candidate on 2026-12-20: right-clicking the Commission desk with stone did not place it and seemed to remove a block; Commission chat was hard to read. Findings, cause and retest: [testing/BETA2-PLAYTEST-FINDINGS.md](testing/BETA2-PLAYTEST-FINDINGS.md). The Star Ward survey failure from the same playtest is handled separately.
 
 - **Cause (static analysis, KubeJS 2001.6.5 and Architectury 9.2.14 bytecode):** the desk click was cancelled only by a server script; the client predicted the placement and shrank its own stack copy, and the server sent no inventory correction. The off hand was never cancelled.
 - **Completed (static):** shared right-click rule on client and server (sneak plus a placeable block places it; anything else is cancelled on both hands and opens the Commission from the main hand only); server inventory resync after cancelled clicks and every delivery or contract; confirmation is the only path that takes items (legacy desk fallback and `/winterbound contribute` retired, contracts get preview and confirm); readability pass over every Commission message. No project, reward, delivery, ledger or quest ID changed.

@@ -67,7 +67,7 @@ Open: complete early melee/magic encounters, representative intermediate/advance
 
 Exit criteria for leaving Beta.1: clean Linux dedicated boot of the exact selection with real log review; two-player checklist and siege safety test ([BETA1-TWO-PLAYER.md](testing/BETA1-TWO-PLAYER.md)); a tested restore; the 12 provisional install sides confirmed; owner approval of the lock. Then natural group play with spark measurements ([BETA-GROUP-PLAYTEST.md](testing/BETA-GROUP-PLAYTEST.md)), fixes bundled into 0.10.0-beta.2, and the Unlisted CurseForge project ([CURSEFORGE.md](CURSEFORGE.md)). No new content milestone during Batch G.
 
-Beta.2 candidate (2026-12-20): Star Ward arena rework (ADR-067). Exit: the owner's [STAR-WARD-ARENA-PLAYTEST.md](testing/STAR-WARD-ARENA-PLAYTEST.md) passes in singleplayer and on the dedicated server, survey timings stay within the 2 ms budget, a beta.1 world upgrades; then build and record `0.10.0-beta.2`. Open: the owner's choice between one shared night and per-team nights.
+Beta.2 (built 2026-12-24; the exit checks below are still open except the approved survey): Star Ward arena rework (ADR-067). Exit: the owner's [STAR-WARD-ARENA-PLAYTEST.md](testing/STAR-WARD-ARENA-PLAYTEST.md) passes in singleplayer and on the dedicated server, survey timings stay within the 2 ms budget, a beta.1 world upgrades; then build and record `0.10.0-beta.2`. Open: the owner's choice between one shared night and per-team nights.
 
 ## Next phases (historical list; item 3 is now Batch G)
 

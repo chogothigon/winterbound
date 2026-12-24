@@ -1,3 +1,9 @@
+# WinterBound handoff — 2026-12-24 (0.10.0-beta.2)
+
+State: beta.2 is built for the owner's CurseForge upload: [releases/0.10.0-beta.2.md](releases/0.10.0-beta.2.md). It adds the Star Ward arena, the Shards rework and the Commission fixes to beta.1; the mods are unchanged. `isDedicated()` is the spelling Rhino resolves (owner's client log), so the replacement suggested in the beta.1 handoff below must **not** be made.
+
+First thing next session: read the logs of the owner's beta.2 profile for ERROR lines and `[WinterBound arena]` lines, and record Star Ward sections B-C, Commission C2-C13 and the Shards checklist when the owner reports them.
+
 # WinterBound handoff — 2026-12-06 (Batch G, 0.10.0-beta.1)
 
 State: Batch G started (ADR-066). The repository and development instance is the CurseForge profile folder `WinterBoundOG` (renamed from `WinterBound`); a fresh `WinterBound` profile beside it is an rc4 import that the owner created, not the repo. Beta.1 = rc4 content + server package + version marker. Release record with hashes: [releases/0.10.0-beta.1.md](releases/0.10.0-beta.1.md). The server bundle installer was exercised on Windows only (`.winterbound/server-test/beta1/`, gitignored, with a 922 MB download cache); no server has booted this selection yet.

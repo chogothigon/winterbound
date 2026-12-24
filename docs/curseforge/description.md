@@ -7,7 +7,7 @@ with a few sheep, a guidebook and thirty minutes of grace before the cold can hu
 your neighbours rebuild a northern settlement: a hearth, a market, a bakery, a railway, an observatory and a guard,
 all the way to Santa's Workshop and the Christmas Festival.
 
-- **The Northern Chronicle**: a six-act questbook story (514 quests, 42 chapters) with personal progress for each player
+- **The Northern Chronicle**: a six-act questbook story (545 quests, 42 chapters) with personal progress for each player
   and optional parties.
 - **The Commission**: community projects everyone contributes to in their own way: farming, building, cooking,
   engineering, exploring, fighting. Finished projects deliver shipments and gifts to every player, late joiners too.

@@ -12,6 +12,15 @@ Fast setup in a creative test world: give yourself `winterbound:star_ward` (`/gi
 run nights mark the Act IV prerequisites the usual way for labs ([RC4-LAB.md](RC4-LAB.md)), then switch to Survival
 at the ward. Surveys and site confirmation work in Creative; nights need Survival participants.
 
+
+## Log evidence after the second fix (2026-12-20, 17:17-17:21 local, read by the agent on 2026-12-24)
+
+Owner's session in the profile `WinterBound (2)` with the scripts of commit c6a755e: 8/8 startup, 20/20 server and
+4/4 client scripts loaded with 0 errors. A Star Ward at -4850 69 -3439 (Standard) finished its survey: 5,420 columns,
+792 ms over 261 ticks (worst tick 22.9 ms), suitable 95 %, reachable 94 %, 8/8 directions, **APPROVED**. The site was not
+confirmed and no night was run in that session, so sections B to E stay open. The session has no Commission or Shards
+chat lines, so those retests are open too.
+
 ## Owner playtest 1 (2026-12-20, instance "WinterBound (2)", export 7c93b01): survey failed
 
 **Finding.** Every approval survey stopped about 2 s after the core was placed (Standard and Compact, three runs),

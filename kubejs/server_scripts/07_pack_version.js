@@ -11,8 +11,8 @@ const wbPackVersion = () => {
   return v
 }
 
-// Probe both spellings once at load: the host checks elsewhere call server.isDedicated(). The log line is the
-// dedicated-server evidence for which one Rhino resolves.
+// Rhino resolves server.isDedicated() but not isDedicatedServer() (owner's client log, 2026-12-20). Both stay in the
+// log line as evidence until a dedicated server has booted.
 const wbDedicatedProbe = server => {
   let a = 'error', b = 'error'
   try { a = String(!!server.isDedicatedServer()) } catch (e) { a = 'error' }
@@ -26,6 +26,7 @@ ServerEvents.loaded(event => {
 })
 
 PlayerEvents.loggedIn(event => {
-  if (wbDedicatedProbe(event.server).isDedicatedServer !== 'true') return
+  let p = wbDedicatedProbe(event.server)
+  if (p.isDedicated !== 'true' && p.isDedicatedServer !== 'true') return
   event.player.tell(Text.gray('WinterBound server pack ' + wbPackVersion() + '. Your CurseForge profile should show the same version; if it does not, update it before playing.'))
 })

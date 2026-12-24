@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
   "name": "WinterBound",
-  "packVersion": "0.10.0-beta.1",
+  "packVersion": "0.10.0-beta.2",
   "status": "private-beta-server-candidate",
   "note": "Built from the exact candidate lock. Install sides of the twelve JARs reviewed in Batch G stay provisional until a dedicated-server boot and a real client join confirm them. No third-party JAR is bundled.",
   "source": {
     "repository": "https://github.com/chogothigon/winterbound",
     "commit": "(recorded in the built bundle)",
     "lock": "mods.lock.json",
-    "lockSha256": "738291d5eb95f894d67b65ef804af7ade73a4d24fda262f0b019d82ff64012c5",
+    "lockSha256": "f04249474a32ed367c27ff1328cd8e2be97aaf20c6eff00543cd8de55ed9887b",
     "lockStatus": "client-candidate"
   },
   "platform": {
@@ -3750,7 +3750,7 @@
     },
     {
       "path": "config/winterbound/pack.json",
-      "sha256": "f32345b1dc47b41b82a7f0311ee59b0d749d07103cd90059b93802c8ec83da34"
+      "sha256": "ada53b4d0f8eb01fdd3760ed824dd8acf471b746425304bd1450e7c8d457d8ad"
     },
     {
       "path": "defaultconfigs/irons_spellbooks-server.toml",
@@ -4118,7 +4118,7 @@
     },
     {
       "path": "kubejs/server_scripts/07_pack_version.js",
-      "sha256": "13ef111401d041f151891350660fd668dde18288a01cf298477c9ff785c75fcd"
+      "sha256": "c82042154f9f05223d95c31cf44052e3a7948545afde21873fa257949a8413b6"
     },
     {
       "path": "kubejs/server_scripts/10_winter_world.js",

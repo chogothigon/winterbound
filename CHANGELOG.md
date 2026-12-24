@@ -1,6 +1,18 @@
 # Changelog
 
-## 0.10.0-beta.2 candidate: Northern Commission playtest fixes (2026-12-20, unreleased, static-validated)
+## 0.10.0-beta.2 (2026-12-24, private Beta)
+
+Built for the owner's CurseForge upload; mod selection unchanged from beta.1 (289 JARs). Release record with the player
+changelog and what is still unplayed: [docs/releases/0.10.0-beta.2.md](docs/releases/0.10.0-beta.2.md). It contains the
+three sections below (Commission desk, Shards of the Fallen Star, Star Ward arena).
+
+- **Star Ward survey seen working in game** (owner's session of 2026-12-20, 17:20 local, read from the logs of the
+  test profile): Standard arena APPROVED, 95 % suitable, 94 % reachable, 8 of 8 directions; all scripts load with 0 errors.
+- **Host commands:** the same log shows KubeJS resolves `server.isDedicated()` (and not `isDedicatedServer()`), so the
+  host checks need no change. The version announcement in `07_pack_version.js` relied on the other spelling and would
+  never have shown on a dedicated server; it now uses `isDedicated()`.
+
+## 0.10.0-beta.2: Northern Commission playtest fixes (2026-12-20, static-validated)
 
 Owner playtest of the beta.2 candidate, 2026-12-20. Not yet replayed; not published. Findings and retest:
 [docs/testing/BETA2-PLAYTEST-FINDINGS.md](docs/testing/BETA2-PLAYTEST-FINDINGS.md).
@@ -19,7 +31,7 @@ Owner playtest of the beta.2 candidate, 2026-12-20. Not yet replayed; not publis
   open or back, gold collect, red cancel), and every refusal says what to do and that nothing was taken.
 - Quest text for contracts mentions the confirm step. Test-Commission gains 8 scenarios (14).
 
-## 0.10.0-beta.2 candidate: Shards of the Fallen Star rework (2026-12-20, unreleased, static-validated)
+## 0.10.0-beta.2: Shards of the Fallen Star rework (2026-12-20, static-validated)
 
 Owner feedback of 2026-12-20: the chapter had only a few quests, and half of the Star Fragment deeds could not be worked
 out, even with `/winterbound fragments`. Not yet played; not published. Playtest:
@@ -41,7 +53,7 @@ out, even with `/winterbound fragments`. Not yet played; not published. Playtest
   validator requires exactly one tracker per source and that `where` matches the real chapter and quest title. New
   world-wide task `winterbound_shard_<source>` in `35_quest_tasks.js`. Test-Progression gains two scenarios (42).
 
-## 0.10.0-beta.2 candidate: Star Ward arena (2026-12-20, unreleased, static-validated)
+## 0.10.0-beta.2: Star Ward arena (2026-12-20, survey seen in game, siege static-validated)
 
 Owner spec of 2026-12-20 after Beta reports of sites with zero arrival points (ADR-067). First owner run found a survey fault (fixed, see below); not
 published. Design and settings: [docs/balance/star-ward-arena.md](docs/balance/star-ward-arena.md). Playtest:

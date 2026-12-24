@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "client-candidate",
   "note": "Exact client release-candidate lock. Not approved: owner approval, the dedicated-server and multiplayer phase (ADR-017, Batch G) and the ChristmasPack rights decision are outstanding. pack.json releaseLock stays null until approval.",
-  "packVersion": "0.10.0-beta.1",
+  "packVersion": "0.10.0-beta.2",
   "platform": {
     "minecraft": "1.20.1",
     "forge": "47.4.6",
@@ -17060,7 +17060,7 @@
     },
     {
       "path": "config/winterbound/pack.json",
-      "sha256": "f32345b1dc47b41b82a7f0311ee59b0d749d07103cd90059b93802c8ec83da34",
+      "sha256": "ada53b4d0f8eb01fdd3760ed824dd8acf471b746425304bd1450e7c8d457d8ad",
       "targets": [
         "client",
         "server"
@@ -18280,7 +18280,7 @@
     },
     {
       "path": "kubejs/server_scripts/07_pack_version.js",
-      "sha256": "13ef111401d041f151891350660fd668dde18288a01cf298477c9ff785c75fcd",
+      "sha256": "c82042154f9f05223d95c31cf44052e3a7948545afde21873fa257949a8413b6",
       "targets": [
         "client",
         "server"

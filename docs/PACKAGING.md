@@ -1,6 +1,6 @@
 # Lockfile and packaging strategy
 
-**Current (0.10.0-beta.1, 2026-12-06).** One source commit and one lock give both outputs: `node tools/Build-ClientExport.mjs`
+**Current (0.10.0-beta.2, 2026-12-24).** One source commit and one lock give both outputs: `node tools/Build-ClientExport.mjs`
 (CurseForge client ZIP) and `node server/Build-Server.mjs --release` (private server bundle, no third-party JARs, see
 [server/README.md](../server/README.md)). Both share the deterministic ZIP writer `tools/lib/zip.mjs`. The builder writes
 `dist/WinterBound-<version>-artifacts.tsv`, one line per lock artifact and override with its client and server
