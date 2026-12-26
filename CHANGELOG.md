@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: buckets blocked by the Commission desk client script (2026-12-26, static-validated)
+
+- **Buckets work on blocks again (not yet replayed):** in 0.10.0-beta.2, `kubejs/client_scripts/53_commission_desk.js`
+  cancelled right-clicks on every block on the client, not only on the Commission desk, so a bucket could not be placed
+  or filled against a block. Client scripts load before the desk block is registered, and KubeJS then drops the block
+  filter. The handler now checks the block ID itself. Details and retest:
+  [docs/testing/BETA2-PLAYTEST-FINDINGS.md](docs/testing/BETA2-PLAYTEST-FINDINGS.md).
+
 ## 0.10.0-beta.2 (2026-12-24, private Beta)
 
 Built for the owner's CurseForge upload; mod selection unchanged from beta.1 (289 JARs). Release record with the player

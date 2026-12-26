@@ -117,3 +117,26 @@ Debug commands:
 - Logs: `logs/kubejs/server.log` lines with `[WinterBound ledger]` (each gift is logged as
   `<player> gave N via <route> to <project>`) or `[WinterBound commission]`; `logs/kubejs/client.log` for the
   client script.
+
+## Buckets blocked on every block (2026-12-26)
+
+**Seen by the owner** on 0.10.0-beta.2, connected to a multiplayer server: right-clicking a block with a bucket does
+nothing. Water can be scooped only with no block behind it. Ordinary blocks can be placed. Sneaking does not help.
+Other players on the server are reported unaffected; the reason for that is unknown.
+
+**Cause (owner's client log plus KubeJS 2001.6.5-build.26 bytecode):** `53_commission_desk.js` listened with
+`BlockEvents.rightClicked('winterbound:hearth_offering', ...)`. In the log the client scripts load one second before the
+block is registered. KubeJS cannot resolve the ID at that point, drops the filter without an error and calls the handler
+for every block. The handler cancels the click on the client. The client still sends the block click to the server, so
+ordinary blocks are placed, but it never sends the separate "use item" action that buckets need.
+
+**Change:** the listener has no filter and compares `event.block.id` inside the handler. Server scripts load after
+registration and keep their filters. `Test-Commission.mjs` now passes the client handler every click, as the game does.
+
+**Status:** static-validated. Not run in Minecraft or in the pack's Rhino.
+
+| # | Do | Expected | Result |
+|---|---|---|---|
+| D1 | Fully quit and relaunch, then place a water bucket on the ground and against a wall | Water is placed | |
+| D2 | Scoop water that has a block behind it | Bucket fills | |
+| D3 | Repeat C2 and C3 at the Commission desk | As in the table above | |

@@ -17471,7 +17471,7 @@
     },
     {
       "path": "kubejs/client_scripts/53_commission_desk.js",
-      "sha256": "8b276a79e4a723a788c24ec1a5ce0eee664c650e75885ce4b52afd998657be7a",
+      "sha256": "5a31523dae87d8af006aa8bd0b84fe7de1a1c5e7a0d9ee89d2f0742835676648",
       "targets": [
         "client"
       ],

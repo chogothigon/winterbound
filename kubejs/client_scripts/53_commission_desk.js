@@ -12,7 +12,10 @@ const wbDeskPlaceable = stack => {
   } catch (e) { return false }
 }
 
-BlockEvents.rightClicked('winterbound:hearth_offering', event => {
+// Client scripts load before the desk block is registered. KubeJS then drops the block filter and calls this for EVERY
+// block, which broke buckets (2026-12-26). Keep the ID check inside the handler.
+BlockEvents.rightClicked(event => {
+  if (String(event.block.id) !== 'winterbound:hearth_offering') return
   const player = event.player
   if (player.isShiftKeyDown() && wbDeskPlaceable(player.mainHandItem)) return
   event.cancel()

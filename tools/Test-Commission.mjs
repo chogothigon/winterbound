@@ -49,7 +49,8 @@ const ledger = vm.runInContext('({ contributeMoved: wbContributeMoved, contractP
 // The client script runs in its own context, as KubeJS client scripts do.
 vm.runInContext(fs.readFileSync('kubejs/client_scripts/53_commission_desk.js', 'utf8'), vm.createContext({
   Java: { loadClass: n => { if (n.endsWith('.BlockItem')) return BlockItem; throw Error(n); } },
-  BlockEvents: { rightClicked(id, fn) { if (id === 'winterbound:hearth_offering') handlers.client = fn; } }
+  // Client scripts load before pack blocks register, so KubeJS ignores a block filter and the listener sees every click.
+  BlockEvents: { rightClicked(...args) { handlers.client = args[args.length - 1]; } }
 }), { filename: '53_commission_desk.js' });
 const api = context.global.wbLedgerApi;
 
@@ -204,9 +205,9 @@ test('bulk offer: preview then confirm takes every identical stack from the main
 
 // ---- Desk right-click (beta.2 owner playtest: stone vanished when right-clicking the desk) -------------------------
 // A right-click on the desk at (0,64,0) for one hand. Returns whether the event was cancelled, as each side sees it.
-const click = (w, p, hand, side = 'server') => {
+const click = (w, p, hand, side = 'server', id = 'winterbound:hearth_offering') => {
   let cancelled = false;
-  const ev = { player: p, hand, server: w.server, level: w.level, block: { x: 0, y: 64, z: 0 }, cancel() { cancelled = true; } };
+  const ev = { player: p, hand, server: w.server, level: w.level, block: { id: id, x: 0, y: 64, z: 0 }, cancel() { cancelled = true; } };
   handlers[side](ev);
   return cancelled;
 };
@@ -218,6 +219,15 @@ test('sneaking with a placeable block passes the click through on both sides: no
   p.slots[0] = stack('minecraft:stone', 64); p.sneaking = true;
   for (const side of ['server', 'client']) for (const hand of ['MAIN_HAND', 'OFF_HAND']) assert.equal(click(w, p, hand, side), false, `${side} ${hand} must not cancel`);
   assert.equal(p.messages.length, 0); assert.equal(totalOf(p, 'minecraft:stone'), 64); assert.equal(p.resyncs, 0);
+});
+
+test('the client script leaves clicks on every other block alone, so buckets work', () => {
+  const w = world([]), p = player(w, false);
+  p.slots[0] = stack('minecraft:water_bucket', 1);
+  for (const sneaking of [false, true]) for (const hand of ['MAIN_HAND', 'OFF_HAND']) {
+    p.sneaking = sneaking;
+    assert.equal(click(w, p, hand, 'client', 'minecraft:grass_block'), false, `${hand} sneaking=${sneaking} must not cancel`);
+  }
 });
 
 test('right-clicking the desk with stone (not sneaking) is cancelled on both sides, opens the Commission once, takes nothing and resyncs the inventory', () => {

@@ -1,6 +1,16 @@
 # WinterBound project status
 
-Updated **2026-12-24**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.2** (pack status `private-beta-2-candidate`), built for the owner's CurseForge upload. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; the agent has no record of a dedicated-server boot.**
+Updated **2026-12-26**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.2** (pack status `private-beta-2-candidate`), built for the owner's CurseForge upload. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; the agent has no record of a dedicated-server boot.**
+
+## Bucket fix after 0.10.0-beta.2 (2026-12-26)
+
+Phase and version: Batch G private Beta, unreleased change on top of **0.10.0-beta.2**. Owner report from multiplayer: a bucket does nothing when a block is behind the target. Mod selection, quests and gameplay decisions are unchanged.
+
+- **Cause (owner's client log and KubeJS bytecode):** `kubejs/client_scripts/53_commission_desk.js` cancelled right-clicks on every block on the client, because client scripts load before the desk block registers and KubeJS then drops the block filter. **beta.2 as built has this bug.**
+- **Completed (static):** the handler checks `event.block.id` itself; new regression test; rule added to `AGENTS.md`; lock and override hashes refreshed. No other client script uses a block event.
+- **Files:** `kubejs/client_scripts/53_commission_desk.js`, `tools/Test-Commission.mjs`, `release-overrides.json`, `mods.lock.json`, `server/server-manifest.json`.
+- **Not run:** Minecraft and the pack's Rhino. Retest D1-D3 in [testing/BETA2-PLAYTEST-FINDINGS.md](testing/BETA2-PLAYTEST-FINDINGS.md#buckets-blocked-on-every-block-2026-12-26). Why other players are unaffected is unknown.
+- **Next:** owner confirms buckets and the desk, then a new Beta build carries the fix.
 
 ## 0.10.0-beta.2 release build (2026-12-24)
 

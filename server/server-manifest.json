@@ -8,7 +8,7 @@
     "repository": "https://github.com/chogothigon/winterbound",
     "commit": "(recorded in the built bundle)",
     "lock": "mods.lock.json",
-    "lockSha256": "f04249474a32ed367c27ff1328cd8e2be97aaf20c6eff00543cd8de55ed9887b",
+    "lockSha256": "a62382cba3780470a66f39b9f4dd6a22edf212243c7f2afa69dcaa4ca96408e3",
     "lockStatus": "client-candidate"
   },
   "platform": {
