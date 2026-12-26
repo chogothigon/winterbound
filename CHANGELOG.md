@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: the Commission desk did not open (2026-12-26, static-validated)
+
+- **The desk opens again (not yet replayed):** in 0.10.0-beta.2 the server script `30_progression_ledger.js` called
+  `event.cancel()` before opening the menu. In KubeJS 6 that call ends the handler, so a right-click on the desk showed
+  nothing. The menu now opens first and the cancel comes last. The server needs this file; updating clients alone does
+  not help. Details: [docs/testing/BETA2-PLAYTEST-FINDINGS.md](docs/testing/BETA2-PLAYTEST-FINDINGS.md).
+
 ## Unreleased: buckets blocked by the Commission desk client script (2026-12-26, static-validated)
 
 - **Buckets work on blocks again (not yet replayed):** in 0.10.0-beta.2, `kubejs/client_scripts/53_commission_desk.js`

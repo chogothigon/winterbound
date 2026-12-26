@@ -869,18 +869,15 @@ const wbResyncInventory = player => {
 }
 global.wbDeskAction = wbDeskAction
 
-BlockEvents.rightClicked('winterbound:hearth_offering', event => {
+// Everything the main-hand click shows. Called before event.cancel(), see the handler below.
+const wbDeskOpen = event => {
   const player = event.player
-  const action = wbDeskAction(event.hand, player.isShiftKeyDown(), player.mainHandItem)
-  if (action === 'place') return
-  event.cancel()
-  if (action !== 'open') return
   const server = event.server
   if (!player.mainHandItem.isEmpty()) wbResyncInventory(player)
   if (player.isShiftKeyDown()) {
     // Sneaking with an empty hand or a non-block item: the compact status list.
     let state = wbLoad(server)
-    if (!state) return
+    if (!state) { player.tell(Text.red('The Commission ledger could not be read. Nothing was taken; the host can see the details in the log.')); return }
     let C = wbC()
     player.tell(Text.gold('» ').append(Text.gold('Settlement projects').bold()))
     C.projectOrder.forEach(pid => {
@@ -894,10 +891,22 @@ BlockEvents.rightClicked('winterbound:hearth_offering', event => {
     return
   }
   if (!global.wbCommissionOpen) { player.tell(Text.red('The Commission menu did not load. Nothing was taken; tell the host to check the KubeJS server log.')); return }
-  try { global.wbCommissionOpen(event) } catch (e) {
-    console.error('[WinterBound commission] ' + e)
-    player.tell(Text.red('The Commission hit an error. Nothing was taken; the host can see the details in the log.'))
+  global.wbCommissionOpen(event)
+}
+
+BlockEvents.rightClicked('winterbound:hearth_offering', event => {
+  const player = event.player
+  const action = wbDeskAction(event.hand, player.isShiftKeyDown(), player.mainHandItem)
+  if (action === 'place') return
+  if (action === 'open') {
+    try { wbDeskOpen(event) } catch (e) {
+      console.error('[WinterBound commission] ' + e)
+      player.tell(Text.red('The Commission hit an error. Nothing was taken; the host can see the details in the log.'))
+    }
   }
+  // KubeJS 6: event.cancel() throws EventExit and ends the handler, so it must be the last call and outside the try.
+  // beta.2 called it first, so the desk never opened (owner report, 2026-12-26).
+  event.cancel()
 })
 
 // Questbook mirrors: FTB Quests custom tasks copy each project's total into every viewer's quest progress.

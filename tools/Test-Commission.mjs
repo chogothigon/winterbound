@@ -205,10 +205,12 @@ test('bulk offer: preview then confirm takes every identical stack from the main
 
 // ---- Desk right-click (beta.2 owner playtest: stone vanished when right-clicking the desk) -------------------------
 // A right-click on the desk at (0,64,0) for one hand. Returns whether the event was cancelled, as each side sees it.
+// Like KubeJS 6, cancel() throws (EventExit): nothing after it in the handler runs.
+const EXIT = new Error('EventExit');
 const click = (w, p, hand, side = 'server', id = 'winterbound:hearth_offering') => {
   let cancelled = false;
-  const ev = { player: p, hand, server: w.server, level: w.level, block: { id: id, x: 0, y: 64, z: 0 }, cancel() { cancelled = true; } };
-  handlers[side](ev);
+  const ev = { player: p, hand, server: w.server, level: w.level, block: { id: id, x: 0, y: 64, z: 0 }, cancel() { cancelled = true; throw EXIT; } };
+  try { handlers[side](ev); } catch (e) { if (e !== EXIT) throw e; }
   return cancelled;
 };
 const totalOf = (p, id) => p.slots.reduce((t, s) => t + (s.id === id ? s.count : 0), 0);

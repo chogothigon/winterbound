@@ -2,6 +2,17 @@
 
 Updated **2026-12-26**. Phase: **Batch G, private multiplayer Beta: 0.10.0-beta.2** (pack status `private-beta-2-candidate`), built for the owner's CurseForge upload. The release gate is [RELEASE-READINESS.md](RELEASE-READINESS.md); the server plan is [SERVER-PLAN.md](SERVER-PLAN.md). **Not production-ready; the agent has no record of a dedicated-server boot.**
 
+## Commission desk fix after 0.10.0-beta.2 (2026-12-26)
+
+Phase and version: Batch G private Beta, unreleased change on top of **0.10.0-beta.2**. Owner report from the dedicated server: right-clicking the Commission desk does nothing. Mod selection, quests and gameplay decisions are unchanged.
+
+- **Cause (KubeJS bytecode):** `event.cancel()` throws and ends the handler, and the desk handler called it before opening the menu. **beta.2 as built has this bug on every server and in singleplayer.**
+- **Completed (static):** the menu opens first and the cancel is last; the test fake now throws like KubeJS; rule added to `AGENTS.md`; lock, override hashes and server manifest refreshed.
+- **Files:** `kubejs/server_scripts/30_progression_ledger.js`, `tools/Test-Commission.mjs`, `release-overrides.json`, `mods.lock.json`, `server/server-manifest.json`.
+- **Not run:** Minecraft and the pack's Rhino. Retest C2-C8 in [testing/BETA2-PLAYTEST-FINDINGS.md](testing/BETA2-PLAYTEST-FINDINGS.md#commission-desk-does-not-open-2026-12-26).
+- **Server evidence:** the owner's client log shows a dedicated server on 0.10.0-beta.2 with several players joined (2026-12-26). No server log has been reviewed.
+- **Next:** the owner puts the new file on the server and restarts it, then retests.
+
 ## Bucket fix after 0.10.0-beta.2 (2026-12-26)
 
 Phase and version: Batch G private Beta, unreleased change on top of **0.10.0-beta.2**. Owner report from multiplayer: a bucket does nothing when a block is behind the target. Mod selection, quests and gameplay decisions are unchanged.

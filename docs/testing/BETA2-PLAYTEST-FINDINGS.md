@@ -140,3 +140,20 @@ registration and keep their filters. `Test-Commission.mjs` now passes the client
 | D1 | Fully quit and relaunch, then place a water bucket on the ground and against a wall | Water is placed | |
 | D2 | Scoop water that has a block behind it | Bucket fills | |
 | D3 | Repeat C2 and C3 at the Commission desk | As in the table above | |
+
+## Commission desk does not open (2026-12-26)
+
+**Seen by the owner** on the 0.10.0-beta.2 dedicated server, after the bucket fix was installed on the client: buckets
+and other right-clicks work, but right-clicking the Commission desk does nothing. The client log of that session has no
+Commission chat line and no script error. The server log was not available.
+
+**Cause (KubeJS 2001.6.5-build.26 bytecode):** `EventJS.cancel()` always throws `EventExit`, which ends the handler. The
+desk handler of 1a2bfcd called `event.cancel()` before opening the menu, so nothing after it ran: no menu, no sneak list,
+no inventory resync. It affects every player and singleplayer too. The bucket fix did not cause it.
+`Test-Commission.mjs` missed it because its fake `cancel()` returned normally; it now throws, and the beta.2 script fails
+the suite.
+
+**Change:** the desk opens first (`wbDeskOpen`, errors caught and reported to the player) and `event.cancel()` is the last
+call. This is a server script, so the server has to get the new `30_progression_ledger.js` and restart.
+
+**Status:** static-validated. Not run in Minecraft or in the pack's Rhino. Retest: C2 to C8 above.
